@@ -1,0 +1,256 @@
+.rds-progress {
+  --rds-progress-track: var(--rds-color-surface-sunken);
+  --rds-progress-fill: var(--rds-color-ink-primary);
+  --rds-progress-status-ink: var(--rds-color-ink-primary);
+  --rds-progress-duration: var(--rds-motion-duration-feedback);
+  color: var(--rds-color-ink-primary);
+  font-family: var(--rds-font-family-content, inherit);
+}
+
+.rds-progress[data-status='success'] {
+  --rds-progress-fill: var(--rds-color-status-success-fill);
+}
+
+.rds-progress[data-status='error'] {
+  --rds-progress-track: var(--rds-color-status-error-bg);
+  --rds-progress-fill: var(--rds-color-status-error-fill);
+}
+
+.rds-progress[data-status='error'] :is(.rds-progress__label, .rds-progress__description) {
+  color: var(--rds-progress-status-ink);
+}
+
+.rds-progress[data-status='warning'] {
+  --rds-progress-fill: var(--rds-color-status-warning-fill);
+}
+
+.rds-progress[data-status='info'] {
+  --rds-progress-fill: var(--rds-color-status-info-fill);
+}
+
+:is(.rds-progress, .rds-progress-state)[data-status='success'] {
+  --rds-progress-status-ink: var(--rds-color-status-success-fg);
+}
+
+:is(.rds-progress, .rds-progress-state)[data-status='error'] {
+  --rds-progress-status-ink: var(--rds-color-status-error-fg);
+}
+
+:is(.rds-progress, .rds-progress-state)[data-status='warning'] {
+  --rds-progress-status-ink: var(--rds-color-status-warning-fg);
+}
+
+:is(.rds-progress, .rds-progress-state)[data-status='info'] {
+  --rds-progress-status-ink: var(--rds-color-status-info-fg);
+}
+
+.rds-progress--linear {
+  --rds-progress-thickness: var(--rds-space-85);
+  display: flex;
+  align-items: center;
+  gap: var(--rds-space-100);
+}
+
+.rds-progress--linear[data-size='sm'] {
+  --rds-progress-thickness: var(--rds-space-75);
+}
+
+.rds-progress--linear[data-size='lg'] {
+  --rds-progress-thickness: var(--rds-space-100);
+}
+
+.rds-progress-state {
+  --rds-progress-icon: var(--rds-icon-size-md);
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.rds-progress-state[data-size='sm'] { --rds-progress-icon: var(--rds-icon-size-sm); }
+.rds-progress-state[data-size='lg'] { --rds-progress-icon: var(--rds-icon-size-lg); }
+
+.rds-progress__icon,
+.rds-progress-state {
+  flex: none;
+  inline-size: var(--rds-progress-icon);
+  block-size: var(--rds-progress-icon);
+  color: var(--rds-progress-status-ink);
+  stroke-width: var(--rds-icon-stroke-width);
+}
+
+.rds-progress__body {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+  gap: var(--rds-space-75);
+}
+
+.rds-progress__body > .rds-progress__label {
+  justify-self: start;
+}
+
+.rds-progress__label {
+  font-size: var(--rds-type-caption-sm-font-size);
+  font-weight: var(--rds-type-label-sm-font-weight);
+  line-height: var(--rds-type-caption-sm-line-height);
+  font-variant-numeric: tabular-nums;
+}
+
+.rds-progress__description {
+  color: var(--rds-color-ink-secondary);
+  font-size: var(--rds-type-caption-sm-font-size);
+  line-height: var(--rds-type-caption-sm-line-height);
+  overflow-wrap: anywhere;
+}
+
+.rds-progress__track,
+.rds-progress__fill {
+  block-size: var(--rds-progress-thickness);
+  border-radius: var(--rds-radius-4);
+}
+
+.rds-progress__track {
+  background: var(--rds-progress-track);
+}
+
+.rds-progress__fill {
+  background: var(--rds-progress-fill);
+  transition: inline-size var(--rds-progress-duration) var(--rds-motion-easing-standard);
+}
+
+.rds-progress--circular {
+  --rds-progress-thickness: var(--rds-space-75);
+  --rds-progress-diameter: var(--rds-space-700);
+  --rds-progress-ring-padding: var(--rds-space-200);
+  --rds-progress-icon: var(--rds-icon-size-md);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: max-content;
+  min-inline-size: var(--rds-progress-diameter);
+  aspect-ratio: 1;
+  padding: var(--rds-progress-ring-padding);
+  text-align: center;
+}
+
+.rds-progress--circular[data-size='sm'] {
+  --rds-progress-thickness: var(--rds-space-75);
+  --rds-progress-diameter: calc(var(--rds-space-500) + var(--rds-space-50));
+  --rds-progress-ring-padding: var(--rds-space-75);
+  --rds-progress-icon: var(--rds-icon-size-sm);
+}
+
+.rds-progress--circular[data-size='sm'] .rds-progress__label {
+  font-size: calc(var(--rds-type-caption-sm-font-size) * 5 / 6);
+}
+
+.rds-progress--circular[data-size='lg'] {
+  --rds-progress-thickness: var(--rds-space-85);
+  --rds-progress-diameter: var(--rds-space-800);
+  --rds-progress-icon: var(--rds-icon-size-lg);
+}
+
+.rds-progress--circular[data-center='date'] {
+  --rds-progress-ring-padding: var(--rds-space-85);
+  --rds-progress-date-overlap: var(--rds-space-85);
+  min-inline-size: max(
+    var(--rds-progress-diameter),
+    calc(
+      (var(--rds-type-title-md-font-size) + var(--rds-type-caption-sm-font-size)) * var(--rds-type-line-height-fixed)
+      + 2 * var(--rds-progress-ring-padding) - var(--rds-progress-date-overlap)
+    )
+  );
+}
+
+.rds-progress__date {
+  display: inline-grid;
+  justify-items: center;
+  line-height: var(--rds-type-line-height-fixed);
+}
+
+.rds-progress__date-day {
+  font-size: var(--rds-type-title-md-font-size);
+}
+
+.rds-progress__date-month {
+  margin-block-start: calc(-1 * var(--rds-progress-date-overlap));
+}
+
+.rds-progress--circular .rds-progress__icon {
+  stroke-width: var(--rds-space-50);
+}
+
+.rds-progress--circular .rds-progress__icon :is(circle, ellipse, line, path, polygon, polyline, rect) {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Center the Lucide check path, whose vertical bounds are 6–17 in its 24-unit viewBox. */
+.rds-progress--outcome[data-status='success'] .rds-progress__icon > path {
+  transform: translateY(0.5px);
+}
+
+.rds-progress__outcome-outline {
+  stroke: var(--rds-progress-status-ink);
+}
+
+.rds-progress__ring {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: none;
+  stroke-width: var(--rds-progress-thickness);
+  stroke-linecap: round;
+}
+
+.rds-progress--circular:dir(rtl) .rds-progress__ring {
+  transform: scaleX(-1);
+}
+
+.rds-progress__ring circle {
+  r: calc(50% - var(--rds-progress-thickness) / 2);
+}
+
+.rds-progress__ring-track {
+  stroke: var(--rds-progress-track);
+}
+
+.rds-progress__arc {
+  stroke: var(--rds-progress-fill);
+  transform: rotate(-90deg);
+  transform-origin: center;
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: var(--rds-progress-offset);
+  transition: stroke-dashoffset var(--rds-progress-duration) var(--rds-motion-easing-standard),
+    visibility var(--rds-progress-duration);
+}
+
+.rds-progress__arc[data-empty] {
+  visibility: hidden;
+}
+
+.rds-progress:where([data-reduce-motion='on'] *) {
+  --rds-progress-duration: var(--rds-motion-duration-none);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rds-progress { --rds-progress-duration: var(--rds-motion-duration-none); }
+}
+
+@media (forced-colors: active) {
+  .rds-progress:is([data-status]) {
+    --rds-progress-track: GrayText;
+    --rds-progress-fill: Highlight;
+  }
+
+  :is(.rds-progress--outcome, .rds-progress-state)[data-status] {
+    --rds-progress-status-ink: CanvasText;
+  }
+
+  .rds-progress__track,
+  .rds-progress__fill,
+  .rds-progress__ring,
+  .rds-progress-state {
+    forced-color-adjust: none;
+  }
+}

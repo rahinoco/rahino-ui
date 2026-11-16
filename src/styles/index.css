@@ -9,8 +9,12 @@
 @import "../rahino/rahino.css";
 @import "./fonts.css";
 @import "../components/button.css";
+@import "../components/pill.css";
 @import "../components/checkbox.css";
 @import "../components/input.css";
+@import "../components/otp-input.css";
+@import "../components/progress.css";
+@import "../components/vertical-stepper.css";
 @import "../components/animated-chevron.css";
 @import "../components/select.css";
 @import "../components/segmented-control.css";

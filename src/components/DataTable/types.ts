@@ -2,11 +2,12 @@
  * @fileoverview DataTable column & table prop types — AG Grid replacement.
  */
 import type { ReactNode } from 'react';
+import type { ColumnFiltersState, PaginationState, SortingState } from '@tanstack/react-table';
 
 export type DataTableVariant = 'card' | 'compact' | 'asset';
 export type DataTableSortDir = 'asc' | 'desc';
 export type DataTableBreakpoint = 'sm' | 'md' | 'lg' | 'xl';
-/** Mobile card layout role — avoids stacked label/value dump */
+/** Mobile card layout role. */
 export type DataTableMobileRole = 'lead' | 'badge' | 'meta' | 'action' | 'skip';
 
 export interface DataTableCellContext<T> {
@@ -22,11 +23,17 @@ export interface DataTableColumn<T> {
   sortable?: boolean;
   filterable?: boolean;
   filterValue?: (row: T) => string;
+  /** Text used by filter and column controls when the header is not a string. */
+  label?: string;
+  searchable?: boolean;
+  hideable?: boolean;
+  resizable?: boolean;
   flex?: number;
   minWidth?: number;
   maxWidth?: number;
   width?: number;
   hideBelow?: DataTableBreakpoint;
+  /** @deprecated Table entries use right alignment. */
   align?: 'start' | 'center' | 'end';
   pin?: 'start' | 'end';
   className?: string;
@@ -35,12 +42,46 @@ export interface DataTableColumn<T> {
   latin?: boolean;
   /** Smart mobile card placement (overrides hideBelow on small screens) */
   mobileRole?: DataTableMobileRole;
-  /** Mobile facts value — overrides accessor/cell in the 2-col grid */
+  /** Custom value for a labeled mobile fact. */
   mobileDisplay?: (row: T) => ReactNode;
   /** Mobile facts: plain text from accessor (default) or full cell renderer */
   mobileMeta?: 'text' | 'cell';
   /** Desktop card variant — vertical divider before this column */
   desktopDivider?: boolean;
+}
+
+export interface DataTableQuery {
+  sorting: SortingState;
+  columnFilters: ColumnFiltersState;
+  globalFilter: string;
+  pagination: PaginationState;
+}
+
+export interface DataTableLayout {
+  columnVisibility?: Record<string, boolean>;
+  columnOrder?: string[];
+  /** User or product-supplied widths in pixels, bounded by the column's min/max. */
+  columnSizing?: Record<string, number>;
+}
+
+export interface DataTableFeatures {
+  sorting?: boolean;
+  multiSort?: boolean;
+  columnFilters?: boolean;
+  globalSearch?: boolean;
+  columnVisibility?: boolean;
+  /** Allow users to move columns in the column settings panel. */
+  columnReordering?: boolean;
+  columnResizing?: boolean;
+}
+
+export type DataTableRowKey = string | number;
+
+export interface DataTableSelection<T> {
+  keys: DataTableRowKey[];
+  /** Selected eligible records present in data, including other client-side pages. */
+  rows: T[];
+  clear: () => void;
 }
 
 export interface DataTableProps<T extends object> {
@@ -60,9 +101,32 @@ export interface DataTableProps<T extends object> {
   pagination?: boolean;
   pageSize?: number;
   pageSizeOptions?: number[];
+  features?: DataTableFeatures;
+  /** Supply both query and onQueryChange to control query state. */
+  query?: DataTableQuery;
+  onQueryChange?: (query: DataTableQuery) => void;
+  /** When supplied, data is already sorted, filtered and paginated by the caller. */
+  server?: { rowCount: number };
+  layout?: DataTableLayout;
+  onLayoutChange?: (layout: DataTableLayout) => void;
   rowSelection?: 'none' | 'multiple';
   selectedKeys?: (string | number)[];
   onSelectionChange?: (rows: T[]) => void;
+  onSelectedKeysChange?: (keys: DataTableRowKey[]) => void;
+  renderToolbar?: (context: { query: DataTableQuery; setQuery: (query: DataTableQuery) => void }) => ReactNode;
+  /** Accepted for compatibility. Rendering is deferred to the future floating action bar. */
+  renderBulkActions?: (selection: DataTableSelection<T>) => ReactNode;
+  /** Inline details for a table that uses row expansion as its detail pattern. */
+  renderExpandedRow?: (row: T) => ReactNode;
+  canExpandRow?: (row: T) => boolean;
+  renderRowActions?: (row: T) => ReactNode;
+  renderPagination?: (context: PaginationState & {
+    rowCount: number;
+    pageCount: number;
+    setPageIndex: (index: number) => void;
+    setPageSize: (size: number) => void;
+  }) => ReactNode;
+  /** Row activation. For record dialogs, use this as the table's sole detail pattern. */
   onRowClick?: (row: T) => void;
   emptyTitle?: string;
   emptyDescription?: string;

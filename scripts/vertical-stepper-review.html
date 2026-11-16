@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>بازبینی مراحل عمودی</title>
+  <style>
+    body { margin: 0; }
+    main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--rds-type-layout-measure-reading)), 1fr)); }
+    section {
+      display: grid;
+      align-content: start;
+      gap: var(--rds-space-300);
+      padding: var(--rds-space-400);
+      background: var(--rds-color-surface-canvas);
+      color: var(--rds-color-ink-primary);
+    }
+    h2 { margin: 0; }
+  </style>
+  <div id="root"></div>
+  <script type="module" src="./vertical-stepper-review-fixture.tsx"></script>
+</html>

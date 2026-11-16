@@ -52,6 +52,9 @@
   border-radius: inherit;
   background: var(--rds-button-fill);
   box-shadow: var(--rds-button-shadow);
+}
+
+:is(.rds-button__face, .rds-pill__face) {
   transform: scale(var(--rds-button-press-scale, var(--rds-motion-scale-rest)));
   transition: var(--rds-button-press-transition, transform var(--rds-button-press-duration, var(--rds-motion-duration-feedback)) var(--rds-motion-easing-standard));
 }
@@ -201,7 +204,7 @@
     --rds-button-fill: var(--rds-button-selected-bg-hover);
   }
 }
-.rds-button:is(:active, [data-press-key], [data-press-pointer]):not(:disabled, [aria-disabled='true']) > .rds-button__face {
+:is(.rds-button, .rds-pill):is(:active, [data-press-key], [data-press-pointer]):not(:disabled, [aria-disabled='true']) > :is(.rds-button__face, .rds-pill__face) {
   --rds-button-press-scale: var(--rds-button-press-scale-enabled, var(--rds-motion-scale-subtle));
   --rds-button-press-duration: var(--rds-button-press-enter-duration, var(--rds-motion-duration-feedback));
   outline: var(--rds-button-press-cue, none);
@@ -210,7 +213,7 @@
 
 /* A mouse press that leaves the hit area releases the visual face. */
 @media (hover: hover) and (pointer: fine) {
-  .rds-button:active:not(:hover, [data-press-key], [data-press-pointer]) > .rds-button__face {
+  :is(.rds-button, .rds-pill):active:not(:hover, [data-press-key], [data-press-pointer]) > :is(.rds-button__face, .rds-pill__face) {
     --rds-button-press-scale: var(--rds-motion-scale-rest);
     --rds-button-press-duration: var(--rds-motion-duration-feedback);
     outline: none;
@@ -299,13 +302,16 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .rds-button {
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .rds-button,
+  .rds-pill {
     --rds-button-press-scale-enabled: var(--rds-motion-scale-rest);
     --rds-button-press-transition: none;
     --rds-button-press-cue: var(--rds-border-width-default) solid currentColor;
   }
+}
 
+@media (prefers-reduced-motion: reduce) {
   .rds-button__mark,
   .rds-button__spinner {
     animation: none;
@@ -319,9 +325,6 @@
     border: var(--rds-border-width-default) solid ButtonText;
     --rds-button-fill: ButtonFace;
     --rds-button-shadow: none;
-    --rds-button-press-scale-enabled: var(--rds-motion-scale-rest);
-    --rds-button-press-transition: none;
-    --rds-button-press-cue: var(--rds-border-width-default) solid currentColor;
     color: ButtonText;
     forced-color-adjust: none;
   }

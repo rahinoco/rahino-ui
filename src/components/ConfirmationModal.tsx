@@ -14,6 +14,7 @@ export interface ConfirmationModalProps {
   message?: string;
   confirmText?: string;
   cancelText?: string;
+  closeLabel?: string;
   variant?: ConfirmationVariant;
   isLoading?: boolean;
   error?: string;
@@ -28,6 +29,7 @@ export default function ConfirmationModal({
   message,
   confirmText = 'تأیید',
   cancelText = 'انصراف',
+  closeLabel,
   variant = 'danger',
   isLoading = false,
   error,
@@ -49,7 +51,9 @@ export default function ConfirmationModal({
       icon={variant === 'warning' ? AlertTriangle : undefined}
       initialFocusRef={isLoading ? confirmRef : cancelRef}
       returnFocusRef={returnFocusRef}
-      hideClose
+      closeLabel={closeLabel}
+      closeOnEscape={!isLoading}
+      closeOnBackdrop={!isLoading}
       footer={
         <>
           <Button ref={confirmRef} appearance="solid" intent={variant === 'danger' ? 'danger' : 'brand'} onClick={onConfirm} loading={isLoading}>

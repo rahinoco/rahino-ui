@@ -5,7 +5,7 @@ import { useEffect, useId, useLayoutEffect, useRef, type ReactNode, type RefObje
 import IconButton from '@/components/IconButton';
 import type { UiIcon } from '@/types/icon';
 
-export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+export type ModalSize = 'sm' | 'md' | 'lg' | 'xl';
 
 export interface ModalProps {
   isOpen: boolean;
@@ -56,7 +56,7 @@ function OpenModal({
   bodyClassName,
   className,
   headerExtra,
-  closeOnBackdrop = false,
+  closeOnBackdrop = true,
   closeOnEscape = true,
   onDismissBlocked,
 }: Omit<ModalProps, 'isOpen'>) {
@@ -74,9 +74,10 @@ function OpenModal({
     if (!dialog || !isPresent) return;
     const focus = focusOptions.current;
     const requested = focus.initialFocusRef?.current;
+    const close = closeRef.current?.disabled ? null : closeRef.current;
     const initial = requested && dialog.contains(requested) && !requested.matches(':disabled, [hidden]')
       ? requested
-      : (children == null ? closeRef.current ?? titleRef.current : titleRef.current ?? closeRef.current);
+      : (children == null ? close ?? titleRef.current : titleRef.current ?? close);
     const alreadyAutofocus = initial?.hasAttribute('autofocus');
     initial?.setAttribute('autofocus', '');
     dialog.showModal();
@@ -147,9 +148,18 @@ function OpenModal({
       onPointerDown={(event) => {
         pointerStartedOnBackdrop.current = event.target === event.currentTarget && event.button === 0;
       }}
+      onPointerCancel={() => { pointerStartedOnBackdrop.current = false; }}
       onClick={(event) => {
-        if (pointerStartedOnBackdrop.current && event.target === event.currentTarget) requestDismiss(closeOnBackdrop);
+        const startedOnBackdrop = pointerStartedOnBackdrop.current;
         pointerStartedOnBackdrop.current = false;
+        if (!startedOnBackdrop || event.target !== event.currentTarget) return;
+
+        // A drag can dispatch its click on the dialog even when it ends inside.
+        const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
+        const { clientX, clientY } = event;
+        if (clientX < left || clientX >= right || clientY < top || clientY >= bottom) {
+          requestDismiss(closeOnBackdrop);
+        }
       }}
     >
       <div className="rds-dialog__panel">
@@ -163,7 +173,14 @@ function OpenModal({
                   {subtitle && <div id={descriptionId} className="rds-dialog__description rds-type-body-md">{subtitle}</div>}
                 </div>
                 {!hideClose && (
-                  <IconButton ref={closeRef} appearance="ghost" size="md" aria-label={closeLabel} onClick={() => requestDismiss(closeOnEscape)}>
+                  <IconButton
+                    ref={closeRef}
+                    appearance="ghost"
+                    size="md"
+                    aria-label={closeLabel}
+                    disabled={!closeOnEscape && !onDismissBlocked}
+                    onClick={() => requestDismiss(closeOnEscape)}
+                  >
                     <X />
                   </IconButton>
                 )}

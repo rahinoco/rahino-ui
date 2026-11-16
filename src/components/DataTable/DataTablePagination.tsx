@@ -14,6 +14,16 @@ export function DataTablePagination({ page, pageCount, pageSize, totalRows, page
       <IconButton appearance="ghost" disabled={page >= pageCount - 1} onClick={() => onPageChange(pageCount - 1)} aria-label="صفحه آخر"><ChevronsLeft className="rds-table__directional" /></IconButton>
     </nav>
     <p role="status">ردیف {toPersianDigits(page * pageSize + 1)} تا {toPersianDigits(Math.min((page + 1) * pageSize, totalRows))} از {toPersianDigits(totalRows)}</p>
-    <Select className="rds-table__page-size" label="تعداد در صفحه" searchable={false} value={String(pageSize)} onChange={value => onPageSizeChange(Number(value))} options={[...new Set([pageSize, ...pageSizeOptions])].sort((a, b) => a - b).map(n => ({ value: String(n), label: toPersianDigits(n) }))} />
+    <Select
+      className="rds-table__page-size"
+      label="تعداد در صفحه"
+      controlSize="sm"
+      searchable={false}
+      value={String(pageSize)}
+      onChange={value => onPageSizeChange(Number(value))}
+      options={[...new Set([pageSize, ...pageSizeOptions])]
+        .sort((a, b) => a - b)
+        .map(n => ({ value: String(n), label: toPersianDigits(n) }))}
+    />
   </div>;
 }

@@ -1,4 +1,4 @@
-/* Widths are dialog recipes. The last two retain the existing public sizes. */
+/* Maximum widths for the public dialog sizes. */
 .rds-dialog {
   --rds-dialog-max-inline: 35rem;
   --rds-dialog-gutter: var(--rds-layout-grid-narrow-margin);
@@ -24,7 +24,6 @@
 .rds-dialog[data-size='sm'] { --rds-dialog-max-inline: 25rem; }
 .rds-dialog[data-size='lg'] { --rds-dialog-max-inline: 48rem; }
 .rds-dialog[data-size='xl'] { --rds-dialog-max-inline: 64rem; }
-.rds-dialog[data-size='2xl'] { --rds-dialog-max-inline: 80rem; }
 
 .rds-dialog::backdrop { background-color: transparent; }
 .rds-dialog[open]::backdrop { background-color: var(--rds-color-scrim-modal); }

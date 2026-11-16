@@ -1,9 +1,9 @@
 import { clsx } from 'clsx';
 import { forwardRef, type InputHTMLAttributes, type MouseEventHandler, type ReactNode, useId } from 'react';
 import { twMerge } from 'tailwind-merge';
-import { ICONOGRAPHY } from '../foundations/canonical/Icons';
 import { credentialDirection } from '../lib/credentialDirection';
 import IconButton from './IconButton';
+import { hasInputText, InputLabel, InputSupportingText } from './InputText';
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id' | 'dir'> {
   label?: ReactNode;
@@ -38,8 +38,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
 ) {
   const autoId = useId();
   const id = idProp ?? autoId;
-  const hasError = error != null && error !== false && error !== '';
-  const hasHelper = !hasError && helperText != null && helperText !== false && helperText !== '';
+  const hasError = hasInputText(error);
+  const hasHelper = !hasError && hasInputText(helperText);
   const invalid = hasError || ariaInvalid === true || ariaInvalid === 'true';
   const description = [describedBy, hasHelper && `${id}-hint`, hasError && `${id}-error`].filter(Boolean).join(' ') || undefined;
   const iconSlot = icon ? iconAction ? <span className={`rds-input__${iconPosition}`}>
@@ -48,9 +48,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   </span> : <span className="rds-input__icon" aria-hidden="true">{icon}</span> : null;
 
   return <div className={twMerge(clsx('rds-input', className))} data-control-size={controlSize}>
-    {label != null ? <label htmlFor={id} className={clsx('rds-input__label', dense && 'rds-input__label--hidden')}>
-      {label}{required ? <span className="rds-input__required" aria-hidden="true">*</span> : null}
-    </label> : null}
+    <InputLabel id={id} label={label} required={required} hidden={dense} />
     <div className="rds-input__field" dir={dir === 'auto' ? undefined : dir}
       onClick={event => {
         if (!(event.target instanceof Element) || event.target.closest('button, a, input, select, textarea, [role="button"]')) return;
@@ -65,12 +63,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       {iconPosition === 'end' ? iconSlot : null}
       {endAdornment ? <span className="rds-input__end">{endAdornment}</span> : null}
     </div>
-    {hasHelper ? <p className="rds-input__helper" id={`${id}-hint`}>{helperText}</p> : null}
-    {hasError ? <p className="rds-input__error" id={`${id}-error`} role="alert">
-      <svg className="rds-input__error-mark" viewBox={`0 0 ${ICONOGRAPHY.grid.size} ${ICONOGRAPHY.grid.size}`} aria-hidden="true" focusable="false">
-        <path d="M12 5v8M12 19h.01" />
-      </svg>{error}
-    </p> : null}
+    <InputSupportingText id={id} helperText={helperText} error={error} />
   </div>;
 });
 

@@ -2,6 +2,8 @@
 
 These rules apply to component redesign work across this workspace.
 
+- `rahino-ui` owns shared design-system components and tokens. Update the corresponding `rahino-ui-frontend` showcase as part of each component change so the result can be reviewed in the running frontend. Use existing foundation tokens and rules in every edit and design, and define component-specific tokens only in the component recipe.
+
 - Text inputs use surface.sunken by default and native radius.12 rounding. Use filled controls without default or error borders; the independent 2px focus indicator stays inside the field bounds. Keep labels visible and essential hints outside the field; placeholders are optional supplementary help. Forced-colors mode may use a system-color inset cue.
 
 - Components must use our foundation tokens and rules without conflicts. If a component needs a foundation addition or change, consider and document that foundation update rather than introducing a conflicting component rule.

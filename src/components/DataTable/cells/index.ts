@@ -12,3 +12,4 @@ export {
   TypeBadgeCell,
   type TypeBadgeCellProps,
 } from '@/components/DataTable/cells/TypeBadgeCell';
+export { DateCell, NumberCell, PersonCell, TextCell } from './StandardCells';

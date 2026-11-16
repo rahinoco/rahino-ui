@@ -1,4 +1,5 @@
 export interface TypeBadgeCellProps {
+  /** Use slate for neutral tags. The legacy primary tone uses the same neutral palette. */
   tone?: 'primary' | 'success' | 'warning' | 'slate' | 'error';
   label?: string;
 }

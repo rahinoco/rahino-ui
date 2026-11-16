@@ -186,7 +186,7 @@ export const COMPARISON_REGISTRY: ComparisonEntry[] = [
     'dialog',
     'مودال',
     [
-      'sm | md | lg | xl | 2xl',
+      'sm | md | lg | xl',
       'title/subtitle/icon',
       'footer',
       'hideClose',

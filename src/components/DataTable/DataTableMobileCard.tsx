@@ -10,9 +10,10 @@ function resolveRole<T>(col: DataTableColumn<T>, index: number): DataTableMobile
   if (col.id === 'statusIcon' || col.id === 'type' || (index === 0 && !col.header)) return 'badge';
   return 'meta';
 }
-export function DataTableMobileCard<T extends object>({ row, index, columns, withCheckbox, checked, selected, disabled, onToggleCheck, onRowClick, rowLabel }: {
+export function DataTableMobileCard<T extends object>({ row, index, columns, withCheckbox, checked, selected, disabled, onToggleCheck, onRowClick, rowLabel, actions }: {
   row: T; index: number; columns: DataTableColumn<T>[]; withCheckbox: boolean; checked: boolean; selected: boolean;
   disabled: boolean; onToggleCheck: () => void; onRowClick?: () => void; rowLabel: string;
+  actions?: ReactNode;
 }) {
   const grouped = columns.map((col, i) => ({ col, role: resolveRole(col, i) }));
   const lead = grouped.find(item => item.role === 'lead') ?? grouped.find(item => item.col.header && item.role !== 'skip' && item.role !== 'action');
@@ -30,5 +31,6 @@ export function DataTableMobileCard<T extends object>({ row, index, columns, wit
       <div data-latin={col.latin || undefined}>{col.mobileDisplay?.(row) ?? (col.mobileMeta === 'cell' || !col.accessor ? render(col) : formatCellValue(col.accessor(row) ?? '—', col.latin))}</div>
     </div>)}
     {grouped.filter(item => item.role === 'action').map(({ col }) => <div role="cell" key={col.id}>{render(col)}</div>)}
+    {actions && <div role="cell" className="rds-table__tool-actions">{actions}</div>}
   </div>;
 }

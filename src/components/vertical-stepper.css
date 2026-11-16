@@ -1,0 +1,49 @@
+.rds-stepper {
+  display: grid;
+  gap: var(--rds-space-200);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--rds-color-ink-primary);
+  text-align: start;
+}
+
+.rds-stepper__step {
+  display: grid;
+  grid-template:
+    "indicator content" auto
+    / max-content minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--rds-space-100);
+}
+
+.rds-stepper__step[data-expandable] {
+  grid-template:
+    "indicator content disclosure" auto
+    / max-content minmax(0, 1fr) max-content;
+}
+
+.rds-stepper__indicator {
+  grid-area: indicator;
+}
+
+.rds-stepper__content {
+  grid-area: content;
+  overflow-wrap: anywhere;
+}
+
+.rds-stepper__disclosure {
+  grid-area: disclosure;
+}
+
+.rds-stepper__details {
+  grid-row: 2;
+  grid-column: content-start / -1;
+  margin-block-start: var(--rds-space-100);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.rds-stepper__secondary {
+  color: var(--rds-color-ink-secondary);
+}

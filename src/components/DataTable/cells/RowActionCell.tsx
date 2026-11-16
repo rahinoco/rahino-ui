@@ -1,7 +1,7 @@
 /**
  * @fileoverview Trailing row action — compact ghost button.
  */
-import { ArrowLeft } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Button from '@/components/Button';
 
 export interface RowActionCellProps {
@@ -14,7 +14,7 @@ export function RowActionCell({ label = 'مشاهده', onAction }: RowActionCel
     <Button
       appearance="ghost"
       size="sm"
-      iconStart={<ArrowLeft />}
+      iconStart={<ArrowRight />}
       mirrorStart
       onClick={(e) => {
         e.stopPropagation();

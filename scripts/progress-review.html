@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-rds-script="fa">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>بازبینی نشانگر پیشرفت حلقه‌ای</title>
+  <style>
+    body { margin: 0; font-family: var(--rds-font-family-fa); }
+    main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); }
+    section { padding: var(--rds-space-400); background: var(--rds-color-surface-canvas); color: var(--rds-color-ink-primary); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: var(--rds-space-100); text-align: center; }
+    th[scope="row"] { text-align: start; }
+  </style>
+  <div id="root"></div>
+  <script type="module">
+    import { injectIntoGlobalHook } from '/@react-refresh';
+    if (!window.$RefreshReg$) {
+      injectIntoGlobalHook(window);
+      window.$RefreshReg$ = () => {};
+      window.$RefreshSig$ = () => type => type;
+    }
+  </script>
+  <script type="module" src="./progress-review-fixture.tsx"></script>
+</html>

@@ -41,6 +41,7 @@ export { default as Button, type ButtonProps } from '@/components/Button';
 export type { ButtonAppearance, ButtonIntent, ButtonSize, ButtonRadius } from '@/components/Button';
 export { default as IconButton, type IconButtonProps } from '@/components/IconButton';
 export { default as ToggleButton, type ToggleButtonProps } from '@/components/ToggleButton';
+export { Pill, PillGroup, type PillProps, type PillGroupProps, type PillGroupOption, type PillSize } from '@/components/Pill';
 export { SegmentedControl, type SegmentedControlProps, type SegmentedControlOption } from '@/components/SegmentedControl';
 export { default as Card, type CardProps } from '@/components/Card';
 export { default as Checkbox, type CheckboxProps, type CheckboxType } from '@/components/Checkbox';
@@ -69,6 +70,7 @@ export {
 } from '@/components/FormField';
 export { InlineNotice, type InlineNoticeProps } from '@/components/InlineNotice';
 export { default as Input, type InputProps } from '@/components/Input';
+export { default as OtpInput, type OtpInputProps } from '@/components/OtpInput';
 export {
   DrillDownList,
   MetricCard,
@@ -91,6 +93,18 @@ export {
   type ModalSize,
 } from '@/components/Modal';
 export { default as PageHeader, type PageHeaderProps } from '@/components/PageHeader';
+export {
+  CircularProgress, CircularProgressStatus, LinearProgress,
+  type CircularProgressProps, type CircularProgressStatusProps, type LinearProgressProps,
+  type ProgressSize, type ProgressStatus,
+} from '@/components/Progress';
+export { ProgressState, type ProgressStateProps, type ProgressStateStatus, type ProgressStateVariant } from '@/components/ProgressState';
+export {
+  VerticalStepper,
+  type VerticalStepperProps,
+  type VerticalStepperStatus,
+  type VerticalStepperStep,
+} from '@/components/VerticalStepper';
 export {
   default as PageShell,
   SurfacePanel,
@@ -127,15 +141,24 @@ export {
   DATA_TABLE_PAGE_SIZES,
   DATA_TABLE_VARIANT,
   DataTable,
+  DateCell,
+  NumberCell,
+  PersonCell,
   QipperTable,
   exportTableCsv,
   MoneyCell,
   MonoIdCell,
   PrimarySecondaryCell,
   RowActionCell,
+  TextCell,
   TypeBadgeCell,
   type DataTableColumn,
+  type DataTableFeatures,
+  type DataTableLayout,
   type DataTableProps,
+  type DataTableQuery,
+  type DataTableRowKey,
+  type DataTableSelection,
   type DataTableVariant,
 } from '@/components/DataTable';
 

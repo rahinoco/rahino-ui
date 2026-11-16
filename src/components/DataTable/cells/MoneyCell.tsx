@@ -17,11 +17,11 @@ export function MoneyCell({ amount = 0, emptyLabel, emphasize = false }: MoneyCe
   }
 
   return (
-    <span
+    <bdi dir="ltr"
       className="rds-table__money"
       data-emphasis={emphasize || undefined}
     >
       {toPersianDigits(formatMoney(num))}
-    </span>
+    </bdi>
   );
 }

@@ -5,7 +5,12 @@ export type {
   DataTableBreakpoint,
   DataTableCellContext,
   DataTableColumn,
+  DataTableFeatures,
+  DataTableLayout,
   DataTableProps,
+  DataTableQuery,
+  DataTableRowKey,
+  DataTableSelection,
   DataTableSortDir,
   DataTableVariant,
 } from '@/components/DataTable/types';

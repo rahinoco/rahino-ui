@@ -41,6 +41,17 @@ export interface InventoryItem {
 
 export const INVENTORY: InventoryItem[] = [
   {
+    id: 'pill',
+    name: 'Pill',
+    category: 'primitive',
+    status: 'needs-review',
+    extractedPath: 'src/components/Pill.tsx',
+    variants: ['sm / md', 'text / leading icon / trailing icon', 'always-visible / selected-only icon', 'single / multiple selection'],
+    states: ['default', 'hover', 'pressed', 'selected', 'focus-visible', 'disabled', 'selected disabled'],
+    notes: 'Foundation-based review candidate for optional filters and reversible selection.',
+    designDecisionsNeeded: ['Owner approval of all states'],
+  },
+  {
     id: 'segmented-control',
     name: 'Segmented Control',
     category: 'primitive',
@@ -223,6 +234,14 @@ export const INVENTORY: InventoryItem[] = [
     dependencies: ['FormField', 'FIELD tokens'],
   },
   {
+    id: 'otp-input',
+    name: 'OTP Input',
+    category: 'primitive',
+    status: 'needs-review',
+    extractedPath: 'src/components/OtpInput.tsx',
+    states: ['default', 'hover', 'focus', 'filled', 'error', 'disabled'],
+  },
+  {
     id: 'textarea',
     name: 'Textarea',
     category: 'primitive',
@@ -337,8 +356,11 @@ export const INVENTORY: InventoryItem[] = [
     id: 'progress',
     name: 'Progress',
     category: 'feedback',
-    status: 'existing',
-    notes: 'MetricCard layout=progress is a KPI bar, not a general Progress primitive.',
+    status: 'needs-review',
+    extractedPath: 'src/components/Progress.tsx',
+    variants: ['linear', 'circular'],
+    states: ['empty', 'partial', 'complete', 'neutral', 'success', 'error', 'warning', 'info'],
+    notes: 'The Progress State showcase compares the compact status icon in stroke and fill across all sizes.',
   },
   {
     id: 'spinner',
@@ -381,7 +403,7 @@ export const INVENTORY: InventoryItem[] = [
     status: 'needs-review',
     qipperSource: 'src/shared/ui/Modal.tsx',
     extractedPath: 'src/components/Modal.tsx',
-    variants: ['sm', 'md', 'lg', 'xl', '2xl', 'ModalFormCard', 'ChoiceTile'],
+    variants: ['sm', 'md', 'lg', 'xl', 'ModalFormCard', 'ChoiceTile'],
     states: ['open', 'closed', 'esc', 'backdrop'],
     knownIssues: ['Human state review pending', 'Body-level third-party portals require a container inside the active dialog'],
   },
@@ -473,6 +495,18 @@ export const INVENTORY: InventoryItem[] = [
     qipperSource: 'src/features/finance/components/create-ledger/CreateLedgerStepIndicator.tsx',
     productSpecific: true,
     notes: 'Fixed 4-step finance wizard. Do not extract.',
+  },
+  {
+    id: 'vertical-stepper',
+    name: 'Vertical Stepper',
+    category: 'navigation',
+    status: 'needs-review',
+    extractedPath: 'src/components/VerticalStepper.tsx',
+    variants: ['basic vertical'],
+    states: ['completed', 'active', 'upcoming', 'expanded', 'collapsed'],
+    dependencies: ['CircularProgress', 'CircularProgressStatus', 'IconButton', 'VerticalAnimatedChevron', 'Lucide'],
+    notes: 'Vertical progress with optional independent disclosures for order tracking, verification, and similar processes. See docs/VERTICAL_STEPPER_USAGE.md for the Phase 2 review.',
+    designDecisionsNeeded: ['Owner approval of progress and disclosure states'],
   },
 
   // Data display
