@@ -103,6 +103,7 @@ These are minimum heights: long labels can make a button taller. Label line-heig
 | lg | A prominent standalone or mobile CTA when the layout warrants it; size is not a substitute for hierarchy |
 | less / more radius | 8px default / 12px softer context; use consistently within a group. Radius does not communicate priority, risk or selection |
 | fullWidth | A constrained form or mobile action area where it improves reach and clarity; not automatic at a viewport breakpoint |
+| hover | Defaults to `true` on `Button`. Use `hover={false}` when an interactive action or link needs to keep its resting colors under the pointer. Press feedback and keyboard focus still apply. |
 | loading | The operation is pending; keep the label and width stable, replace the icon with one spinner, announce progress and block duplicate activation |
 | disabled | A known unmet prerequisite. Explain how to proceed in nearby accessible text so the guidance is available without hovering over the disabled control. Disabled ghost actions, such as Previous on the first page, use disabled ink with no fill in standard and enhanced contrast. |
 | active press | For all enabled solid, soft and ghost actions, scale the face to 98% during mouse, touch or keyboard activation. Release or cancel to restore it. The hit target, focus ring and current colors stay steady. With reduced motion or forced colors, use a static inset stroke in the current foreground. |

@@ -1,14 +1,13 @@
 import { useId, useLayoutEffect, useRef, useState, type DragEvent } from 'react';
 import type { Table } from '@tanstack/react-table';
+import { Plus } from 'lucide-react';
 import Button from '@/components/Button';
 import { Pill } from '@/components/Pill';
 import Select from '@/components/Select';
-import { BREAKPOINTS } from '@/foundations/metrics';
-import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { toPersianDigits } from '@/utils/persianDigits';
 import type { DataTableColumn } from './types';
 
-type Insertion = { id: string; after: boolean };
+export type Insertion = { id: string; after: boolean };
 type Undo = { type: 'visibility'; id: string; before: boolean }
   | { type: 'order'; id: string; before: string[]; after: string[] };
 
@@ -16,14 +15,31 @@ export function columnLabel<T>(column: DataTableColumn<T>) {
   return column.label ?? (typeof column.header === 'string' ? column.header : column.id);
 }
 
+export function movedColumnOrder<T>(table: Table<T>, source: string, target: Insertion) {
+  const order = table.getAllLeafColumns().map(column => column.id);
+  if (source === target.id || !order.includes(source) || !order.includes(target.id)) return;
+  const next = order.filter(id => id !== source);
+  const position = next.indexOf(target.id) + Number(target.after);
+  if (order[position] === source) return;
+  next.splice(position, 0, source);
+  // Keep IDs currently absent from the schema so a controlled layout can reuse them later.
+  return [...next, ...table.getState().columnOrder.filter(id => !order.includes(id))];
+}
+
+export function columnInsertion(event: DragEvent<HTMLElement>, id: string, rtl: boolean): Insertion {
+  const rect = event.currentTarget.getBoundingClientRect();
+  return { id, after: (event.clientX > rect.left + rect.width / 2) !== rtl };
+}
+
 export function DataTableColumnSettings<T extends object>({
-  id, open, table, columnsById, visibleColumns, reordering, onClose,
+  id, open, table, columnsById, visibleColumns, unavailableColumns, reordering, onClose,
 }: {
   id: string;
   open: boolean;
   table: Table<T>;
   columnsById: Map<string, DataTableColumn<T>>;
   visibleColumns: DataTableColumn<T>[];
+  unavailableColumns: DataTableColumn<T>[];
   reordering: boolean;
   onClose: () => void;
 }) {
@@ -42,18 +58,12 @@ export function DataTableColumnSettings<T extends object>({
   const [insertion, setInsertion] = useState<Insertion | null>(null);
   const [undo, setUndo] = useState<Undo | null>(null);
   const [status, setStatus] = useState('');
-  const desktop = useMediaQuery(`(min-width: ${BREAKPOINTS.medium})`);
-  const wide = useMediaQuery(`(min-width: ${BREAKPOINTS.wide})`);
-  const extraWide = useMediaQuery('(min-width: 80rem)');
   const columns = table.getAllLeafColumns();
   const order = columns.map(column => column.id);
   const movingIndex = Math.max(0, moving == null ? -1 : order.indexOf(moving));
   const configuredOrder = table.getState().columnOrder;
   const canReorder = reordering && columns.length > 1;
   const label = (columnId: string) => columnLabel(columnsById.get(columnId)!);
-  const unavailableColumns = visibleColumns.filter(column => desktop
-    ? (column.hideBelow === 'lg' && !wide) || (column.hideBelow === 'xl' && !extraWide)
-    : column.mobileRole === 'skip');
 
   useLayoutEffect(() => {
     if (!open) {
@@ -75,16 +85,11 @@ export function DataTableColumnSettings<T extends object>({
   });
 
   function move(source: string, target: Insertion) {
-    if (source === target.id || !order.includes(source) || !order.includes(target.id)) return;
-    const next = order.filter(columnId => columnId !== source);
-    const position = next.indexOf(target.id) + Number(target.after);
-    if (order[position] === source) return;
-    next.splice(position, 0, source);
-    // Keep IDs currently absent from the schema so a controlled layout can reuse them later.
-    const after = [...next, ...configuredOrder.filter(columnId => !columnsById.has(columnId))];
+    const after = movedColumnOrder(table, source, target);
+    if (!after) return;
     setUndo({ type: 'order', id: source, before: configuredOrder, after });
     table.setColumnOrder(after);
-    setStatus(`${label(source)} به جایگاه ${toPersianDigits(position + 1)} منتقل شد.`);
+    setStatus(`${label(source)} به جایگاه ${toPersianDigits(after.indexOf(source) + 1)} منتقل شد.`);
   }
 
   function moveOne(step: -1 | 1) {
@@ -98,9 +103,7 @@ export function DataTableColumnSettings<T extends object>({
   }
 
   function insertionAt(event: DragEvent<HTMLLIElement>, columnId: string): Insertion {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const rtl = table.options.columnResizeDirection === 'rtl';
-    return { id: columnId, after: (event.clientX > rect.left + rect.width / 2) !== rtl };
+    return columnInsertion(event, columnId, table.options.columnResizeDirection === 'rtl');
   }
 
   function dragOver(event: DragEvent<HTMLLIElement>, columnId: string) {
@@ -167,6 +170,7 @@ export function DataTableColumnSettings<T extends object>({
             }}>
             <Pill ref={node => { if (node) pills.current.set(columnId, node); else pills.current.delete(columnId); }}
               size="sm" selected={selected} draggable={canReorder} aria-label={`نمایش ستون ${label(columnId)}`}
+              icon={selected ? undefined : Plus} iconPosition={table.options.columnResizeDirection === 'rtl' ? 'start' : 'end'}
               aria-disabled={!canHide || last || undefined}
               aria-description={!canHide ? 'نمایش این ستون قابل تغییر نیست.' : last ? 'دست‌کم یک ستون باید برای نمایش انتخاب شود.' : undefined}
               onSelectedChange={next => {

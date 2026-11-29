@@ -23,7 +23,7 @@ function serializeKey(key: DataTableRowKey) {
 }
 
 export function useDataTableModel<T extends object>({
-  data, columns, rowKey, variant = 'compact', pageSize, pagination = true, features,
+  data, columns, rowKey, variant = 'compact', pageSize, pagination = true, features, filters,
   query: controlledQuery, onQueryChange, server, layout: controlledLayout, onLayoutChange,
   dir = 'rtl', rowSelection, selectedKeys, onSelectedKeysChange, onSelectionChange,
   isRowDisabled, renderExpandedRow, canExpandRow, loading, error,
@@ -33,17 +33,30 @@ export function useDataTableModel<T extends object>({
     pagination: { pageIndex: 0, pageSize: pageSize ?? DATA_TABLE_VARIANT[variant].pageSize },
   }));
   const [localLayout, setLocalLayout] = useState<DataTableLayout>({});
+  const [draftLayout, setDraftLayout] = useState<DataTableLayout>();
   const [localKeys, setLocalKeys] = useState<DataTableRowKey[]>([]);
   const query = controlledQuery ?? localQuery;
-  const layout = controlledLayout ?? localLayout;
+  const layout = draftLayout ?? controlledLayout ?? localLayout;
   const keys = selectedKeys ?? localKeys;
+  const enableColumnFilters = features?.columnFilters ?? Boolean(filters?.length);
   const setQuery = (next: DataTableQuery) => {
     if (!controlledQuery) setLocalQuery(next);
     onQueryChange?.(next);
   };
   const setLayout = (next: DataTableLayout) => {
+    if (draftLayout) {
+      setDraftLayout(next);
+      return;
+    }
     if (!controlledLayout) setLocalLayout(next);
     onLayoutChange?.(next);
+  };
+  const beginLayoutEdit = () => setDraftLayout(layout);
+  const saveLayoutEdit = () => {
+    if (!draftLayout) return;
+    if (!controlledLayout) setLocalLayout(draftLayout);
+    onLayoutChange?.(draftLayout);
+    setDraftLayout(undefined);
   };
   const setKeys = (next: DataTableRowKey[]) => {
     if (!selectedKeys) setLocalKeys(next);
@@ -84,8 +97,13 @@ export function useDataTableModel<T extends object>({
       return typeof left === 'number' && typeof right === 'number'
         ? left - right : collator.compare(String(left ?? ''), String(right ?? ''));
     },
-    filterFn: (row, id, value) => matchesSearch(column.filterValue?.(row.original) ?? row.getValue(id), value),
-  })), [columns]);
+    filterFn: (row, id, value) => {
+      const entry = column.filterValue?.(row.original) ?? row.getValue(id);
+      if (!filters?.some(filter => filter.columnId === id)) return matchesSearch(entry, value);
+      const option = String(entry ?? '');
+      return Array.isArray(value) ? value.includes(option) : value === option;
+    },
+  })), [columns, filters]);
   const columnsById = useMemo(() => new Map(columns.map(column => [column.id, column])), [columns]);
   const globalFilter: FilterFn<T> = (row, id, value) => matchesSearch(columnsById.get(id)?.filterValue?.(row.original) ?? row.getValue(id), value);
   const rowSelectionState = useMemo<RowSelectionState>(
@@ -99,7 +117,7 @@ export function useDataTableModel<T extends object>({
   const columnSizing = layout.columnSizing ?? {};
   const state = {
     sorting: features?.sorting === false ? [] : query.sorting,
-    columnFilters: features?.columnFilters ? query.columnFilters : [],
+    columnFilters: enableColumnFilters ? query.columnFilters : [],
     globalFilter: features?.globalSearch ? query.globalFilter : '',
     pagination: query.pagination,
     columnVisibility, columnOrder, columnSizing,
@@ -120,7 +138,7 @@ export function useDataTableModel<T extends object>({
     autoResetExpanded: false,
     enableSorting: features?.sorting !== false,
     enableMultiSort: Boolean(features?.multiSort),
-    enableColumnFilters: Boolean(features?.columnFilters),
+    enableColumnFilters,
     enableGlobalFilter: Boolean(features?.globalSearch),
     getColumnCanGlobalFilter: column => Boolean(column.columnDef.enableGlobalFilter),
     globalFilterFn: globalFilter,
@@ -133,7 +151,25 @@ export function useDataTableModel<T extends object>({
     onColumnFiltersChange: update => changeQuery('columnFilters', update),
     onGlobalFilterChange: update => changeQuery('globalFilter', update),
     onPaginationChange: update => changeQuery('pagination', update),
-    onColumnVisibilityChange: update => changeLayout('columnVisibility', update, columnVisibility),
+    onColumnVisibilityChange: update => {
+      const nextVisibility = functionalUpdate(update, columnVisibility);
+      const orderedColumns = table.getAllLeafColumns();
+      const added = orderedColumns.filter(column => !column.getIsVisible() && nextVisibility[column.id] !== false)
+        .map(column => column.id);
+      if (!added.length) {
+        setLayout({ ...layout, columnVisibility: nextVisibility });
+        return;
+      }
+      const order = orderedColumns.map(column => column.id);
+      setLayout({
+        ...layout,
+        columnVisibility: nextVisibility,
+        columnOrder: [
+          ...order.filter(id => !added.includes(id)), ...added,
+          ...columnOrder.filter(id => !order.includes(id)),
+        ],
+      });
+    },
     onColumnOrderChange: update => changeLayout('columnOrder', update, columnOrder),
     onColumnSizingChange: update => changeLayout('columnSizing', update, columnSizing),
     onRowSelectionChange: update => {
@@ -154,5 +190,5 @@ export function useDataTableModel<T extends object>({
     ? table.getPrePaginationRowModel().rows.slice(pageIndex * query.pagination.pageSize, (pageIndex + 1) * query.pagination.pageSize)
     : table.getRowModel().rows;
 
-  return { table, rows, columnsById, query, setQuery, pageIndex, pageCount, rowCount };
+  return { table, rows, columnsById, query, setQuery, pageIndex, pageCount, rowCount, beginLayoutEdit, saveLayoutEdit };
 }

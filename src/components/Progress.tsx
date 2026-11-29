@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { Check, createLucideIcon, X, type LucideIcon } from 'lucide-react';
+import { Check, Clock, createLucideIcon, X, type LucideIcon } from 'lucide-react';
 import { useId, type CSSProperties } from 'react';
 import { ProgressState, type ProgressStateVariant } from './ProgressState';
 
@@ -30,10 +30,12 @@ export interface LinearProgressProps extends ProgressProps {
 export type CircularProgressProps = ProgressProps & {
   showLabel?: boolean;
 } & (
-  | { centerLabel?: string; centerIcon?: never; centerDate?: never }
-  | { centerIcon: LucideIcon; centerLabel?: never; centerDate?: never }
+  | { centerLabel?: string; centerIcon?: never; centerDate?: never; showStatusIcon?: never }
+  | { centerIcon: LucideIcon; centerLabel?: never; centerDate?: never; showStatusIcon?: never }
   /** A localized day followed by the month, such as ۸ اسفند. Use the large ring. */
-  | { centerDate: string; size: 'lg'; centerLabel?: never; centerIcon?: never }
+  | { centerDate: string; size: 'lg'; centerLabel?: never; centerIcon?: never; showStatusIcon?: never }
+  /** Show the status glyph in the ring. In neutral, fall back to showLabel. */
+  | { showStatusIcon: boolean; centerLabel?: never; centerIcon?: never; centerDate?: never }
 ) & (
   | { value: number; step?: never; totalSteps?: never }
   | { value?: never; step: number; totalSteps: number }
@@ -49,6 +51,7 @@ const ExclamationMark = createLucideIcon('ExclamationMark', [
 ]);
 
 const outcomeIcons = { warning: ExclamationMark, error: X, success: Check };
+const statusIcons = { ...outcomeIcons, info: Clock };
 
 function clampValue(value: number, max: number) {
   return Number.isFinite(value) ? Math.min(max, Math.max(0, value)) : 0;
@@ -68,7 +71,7 @@ export function LinearProgress({
 
   return (
     <div className={clsx('rds-progress', 'rds-progress--linear', className)} data-size={size} data-status={status} dir={dir}>
-      {showStatusIcon && status !== 'neutral' && <ProgressState status={status} size={size} variant={statusIconVariant} />}
+      {showStatusIcon && <ProgressState status={status === 'neutral' ? 'unidentified' : status} size={size} variant={statusIconVariant} />}
       <div className="rds-progress__body">
         {showPercentage && <bdi className="rds-progress__label" aria-hidden="true">{formatPercentage(percentage, locale)}</bdi>}
         <div className="rds-progress__track" role="progressbar" aria-label={label} aria-describedby={description}
@@ -83,7 +86,7 @@ export function LinearProgress({
 
 export function CircularProgress({
   label, value, step, totalSteps, size = 'md', status = 'neutral', locale = 'fa-IR', dir, className,
-  showLabel = false, centerLabel, centerIcon: Icon, centerDate, 'aria-describedby': describedBy,
+  showLabel = false, showStatusIcon, centerLabel, centerIcon, centerDate, 'aria-describedby': describedBy,
 }: CircularProgressProps) {
   const dateId = useId();
   const [day, ...month] = centerDate?.trim().split(/\s+/) ?? [];
@@ -94,10 +97,12 @@ export function CircularProgress({
   const percentage = current / max * 100;
   const stepText = isStep ? `${current.toLocaleString(locale)} ${locale.startsWith('fa') ? 'از' : 'of'} ${max.toLocaleString(locale)}` : undefined;
   const displayLabel = centerLabel ?? (showLabel ? stepText ?? formatPercentage(percentage, locale) : undefined);
+  const StatusIcon = showStatusIcon && status !== 'neutral' ? statusIcons[status] : undefined;
+  const Icon = StatusIcon || centerIcon;
 
   return (
     <div className={clsx('rds-progress', 'rds-progress--circular', className)} data-size={size} data-status={status}
-      data-center={day ? 'date' : undefined} dir={dir} role="progressbar" aria-label={label}
+      data-center={day ? 'date' : StatusIcon ? 'status' : undefined} dir={dir} role="progressbar" aria-label={label}
       aria-describedby={description} aria-valuemin={0}
       aria-valuemax={max} aria-valuenow={current} aria-valuetext={stepText}>
       <svg className="rds-progress__ring" aria-hidden="true" focusable="false">

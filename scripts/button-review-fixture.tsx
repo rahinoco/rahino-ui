@@ -1,12 +1,14 @@
 import { createRoot } from 'react-dom/client';
 import { useState } from 'react';
-import { ArrowRight, List, Plus } from 'lucide-react';
+import { ArrowRight, List, Plus, X } from 'lucide-react';
 import Button from '../src/components/Button';
 import IconButton from '../src/components/IconButton';
+import { PillLabel } from '../src/components/Pill';
 import ToggleButton from '../src/components/ToggleButton';
 import '../src/styles/rds-foundations.css';
 import '../src/styles/fonts.css';
 import '../src/components/button.css';
+import '../src/components/pill.css';
 
 function Review() {
   const [calls, setCalls] = useState(0);
@@ -21,6 +23,11 @@ function Review() {
         <ToggleButton radius="more" iconStart={<List data-example-icon="toggle" />}>Toggle</ToggleButton>
         <Button radius="more" href="#destination">Navigate</Button>
         <Button radius="more" href="#blocked" loading>Blocked link</Button>
+        <Button intent="brand" hover={false}>Button without hover</Button>
+        <Button intent="brand" href="#destination" hover={false}>Link without hover</Button>
+        <PillLabel action={<IconButton appearance="ghost" intent="brand" size="sm" aria-label="Hide column"><X /></IconButton>}>
+          Column
+        </PillLabel>
         <output>{calls}</output>
       </div>
       <div id="toggle-motion-review">

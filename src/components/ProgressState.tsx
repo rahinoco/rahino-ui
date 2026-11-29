@@ -2,7 +2,7 @@ import { clsx } from 'clsx';
 import { useId } from 'react';
 import type { ProgressSize, ProgressStatus } from './Progress';
 
-export type ProgressStateStatus = Exclude<ProgressStatus, 'neutral'>;
+export type ProgressStateStatus = Exclude<ProgressStatus, 'neutral'> | 'unidentified';
 export type ProgressStateVariant = 'stroke' | 'fill';
 
 export interface ProgressStateProps {
@@ -21,9 +21,10 @@ const glyphPaths = {
   success: 'm9 12 2 2 4-4',
   warning: 'M12 8v4m0 4h.01',
   error: 'm15 9-6 6m0-6 6 6',
-} satisfies Record<ProgressStateStatus, string>;
+  unidentified: null,
+} satisfies Record<ProgressStateStatus, string | null>;
 
-const cutoutScales = { info: 1, success: 1.21, warning: 1.1, error: 1.1 } satisfies Record<ProgressStateStatus, number>;
+const cutoutScales = { info: 1, success: 1.21, warning: 1.1, error: 1.1, unidentified: 1 } satisfies Record<ProgressStateStatus, number>;
 
 export function ProgressState({
   status, size = 'md', variant = 'stroke', label, 'aria-describedby': describedBy, className,
@@ -40,19 +41,19 @@ export function ProgressState({
       aria-hidden={label ? undefined : true} strokeLinecap="round" strokeLinejoin="round">
       {variant === 'fill' ? (
         <>
-          <defs>
+          {glyph && <defs>
             {/* Mask values control coverage only. The glyph reveals the surface underneath. */}
             <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
               <rect width="24" height="24" fill="white" />
               <path d={glyph} fill="none" stroke="black" transform={cutoutTransform} />
             </mask>
-          </defs>
-          <circle cx="12" cy="12" r="10" fill="currentColor" stroke="currentColor" mask={`url(#${maskId})`} />
+          </defs>}
+          <circle cx="12" cy="12" r="10" fill="currentColor" stroke="currentColor" mask={glyph ? `url(#${maskId})` : undefined} />
         </>
       ) : (
         <g fill="none" stroke="currentColor">
           <circle cx="12" cy="12" r="10" />
-          <path d={glyph} />
+          {glyph && <path d={glyph} />}
         </g>
       )}
     </svg>

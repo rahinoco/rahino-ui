@@ -3,11 +3,12 @@
  */
 import type { ReactNode } from 'react';
 import type { ColumnFiltersState, PaginationState, SortingState } from '@tanstack/react-table';
+import type { SelectOption } from '@/components/Select';
 
 export type DataTableVariant = 'card' | 'compact' | 'asset';
 export type DataTableSortDir = 'asc' | 'desc';
 export type DataTableBreakpoint = 'sm' | 'md' | 'lg' | 'xl';
-/** Mobile card layout role. */
+/** @deprecated Retained for compatibility with earlier DataTable column definitions. */
 export type DataTableMobileRole = 'lead' | 'badge' | 'meta' | 'action' | 'skip';
 
 export interface DataTableCellContext<T> {
@@ -40,13 +41,13 @@ export interface DataTableColumn<T> {
   headerClassName?: string;
   /** Latin / mono IDs — keeps Western digits */
   latin?: boolean;
-  /** Smart mobile card placement (overrides hideBelow on small screens) */
+  /** @deprecated The table uses the same cells at every width. */
   mobileRole?: DataTableMobileRole;
-  /** Custom value for a labeled mobile fact. */
+  /** @deprecated Use `cell` to render the value at every width. */
   mobileDisplay?: (row: T) => ReactNode;
-  /** Mobile facts: plain text from accessor (default) or full cell renderer */
+  /** @deprecated The table uses the cell renderer or accessor at every width. */
   mobileMeta?: 'text' | 'cell';
-  /** Desktop card variant — vertical divider before this column */
+  /** Also draw a divider before this column in desktop body rows. Desktop headers have shared dividers. */
   desktopDivider?: boolean;
 }
 
@@ -72,7 +73,16 @@ export interface DataTableFeatures {
   columnVisibility?: boolean;
   /** Allow users to move columns in the column settings panel. */
   columnReordering?: boolean;
+  /** Allow users to resize columns while editing the table layout. */
   columnResizing?: boolean;
+}
+
+export interface DataTableFilter {
+  /** ID of a filterable column. Define one filter per column. */
+  columnId: string;
+  label: string;
+  options: readonly SelectOption[];
+  multiple?: boolean;
 }
 
 export type DataTableRowKey = string | number;
@@ -113,6 +123,10 @@ export interface DataTableProps<T extends object> {
   selectedKeys?: (string | number)[];
   onSelectionChange?: (rows: T[]) => void;
   onSelectedKeysChange?: (keys: DataTableRowKey[]) => void;
+  /** Table-wide action buttons alongside the search field, in reading order. */
+  headingActions?: ReactNode;
+  /** Select filters below search and actions. Enabled unless columnFilters is explicitly false. */
+  filters?: readonly DataTableFilter[];
   renderToolbar?: (context: { query: DataTableQuery; setQuery: (query: DataTableQuery) => void }) => ReactNode;
   /** Accepted for compatibility. Rendering is deferred to the future floating action bar. */
   renderBulkActions?: (selection: DataTableSelection<T>) => ReactNode;
@@ -132,7 +146,7 @@ export interface DataTableProps<T extends object> {
   emptyDescription?: string;
   className?: string;
   height?: number | string;
-  /** Show column header row on desktop (default true) */
+  /** Show the column header row (default true). */
   showHeader?: boolean;
 }
 

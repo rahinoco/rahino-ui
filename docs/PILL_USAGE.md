@@ -44,7 +44,7 @@ Pill faces use fill without a border. The selected fill and semibold label ident
 
 | Reference | RDS semantic role | Pill recipe use |
 | --- | --- | --- |
-| `gray-warm.25` / `gray.900` | `surface.subtle` | Resting fill |
+| `gray-warm.140` / `gray.975` | `surface.sunken` | Unselected resting fill, distinguishable on the subtle canvas |
 | `gray-warm.875-alpha.4` / `gray.50-alpha.8` | `interaction.neutral.hover` | Unselected hover fill |
 | `plum.50` / `plum.875` | `interaction.surface.selected` via `--rds-color-interaction-selected-bg` | Selected fill |
 | `ref.font.weight.600` | `rds.font.weight.semibold` | Selected label weight |
@@ -54,6 +54,8 @@ Pill faces use fill without a border. The selected fill and semibold label ident
 | `ref.motion.scale.0-98` | `rds.motion.scale.subtle` | Shared Button press scale |
 
 The [radius foundation](../src/foundations/canonical/Radius.md) defines Full as a geometry rule for pills.
+
+PillLabel uses the same selected and hover fills as Pill. The pill face provides hover feedback across the label and action. Buttons inside PillLabel keep their resting colors and still respond to presses and keyboard focus. Use it for a draggable column label with an independent ghost brand IconButton that hides the column.
 
 ## Frontend preview
 

@@ -21,22 +21,54 @@ Status: implemented for local review. Human approval of the states below is pend
 - Use a stable, unique string or number from `rowKey`, including across server pages. Give each column a stable ID and use `accessor` for its sortable value, `filterValue` for a searchable display value, and `cell` for its presentation. Use `label` for controls when the heading is a React node.
 - Use `TextCell`, `NumberCell`, `DateCell`, `PersonCell`, `TypeBadgeCell`, and `RowActionCell` for the common cell patterns. `PersonCell` accepts a supplied avatar. The playground uses the Qippo initials avatar as a review reference while the shared RDS Avatar is pending.
 - The existing props and `QipperTable` export continue to work. Sorting and pagination are enabled by default. Use `features.sorting: false` or `pagination={false}` to disable them. Enable the remaining features per table. Column `sortable`, `filterable`, `searchable`, `hideable`, and `resizable` flags override the enabled behavior.
-- Use `layout` with `onLayoutChange` to control column visibility, order, or width and persist those preferences when needed. `width`, `minWidth`, `maxWidth`, and `flex` define the product's column geometry. A resize takes precedence over the default width until reset. Widths apply to the desktop grid. Narrow layouts use the existing cards and follow column visibility and order within each mobile role.
-- Use `renderToolbar` for product-specific controls, `renderRowActions` for commands, and `renderPagination` for alternate navigation.
+- Use `layout` with `onLayoutChange` to control column visibility, order, or width and persist those preferences when needed. `width`, `minWidth`, `maxWidth`, and `flex` define column geometry at every width. A resize takes precedence over the default width until reset.
+- Use `renderToolbar` to place custom content after the heading, `renderRowActions` for row commands, and `renderPagination` for alternate navigation.
+
+### Table heading
+
+The heading sits above the scrollable rows and column headings. Enable search, table-wide actions, and filters separately. Search keeps its natural field width, capped by the available toolbar width. The action group aligns to the toolbar’s inline end, on the left in RTL, when it fits beside search or appears by itself. When it wraps below search, it aligns to inline start, on the right in RTL. Buttons can wrap within that group if needed. Filters follow the actions. Place the primary button first in the action group so it is on the right in RTL. The heading follows the table direction and keeps the same reading and keyboard order.
+
+```tsx
+<DataTable
+  data={parts}
+  columns={columns}
+  rowKey={part => part.id}
+  features={{ globalSearch: true }}
+  headingActions={<>
+    <Button onClick={exportResults}>خروجی CSV</Button>
+    <Button appearance="ghost" intent="neutral" onClick={resetColumns}>بازنشانی ستون‌ها</Button>
+  </>}
+  filters={[
+    { columnId: 'status', label: 'وضعیت', options: statusOptions },
+    { columnId: 'owner', label: 'مالک', options: ownerOptions, multiple: true },
+  ]}
+/>
+```
+
+- Use search to find a known record by part of its name or ID. `features.globalSearch` enables the shared Search field with a visible label and clear action.
+- Use `headingActions` for actions that apply to the table as a whole, such as exporting results or resetting the layout. Supply shared Buttons in reading order.
+- Use one filter per filterable column. Select is for a single value, such as a shipment status. MultiSelect uses `multiple: true` for a set of values, such as the owners someone manages.
+- Set each option's `value` to the string from the column's `filterValue` or `accessor`. A selected filter matches exact values. Within a MultiSelect, any selected value can match. A row must satisfy every active filter and the search query.
+- Filter changes and clearing return to the first page. An active single Select stores a string in `query.columnFilters`. MultiSelect stores a string array. Clearing the selection removes its entry. In server mode, the caller applies the same rules. `features.columnFilters: false` turns off column filtering and hides the filter row.
+- Search, Button, and Select keep their own recipes. The heading uses foundation toolbar spacing between controls and space.200 between rows.
 
 ### Column settings
 
-- Use the «تنظیم جدول» pencil to edit columns in place while looking at the rows. Each desktop heading becomes a Pill that spans its column. The boundary still supports pointer and keyboard resizing, with the same limit as the regular heading. Toggle the pencil again, or press Escape in the editor, to finish.
-- When visibility is enabled, close a heading Pill to hide its column and move the Pill immediately above the table. Select that Pill to restore the column in its configured order. Focus follows the Pill between the header and the tray. Locked columns and the last visible heading stay in the table. Hidden columns that are unavailable at the current breakpoint stay in the tray until the viewport can show them.
+- Desktop headers always show a tokenized divider between adjacent visible data columns. In edit mode, the divider becomes a resize handle if the preceding column supports resizing. Breakpoint-hidden columns, the selection column, and the actions column do not add dividers.
+- A table with column headings puts column settings in the header pencil. When column headings are hidden, the table heading can include a settings button.
+- Use the «تنظیم جدول» pencil to edit columns in place while looking at the rows. Each desktop heading becomes a Pill sized to its label and close icon, up to the column width. The resize lines stay visible. Selection controls fade out while their column retains its width, and the hidden-column tray expands or collapses using the foundation feedback motion. Reduced motion applies these changes immediately. Layout changes preview immediately. The pencil becomes a checkmark named «ذخیره تنظیمات جدول» that commits the layout through onLayoutChange. Escape in the editor also commits and finishes editing. Selected rows return when editing finishes.
+- When visibility is enabled, use the standard ghost brand IconButton to hide a column and move its Pill above the table. Select the hidden column's Pill with the plus icon on its right to add the column at the end of the data columns, with its cells beneath its heading. Focus follows the controls between the header and the tray. The parts showcase locks «عنوان قطعه» with `hideable: false`. Hidden columns that are unavailable at the current breakpoint stay in the tray until the table is wide enough to show them.
+- When reordering is enabled, drag a visible heading by its label and drop it on either side of another heading. The table moves the column and its cells together. From a focused heading, use Alt+Left or Alt+Right to move it one position in that direction.
 - Enable `columnVisibility` when users need to expose a field for a lookup or hide it to focus on a smaller set. A selected pill marks a column for display. Hidden columns keep their place in the order. Use `hideable: false` for a field that users should always keep. The controls also preserve at least one selected column.
 - Enable `columnReordering` when users need to bring related fields next to one another. Drag the pill itself, or use «تغییر ترتیب» to choose a column and move it one position at a time with click, tap, or keyboard. The row follows the table direction and scrolls horizontally when needed.
-- Changes apply immediately. Undo restores the most recent visibility or order change. The panel identifies configured columns that are unavailable in the current responsive layout.
+- In the toolbar panel, unselected pills show a plus icon on the right. Changes apply immediately. Undo restores the most recent visibility or order change. The panel identifies configured columns that are unavailable in the current responsive layout.
 
 ### Row details
 
 Choose one detail pattern for the whole table.
 
-- **Inline expansion.** Use `renderExpandedRow` when people need a few extra fields while scanning or comparing rows. A neutral ghost chevron opens and closes the details. Use `canExpandRow` to limit disclosure to eligible rows.
+- **Inline expansion.** Use `renderExpandedRow` when people need a few extra fields while scanning or comparing rows, such as the tracking ID and received date for a part request. An optional short explanation can help people act on the details. The row surface and its chevron both open and close the details. Use the chevron with Enter or Space. Checkboxes and other row controls retain their own actions. Use `canExpandRow` to limit disclosure to eligible rows.
+  Use one [Sub-table card](SUB_TABLE_USAGE.md) per label and value inside the expanded row, with the cards grouped in a description list.
 - **Record dialog.** Use `onRowClick` to open a modal when the record needs its own space. Give the row action an accessible name with `getRowLabel`.
 
 Use checkboxes for selection with either pattern. Omit both detail props for display-only rows.
@@ -59,14 +91,17 @@ TanStack React Table v8 runs the row models and table state. The logistics examp
 
 ## Foundation mapping
 
-The table frame uses `surface.subtle`, `edge.subtle`, and radius.16. Column settings use a `surface.base` recipe fill and the standard small Pill. Expanded details join their parent row and use a logical-start brand accent.
+The table frame uses `surface.subtle`, `edge.subtle`, and radius.16. Column settings use a `surface.base` recipe fill and the standard small Pill. An expanded row and its details share one full-width backdrop with the row variant radius. The bottom padding of the details matches their inline-end padding (8px in compact, 16px in card and asset). The detail text keeps its space.700 (48px) offset in addition to row padding, or aligns with the first data cell when selection checkboxes are shown. The showcase uses regular-weight body text in `ink.secondary` for the optional explanation.
 
 - Rows use `surface.base` at rest and `interaction.surface.selected` when selected. Selected hover uses `brand.bg.hover`. Unselected hover uses `interaction.neutral.hover` by default, or `ref.color.plum.25` in light mode and `ref.color.plum.925` in dark mode for the branded hover variant. Active rows use the corresponding neutral or brand pressed token. Each state replaces the row fill, and the supplied neutral alpha composites against the containing canvas. Checkboxes continue to show selection.
+- Expansion keeps the matching hover fill visible on the summary and details until the row closes. The hover shadow still follows the pointer. In forced colors, a system Highlight outline marks the expanded surface.
 - Foreground: ink.primary / secondary / disabled; status text and backgrounds use their corresponding status roles.
 - Use neutral `slate` tags for categories and the semantic success, warning, and error tones for statuses. Table tags exclude the brand palette. The legacy `primary` tone uses the same neutral treatment as `slate`. Neutral tags use `surface.sunken` and `ink.secondary`. Each tag keeps its fill and text colors across row states.
 - Card and asset: radius.16. Compact: radius.8. Ordinary rows have no default elevation; eligible rows use shadow.sm on hover alongside interaction.neutral.hover by default.
-- The DataTable row recipe maps each state to its foundation fill and maps hover elevation to `shadow.sm`. The desktop backdrop covers the full row height and stays aligned with the visible table width during horizontal scrolling or column resizing. Mobile cards paint the same state fills on the row itself.
+- The DataTable row recipe maps each state to its foundation fill and maps hover elevation to `shadow.sm`. The backdrop covers the full row height and stays aligned with the visible table width during horizontal scrolling or column resizing.
 - Spacing uses semantic space tokens. Card padding is space.200 vertically (12px) and space.300 horizontally (16px), with space.900 minimum height (80px). Asset uses space.300 vertical padding (16px); compact uses space.85 vertical (6px) and space.100 horizontal padding (8px), retaining control.md.minHeight (44px). Legacy DATA_TABLE_VARIANT numeric geometry is retained as exported compatibility metadata; the CSS recipe owns rendered geometry.
+- The compact recipe uses space.0 between the title and subtitle, saving 2px when the text determines the row height. For inventory scans where the names and quantities are enough, use `variant="compact"` and omit `secondary` from `PrimarySecondaryCell` in each title cell. The row still fits its tallest remaining cell or control and grows when text wraps on mobile.
+- The table centers its selection checkbox without adding to the row's intrinsic height. The Checkbox retains the foundation touch target. On mobile, text can wrap in the space beside the selection control.
 - Row focus: independent 2px inset indicator in focus.ring; forced colors uses an inset system Highlight outline. No component colors, color mixing or new alpha values.
 - Owner-requested hover/press motion: background-color and box-shadow transition with motion.duration.feedback (150ms) and motion.easing.standard, including return to rest. State endpoints still replace the row background with the exact tokens. Browser interpolation is limited to this explicitly requested transition; no intermediate colors are authored as tokens or component values. Focus stays immediate, layout does not move, and prefers-reduced-motion disables transitions.
 - Inline details expand and collapse over `motion.duration.feedback` with `motion.easing.standard`. The ghost disclosure chevron animates in sync. With reduced motion, both changes are immediate.
@@ -80,11 +115,13 @@ The row-background replacement follows the owner's guidance for this recipe. The
 
 Sorting is column-specific. With multi-sort enabled, Shift-click or Shift+Enter adds a sort criterion from the desktop header. The header displays priority and direction. In the logistics and review examples, مالک sets sortable: false, rendering a plain column heading with no sort icon, activation button or aria-sort. Supply a custom toolbar for product-specific controls such as per-column filtering or sorting on mobile.
 
-Headings and data values align to the right in both table directions. Desktop cells use an 8px inset from `space.100`. Mobile cards use the row padding and place each fact label above its right-aligned value. Numeric and currency cells isolate the value's LTR direction within the right-aligned cell. The legacy column `align` prop is deprecated.
+Headings and data values align to the right in both table directions. Cells use an 8px inset from `space.100`. Numeric and currency cells isolate the value's LTR direction within the right-aligned cell. The legacy column `align` prop is deprecated.
 
 In a modal table, a native button spans the row and uses `getRowLabel` or accessible accessor values as its name. In an expandable table, the ghost chevron is the detail control and exposes `aria-expanded`. Enter and Space activate either control. Nested controls sit above the row activation surface and handle their own actions. Use an explicit link column for URL destinations that need open-in-new-tab behavior. Semantic table, rowgroup, row, columnheader and cell roles and `aria-sort` remain available. Screen reader review is pending.
 
-The responsive card is preserved for all three variants. Desktop hidden columns are removed from the corresponding grid tracks; facts still appear on mobile. Long text wraps. Use explicit mobileRole for predictable content placement. When desktop resizing is enabled, the last visible data column takes the remaining space down to its minimum width and has no resize handle. Drag another column's separator or use Left and Right when it has focus. Columns on the right in RTL (left in LTR) stay in place; the following columns shift and the last column absorbs the difference. When the last column reaches its minimum, the resized column stops growing so that the row stays within the card. Saved widths can shrink toward their minimums when the table has less space. Enter or a double-click clears the column's custom size. Set `layout.columnOrder` to configure the order.
+Use horizontal scrolling to keep headers aligned with their rows in narrow panels. When the available table width is below `24rem`, the grid retains its `24rem` minimum and the header and rows scroll together. The horizontal scrollbar sits below the last row, above pagination. Tab to the table and use the left and right arrow keys to scroll. Columns with `hideBelow: 'lg'` appear from `64rem`, and columns with `hideBelow: 'xl'` appear from `80rem` of table width.
+
+Use the «تنظیم جدول» pencil when you need more space for a long column heading or values. In edit mode, drag the column's separator or focus it and use Left and Right. Enter or a double-click on the handle clears the column's custom size. Save with the checkmark or Escape to keep the resulting widths and return the handles to static dividers. When column resizing is enabled, the last visible data column takes the remaining space down to its minimum width and has no resize handle. Columns on the right in RTL (left in LTR) stay in place; the following columns shift and the last column absorbs the difference. When the last column reaches its minimum, the resized column stops growing. Saved widths can shrink toward their minimums when the table has less space. Set `layout.columnOrder` to configure the order.
 
 Selection is independent of activation. Select-all affects eligible rows on the current page and preserves selection on other pages. Disabled rows cannot activate or be selected; disabled state is not an authorization boundary, and callers must govern any custom cell actions. Controlled selectedKeys is supported. Loading takes priority over error; error takes priority over empty. Retry is supplied by the caller. Pagination hides during loading, error and empty states.
 
@@ -105,7 +142,7 @@ All entries: human approval PENDING.
 | Data | Loading announcement, empty guidance, error and retry |
 | Sorting and filtering | Single, multi-column priority, global search, column filters, server operations |
 | Column settings and layout | Selected, unselected and locked pills, desktop drag, click/tap and keyboard reordering, Undo, RTL/LTR, controlled order, responsive notes, pointer and keyboard sizing, resize reset, last visible column, inline editing, focus when hiding and restoring a column |
-| Row details | Ghost chevron in both expansion states and row activation in the separate modal example |
+| Row details | Ghost chevron in both expansion states, full-width hover fill on expanded rows with and without selection, detail text alignment, and row activation in the separate modal example |
 | Context | Light, dark, increased contrast, forced colors, reduced motion |
 | Viewports | Desktop, intermediate hidden columns, mobile 375px and 320px |
 | Assistive technology | Screen reader table structure, row names and sort announcements |

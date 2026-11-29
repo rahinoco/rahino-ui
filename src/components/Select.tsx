@@ -3,7 +3,7 @@ import { LoaderCircle, X } from 'lucide-react';
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { toPersianDigits } from '../utils/persianDigits';
 import { VerticalAnimatedChevron } from './AnimatedChevron';
-import Checkbox from './Checkbox';
+import SelectMenu from './SelectMenu';
 
 export interface SelectOption {
   /** Unique and nonempty. The first occurrence wins for duplicates. */
@@ -92,7 +92,6 @@ export default function Select(props: SelectProps) {
   const filterButton = useRef<HTMLButtonElement>(null);
   const trigger = filter ? filterButton : input;
   const native = useRef<HTMLSelectElement>(null);
-  const menu = useRef<HTMLDivElement>(null);
   const typeAhead = useRef({ value: '', time: 0 });
   const composing = useRef(false);
   const blocked = disabled || readOnly;
@@ -163,63 +162,6 @@ export default function Select(props: SelectProps) {
     return () => document.removeEventListener('pointerdown', outside, true);
   }, [expanded]);
 
-  useLayoutEffect(() => {
-    const popup = menu.current;
-    const anchor = filter ? filterButton.current?.parentElement : input.current;
-    if (!expanded || !popup || !anchor) return;
-    // Top layer escapes clipping while preserving inherited theme and modal DOM order.
-    popup.showPopover();
-    const position = () => {
-      const field = anchor.getBoundingClientRect();
-      const css = getComputedStyle(popup);
-      const gap = parseFloat(css.getPropertyValue('--rds-select-menu-gap')) || 8;
-      const gutter = parseFloat(css.getPropertyValue('--rds-select-viewport-gutter')) || 8;
-      const cap = parseFloat(css.getPropertyValue('--rds-select-menu-max-height')) || 280;
-      const view = window.visualViewport;
-      const leftEdge = (view?.offsetLeft ?? 0) + gutter;
-      const topEdge = (view?.offsetTop ?? 0) + gutter;
-      const rightEdge = (view?.offsetLeft ?? 0) + (view?.width ?? innerWidth) - gutter;
-      const bottomEdge = (view?.offsetTop ?? 0) + (view?.height ?? innerHeight) - gutter;
-      const below = Math.max(0, bottomEdge - field.bottom - gap);
-      const above = Math.max(0, field.top - gap - topEdge);
-      const availableWidth = rightEdge - leftEdge;
-      const minWidth = Math.min(field.width, availableWidth);
-      if (filter) {
-        popup.style.width = 'max-content';
-        popup.style.minWidth = `${minWidth}px`;
-        popup.style.maxWidth = `${availableWidth}px`;
-      } else {
-        popup.style.width = `${minWidth}px`;
-      }
-      const width = filter ? popup.getBoundingClientRect().width : minWidth;
-      const upwards = below < Math.min(cap, popup.scrollHeight) && above > below;
-      const height = Math.min(cap, upwards ? above : below);
-      const left = filter && css.direction === 'rtl' ? field.right - width : field.left;
-      popup.style.maxHeight = `${height}px`;
-      popup.style.left = `${Math.max(leftEdge, Math.min(left, rightEdge - width))}px`;
-      popup.style.top = `${upwards ? field.top - gap - Math.min(popup.scrollHeight, height) : field.bottom + gap}px`;
-      popup.dataset.placement = upwards ? 'top' : 'bottom';
-    };
-    position();
-    const scroll = (event: Event) => { if (!(event.target instanceof Node) || !popup.contains(event.target)) position(); };
-    const observer = new ResizeObserver(position);
-    observer.observe(anchor); observer.observe(popup);
-    window.addEventListener('resize', position);
-    document.addEventListener('scroll', scroll, true);
-    window.visualViewport?.addEventListener('resize', position);
-    window.visualViewport?.addEventListener('scroll', position);
-    return () => {
-      observer.disconnect(); window.removeEventListener('resize', position);
-      document.removeEventListener('scroll', scroll, true);
-      window.visualViewport?.removeEventListener('resize', position);
-      window.visualViewport?.removeEventListener('scroll', position);
-      popup.hidePopover();
-      if (filter) {
-        popup.style.removeProperty('min-width');
-        popup.style.removeProperty('max-width');
-      }
-    };
-  }, [expanded, filter]);
   useLayoutEffect(() => {
     if (expanded && active) document.getElementById(optionId(active.value))?.scrollIntoView({ block: 'nearest' });
   }, [expanded, active?.value, query]);
@@ -312,24 +254,12 @@ export default function Select(props: SelectProps) {
     </div>}
     {hasHint ? <p className="rds-select__hint" id={`${id}-hint`}>{helperText}</p> : null}
     {hasError ? <p className="rds-select__error" id={`${id}-error`} role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v8M12 19h.01" /></svg>{error}</p> : null}
-    <div ref={menu} popover="manual" className="rds-select__menu" data-control-size={controlSize}
-      onMouseDown={event => event.preventDefault()}>
-      <div id={`${id}-list`} role="listbox" aria-multiselectable={multiple || undefined}
-        aria-labelledby={!filter && !ariaLabel && label != null ? `${id}-label` : undefined}
-        aria-label={ariaLabel ?? (filter ? props.label : label == null ? placeholder : undefined)} aria-busy={loading || undefined}>
-        {filtered.map(option => {
-          const isActive = active?.value === option.value;
-          return <div key={option.value} role="presentation" data-active={isActive && keyboardNavigation || undefined}
-            onPointerMove={event => { if (event.pointerType === 'mouse') { setKeyboardNavigation(false); if (!option.disabled) setActiveValue(option.value); } }}>
-            {multiple ? <Checkbox id={optionId(option.value)} role="option" tabIndex={-1} checked={values.has(option.value)} disabled={option.disabled || blocked}
-              label={option.label} className="rds-select__option" onChange={() => choose(option)} /> :
-              <button type="button" role="option" tabIndex={-1} id={optionId(option.value)} aria-selected={values.has(option.value)}
-                disabled={option.disabled || blocked} aria-disabled={option.disabled || undefined} className="rds-select__option" onClick={() => choose(option)}>{option.label}</button>}
-          </div>;
-        })}
-      </div>
-      {!filtered.length ? <p className="rds-select__message" role="status">{loading ? loadingText : emptyText}</p> : null}
-    </div>
+    <SelectMenu id={`${id}-list`} anchorRef={trigger} anchorParent={filter} fitContent={filter} expanded={expanded}
+      controlSize={controlSize} options={filtered} values={values} multiple={multiple} blocked={blocked} loading={loading}
+      message={loading ? loadingText : emptyText} labelledBy={!filter && !ariaLabel && label != null ? `${id}-label` : undefined}
+      label={ariaLabel ?? (filter ? props.label : label == null ? placeholder : undefined)}
+      activeValue={active?.value} keyboardNavigation={keyboardNavigation} optionId={optionId}
+      onPointerOption={option => { setKeyboardNavigation(false); if (!option.disabled) setActiveValue(option.value); }} onChoose={choose} />
     <select ref={native} className="rds-select__native" aria-hidden="true" tabIndex={-1} name={name} form={form} multiple={multiple}
       required={required && !readOnly} disabled={disabled} value={multiple ? selected.map(option => option.value) : selected[0]?.value ?? ''}
       onChange={() => {}} onInvalid={event => { event.preventDefault(); trigger.current?.focus(); }}>

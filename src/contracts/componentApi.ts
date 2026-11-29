@@ -29,6 +29,7 @@ export const BUTTON_PROPS = propsOf<ButtonProps>()([
   { name: 'loading', type: 'boolean', defaultValue: 'false', required: false, meaning: 'از بیرون کنترل می‌شود. عرض و فوکوس را نگه می‌دارد و کلیک و ارسال تکراری را می‌بندد.' },
   { name: 'loadingLabel', type: 'string', defaultValue: 'در حال انجام', required: false, meaning: 'نام وضعیت بارگذاری برای اعلان.' },
   { name: 'fullWidth', type: 'boolean', defaultValue: 'false', required: false, meaning: 'عرض را به والد می‌دهد.' },
+  { name: 'hover', type: 'boolean', defaultValue: 'true', required: false, meaning: 'در Button، مقدار false تغییر ظاهر هنگام رفتن نشانگر روی دکمه یا لینک را غیرفعال می‌کند.' },
   { name: 'href', type: 'string', defaultValue: '—', required: false, meaning: 'اگر باشد عنصر لینک است، نه دکمه.' },
   { name: 'disabled', type: 'boolean', defaultValue: 'undefined', required: false, meaning: 'ویژگی بومی. اجرا را می‌بندد و با کم‌کردن opacity ساخته نمی‌شود.' },
   { name: 'type', type: 'button | submit | reset', defaultValue: 'button', required: false, meaning: 'پیش‌فرض button است. submit باید صریح باشد.' },
@@ -40,7 +41,7 @@ export const BUTTON_LIMITS = [
   'حداکثر یک آیکون در هر دکمه؛ Check و نشانگر بارگذاری هم آیکون محسوب می‌شوند. آیکون دوم داخل برچسب یا children آیکون‌دکمه قرار ندهید.',
   'outline، success، warning، gradient، glass، raised و shadow در API نیستند.',
   'pressed تعامل لحظه‌ای است و prop وضعیت نیست. انتخاب مال ToggleButton است.',
-  'hover و focus در API عمومی جعل نمی‌شوند.',
+  'hover در Button بازخورد نشانگر را فعال یا غیرفعال می‌کند. نمایش وضعیت فوکوس طبق رفتار مرورگر است.',
   'این جزء هنوز approved نیست.',
 ];
 

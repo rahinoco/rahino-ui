@@ -16,6 +16,11 @@
       "import": "./src/index.ts"
     },
     "./styles.css": "./src/styles/index.css",
+    "./sidebar": {
+      "types": "./src/components/Sidebar.tsx",
+      "import": "./src/components/Sidebar.tsx"
+    },
+    "./sidebar.css": "./src/styles/sidebar.css",
     "./fonts.css": "./src/styles/fonts.css",
     "./inventory": "./src/inventory/catalog.ts",
     "./qippo": "./src/qippo/catalog.ts",
@@ -50,6 +55,7 @@
     "react-dom": "^19.0.0"
   },
   "dependencies": {
+    "@tanstack/match-sorter-utils": "8.19.4",
     "@tanstack/react-table": "8.21.3",
     "clsx": "^2.1.1",
     "framer-motion": "^12.38.0",

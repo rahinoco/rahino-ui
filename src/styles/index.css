@@ -9,6 +9,7 @@
 @import "../rahino/rahino.css";
 @import "./fonts.css";
 @import "../components/button.css";
+@import "../components/sidebar.css";
 @import "../components/pill.css";
 @import "../components/checkbox.css";
 @import "../components/input.css";
@@ -17,8 +18,10 @@
 @import "../components/vertical-stepper.css";
 @import "../components/animated-chevron.css";
 @import "../components/select.css";
+@import "../components/search.css";
 @import "../components/segmented-control.css";
 @import "../components/DataTable/data-table.css";
+@import "../components/sub-table.css";
 @import "../components/data-state.css";
 @import "../components/dialog.css";
 

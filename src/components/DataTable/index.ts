@@ -6,6 +6,7 @@ export type {
   DataTableCellContext,
   DataTableColumn,
   DataTableFeatures,
+  DataTableFilter,
   DataTableLayout,
   DataTableProps,
   DataTableQuery,

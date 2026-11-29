@@ -7,13 +7,27 @@ The progress components are review candidates.
 | `LinearProgress` | File uploads, synchronization, and batch operations with a known percentage. Put a short outcome or next step in `supportingText`, which appears below the track. |
 | `CircularProgress` | Standalone percentages, steps, and compact indicators for tasks such as synchronization. Use `showLabel` for the default value, `centerLabel` for short custom text, or `centerIcon={Clock}` for in-progress feedback at any size. Use `size="lg"` and `centerDate="۸ اسفند"` to show a milestone date with the day above the month. |
 | `CircularProgressStatus` | Show a completed, failed, or needs-attention outcome when the result is the relevant information. Use `success` for a green check, `error` for a red cross, or `warning` for a yellow exclamation mark. Supply a label that names the outcome and task. |
-| `ProgressState` | Show a compact status next to a task, upload, or operation in a list or table. Use `info` for work in progress (clock), `success` for completion (check), `warning` for work that needs review (exclamation mark), and `error` for a failure (cross). |
+| `ProgressState` | Show a compact status next to a task, upload, or operation in a list or table. Use `info` for work in progress (clock), `success` for completion (check), `warning` for work that needs review (exclamation mark), `error` for a failure (cross), and `unidentified` for an unknown or not-yet-started task (plain gray circle). |
 
 Pass a task-specific `label` for the accessible name. All three components accept `aria-describedby` for external context. Pair a meaningful status with visible text so it can be understood without distinguishing colors. The progress icons are decorative. A center date is included in the accessible description, and the progress value remains available to assistive technology.
 
 `ProgressState` is decorative by default when adjacent text spells out the status. If the icon stands alone, give it a `label` (and optionally `aria-describedby`) to expose it as a named image. It takes `size="sm" | "md" | "lg"` and uses the same foundation icon sizes as linear progress. The default `variant="stroke"` preserves the existing outline. `variant="fill"` fills the circle with the same semantic status color and cuts the mark out of the disk, revealing the actual surface underneath. Both variants keep the same footprint.
 
-`LinearProgress` uses `ProgressState` when `showStatusIcon` is enabled. Pass `statusIconVariant="fill"` to use the filled version. Neutral progress has no status icon.
+`LinearProgress` uses `ProgressState` when `showStatusIcon` is enabled. Pass `statusIconVariant="fill"` to use the filled version. Neutral progress keeps the icon space empty so the track stays aligned as status changes.
+
+For a task that moves from 50% in progress to 100% complete, keep the same `LinearProgress` or `CircularProgress` mounted and update `value` and `status` together. Use `showStatusIcon` on `CircularProgress` to show the clock, check, warning, or failure glyph while the arc continues to represent the actual value. Use `CircularProgressStatus` when presenting a standalone outcome. The transitions follow the foundation feedback motion and respect reduced motion.
+
+Combine `centerDate` with `status` to show how work is tracking against a milestone. The date text uses the corresponding semantic foreground color. Keep `value` set to the actual progress.
+
+| Date status | Use case |
+| --- | --- |
+| `neutral` | A milestone date is set and work has yet to start. |
+| `info` | Work is progressing toward the date. |
+| `warning` | Work is at risk of missing the date. |
+| `error` | The date passed before work was completed. |
+| `success` | The milestone was completed. |
+
+`ProgressState status="unidentified"` uses `ink.tertiary` for the outline in the default stroke variant. The fill variant is a plain disk that follows the active theme's `surface.sunken` token. This fill has low contrast on the canvas in both themes. Pair it with visible status text when users need to identify the state. Review both variants at all three sizes in `/components/progress`, in light and dark themes. Component visual approval remains pending.
 
 The `error` progress status tints the track and any internal text with foundation error colors. At zero, the tinted track remains visible and the value is still 0% or zero completed steps.
 

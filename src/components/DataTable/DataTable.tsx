@@ -1,52 +1,58 @@
 import { clsx } from 'clsx';
-import { ArrowDown, ArrowUp, ArrowUpDown, Pencil, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, Check, Pencil, Plus, X } from 'lucide-react';
 import { AnimatePresence, motion, useIsPresent, type Transition } from 'framer-motion';
-import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import type { Table } from '@tanstack/react-table';
 import { VerticalAnimatedChevron } from '@/components/AnimatedChevron';
 import Checkbox from '@/components/Checkbox';
 import IconButton from '@/components/IconButton';
-import { Pill } from '@/components/Pill';
+import { Pill, PillLabel } from '@/components/Pill';
 import { DataEmptyState, DataErrorState, DataLoadingState } from '@/components/DataState';
-import { BREAKPOINTS, SPACING } from '@/foundations/metrics';
+import { SPACING } from '@/foundations/metrics';
 import { DURATION, EASING } from '@/foundations/canonical/Motion';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { toPersianDigits } from '@/utils/persianDigits';
 import { DataTableControls, minimumColumnWidth } from './DataTableControls';
-import { columnLabel } from './DataTableColumnSettings';
-import { DataTableMobileCard } from './DataTableMobileCard';
+import { columnInsertion, columnLabel, movedColumnOrder, type Insertion } from './DataTableColumnSettings';
 import { DataTablePagination } from './DataTablePagination';
 import { formatCellValue } from './formatCellValue';
 import { DATA_TABLE_PAGE_SIZES, type DataTableColumn, type DataTableProps } from './types';
 import { useDataTableModel } from './useDataTableModel';
 
-// Keep the existing sm/xl hideBelow compatibility thresholds alongside the foundation breakpoints.
-const minimum = { sm: 40, md: Number.parseFloat(BREAKPOINTS.medium), lg: Number.parseFloat(BREAKPOINTS.wide), xl: 80 };
+// sm and md columns both fit in the first grid layout.
+const columnTier = { sm: 1, md: 1, lg: 2, xl: 3 };
 const [x1, y1, x2, y2] = EASING.standard.slice('cubic-bezier('.length, -1).split(',').map(Number);
-const detailTransition: Transition = {
+const revealTransition: Transition = {
   type: 'tween',
   duration: Number.parseFloat(DURATION.feedback) / 1000,
   ease: [x1, y1, x2, y2],
 };
 
-function RowDetail({ id, children }: { id: string; children: ReactNode }) {
+function TableReveal({ className, role, children }: { className?: string; role?: 'row'; children: ReactNode }) {
   const present = useIsPresent();
-  const [revealed, setRevealed] = useState(false);
-  return <motion.div role="row" className="rds-table__detail" inert={!present}
-    style={{ overflow: present && revealed ? 'visible' : 'hidden' }}
-    initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }}
-    transition={detailTransition}
-    onAnimationStart={() => setRevealed(false)}
-    onAnimationComplete={() => setRevealed(true)}>
-    <div role="cell" id={id} className="rds-table__detail-content">{children}</div>
+  const [animating, setAnimating] = useState(false);
+  return <motion.div role={role} className={clsx('rds-table__reveal', className)} inert={!present}
+    style={{ overflow: present && !animating ? 'visible' : 'clip' }}
+    initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
+    transition={revealTransition}
+    onAnimationStart={() => setAnimating(true)} onAnimationComplete={() => setAnimating(false)}>
+    {children}
   </motion.div>;
+}
+
+const rowControlSelector = 'button, a, input, select, textarea, label, summary, [tabindex], [contenteditable], [role="button"], [role="link"], [role="checkbox"], [role="switch"], [role="combobox"], audio[controls], video[controls]';
+
+function isRowSurfaceClick({ currentTarget, target, defaultPrevented }: MouseEvent<HTMLDivElement>) {
+  if (defaultPrevented || !(target instanceof Element) || !currentTarget.contains(target)) return false;
+  const control = target.closest(rowControlSelector);
+  return !control || !currentTarget.contains(control);
 }
 
 type Widths = Record<string, number>;
 type ResizeBaseline = { group: string; widths: Widths; sizing: Widths };
 
-function columnsAt<T>(columns: DataTableColumn<T>[], breakpoint: number) {
-  return columns.filter(column => !column.hideBelow || minimum[column.hideBelow] <= breakpoint);
+function columnsAt<T>(columns: DataTableColumn<T>[], tier: number) {
+  return columns.filter(column => !column.hideBelow || columnTier[column.hideBelow] <= tier);
 }
 
 function columnGroup<T>(columns: DataTableColumn<T>[]) {
@@ -109,36 +115,53 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
   const {
     columns, rowKey, variant = 'compact', loading = false, error, onRetry, features,
     pagination = true, pageSizeOptions = [...DATA_TABLE_PAGE_SIZES],
-    rowSelection, onRowClick, getRowLabel, isRowDisabled, renderToolbar,
+    rowSelection, onRowClick, getRowLabel, isRowDisabled, headingActions, filters, renderToolbar,
     renderExpandedRow, renderRowActions, renderPagination, hoverTone = 'neutral',
     emptyTitle = 'داده‌ای یافت نشد', emptyDescription, className, height, showHeader = true,
     'aria-label': ariaLabel = 'جدول داده', dir = 'rtl',
   } = props;
   const tableId = useId();
+  const frame = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
   const header = useRef<HTMLDivElement>(null);
   const editButton = useRef<HTMLButtonElement>(null);
   const pendingPillFocus = useRef<{ id: string; visible: boolean } | null>(null);
+  const pendingMoveFocus = useRef<string | null>(null);
+  const draggedColumn = useRef<string | null>(null);
+  const [dropTarget, setDropTarget] = useState<Insertion | null>(null);
   const [editing, setEditing] = useState(false);
   const [resizeBaseline, setResizeBaseline] = useState<ResizeBaseline>();
+  const [tier, setTier] = useState(0);
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
-  const wide = useMediaQuery(`(min-width: ${BREAKPOINTS.wide})`);
-  const extraWide = useMediaQuery(`(min-width: ${minimum.xl}rem)`);
-  const { table, rows, columnsById, query, setQuery, pageIndex, pageCount, rowCount } = useDataTableModel(props);
+  useLayoutEffect(() => {
+    const container = frame.current;
+    const tableContent = content.current;
+    if (!container || !tableContent) return;
+    // Read the tier selected by the container queries that lay out the rows.
+    const measure = () => setTier(Number(getComputedStyle(tableContent).getPropertyValue('--rds-table-column-tier')));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+  const activeTier = Math.max(tier, columnTier.md);
+  const { table, rows, columnsById, query, setQuery, pageIndex, pageCount, rowCount, beginLayoutEdit, saveLayoutEdit } = useDataTableModel(props);
   const visible = table.getVisibleLeafColumns().map(column => columnsById.get(column.id)!);
-  if (visible[0] && visible.every(column => column.hideBelow && minimum[column.hideBelow] > minimum.md)) {
+  if (visible[0] && visible.every(column => column.hideBelow && columnTier[column.hideBelow] > columnTier.md)) {
     visible[0] = { ...visible[0], hideBelow: undefined };
   }
-  const withCheckbox = rowSelection === 'multiple';
   const withTools = Boolean(renderExpandedRow || renderRowActions);
   const withSettings = Boolean(features?.columnVisibility || features?.columnReordering || features?.columnResizing);
   const withEndColumn = withTools || (showHeader && withSettings);
   const editingColumns = showHeader && withSettings && editing;
+  const withSelection = rowSelection === 'multiple';
   const unavailable = loading || Boolean(error);
   const selectable = rows.filter(row => row.getCanSelect());
   const selectedCount = selectable.filter(row => row.getIsSelected()).length;
   const allSelected = selectable.length > 0 && selectedCount === selectable.length;
-  const pageSelection = (withLabel = false) => <Checkbox checked={allSelected}
-    label={withLabel ? 'انتخاب همه ردیف‌های این صفحه' : undefined}
+  const pageSelectionLabel = 'انتخاب همه ردیف‌های این صفحه';
+  const pageSelection = (showLabel = false) => <Checkbox checked={allSelected}
+    label={showLabel ? pageSelectionLabel : undefined}
     indeterminate={selectedCount > 0 && !allSelected} disabled={unavailable || !selectable.length}
     onChange={checked => table.setRowSelection(previous => {
       const next = { ...previous };
@@ -147,14 +170,20 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
         else delete next[row.id];
       }
       return next;
-    })} aria-label="انتخاب همه ردیف‌های این صفحه" />;
+    })} aria-label={pageSelectionLabel} />;
   const sized = Boolean(features?.columnResizing || visible.some(column => column.width != null || column.minWidth != null || table.getState().columnSizing[column.id] != null));
-  const breakpoint = extraWide ? minimum.xl : wide ? minimum.lg : minimum.md;
-  const desktopColumns = columnsAt(visible, breakpoint);
+  const gridColumns = columnsAt(visible, activeTier);
+  const unavailableColumns = visible.filter(column => !gridColumns.includes(column));
+  const canReorder = editingColumns && features?.columnReordering && gridColumns.length > 1;
   const hiddenColumns = editingColumns && features?.columnVisibility
     ? table.getAllLeafColumns().filter(column => !column.getIsVisible()) : [];
   const pillId = (id: string) => `${tableId}-pill-${encodeURIComponent(id)}`;
+  const moveId = (id: string) => `${tableId}-move-${encodeURIComponent(id)}`;
   useLayoutEffect(() => {
+    if (pendingMoveFocus.current) {
+      document.getElementById(moveId(pendingMoveFocus.current))?.focus();
+      pendingMoveFocus.current = null;
+    }
     const pending = pendingPillFocus.current;
     if (!pending) return;
     pendingPillFocus.current = null;
@@ -166,25 +195,43 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
     pendingPillFocus.current = { id, visible };
     table.getColumn(id)?.toggleVisibility(visible);
   };
+  const clearColumnDrag = () => {
+    draggedColumn.current = null;
+    setDropTarget(null);
+  };
+  const moveHeaderWithKeyboard = (event: KeyboardEvent, id: string) => {
+    if (!event.altKey || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+    event.preventDefault();
+    const step = (event.key === 'ArrowRight') !== (dir === 'rtl') ? 1 : -1;
+    const index = gridColumns.findIndex(column => column.id === id);
+    const target = gridColumns[index + step];
+    if (!target) return;
+    const next = movedColumnOrder(table, id, { id: target.id, after: step > 0 });
+    if (!next) return;
+    pendingMoveFocus.current = id;
+    table.setColumnOrder(next);
+  };
   const exitEditing = (event: KeyboardEvent) => {
     if (event.key !== 'Escape' || event.defaultPrevented || !editingColumns) return;
     event.stopPropagation();
+    clearColumnDrag();
+    saveLayoutEdit();
     setEditing(false);
-    editButton.current?.focus();
+    editButton.current?.focus({ preventScroll: true });
   };
   const columnSizing = table.getState().columnSizing;
   const baseline = resizeBaseline
     && Object.keys(columnSizing).length === Object.keys(resizeBaseline.sizing).length
     && Object.entries(columnSizing).every(([id, width]) => resizeBaseline.sizing[id] === width)
     ? resizeBaseline : undefined;
-  const tracksAt = (breakpoint: number) => {
-    const columns = columnsAt(visible, breakpoint);
-    return gridTemplate(table, columns, withCheckbox, withEndColumn,
+  const tracksAt = (tier: number) => {
+    const columns = columnsAt(visible, tier);
+    return gridTemplate(table, columns, withSelection, withEndColumn,
       features?.columnResizing && baseline?.group === columnGroup(columns) ? baseline.widths : undefined);
   };
   const resizeColumn = (column: DataTableColumn<T>, width?: number) => {
     const next = { ...columnSizing };
-    const group = columnGroup(desktopColumns);
+    const group = columnGroup(gridColumns);
     const renderedWidths = Object.fromEntries(
       Array.from(header.current?.querySelectorAll<HTMLElement>('[data-column-id]') ?? [])
         .filter(cell => cell.getClientRects().length)
@@ -195,7 +242,7 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
       delete next[column.id];
     } else {
       if (!Number.isFinite(width)) return;
-      const last = desktopColumns.at(-1);
+      const last = gridColumns.at(-1);
       if (!last || last === column) return;
       const currentWidth = renderedWidths[column.id];
       const lastWidth = renderedWidths[last.id];
@@ -209,18 +256,31 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
     }
     // Hold the rendered widths of the other tracks so resizing doesn't redistribute their flex space.
     const widths = baseline?.group === group ? baseline.widths : renderedWidths;
-    setResizeBaseline(desktopColumns.slice(0, -1).some(item => next[item.id] != null) ? { group, widths, sizing: next } : undefined);
+    setResizeBaseline(gridColumns.slice(0, -1).some(item => next[item.id] != null) ? { group, widths, sizing: next } : undefined);
     table.setColumnSizing(next);
   };
   const style = {
     height: typeof height === 'number' ? `${height}px` : height,
-    '--rds-table-grid-md': tracksAt(minimum.md),
-    '--rds-table-grid-lg': tracksAt(minimum.lg),
-    '--rds-table-grid-xl': tracksAt(minimum.xl),
+    '--rds-table-grid-md': tracksAt(columnTier.md),
+    '--rds-table-grid-lg': tracksAt(columnTier.lg),
+    '--rds-table-grid-xl': tracksAt(columnTier.xl),
   } as CSSProperties;
   const activationColumn = visible.findIndex(column => !column.hideBelow || column.hideBelow === 'sm' || column.hideBelow === 'md');
   const rowLabel = (row: T) => getRowLabel?.(row) ?? `باز کردن ${columns.map(column => column.accessor?.(row)).filter(value => value != null && value !== '').join('، ') || rowKey(row)}`;
   const toolbar = renderToolbar?.({ query, setQuery });
+  const toolbarContent = toolbar && <div className="rds-table__custom-toolbar">{toolbar}</div>;
+  const hiddenColumnTray = hiddenColumns.length > 0 && <div className="rds-table__hidden-columns" role="group" aria-label="ستون‌های پنهان" onKeyDown={exitEditing}>
+    {hiddenColumns.map(model => {
+      const column = columnsById.get(model.id)!;
+      const label = columnLabel(column);
+      const fits = !column.hideBelow || columnTier[column.hideBelow] <= activeTier;
+      return <Pill key={model.id} id={pillId(model.id)} size="sm" selected={false}
+        icon={Plus} iconPosition={dir === 'rtl' ? 'start' : 'end'}
+        disabled={!model.getCanHide() || !fits} aria-label={`نمایش ستون ${label}`}
+        title={fits ? undefined : 'این ستون در عرض فعلی نمایش داده نمی‌شود'}
+        onSelectedChange={selected => changeVisibility(model.id, selected)}>{label}</Pill>;
+    })}
+  </div>;
   const paginationContext = {
     pageIndex, pageSize: query.pagination.pageSize, rowCount, pageCount,
     setPageIndex: (page: number) => table.setPageIndex(Math.max(0, Math.min(page, pageCount - 1))),
@@ -229,104 +289,151 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
     },
   };
 
-  return <div className={clsx('qipper-table rahino-table rds-table', className)} data-variant={variant} data-hover-tone={hoverTone}
+  return <div ref={frame} className={clsx('qipper-table rahino-table rds-table', className)} data-variant={variant} data-hover-tone={hoverTone}
     data-filled={height != null || /\bh-full\b/.test(className ?? '') || undefined} data-sized={sized || undefined}
     data-editing-columns={editingColumns || undefined} dir={dir} style={style}>
-    {features && <DataTableControls table={table} columnsById={columnsById} visibleColumns={visible} features={features} />}
-    {toolbar && <div className="rds-table__custom-toolbar">{toolbar}</div>}
-    {withCheckbox && features && <div className="rds-table__mobile-select">{pageSelection(true)}</div>}
-    {hiddenColumns.length > 0 && <div className="rds-table__hidden-columns" role="group" aria-label="ستون‌های پنهان" onKeyDown={exitEditing}>
-      {hiddenColumns.map(model => {
-        const column = columnsById.get(model.id)!;
-        const label = columnLabel(column);
-        const fits = !column.hideBelow || minimum[column.hideBelow] <= breakpoint;
-        return <Pill key={model.id} id={pillId(model.id)} size="sm" selected={false}
-          disabled={!model.getCanHide() || !fits} aria-label={`نمایش ستون ${label}`}
-          title={fits ? undefined : 'این ستون در عرض فعلی نمایش داده نمی‌شود'}
-          onSelectedChange={selected => changeVisibility(model.id, selected)}>{label}</Pill>;
-      })}
-    </div>}
-    <div role="table" aria-label={ariaLabel} aria-busy={loading || undefined} className="rds-table__content"
-      tabIndex={sized ? 0 : undefined}>
-      {showHeader && <div role="rowgroup" className="rds-table__headgroup"><div ref={header} role="row" className="rds-table__header rds-table__grid" onKeyDown={exitEditing}>
-        {withCheckbox && <div role="columnheader" className="rds-table__check">{pageSelection()}</div>}
-        {visible.map(column => {
-          const model = table.getColumn(column.id)!;
-          const sorted = model.getIsSorted();
-          const position = model.getSortIndex();
-          const sortable = model.getCanSort();
-          const label = columnLabel(column);
-          const canHide = model.getCanHide() && desktopColumns.length > 1;
-          const Icon = sorted === 'asc' ? ArrowUp : sorted === 'desc' ? ArrowDown : ArrowUpDown;
-          return <div key={column.id} role="columnheader" aria-sort={sortable && position <= 0
-            ? sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : 'none' : undefined}
-            className={clsx('rds-table__cell', column.headerClassName)} data-column-id={column.id} data-hide-below={column.hideBelow} data-divider={column.desktopDivider || undefined} data-sorted={sorted || undefined}>
-            {editingColumns ? <Pill id={pillId(column.id)} className="rds-table__header-pill" size="sm" selected
-              icon={canHide ? X : undefined} iconPosition={dir === 'rtl' ? 'end' : 'start'}
-              aria-label={canHide ? `پنهان کردن ستون ${label}` : label} disabled={!canHide} title={label}
-              onSelectedChange={selected => changeVisibility(column.id, selected)}>{label}</Pill>
-            : sortable ? <button type="button" className="rds-table__sort" disabled={unavailable}
-              aria-label={column.label}
-              aria-description={sorted && features?.multiSort ? `اولویت ${toPersianDigits(position + 1)}، ${sorted === 'asc' ? 'صعودی' : 'نزولی'}` : undefined}
-              onClick={model.getToggleSortingHandler()}><span title={typeof column.header === 'string' ? column.header : undefined}>{column.header}</span><Icon aria-hidden="true" />
-              {sorted && features?.multiSort && <span aria-hidden="true">{toPersianDigits(position + 1)}</span>}
-            </button> : <span className="rds-table__header-label" title={typeof column.header === 'string' ? column.header : undefined}>{column.header}</span>}
-            {model.getCanResize() && column !== desktopColumns.at(-1) && <ColumnResize table={table} column={column} disabled={unavailable}
-              onResize={width => resizeColumn(column, width)} />}
-          </div>;
-        })}
-        {withEndColumn && <div role="columnheader" className="rds-table__cell rds-table__row-actions" aria-label={withTools ? 'عملیات ردیف' : 'عملیات جدول'}>
-          {withSettings && <IconButton ref={editButton} appearance="ghost" intent={editingColumns ? 'brand' : 'neutral'} size="sm"
-            aria-label="تنظیم جدول" title="تنظیم جدول" aria-pressed={editingColumns} onClick={() => setEditing(value => !value)}>
-            <Pencil />
-          </IconButton>}
-        </div>}
-      </div></div>}
-      <div role="rowgroup" className="rds-table__body">
-        {unavailable || !rows.length ? <div role="row"><div role="cell">
-          {loading ? <DataLoadingState compact /> : error ? <DataErrorState compact message={error} onRetry={onRetry} /> : <DataEmptyState compact title={emptyTitle} description={emptyDescription} />}
-        </div></div> : rows.map((row, index) => {
-          const original = row.original;
-          const disabled = Boolean(isRowDisabled?.(original));
-          const checked = withCheckbox && row.getIsSelected();
-          const label = rowLabel(original);
-          const activate = onRowClick && !disabled ? () => onRowClick(original) : undefined;
-          const expanded = row.getCanExpand() && row.getIsExpanded();
-          const detailId = `${tableId}-${encodeURIComponent(row.id)}`;
-          const tools = () => <>
-            {row.getCanExpand() && <IconButton appearance="ghost" intent="neutral" className="rds-table__disclosure" size="sm" aria-expanded={expanded}
-              aria-controls={expanded ? detailId : undefined} aria-label={`${expanded ? 'بستن' : 'نمایش'} جزئیات ${label.replace(/^باز کردن /, '')}`}
-              onClick={() => row.toggleExpanded()}><VerticalAnimatedChevron expanded={expanded} size="sm" /></IconButton>}
-            {!disabled && renderRowActions?.(original)}
-          </>;
-          return <div key={row.id} role="presentation" className="rds-table__row-pair" data-expanded={expanded || undefined}>
-              <DataTableMobileCard row={original} index={index} columns={visible} withCheckbox={withCheckbox}
-                checked={checked} selected={checked} disabled={disabled} onToggleCheck={() => row.toggleSelected()} onRowClick={activate}
-                rowLabel={label} actions={withTools ? tools() : undefined} />
-              <div role="row" aria-disabled={disabled || undefined} className="rds-table__row rds-table__grid rds-table__desktop"
-                data-selected={checked || undefined} data-disabled={disabled || undefined} data-clickable={Boolean(activate) || undefined}>
+    <DataTableControls table={table} columnsById={columnsById} visibleColumns={visible} unavailableColumns={unavailableColumns}
+      features={features} showColumnSettings={!showHeader} headingActions={headingActions} filters={filters} />
+    {reducedMotion ? toolbarContent : <AnimatePresence initial={false}>
+      {toolbarContent && <TableReveal key="toolbar">{toolbarContent}</TableReveal>}
+    </AnimatePresence>}
+    {!showHeader && tier === 0 && withSelection && features &&
+      <div className="rds-table__custom-toolbar">{pageSelection(true)}</div>}
+    {reducedMotion ? hiddenColumnTray : <AnimatePresence initial={false}>
+      {hiddenColumnTray && <TableReveal key="hidden-columns">{hiddenColumnTray}</TableReveal>}
+    </AnimatePresence>}
+    <div ref={content} role="table" aria-label={ariaLabel} aria-busy={loading || undefined} className="rds-table__content"
+      tabIndex={sized || tier === 0 ? 0 : undefined}>
+      <div role="presentation" className="rds-table__tracks">
+        {showHeader && <div role="rowgroup" className="rds-table__headgroup"><div ref={header} role="row" className="rds-table__header rds-table__grid" onKeyDown={exitEditing}>
+          {withSelection && <div role="columnheader" className="rds-table__check" inert={editingColumns}>{pageSelection()}</div>}
+          {visible.map(column => {
+            const model = table.getColumn(column.id)!;
+            const sorted = model.getIsSorted();
+            const position = model.getSortIndex();
+            const sortable = model.getCanSort();
+            const label = columnLabel(column);
+            const canHide = model.getCanHide() && gridColumns.length > 1;
+            const drop = canReorder && dropTarget?.id === column.id ? (dropTarget.after ? 'after' : 'before') : undefined;
+            const Icon = sorted === 'asc' ? ArrowUp : sorted === 'desc' ? ArrowDown : ArrowUpDown;
+            return <div key={column.id} role="columnheader" aria-sort={sortable && position <= 0
+              ? sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : 'none' : undefined}
+              className={clsx('rds-table__cell', column.headerClassName)} data-column-id={column.id} data-hide-below={column.hideBelow}
+              data-sorted={sorted || undefined} data-drop={drop}
+              onDragOver={canReorder ? event => {
+                if (!draggedColumn.current || draggedColumn.current === column.id) return;
+                event.preventDefault();
+                event.dataTransfer.dropEffect = 'move';
+                const target = columnInsertion(event, column.id, dir === 'rtl');
+                setDropTarget(previous => previous?.id === target.id && previous.after === target.after ? previous : target);
+              } : undefined}
+              onDragLeave={canReorder ? event => {
+                if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return;
+                setDropTarget(previous => previous?.id === column.id ? null : previous);
+              } : undefined}
+              onDrop={canReorder ? event => {
+                const source = draggedColumn.current;
+                if (!source) return;
+                event.preventDefault();
+                clearColumnDrag();
+                const next = movedColumnOrder(table, source, columnInsertion(event, column.id, dir === 'rtl'));
+                if (next) table.setColumnOrder(next);
+              } : undefined}>
+              {editingColumns ? <PillLabel className="rds-table__header-pill"
+                labelProps={{
+                  title: label,
+                  ...(canReorder && {
+                    id: moveId(column.id), tabIndex: 0, draggable: true,
+                    'aria-description': 'برای جابه‌جایی ستون، Alt و کلید جهت چپ یا راست را بزنید.',
+                    onKeyDown: event => moveHeaderWithKeyboard(event, column.id),
+                    onDragStart: event => {
+                      draggedColumn.current = column.id;
+                      event.dataTransfer.setData('text/plain', label);
+                      event.dataTransfer.effectAllowed = 'move';
+                    },
+                    onDragEnd: clearColumnDrag,
+                  }),
+                }}
+                action={canHide && <IconButton id={pillId(column.id)} appearance="ghost" intent="brand" size="sm"
+                  aria-label={`پنهان کردن ستون ${label}`} onClick={() => changeVisibility(column.id, false)}><X /></IconButton>}>
+                {label}
+              </PillLabel>
+              : sortable ? <button type="button" className="rds-table__sort" disabled={unavailable}
+                aria-label={column.label}
+                aria-description={sorted && features?.multiSort ? `اولویت ${toPersianDigits(position + 1)}، ${sorted === 'asc' ? 'صعودی' : 'نزولی'}` : undefined}
+                onClick={model.getToggleSortingHandler()}><span title={typeof column.header === 'string' ? column.header : undefined}>{column.header}</span><Icon aria-hidden="true" />
+                {sorted && features?.multiSort && <span aria-hidden="true">{toPersianDigits(position + 1)}</span>}
+              </button> : <span className="rds-table__header-label" title={typeof column.header === 'string' ? column.header : undefined}>{column.header}</span>}
+              {column !== gridColumns.at(-1) && (editingColumns && model.getCanResize()
+                ? <ColumnResize table={table} column={column} disabled={unavailable} onResize={width => resizeColumn(column, width)} />
+                : <span className="rds-table__column-divider" aria-hidden="true" />)}
+            </div>;
+          })}
+          {withEndColumn && <div role="columnheader" className="rds-table__cell rds-table__row-actions" aria-label={withTools ? 'عملیات ردیف' : 'عملیات جدول'}>
+            {withSettings && <IconButton ref={editButton} appearance="ghost" intent={editingColumns ? 'brand' : 'neutral'} size="sm"
+              aria-label={editingColumns ? 'ذخیره تنظیمات جدول' : 'تنظیم جدول'}
+              title={editingColumns ? 'ذخیره تنظیمات جدول' : 'تنظیم جدول'} aria-pressed={editingColumns}
+              onClick={() => {
+                clearColumnDrag();
+                if (editingColumns) saveLayoutEdit();
+                else beginLayoutEdit();
+                setEditing(value => !value);
+              }}>
+              {editingColumns ? <Check /> : <Pencil />}
+            </IconButton>}
+          </div>}
+        </div></div>}
+        <div role="rowgroup" className="rds-table__body">
+          {unavailable || !rows.length ? <div role="row"><div role="cell">
+            {loading ? <DataLoadingState compact /> : error ? <DataErrorState compact message={error} onRetry={onRetry} /> : <DataEmptyState compact title={emptyTitle} description={emptyDescription} />}
+          </div></div> : rows.map((row, index) => {
+            const original = row.original;
+            const disabled = Boolean(isRowDisabled?.(original));
+            const checked = row.getIsSelected();
+            const selected = withSelection && !editingColumns && checked;
+            const label = rowLabel(original);
+            const activate = onRowClick && !disabled ? () => onRowClick(original) : undefined;
+            const canExpand = row.getCanExpand();
+            const expanded = canExpand && row.getIsExpanded();
+            const toggleDetails = () => row.toggleExpanded();
+            const onSurfaceClick = canExpand && !activate ? (event: MouseEvent<HTMLDivElement>) => {
+              if (isRowSurfaceClick(event)) toggleDetails();
+            } : undefined;
+            const detailId = `${tableId}-${encodeURIComponent(row.id)}`;
+            const tools = () => <>
+              {canExpand && <IconButton appearance="ghost" intent="neutral" className="rds-table__disclosure" size="sm" aria-expanded={expanded}
+                aria-controls={expanded ? detailId : undefined} aria-label={`${expanded ? 'بستن' : 'نمایش'} جزئیات ${label.replace(/^باز کردن /, '')}`}
+                onClick={toggleDetails}><VerticalAnimatedChevron expanded={expanded} size="sm" /></IconButton>}
+              {!disabled && renderRowActions?.(original)}
+            </>;
+            return <div key={row.id} role="presentation" className="rds-table__row-pair" data-expanded={expanded || undefined}>
                 <div className="rds-table__row-backdrop" aria-hidden="true" />
-                {withCheckbox && <div role="cell" className="rds-table__check"><Checkbox checked={checked} disabled={disabled}
-                  onChange={value => row.toggleSelected(value)} aria-label={`انتخاب ${label.replace(/^باز کردن /, '')}`} /></div>}
-                {visible.map((column, columnIndex) => {
-                  const raw = column.accessor?.(original);
-                  return <div key={column.id} role="cell" className={clsx('rds-table__cell', column.className)}
-                    data-hide-below={column.hideBelow} data-latin={column.latin || undefined} data-divider={column.desktopDivider || undefined}>
-                    <div className="rds-table__cell-value" title={raw == null ? undefined : formatCellValue(raw, column.latin)}>
-                      {column.cell?.({ row: original, index }) ?? formatCellValue(raw, column.latin)}
-                    </div>
-                    {columnIndex === Math.max(0, activationColumn) && activate && <button type="button" className="rds-table__activate" aria-label={label} onClick={activate} />}
-                  </div>;
-                })}
-                {withEndColumn && <div role="cell" className="rds-table__tool-actions rds-table__row-actions">{withTools && tools()}</div>}
-              </div>
-              {reducedMotion ? expanded && <div role="row" className="rds-table__detail">
-                <div role="cell" id={detailId} className="rds-table__detail-content">{renderExpandedRow?.(original)}</div>
-              </div> : <AnimatePresence initial={false}>
-                {expanded && <RowDetail key={detailId} id={detailId}>{renderExpandedRow?.(original)}</RowDetail>}
-              </AnimatePresence>}
-          </div>;
-        })}
+                <div role="row" aria-disabled={disabled || undefined} className="rds-table__row rds-table__grid rds-table__desktop"
+                  data-selected={selected || undefined} data-disabled={disabled || undefined} data-clickable={Boolean(activate || onSurfaceClick) || undefined} onClick={onSurfaceClick}>
+                  {withSelection && <div role="cell" className="rds-table__check" inert={editingColumns}><Checkbox checked={checked} disabled={disabled}
+                    onChange={value => row.toggleSelected(value)} aria-label={`انتخاب ${label.replace(/^باز کردن /, '')}`} /></div>}
+                  {visible.map((column, columnIndex) => {
+                    const raw = column.accessor?.(original);
+                    return <div key={column.id} role="cell" className={clsx('rds-table__cell', column.className)}
+                      data-hide-below={column.hideBelow} data-latin={column.latin || undefined} data-divider={column.desktopDivider || undefined}>
+                      <div className="rds-table__cell-value" title={raw == null ? undefined : formatCellValue(raw, column.latin)}>
+                        {column.cell?.({ row: original, index }) ?? formatCellValue(raw, column.latin)}
+                      </div>
+                      {columnIndex === Math.max(0, activationColumn) && activate && <button type="button" className="rds-table__activate" aria-label={label} onClick={activate} />}
+                    </div>;
+                  })}
+                  {withEndColumn && <div role="cell" className="rds-table__tool-actions rds-table__row-actions">{withTools && tools()}</div>}
+                </div>
+                {reducedMotion ? expanded && <div role="row" className="rds-table__detail">
+                  <div role="cell" id={detailId} className="rds-table__detail-content">{renderExpandedRow?.(original)}</div>
+                </div> : <AnimatePresence initial={false}>
+                  {expanded && <TableReveal key={detailId} role="row" className="rds-table__detail">
+                    <div role="cell" id={detailId} className="rds-table__detail-content">{renderExpandedRow?.(original)}</div>
+                  </TableReveal>}
+                </AnimatePresence>}
+            </div>;
+          })}
+        </div>
       </div>
     </div>
     {pagination && !unavailable && rowCount > 0 && (renderPagination ? renderPagination(paginationContext)

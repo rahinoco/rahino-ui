@@ -1,4 +1,4 @@
-import { useState, type ComponentPropsWithRef, type ComponentPropsWithoutRef } from 'react';
+import { useState, type ComponentPropsWithRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { guardActivation, useButtonPressFeedback, usePressed } from './buttonShared';
 
@@ -59,6 +59,23 @@ export function Pill({
       </span>
     </button>
   );
+}
+
+/** A selected label with a separate action, so clicking the label does not toggle it. */
+export function PillLabel({ children, action, labelProps, className, size = 'sm' }: {
+  children: string;
+  action?: ReactNode;
+  labelProps?: Omit<ComponentPropsWithoutRef<'span'>, 'children' | 'className'>;
+  className?: string;
+  size?: PillSize;
+}) {
+  return <div className={className ? `rds-pill rds-pill--label ${className}` : 'rds-pill rds-pill--label'}
+    data-size={size} data-selected data-has-action={Boolean(action) || undefined}>
+    <div className="rds-pill__face">
+      <span {...labelProps} className="rds-pill__label">{children}</span>
+      {action}
+    </div>
+  </div>;
 }
 
 export interface PillGroupOption extends PillIconProps {

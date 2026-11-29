@@ -1,8 +1,12 @@
+.rds-progress,
+.rds-progress-state {
+  --rds-progress-duration: var(--rds-motion-duration-feedback);
+}
+
 .rds-progress {
   --rds-progress-track: var(--rds-color-surface-sunken);
   --rds-progress-fill: var(--rds-color-ink-primary);
   --rds-progress-status-ink: var(--rds-color-ink-primary);
-  --rds-progress-duration: var(--rds-motion-duration-feedback);
   color: var(--rds-color-ink-primary);
   font-family: var(--rds-font-family-content, inherit);
 }
@@ -26,6 +30,10 @@
 
 .rds-progress[data-status='info'] {
   --rds-progress-fill: var(--rds-color-status-info-fill);
+}
+
+.rds-progress[data-center='status']:where(:not([data-status='info'])) {
+  --rds-progress-fill: var(--rds-progress-status-ink);
 }
 
 :is(.rds-progress, .rds-progress-state)[data-status='success'] {
@@ -61,12 +69,23 @@
 
 .rds-progress-state {
   --rds-progress-icon: var(--rds-icon-size-md);
+  --rds-progress-status-ink: var(--rds-color-ink-tertiary);
   display: inline-block;
   vertical-align: middle;
+  transition: color var(--rds-progress-duration) var(--rds-motion-easing-standard);
+}
+
+.rds-progress-state:where([data-status='unidentified'][data-variant='fill']) {
+  --rds-progress-status-ink: var(--rds-color-surface-sunken);
 }
 
 .rds-progress-state[data-size='sm'] { --rds-progress-icon: var(--rds-icon-size-sm); }
 .rds-progress-state[data-size='lg'] { --rds-progress-icon: var(--rds-icon-size-lg); }
+
+/* Keep the track aligned with the same edges when the optional status is neutral. */
+.rds-progress--linear[data-status='neutral'] > .rds-progress-state {
+  visibility: hidden;
+}
 
 .rds-progress__icon,
 .rds-progress-state {
@@ -110,11 +129,13 @@
 
 .rds-progress__track {
   background: var(--rds-progress-track);
+  transition: background-color var(--rds-progress-duration) var(--rds-motion-easing-standard);
 }
 
 .rds-progress__fill {
   background: var(--rds-progress-fill);
-  transition: inline-size var(--rds-progress-duration) var(--rds-motion-easing-standard);
+  transition: inline-size var(--rds-progress-duration) var(--rds-motion-easing-standard),
+    background-color var(--rds-progress-duration) var(--rds-motion-easing-standard);
 }
 
 .rds-progress--circular {
@@ -152,7 +173,7 @@
 
 .rds-progress--circular[data-center='date'] {
   --rds-progress-ring-padding: var(--rds-space-85);
-  --rds-progress-date-overlap: var(--rds-space-85);
+  --rds-progress-date-overlap: var(--rds-space-100);
   min-inline-size: max(
     var(--rds-progress-diameter),
     calc(
@@ -165,6 +186,7 @@
 .rds-progress__date {
   display: inline-grid;
   justify-items: center;
+  color: var(--rds-progress-status-ink);
   line-height: var(--rds-type-line-height-fixed);
 }
 
@@ -185,12 +207,13 @@
 }
 
 /* Center the Lucide check path, whose vertical bounds are 6–17 in its 24-unit viewBox. */
-.rds-progress--outcome[data-status='success'] .rds-progress__icon > path {
+.rds-progress:is(.rds-progress--outcome, [data-center='status'])[data-status='success'] .rds-progress__icon > path {
   transform: translateY(0.5px);
 }
 
 .rds-progress__outcome-outline {
   stroke: var(--rds-progress-status-ink);
+  transition: stroke var(--rds-progress-duration) var(--rds-motion-easing-standard);
 }
 
 .rds-progress__ring {
@@ -213,6 +236,7 @@
 
 .rds-progress__ring-track {
   stroke: var(--rds-progress-track);
+  transition: stroke var(--rds-progress-duration) var(--rds-motion-easing-standard);
 }
 
 .rds-progress__arc {
@@ -222,6 +246,7 @@
   stroke-dasharray: 100 100;
   stroke-dashoffset: var(--rds-progress-offset);
   transition: stroke-dashoffset var(--rds-progress-duration) var(--rds-motion-easing-standard),
+    stroke var(--rds-progress-duration) var(--rds-motion-easing-standard),
     visibility var(--rds-progress-duration);
 }
 
@@ -229,12 +254,13 @@
   visibility: hidden;
 }
 
-.rds-progress:where([data-reduce-motion='on'] *) {
+:is(.rds-progress, .rds-progress-state):where([data-reduce-motion='on'] *) {
   --rds-progress-duration: var(--rds-motion-duration-none);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rds-progress { --rds-progress-duration: var(--rds-motion-duration-none); }
+  .rds-progress,
+  .rds-progress-state { --rds-progress-duration: var(--rds-motion-duration-none); }
 }
 
 @media (forced-colors: active) {
@@ -243,7 +269,7 @@
     --rds-progress-fill: Highlight;
   }
 
-  :is(.rds-progress--outcome, .rds-progress-state)[data-status] {
+  :is(.rds-progress--outcome, .rds-progress-state, .rds-progress[data-center])[data-status] {
     --rds-progress-status-ink: CanvasText;
   }
 

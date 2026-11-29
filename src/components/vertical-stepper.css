@@ -1,4 +1,6 @@
 .rds-stepper {
+  --rds-stepper-details-duration: var(--rds-motion-duration-feedback);
+  --rds-stepper-details-easing: var(--rds-motion-easing-standard);
   display: grid;
   gap: var(--rds-space-200);
   list-style: none;
@@ -13,7 +15,7 @@
   grid-template:
     "indicator content" auto
     / max-content minmax(0, 1fr);
-  align-items: start;
+  align-items: center;
   column-gap: var(--rds-space-100);
 }
 
@@ -25,6 +27,7 @@
 
 .rds-stepper__indicator {
   grid-area: indicator;
+  display: grid;
 }
 
 .rds-stepper__content {
@@ -37,13 +40,73 @@
 }
 
 .rds-stepper__details {
+  display: grid;
+  grid-template-rows: 0fr;
   grid-row: 2;
   grid-column: content-start / -1;
-  margin-block-start: var(--rds-space-100);
   min-inline-size: 0;
   overflow-wrap: anywhere;
+  visibility: hidden;
+  transition: grid-template-rows var(--rds-stepper-details-duration) var(--rds-stepper-details-easing),
+    visibility var(--rds-stepper-details-duration) step-end;
+}
+
+.rds-stepper__details[data-expanded='true'] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows var(--rds-stepper-details-duration) var(--rds-stepper-details-easing),
+    visibility var(--rds-motion-duration-none);
+}
+
+.rds-stepper__details-clip {
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+.rds-stepper__details-body {
+  padding-block-start: var(--rds-space-100);
+}
+
+.rds-stepper__substeps {
+  --rds-stepper-substep-icon-size: var(--rds-icon-size-sm);
+  display: grid;
+  gap: var(--rds-space-75);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rds-stepper__substeps[data-checklist] {
+  /* Keep the checkbox focus outline inside the animated details clip. */
+  padding: var(--rds-space-75);
+}
+
+.rds-stepper__substep {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--rds-space-100);
+  color: var(--rds-color-ink-primary);
+}
+
+.rds-stepper__substep > svg {
+  flex: none;
+  margin-block-start: calc((1lh - var(--rds-stepper-substep-icon-size)) / 2);
+}
+
+.rds-stepper__substeps + .rds-stepper__note {
+  margin-block-start: var(--rds-space-100);
 }
 
 .rds-stepper__secondary {
   color: var(--rds-color-ink-secondary);
+}
+
+.rds-stepper:where([data-reduce-motion='on'] *) {
+  --rds-stepper-details-duration: var(--rds-motion-duration-none);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rds-stepper {
+    --rds-stepper-details-duration: var(--rds-motion-duration-none);
+  }
 }

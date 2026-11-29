@@ -40,6 +40,22 @@ try {
   await page.addScriptTag({ type: 'module', content: script });
   await page.locator('[data-case]').first().waitFor();
   await page.evaluate(() => document.fonts.ready);
+  const hoverDisabled = [
+    page.getByRole('button', { name: 'Button without hover' }),
+    page.getByRole('link', { name: 'Link without hover' }),
+    page.getByRole('button', { name: 'Hide column' }),
+  ];
+  for (const control of hoverDisabled) {
+    await page.mouse.move(0, 0);
+    const colors = () => control.evaluate(node => ({
+      foreground: getComputedStyle(node).color,
+      background: getComputedStyle(node.querySelector('.rds-button__face')).backgroundColor,
+    }));
+    const resting = await colors();
+    await control.hover();
+    assert.deepEqual(await colors(), resting, 'Buttons with hover suppressed preserve their resting colors');
+  }
+  await page.mouse.move(0, 0);
   const sizeGeometry = await page.locator('[data-case] .rds-button').evaluateAll(nodes => nodes.map(node => ({
     id: node.parentElement.dataset.case,
     size: node.dataset.size,

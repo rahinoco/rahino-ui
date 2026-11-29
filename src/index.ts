@@ -1,4 +1,5 @@
 export { cn } from '@/lib/cn';
+export { Sidebar, type SidebarItem, type SidebarLink, type SidebarProps } from '@/components/Sidebar';
 export { FIELD } from '@/tokens/fieldTokens';
 export { useMediaQuery } from '@/hooks/useMediaQuery';
 export {
@@ -41,7 +42,7 @@ export { default as Button, type ButtonProps } from '@/components/Button';
 export type { ButtonAppearance, ButtonIntent, ButtonSize, ButtonRadius } from '@/components/Button';
 export { default as IconButton, type IconButtonProps } from '@/components/IconButton';
 export { default as ToggleButton, type ToggleButtonProps } from '@/components/ToggleButton';
-export { Pill, PillGroup, type PillProps, type PillGroupProps, type PillGroupOption, type PillSize } from '@/components/Pill';
+export { Pill, PillLabel, PillGroup, type PillProps, type PillGroupProps, type PillGroupOption, type PillSize } from '@/components/Pill';
 export { SegmentedControl, type SegmentedControlProps, type SegmentedControlOption } from '@/components/SegmentedControl';
 export { default as Card, type CardProps } from '@/components/Card';
 export { default as Checkbox, type CheckboxProps, type CheckboxType } from '@/components/Checkbox';
@@ -101,9 +102,14 @@ export {
 export { ProgressState, type ProgressStateProps, type ProgressStateStatus, type ProgressStateVariant } from '@/components/ProgressState';
 export {
   VerticalStepper,
+  type VerticalStepperChecklistStep,
+  type VerticalStepperChecklistSubstep,
+  type VerticalStepperIndicator,
   type VerticalStepperProps,
   type VerticalStepperStatus,
   type VerticalStepperStep,
+  type VerticalStepperSubstep,
+  type VerticalStepperSubstepStatus,
 } from '@/components/VerticalStepper';
 export {
   default as PageShell,
@@ -115,6 +121,7 @@ export { default as RadioGroup, RadioPills, type RadioGroupProps, type RadioOpti
 export { default as SectionHeader, type SectionHeaderProps } from '@/components/SectionHeader';
 export { HorizontalAnimatedChevron, VerticalAnimatedChevron, type AnimatedChevronProps } from '@/components/AnimatedChevron';
 export { default as Select, type SelectOption, type SelectProps } from '@/components/Select';
+export { default as Search, type SearchOption, type SearchProps } from '@/components/Search';
 export { SegmentedPills, type PillOption, type SegmentedPillsProps } from '@/components/SegmentedPills';
 export { default as StatCard } from '@/components/StatCard';
 export {
@@ -154,6 +161,7 @@ export {
   TypeBadgeCell,
   type DataTableColumn,
   type DataTableFeatures,
+  type DataTableFilter,
   type DataTableLayout,
   type DataTableProps,
   type DataTableQuery,
@@ -161,6 +169,7 @@ export {
   type DataTableSelection,
   type DataTableVariant,
 } from '@/components/DataTable';
+export { SubTable, SubTableList, type SubTableListProps, type SubTableProps } from '@/components/SubTable';
 
 export {
   INVENTORY,

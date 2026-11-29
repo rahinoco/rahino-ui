@@ -5,18 +5,18 @@
   --rds-button-fg-hover: var(--rds-button-fg);
   --rds-button-shadow: var(--rds-shadow-sm);
   --rds-button-radius: var(--rds-radius-8);
-  --rds-button-icon: var(--rds-icon-size-md);
+  --rds-button-icon: var(--rds-icon-size-md, var(--rds-space-350));
   /* Button recipe dimensions reuse the foundation scale; shared fields keep their sizing. */
   --rds-button-height: var(--ref-space-40);
   --rds-button-padding-block: var(--rds-space-75);
-  --rds-button-padding-inline: var(--rds-size-control-md-padding-inline);
+  --rds-button-padding-inline: var(--rds-size-control-md-padding-inline, var(--rds-space-300));
   box-sizing: border-box;
   position: relative;
   isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--rds-space-icon-gap);
+  gap: var(--rds-space-icon-gap, var(--rds-space-100));
   max-width: 100%;
   min-height: var(--rds-button-height);
   padding: 0;
@@ -26,8 +26,8 @@
   background: none;
   color: var(--rds-button-fg);
   font-family: var(--rds-font-family-fa);
-  font-size: var(--rds-size-control-md-label);
-  font-weight: var(--rds-font-weight-control);
+  font-size: var(--rds-size-control-md-label, var(--rds-type-label-sm-font-size));
+  font-weight: var(--rds-font-weight-control, var(--rds-font-weight-medium));
   font-synthesis: none;
   line-height: var(--rds-type-label-sm-line-height);
   text-align: center;
@@ -144,20 +144,20 @@
 
 @media (pointer: coarse) {
   .rds-button {
-    min-height: max(var(--rds-button-height), var(--rds-size-touch-min));
-    min-width: var(--rds-size-touch-min);
+    min-height: max(var(--rds-button-height), var(--rds-size-touch-min, var(--rds-space-600)));
+    min-width: var(--rds-size-touch-min, var(--rds-space-600));
   }
 
   .rds-button[data-icon-only='true'] {
-    width: max(var(--rds-button-height), var(--rds-size-touch-min));
-    min-width: max(var(--rds-button-height), var(--rds-size-touch-min));
+    width: max(var(--rds-button-height), var(--rds-size-touch-min, var(--rds-space-600)));
+    min-width: max(var(--rds-button-height), var(--rds-size-touch-min, var(--rds-space-600)));
   }
 }
 
 .rds-button:disabled,
 .rds-button[aria-disabled='true'] {
-  --rds-button-fill: var(--rds-button-bg-disabled);
-  color: var(--rds-button-fg-disabled);
+  --rds-button-fill: var(--rds-button-bg-disabled, var(--rds-color-surface-subtle));
+  color: var(--rds-button-fg-disabled, var(--rds-color-ink-disabled));
   --rds-button-shadow: none;
   --rds-button-press-transition: none;
   cursor: not-allowed;
@@ -195,12 +195,13 @@
 }
 
 /* Hover follows the selection recipes so selected toggles keep their own fill. */
+/* Inside a PillLabel, the pill surface provides hover feedback. */
 @media (hover: hover) and (pointer: fine) {
-  .rds-button:hover:not(:disabled):not([aria-disabled='true']) {
+  .rds-button:hover:not(:disabled):not([aria-disabled='true']):where(:not([data-hover='false'], .rds-pill--label *)) {
     --rds-button-fill: var(--rds-button-bg-hover);
     color: var(--rds-button-fg-hover);
   }
-  .rds-button[data-pressed='true']:hover:not(:disabled):not([aria-disabled='true']) {
+  .rds-button[data-pressed='true']:hover:not(:disabled):not([aria-disabled='true']):where(:not([data-hover='false'], .rds-pill--label *)) {
     --rds-button-fill: var(--rds-button-selected-bg-hover);
   }
 }
@@ -270,7 +271,7 @@
   fill: none;
   stroke: currentColor;
   /* Unitless SVG grid coordinates scale with the canonical icon size. */
-  stroke-width: var(--rds-icon-stroke-width);
+  stroke-width: var(--rds-icon-stroke-width, var(--rds-border-width-strong));
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: none;
@@ -321,7 +322,7 @@
 
 @media (forced-colors: active) {
   .rds-button[data-appearance][data-intent],
-  .rds-button[data-appearance][data-intent]:is(:hover, :active, [data-pressed='true']):not(:disabled):not([aria-disabled='true']) {
+  .rds-button[data-appearance][data-intent]:is(:hover:where(:not([data-hover='false'], .rds-pill--label *)), :active, [data-pressed='true']):not(:disabled):not([aria-disabled='true']) {
     border: var(--rds-border-width-default) solid ButtonText;
     --rds-button-fill: ButtonFace;
     --rds-button-shadow: none;
@@ -342,7 +343,7 @@
 
   .rds-button:focus-visible {
     outline: var(--rds-focus-ring-width) solid Highlight;
-    outline-offset: var(--rds-focus-offset);
+    outline-offset: var(--rds-focus-offset, var(--rds-space-50));
   }
 
 }

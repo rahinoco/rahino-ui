@@ -4,9 +4,6 @@
   --rds-select-padding-inline: var(--rds-size-control-md-padding-inline);
   --rds-select-padding-block: var(--rds-space-75);
   --rds-select-radius: var(--rds-radius-12);
-  --rds-select-menu-gap: var(--rds-space-100);
-  --rds-select-viewport-gutter: var(--rds-space-100);
-  --rds-select-menu-max-height: 280px;
   display: grid; align-content: start; gap: var(--rds-space-75);
   inline-size: 100%; min-inline-size: 0;
   color: var(--rds-color-ink-primary);
@@ -161,15 +158,21 @@
 .rds-select__error { display: flex; align-items: center; gap: var(--rds-space-50); color: var(--rds-color-status-error-fg); }
 .rds-select__error svg { flex: none; inline-size: var(--rds-icon-size-sm); block-size: var(--rds-icon-size-sm); fill: none; stroke: currentColor; stroke-width: var(--rds-icon-stroke-width); stroke-linecap: round; }
 .rds-select__menu {
+  --rds-select-menu-gap: var(--rds-space-100);
+  --rds-select-viewport-gutter: var(--rds-space-100);
+  --rds-select-menu-max-height: 280px;
+  --rds-select-menu-option-height: var(--rds-space-600);
   box-sizing: border-box; position: fixed; inset: auto; margin: 0;
-  padding: var(--rds-space-85); border: 0; border-radius: var(--rds-select-radius);
+  padding: var(--rds-space-85); border: 0; border-radius: var(--rds-radius-12);
   background: var(--rds-color-surface-raised); color: var(--rds-color-ink-primary); box-shadow: var(--rds-shadow-md);
   overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; font-family: inherit; font-synthesis: none;
 }
+.rds-select__menu[data-control-size='sm'] { --rds-select-menu-option-height: var(--rds-space-500); }
+.rds-select__menu[data-control-size='lg'] { --rds-select-menu-option-height: var(--rds-space-700); }
 .rds-select__menu::backdrop { background: transparent; pointer-events: none; }
 .rds-select__option, .rds-select__option.rds-checkbox {
   position: relative; isolation: isolate; box-sizing: border-box; display: flex; align-items: center; justify-content: flex-start;
-  inline-size: 100%; min-inline-size: 0; min-block-size: max(var(--rds-select-height), var(--rds-size-touch-min));
+  inline-size: 100%; min-inline-size: 0; min-block-size: max(var(--rds-select-menu-option-height), var(--rds-size-touch-min));
   padding: var(--rds-space-100) var(--rds-space-200); gap: var(--rds-space-100);
   margin: 0; border: 0; border-radius: var(--rds-radius-8); outline: 0; box-shadow: none; background: transparent;
   color: var(--rds-color-ink-primary); font-family: inherit;

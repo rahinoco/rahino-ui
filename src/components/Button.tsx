@@ -29,6 +29,7 @@ export type {
 
 export interface ButtonProps extends NativeButtonProps, ButtonOwnProps {
   children?: ReactNode;
+  hover?: boolean;
 }
 
 const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(
@@ -44,6 +45,7 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(
       mirrorEnd,
       loading = false,
       loadingLabel,
+      hover = true,
       fullWidth,
       href,
       children,
@@ -77,6 +79,7 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(
     );
     const shared = {
       ...buttonData({ appearance, intent, size, radius, fullWidth, loading }),
+      "data-hover": hover ? undefined : "false",
       className: classNameOf(className),
       style: { ...widthStyle, ...style },
       "aria-busy": loading || undefined,
