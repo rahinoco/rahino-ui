@@ -1,3 +1,9 @@
+# Rahino development instructions
+
+Before making changes, read [the Rahino workspace instructions](../AGENTS.md) and apply [AI Development Rules](../AI_DEVELOPMENT_RULES.md) as the primary shared policy. Use the component redesign guidelines below where compatible.
+
+For foundation rules and tokens, consult the files directly under [rahino-ui/src/foundations](../rahino-ui/src/foundations). Exclude its `canonical/` subdirectory from that reference.
+
 # Component redesign guidelines
 
 These rules apply to component redesign work across this workspace.

@@ -346,6 +346,18 @@
         }
       },
       "INTERACTION": {
+        "inset-hover": {
+          "light": {
+            "$binding": "token",
+            "path": "rds.color.interaction.inset.hover",
+            "set": "light"
+          },
+          "dark": {
+            "$binding": "token",
+            "path": "rds.color.interaction.inset.hover",
+            "set": "dark"
+          }
+        },
         "neutral-hover": {
           "light": {
             "$binding": "token",
@@ -1843,6 +1855,18 @@
         "$binding": "token",
         "path": "rds.layout.content.max",
         "set": "shared"
+      },
+      "FIELD_WIDTH": {
+        "narrow": {
+          "$binding": "token",
+          "path": "rds.layout.field-width.narrow",
+          "set": "shared"
+        },
+        "standard": {
+          "$binding": "token",
+          "path": "rds.layout.field-width.standard",
+          "set": "shared"
+        }
       }
     },
     "Icons.ts": {

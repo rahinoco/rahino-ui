@@ -42,3 +42,10 @@ export const PAGE_GRID = {
 
 /** @token rds.layout.content.max */
 export const PAGE_MAX_WIDTH = "1600px";
+
+export const FIELD_WIDTH = {
+  /** @token rds.layout.field-width.narrow @alias ref.size.width.8-rem */
+  narrow: "8rem",
+  /** @token rds.layout.field-width.standard @alias ref.size.width.16-rem */
+  standard: "16rem",
+} as const;

@@ -113,7 +113,7 @@ function ColumnResize<T extends object>({ table, column, disabled, onResize }: {
 
 export function DataTable<T extends object>(props: DataTableProps<T>) {
   const {
-    columns, rowKey, variant = 'compact', loading = false, error, onRetry, features,
+    columns, rowKey, variant = 'compact', surface = 'frame', loading = false, error, onRetry, features,
     pagination = true, pageSizeOptions = [...DATA_TABLE_PAGE_SIZES],
     rowSelection, onRowClick, getRowLabel, isRowDisabled, headingActions, filters, renderToolbar,
     renderExpandedRow, renderRowActions, renderPagination, hoverTone = 'neutral',
@@ -289,7 +289,7 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
     },
   };
 
-  return <div ref={frame} className={clsx('qipper-table rahino-table rds-table', className)} data-variant={variant} data-hover-tone={hoverTone}
+  return <div ref={frame} className={clsx('qipper-table rahino-table rds-table', className)} data-variant={variant} data-surface={surface} data-hover-tone={hoverTone}
     data-filled={height != null || /\bh-full\b/.test(className ?? '') || undefined} data-sized={sized || undefined}
     data-editing-columns={editingColumns || undefined} dir={dir} style={style}>
     <DataTableControls table={table} columnsById={columnsById} visibleColumns={visible} unavailableColumns={unavailableColumns}

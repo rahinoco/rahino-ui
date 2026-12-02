@@ -14,9 +14,12 @@ export interface SidebarLink {
   href: string;
 }
 
+type SidebarChildren = readonly [SidebarLink, ...SidebarLink[]];
+
 export type SidebarItem = { id: string; label: string; icon: ReactNode } & (
-  | { href: string; children?: never }
-  | { href?: never; children: readonly [SidebarLink, ...SidebarLink[]] }
+  | { href: string; children?: never; submenuLabel?: never }
+  | { href?: never; children: SidebarChildren; submenuLabel?: never }
+  | { href: string; children: SidebarChildren; submenuLabel: string }
 );
 
 export interface SidebarProps {
@@ -119,18 +122,30 @@ export function Sidebar({
   const rail = useRef<HTMLElement>(null);
   const drag = useRef<{ pointer: number; x: number; width: number; direction: number } | null>(null);
   const [width, setWidth] = useState(expandedWidth.default);
-  const currentGroup = items.find(item => item.children &&
-    (item.id === currentId || item.children.some(child => child.id === currentId)));
-  const [disclosure, setDisclosure] = useState<{ currentId?: string; groupId: string | null }>();
-  const [previousCollapsed, setPreviousCollapsed] = useState(collapsed);
-  const opening = previousCollapsed && !collapsed;
-  if (previousCollapsed !== collapsed) setPreviousCollapsed(collapsed);
-  if (disclosure && (disclosure.currentId !== currentId || (opening && disclosure.groupId === null))) {
-    setDisclosure(undefined);
+  const currentGroupId = items.find(item => item.children &&
+    (item.id === currentId || item.children.some(child => child.id === currentId)))?.id;
+  const [openGroups, setOpenGroups] = useState<ReadonlySet<string>>(() =>
+    new Set(currentGroupId === undefined ? [] : [currentGroupId]));
+  const [previous, setPrevious] = useState({ currentId, currentGroupId, collapsed });
+  const destinationChanged = previous.currentId !== currentId || previous.currentGroupId !== currentGroupId;
+  const expanding = previous.collapsed && !collapsed;
+  if (destinationChanged || previous.collapsed !== collapsed) {
+    setPrevious({ currentId, currentGroupId, collapsed });
+    const restoreCurrent = expanding && !items.some(item => item.children && openGroups.has(item.id));
+    if (currentGroupId !== undefined && !openGroups.has(currentGroupId) && (destinationChanged || restoreCurrent)) {
+      setOpenGroups(new Set(openGroups).add(currentGroupId));
+    }
   }
-  const openGroup = disclosure ? disclosure.groupId : currentGroup?.id;
   const compactLabels = useCompactLabels(collapsed);
   const toggleLabel = collapsed ? expandLabel : collapseLabel;
+
+  function toggleGroup(id: string) {
+    setOpenGroups(previousGroups => {
+      const nextGroups = new Set(previousGroups);
+      if (!nextGroups.delete(id)) nextGroups.add(id);
+      return nextGroups;
+    });
+  }
 
   function resize(nextWidth: number) {
     setWidth(Math.min(expandedWidth.max, Math.max(expandedWidth.min, Math.round(nextWidth))));
@@ -155,33 +170,49 @@ export function Sidebar({
         <ul className="rds-sidebar__list" role="list">
           {items.map(item => {
             const group = item.children;
-            const expanded = Boolean(group && openGroup === item.id);
+            const expanded = Boolean(group && openGroups.has(item.id));
             const groupId = `${navId}-${item.id}`;
-            const isCurrentSection = currentGroup?.id === item.id;
-            const isCurrentLocation = isCurrentSection && (!expanded || item.id === currentId);
+            const isCurrentSection = currentGroupId === item.id;
+            const isCurrentPage = item.href !== undefined && item.id === currentId;
+            const isCurrentLocation = isCurrentSection && !isCurrentPage && (!expanded || item.id === currentId);
             const identifier = <span className="rds-sidebar__icon" aria-hidden="true">{item.icon}</span>;
             const itemLabel = <span className="rds-sidebar__label">{item.label}</span>;
+            const destination = item.href !== undefined && (
+              <a className="rds-sidebar__row" href={item.href} onClick={onNavigate}
+                aria-current={isCurrentPage ? 'page' : undefined} data-selected={isCurrentPage || undefined}
+                {...compactLabels.forLabel(item.label)}>{identifier}{itemLabel}</a>
+            );
             return (
               <li key={item.id}>
                 {group ? (
-                  <div className="rds-sidebar__group">
-                    <button type="button" className="rds-sidebar__row rds-sidebar__disclosure"
-                      aria-expanded={expanded} aria-controls={groupId}
-                      data-selected={isCurrentSection || undefined}
-                      aria-current={isCurrentLocation ? 'location' : undefined}
-                      onClick={() => setDisclosure({ currentId, groupId: expanded ? null : item.id })}
-                      {...compactLabels.forLabel(item.label)}>
-                      {itemLabel}
-                      <VerticalAnimatedChevron expanded={expanded} className="rds-sidebar__icon rds-sidebar__chevron" />
-                    </button>
-                    {identifier}
+                  <div className={clsx('rds-sidebar__group', item.href !== undefined && 'rds-sidebar__group--overview')}
+                    data-current-section={(isCurrentSection && !isCurrentPage) || undefined}>
+                    {item.href === undefined ? (
+                      <>
+                        <button type="button" className="rds-sidebar__row rds-sidebar__disclosure"
+                          aria-expanded={expanded} aria-controls={groupId}
+                          aria-current={isCurrentLocation ? 'location' : undefined}
+                          onClick={() => toggleGroup(item.id)}
+                          {...compactLabels.forLabel(item.label)}>
+                          {itemLabel}
+                          <VerticalAnimatedChevron expanded={expanded} className="rds-sidebar__icon rds-sidebar__chevron" />
+                        </button>
+                        {identifier}
+                      </>
+                    ) : (
+                      <>
+                        {destination}
+                        <IconButton className="rds-sidebar__submenu-toggle" appearance="ghost" size="sm"
+                          aria-label={item.submenuLabel} aria-expanded={expanded} aria-controls={groupId}
+                          aria-current={isCurrentLocation ? 'location' : undefined}
+                          onClick={() => toggleGroup(item.id)}
+                          {...compactLabels.forLabel(item.submenuLabel)}>
+                          <VerticalAnimatedChevron expanded={expanded} size="sm" />
+                        </IconButton>
+                      </>
+                    )}
                   </div>
-                ) : (
-                  <a className="rds-sidebar__row" href={item.href} onClick={onNavigate}
-                    aria-current={currentId === item.id ? 'page' : undefined}
-                    data-selected={currentId === item.id || undefined}
-                    {...compactLabels.forLabel(item.label)}>{identifier}{itemLabel}</a>
-                )}
+                ) : destination}
                 {group && (
                   <div className="rds-sidebar__submenu" data-expanded={expanded} inert={!expanded}>
                     <ul id={groupId} className="rds-sidebar__list rds-sidebar__children" role="list">

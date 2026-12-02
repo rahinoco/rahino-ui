@@ -24,6 +24,21 @@
   line-height: var(--rds-type-input-touch-line-height);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .rds-otp-input__slot:where(:not([data-reduce-motion='on'] *)) {
+    transition: background-color var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard);
+  }
+}
+
+.rds-otp-input__digit--persian {
+  display: none;
+  font-family: var(--rds-font-family-fa);
+}
+
+/* Use the outer direction because the code field always runs left to right. */
+.rds-otp-input:dir(rtl) .rds-otp-input__digit--latin { display: none; }
+.rds-otp-input:dir(rtl) .rds-otp-input__digit--persian { display: block; }
+
 /* Keep the native textbox available for focus, paste and platform autofill. */
 .rds-otp-input__control {
   position: absolute;
@@ -51,6 +66,7 @@
 }
 
 .rds-otp-input__field[data-invalid] .rds-otp-input__slot { background-color: var(--rds-color-status-error-bg); }
+.rds-otp-input__field[data-verified] .rds-otp-input__slot { background-color: var(--rds-color-status-success-bg); }
 .rds-otp-input__field[data-disabled] .rds-otp-input__slot {
   background-color: var(--rds-color-surface-subtle);
   color: var(--rds-color-ink-disabled);
@@ -61,7 +77,7 @@
   background: var(--rds-color-interaction-selected-surface);
   color: var(--rds-color-interaction-selected-fg);
 }
-.rds-otp-input__field:focus-within .rds-otp-input__slot[data-active] {
+.rds-otp-input__field:where(:not([data-verified])):focus-within .rds-otp-input__slot[data-active] {
   outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
   outline-offset: calc(-1 * var(--rds-focus-ring-width));
 }
@@ -79,6 +95,6 @@
     background: Highlight;
     color: HighlightText;
   }
-  .rds-otp-input__field:focus-within .rds-otp-input__slot[data-active] { outline-color: Highlight; }
-  .rds-otp-input__field:focus-within .rds-otp-input__slot[data-active][data-selected] { outline-color: HighlightText; }
+  .rds-otp-input__field:where(:not([data-verified])):focus-within .rds-otp-input__slot[data-active] { outline-color: Highlight; }
+  .rds-otp-input__field:where(:not([data-verified])):focus-within .rds-otp-input__slot[data-active][data-selected] { outline-color: HighlightText; }
 }

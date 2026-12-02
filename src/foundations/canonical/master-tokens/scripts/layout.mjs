@@ -45,6 +45,11 @@ export async function renderLayout() {
     '/** @token rds.layout.content.max */',
     `export const PAGE_MAX_WIDTH = ${value('rds.layout.content.max')};`,
     '',
+    'export const FIELD_WIDTH = {',
+    ...leaf('narrow', 'rds.layout.field-width.narrow', '  '),
+    ...leaf('standard', 'rds.layout.field-width.standard', '  '),
+    '} as const;',
+    '',
   ].join('\n');
 }
 

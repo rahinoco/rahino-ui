@@ -766,7 +766,7 @@
                       "default",
                       "dark"
                     ],
-                    "line": 281
+                    "line": 283
                   },
                   "sourceDocuments": [],
                   "sourceAnnotations": {
@@ -803,7 +803,7 @@
                       "hover",
                       "dark"
                     ],
-                    "line": 283
+                    "line": 285
                   },
                   "sourceDocuments": [],
                   "sourceAnnotations": {
@@ -840,7 +840,7 @@
                       "pressed",
                       "dark"
                     ],
-                    "line": 285
+                    "line": 287
                   },
                   "sourceDocuments": [],
                   "sourceAnnotations": {
@@ -881,7 +881,7 @@
                       "default",
                       "dark"
                     ],
-                    "line": 290
+                    "line": 292
                   },
                   "sourceDocuments": [],
                   "sourceAnnotations": {
@@ -918,7 +918,7 @@
                       "hover",
                       "dark"
                     ],
-                    "line": 292
+                    "line": 294
                   },
                   "sourceDocuments": [],
                   "sourceAnnotations": {
@@ -955,7 +955,7 @@
                       "pressed",
                       "dark"
                     ],
-                    "line": 294
+                    "line": 296
                   },
                   "sourceDocuments": [],
                   "sourceAnnotations": {
@@ -996,7 +996,7 @@
                       "default",
                       "dark"
                     ],
-                    "line": 299
+                    "line": 301
                   },
                   "sourceDocuments": [],
                   "sourceAnnotations": {
@@ -1034,7 +1034,7 @@
                       "hover",
                       "dark"
                     ],
-                    "line": 301
+                    "line": 303
                   },
                   "sourceDocuments": [],
                   "sourceAnnotations": {
@@ -1072,7 +1072,7 @@
                       "pressed",
                       "dark"
                     ],
-                    "line": 303
+                    "line": 305
                   },
                   "sourceDocuments": [],
                   "sourceAnnotations": {
@@ -1112,7 +1112,7 @@
                       "default",
                       "dark"
                     ],
-                    "line": 308
+                    "line": 310
                   },
                   "sourceDocuments": [],
                   "sourceAnnotations": {
@@ -1149,7 +1149,7 @@
                       "hover",
                       "dark"
                     ],
-                    "line": 310
+                    "line": 312
                   },
                   "sourceDocuments": [],
                   "sourceAnnotations": {
@@ -1186,7 +1186,7 @@
                       "pressed",
                       "dark"
                     ],
-                    "line": 312
+                    "line": 314
                   },
                   "sourceDocuments": [],
                   "sourceAnnotations": {
@@ -1418,7 +1418,7 @@
                   "subtle",
                   "dark"
                 ],
-                "line": 94
+                "line": 96
               },
               "sourceDocuments": [],
               "sourceAnnotations": {
@@ -1456,7 +1456,7 @@
                   "control",
                   "dark"
                 ],
-                "line": 96
+                "line": 98
               },
               "sourceDocuments": [],
               "sourceAnnotations": {
@@ -1577,6 +1577,39 @@
         }
       },
       "interaction": {
+        "inset": {
+          "hover": {
+            "$type": "color",
+            "$value": "{ref.color.gray.50-alpha-4}",
+            "$description": "Pointer-hover overlay behind interactive content on inset surfaces.",
+            "$extensions": {
+              "rahino": {
+                "status": "adopted",
+                "layer": "shared",
+                "adoptionApproval": "dark-inset-hover-alpha-2026-12-02",
+                "source": {
+                  "file": "Color.ts",
+                  "exportPath": [
+                    "INTERACTION",
+                    "inset-hover",
+                    "dark"
+                  ],
+                  "line": 84
+                },
+                "reviewIssues": [],
+                "capturedSource": {
+                  "file": "Color.ts",
+                  "exportPath": [
+                    "INTERACTION",
+                    "inset-hover",
+                    "dark"
+                  ],
+                  "line": 84
+                }
+              }
+            }
+          }
+        },
         "neutral": {
           "hover": {
             "$type": "color",
@@ -1592,7 +1625,7 @@
                     "neutral-hover",
                     "dark"
                   ],
-                  "line": 84
+                  "line": 86
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -1631,7 +1664,7 @@
                     "neutral-pressed",
                     "dark"
                   ],
-                  "line": 86
+                  "line": 88
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -1671,7 +1704,7 @@
                     "INTERACTION_SELECTED_SURFACE",
                     "dark"
                   ],
-                  "line": 90
+                  "line": 92
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -1717,7 +1750,7 @@
                     "bg",
                     "dark"
                   ],
-                  "line": 102
+                  "line": 104
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -1756,7 +1789,7 @@
                     "edge",
                     "dark"
                   ],
-                  "line": 104
+                  "line": 106
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -1795,7 +1828,7 @@
                     "fg",
                     "dark"
                   ],
-                  "line": 106
+                  "line": 108
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -1834,7 +1867,7 @@
                     "fill",
                     "dark"
                   ],
-                  "line": 108
+                  "line": 110
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -1873,7 +1906,7 @@
                     "on-fill",
                     "dark"
                   ],
-                  "line": 110
+                  "line": 112
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -1914,7 +1947,7 @@
                     "bg",
                     "dark"
                   ],
-                  "line": 114
+                  "line": 116
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -1953,7 +1986,7 @@
                     "edge",
                     "dark"
                   ],
-                  "line": 116
+                  "line": 118
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -1992,7 +2025,7 @@
                     "fg",
                     "dark"
                   ],
-                  "line": 118
+                  "line": 120
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2031,7 +2064,7 @@
                     "fill",
                     "dark"
                   ],
-                  "line": 120
+                  "line": 122
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2070,7 +2103,7 @@
                     "on-fill",
                     "dark"
                   ],
-                  "line": 122
+                  "line": 124
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2111,7 +2144,7 @@
                     "bg",
                     "dark"
                   ],
-                  "line": 126
+                  "line": 128
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2150,7 +2183,7 @@
                     "edge",
                     "dark"
                   ],
-                  "line": 128
+                  "line": 130
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2189,7 +2222,7 @@
                     "fg",
                     "dark"
                   ],
-                  "line": 130
+                  "line": 132
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2228,7 +2261,7 @@
                     "fill",
                     "dark"
                   ],
-                  "line": 132
+                  "line": 134
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2267,7 +2300,7 @@
                     "on-fill",
                     "dark"
                   ],
-                  "line": 134
+                  "line": 136
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2308,7 +2341,7 @@
                     "bg",
                     "dark"
                   ],
-                  "line": 138
+                  "line": 140
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2347,7 +2380,7 @@
                     "edge",
                     "dark"
                   ],
-                  "line": 140
+                  "line": 142
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2386,7 +2419,7 @@
                     "fg",
                     "dark"
                   ],
-                  "line": 142
+                  "line": 144
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2425,7 +2458,7 @@
                     "fill",
                     "dark"
                   ],
-                  "line": 144
+                  "line": 146
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2464,7 +2497,7 @@
                     "on-fill",
                     "dark"
                   ],
-                  "line": 146
+                  "line": 148
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2504,7 +2537,7 @@
                   "DATA_ON_FILL",
                   "dark"
                 ],
-                "line": 268
+                "line": 270
               },
               "sourceDocuments": [],
               "sourceAnnotations": {
@@ -2545,7 +2578,7 @@
                     "01",
                     "dark"
                   ],
-                  "line": 218
+                  "line": 220
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2594,7 +2627,7 @@
                     "02",
                     "dark"
                   ],
-                  "line": 220
+                  "line": 222
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2643,7 +2676,7 @@
                     "03",
                     "dark"
                   ],
-                  "line": 222
+                  "line": 224
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2692,7 +2725,7 @@
                     "04",
                     "dark"
                   ],
-                  "line": 224
+                  "line": 226
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2741,7 +2774,7 @@
                     "05",
                     "dark"
                   ],
-                  "line": 226
+                  "line": 228
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2790,7 +2823,7 @@
                     "06",
                     "dark"
                   ],
-                  "line": 228
+                  "line": 230
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2839,7 +2872,7 @@
                     "07",
                     "dark"
                   ],
-                  "line": 230
+                  "line": 232
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2888,7 +2921,7 @@
                     "08",
                     "dark"
                   ],
-                  "line": 232
+                  "line": 234
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2939,7 +2972,7 @@
                     "01",
                     "dark"
                   ],
-                  "line": 239
+                  "line": 241
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -2988,7 +3021,7 @@
                     "02",
                     "dark"
                   ],
-                  "line": 241
+                  "line": 243
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -3037,7 +3070,7 @@
                     "03",
                     "dark"
                   ],
-                  "line": 243
+                  "line": 245
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -3086,7 +3119,7 @@
                     "04",
                     "dark"
                   ],
-                  "line": 245
+                  "line": 247
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -3135,7 +3168,7 @@
                     "05",
                     "dark"
                   ],
-                  "line": 247
+                  "line": 249
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -3186,7 +3219,7 @@
                     "01",
                     "dark"
                   ],
-                  "line": 254
+                  "line": 256
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -3235,7 +3268,7 @@
                     "02",
                     "dark"
                   ],
-                  "line": 256
+                  "line": 258
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -3284,7 +3317,7 @@
                     "03",
                     "dark"
                   ],
-                  "line": 258
+                  "line": 260
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -3333,7 +3366,7 @@
                     "04",
                     "dark"
                   ],
-                  "line": 260
+                  "line": 262
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {
@@ -3382,7 +3415,7 @@
                     "05",
                     "dark"
                   ],
-                  "line": 262
+                  "line": 264
                 },
                 "sourceDocuments": [],
                 "sourceAnnotations": {

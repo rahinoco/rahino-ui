@@ -180,6 +180,8 @@ export const REFERENCE = {
   "ref.color.gray.950": "#1A181B",
   /** @token ref.color.gray.975 */
   "ref.color.gray.975": "#030203",
+  /** @token ref.color.gray.50-alpha-4 */
+  "ref.color.gray.50-alpha-4": "rgb(238 238 240 / 0.04)",
   /** @token ref.color.gray.50-alpha-8 */
   "ref.color.gray.50-alpha-8": "rgb(238 238 240 / 0.08)",
   /** @token ref.color.gray.50-alpha-12 */
@@ -410,6 +412,10 @@ export const REFERENCE = {
   "ref.size.24": "24px",
   /** @token ref.size.32 */
   "ref.size.32": "32px",
+  /** @token ref.size.width.8-rem */
+  "ref.size.width.8-rem": "8rem",
+  /** @token ref.size.width.16-rem */
+  "ref.size.width.16-rem": "16rem",
   /** @token ref.number.24 */
   "ref.number.24": 24,
   /** @token ref.number.2-25 */

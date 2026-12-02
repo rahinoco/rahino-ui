@@ -1,15 +1,16 @@
-/* Animate layout changes without delaying a drag on the resize edge. */
+/* Share the width transition with child rows without delaying a drag on the resize edge. */
 @property --rds-sidebar-expansion {
   syntax: '<number>';
-  inherits: false;
+  inherits: true;
   initial-value: 1;
 }
 
 .rds-sidebar {
   --rds-sidebar-expansion: 1;
   --rds-sidebar-inset: var(--rds-space-100);
+  --rds-sidebar-start-inset: var(--rds-space-200);
   --rds-sidebar-row-height: var(--rds-space-700);
-  --rds-sidebar-compact-width: calc(var(--rds-sidebar-row-height) + 2 * var(--rds-sidebar-inset));
+  --rds-sidebar-compact-width: calc(var(--rds-sidebar-row-height) + var(--rds-sidebar-inset) + var(--rds-sidebar-start-inset));
   --rds-sidebar-radius: var(--rds-radius-12);
   --rds-sidebar-icon-size: var(--rds-icon-size-md, var(--rds-space-350));
   --rds-sidebar-icon-inset: calc((var(--rds-sidebar-row-height) - var(--rds-sidebar-icon-size)) / 2);
@@ -18,6 +19,9 @@
   --rds-sidebar-supporting-label: var(--rds-color-ink-secondary);
   --rds-sidebar-dot: var(--rds-color-ink-tertiary);
   --rds-sidebar-current-dot: var(--rds-color-brand-fg);
+  --rds-sidebar-current-child-surface: var(--rds-color-brand-bg-default);
+  --rds-sidebar-current-child-hover: var(--rds-color-brand-bg-hover);
+  --rds-sidebar-current-child-pressed: var(--rds-color-brand-bg-pressed);
   --rds-sidebar-selected-surface: var(--rds-color-action-brand-bg-default);
   --rds-sidebar-selected-hover: var(--rds-color-action-brand-bg-hover);
   --rds-sidebar-selected-pressed: var(--rds-color-action-brand-bg-pressed);
@@ -45,12 +49,18 @@
 .rds-sidebar[data-collapsed='true'] { --rds-sidebar-expansion: 0; }
 
 .rds-sidebar__header,
+.rds-sidebar__footer,
+.rds-sidebar__nav {
+  padding: var(--rds-sidebar-inset);
+  padding-inline-start: var(--rds-sidebar-start-inset);
+}
+
+.rds-sidebar__header,
 .rds-sidebar__footer {
   display: flex;
   flex: none;
   align-items: center;
-  min-block-size: var(--rds-sidebar-compact-width);
-  padding: var(--rds-sidebar-inset);
+  min-block-size: calc(var(--rds-sidebar-row-height) + 2 * var(--rds-sidebar-inset));
 }
 
 .rds-sidebar__brand {
@@ -72,7 +82,6 @@
   min-block-size: 0;
   overflow: hidden auto;
   scrollbar-width: none;
-  padding: var(--rds-sidebar-inset);
 }
 
 .rds-sidebar__list {
@@ -81,6 +90,25 @@
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.rds-sidebar__nav > .rds-sidebar__list > li { position: relative; }
+
+.rds-sidebar__nav > .rds-sidebar__list > li:has(
+  > .rds-sidebar__row[data-selected],
+  > .rds-sidebar__group[data-current-section],
+  > .rds-sidebar__group > .rds-sidebar__row[data-selected]
+)::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(-1 * var(--rds-sidebar-start-inset));
+  inline-size: var(--rds-space-75);
+  border-start-end-radius: var(--rds-radius-4);
+  border-end-end-radius: var(--rds-radius-4);
+  background: var(--rds-sidebar-selected-surface);
+  forced-color-adjust: none;
+  pointer-events: none;
 }
 
 .rds-sidebar__submenu {
@@ -155,6 +183,23 @@
 
 .rds-sidebar__group { position: relative; }
 
+.rds-sidebar__group--overview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: var(--rds-space-50);
+}
+
+.rds-sidebar__group--overview > .rds-sidebar__row {
+  flex: 1 0 var(--rds-sidebar-row-height);
+  inline-size: auto;
+}
+
+.rds-sidebar__submenu-toggle {
+  flex: none;
+  margin-inline: auto;
+}
+
 .rds-sidebar__group > .rds-sidebar__icon {
   position: absolute;
   inset-inline-start: var(--rds-sidebar-icon-inset);
@@ -163,7 +208,7 @@
 }
 
 .rds-sidebar__row:not([data-selected]) > .rds-sidebar__icon,
-.rds-sidebar__disclosure:not([data-selected]) + .rds-sidebar__icon {
+.rds-sidebar__disclosure + .rds-sidebar__icon {
   color: var(--rds-sidebar-supporting-label);
 }
 
@@ -180,6 +225,8 @@
 
 .rds-sidebar__child {
   min-block-size: var(--rds-space-600);
+  /* Move the dot from the icon column's center to the start of the parent label. */
+  padding-inline-start: calc(var(--rds-sidebar-row-height) * var(--rds-sidebar-expansion) / 2);
   color: var(--rds-sidebar-supporting-label);
 }
 
@@ -194,13 +241,12 @@
 }
 
 .rds-sidebar__child[aria-current='page'] {
+  background: var(--rds-sidebar-current-child-surface);
   color: var(--rds-sidebar-current-dot);
   font-weight: var(--rds-font-weight-semibold);
 }
 
 .rds-sidebar__child[aria-current='page']::before {
-  inline-size: var(--rds-space-200);
-  block-size: var(--rds-space-200);
   background: currentColor;
 }
 
@@ -210,17 +256,19 @@
   font-weight: var(--rds-font-weight-semibold);
 }
 
-.rds-sidebar__disclosure[data-selected] + .rds-sidebar__icon {
-  color: var(--rds-sidebar-selected-ink);
+.rds-sidebar__group[data-current-section] .rds-sidebar__icon:not(.rds-sidebar__chevron) {
+  color: var(--rds-color-brand-fg);
 }
 
 @media (hover: hover) {
   .rds-sidebar__row:hover { background: var(--rds-color-interaction-neutral-hover); }
   .rds-sidebar__row[data-selected]:hover { background: var(--rds-sidebar-selected-hover); }
+  .rds-sidebar__child[aria-current='page']:hover { background: var(--rds-sidebar-current-child-hover); }
 }
 
 .rds-sidebar__row:active { background: var(--rds-color-interaction-neutral-pressed); }
 .rds-sidebar__row[data-selected]:active { background: var(--rds-sidebar-selected-pressed); }
+.rds-sidebar__child[aria-current='page']:active { background: var(--rds-sidebar-current-child-pressed); }
 
 :is(.rds-sidebar__row, .rds-sidebar__resize):focus-visible {
   outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
@@ -303,11 +351,14 @@
     --rds-sidebar-selected-pressed: Highlight;
     --rds-sidebar-selected-ink: HighlightText;
     --rds-sidebar-dot: CanvasText;
-    --rds-sidebar-current-dot: LinkText;
+    --rds-sidebar-current-dot: HighlightText;
+    --rds-sidebar-current-child-surface: Highlight;
+    --rds-sidebar-current-child-hover: Highlight;
+    --rds-sidebar-current-child-pressed: Highlight;
   }
 
   .rds-sidebar :is(.rds-sidebar__header, .rds-sidebar__footer) .rds-button[data-appearance][data-intent] { border: 0; }
   .rds-sidebar__row[data-selected],
-  .rds-sidebar__disclosure[data-selected] + .rds-sidebar__icon,
+  .rds-sidebar__child[aria-current='page'],
   .rds-sidebar__child::before { forced-color-adjust: none; }
 }

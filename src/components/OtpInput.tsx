@@ -1,5 +1,6 @@
 import { clsx } from 'clsx';
 import { forwardRef, useId, useState, type InputHTMLAttributes, type ReactNode } from 'react';
+import { toPersianDigits } from '../utils/persianDigits';
 import { hasInputText, InputLabel, InputSupportingText } from './InputText';
 
 export interface OtpInputProps extends Pick<InputHTMLAttributes<HTMLInputElement>,
@@ -7,6 +8,8 @@ export interface OtpInputProps extends Pick<InputHTMLAttributes<HTMLInputElement
   label: ReactNode;
   helperText?: ReactNode;
   error?: ReactNode;
+  /** Accessible confirmation after the caller verifies the current code. */
+  success?: ReactNode;
   /** Positive integer. Defaults to 6. */
   length?: number;
   value: string;
@@ -25,17 +28,20 @@ function codeDigits(text: string) {
 
 /** One native input with decorative slots for the code. */
 const OtpInput = forwardRef<HTMLInputElement, OtpInputProps>(function OtpInput({
-  id: idProp, label, helperText, error, length = 6, value, onChange, onComplete, className,
+  id: idProp, label, helperText, error, success, length = 6, value, onChange, onComplete, className,
   disabled, required, 'aria-describedby': describedBy, 'aria-invalid': ariaInvalid, ...props
 }, ref) {
   const autoId = useId();
   const id = idProp ?? autoId;
   const size = Number.isSafeInteger(length) && length > 0 ? length : 6;
   const code = codeDigits(value).slice(0, size);
+  const persianCode = toPersianDigits(code);
   const [selection, setSelection] = useState({ start: 0, end: 0 });
   const hasError = hasInputText(error);
   const invalid = hasError || ariaInvalid === true || ariaInvalid === 'true';
-  const supportId = hasError ? `${id}-error` : hasInputText(helperText) ? `${id}-hint` : undefined;
+  const verified = !invalid && code.length === size && hasInputText(success);
+  const successId = `${id}-success`;
+  const supportId = hasError ? `${id}-error` : verified ? successId : hasInputText(helperText) ? `${id}-hint` : undefined;
   const description = [describedBy, supportId].filter(Boolean).join(' ') || undefined;
   const activeSlot = Math.min(selection.start, code.length, size - 1);
 
@@ -53,12 +59,14 @@ const OtpInput = forwardRef<HTMLInputElement, OtpInputProps>(function OtpInput({
 
   return <div className={clsx('rds-input', 'rds-otp-input', className)}>
     <InputLabel id={id} label={label} required={required} />
-    <div className="rds-otp-input__field" dir="ltr" data-invalid={invalid || undefined} data-disabled={disabled || undefined}>
+    <div className="rds-otp-input__field" dir="ltr" data-invalid={invalid || undefined}
+      data-verified={verified || undefined} data-disabled={disabled || undefined}>
       <div className="rds-otp-input__slots" aria-hidden="true">
         {Array.from({ length: size }, (_, index) => <span className="rds-otp-input__slot" key={index}
           data-active={index === activeSlot || undefined}
           data-selected={(selection.end - selection.start > 1 && index < code.length && index >= selection.start && index < selection.end) || undefined}>
-          {code[index]}
+          <span className="rds-otp-input__digit--latin">{code[index]}</span>
+          <span className="rds-otp-input__digit--persian">{persianCode[index]}</span>
         </span>)}
       </div>
       <input {...props} className="rds-otp-input__control" id={id} ref={ref} type="text" value={code}
@@ -129,7 +137,8 @@ const OtpInput = forwardRef<HTMLInputElement, OtpInputProps>(function OtpInput({
           syncSelection(input);
         }} />
     </div>
-    <InputSupportingText id={id} helperText={helperText} error={error} />
+    <InputSupportingText id={id} helperText={verified ? undefined : helperText} error={error} />
+    <div className="sr-only" role="status" id={successId}>{verified ? success : null}</div>
   </div>;
 });
 

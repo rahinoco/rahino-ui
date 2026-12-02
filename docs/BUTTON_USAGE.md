@@ -106,7 +106,7 @@ These are minimum heights: long labels can make a button taller. Label line-heig
 | hover | Defaults to `true` on `Button`. Use `hover={false}` when an interactive action or link needs to keep its resting colors under the pointer. Press feedback and keyboard focus still apply. |
 | loading | The operation is pending; keep the label and width stable, replace the icon with one spinner, announce progress and block duplicate activation |
 | disabled | A known unmet prerequisite. Explain how to proceed in nearby accessible text so the guidance is available without hovering over the disabled control. Disabled ghost actions, such as Previous on the first page, use disabled ink with no fill in standard and enhanced contrast. |
-| active press | For all enabled solid, soft and ghost actions, scale the face to 98% during mouse, touch or keyboard activation. Release or cancel to restore it. The hit target, focus ring and current colors stay steady. With reduced motion or forced colors, use a static inset stroke in the current foreground. |
+| active press | Mouse, touch and keyboard presses scale the painted surface to 98%. Labels and their accompanying icons stay fixed. Icon-only buttons scale the entire face. Release or cancel to restore the scale. The hit target, focus ring and current colors stay steady. Labeled ghost buttons without a fill, reduced motion and forced colors use a static inset stroke in the current foreground. |
 | selected | Toggle state only, controlled with `pressed` or `defaultPressed`; separate from transient active/hover/focus |
 | error / success | Communicate the outcome outside the button. Existing API has no success/error appearance. For an unknown outcome, verify status before offering a potentially duplicate commit |
 

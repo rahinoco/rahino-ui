@@ -99,8 +99,13 @@
 }
 .rds-checkbox__label { min-inline-size: 0; overflow-wrap: anywhere; }
 .rds-checkbox__description { grid-column: 1 / -1; min-inline-size: 0; overflow-wrap: anywhere; color: var(--rds-color-ink-secondary); font-size: var(--rds-type-body-sm-font-size); font-weight: var(--rds-type-body-sm-font-weight); line-height: var(--rds-type-body-sm-line-height); }
+/* Share the checkbox candidate fill while a disabled control fill role is under review. */
+.rds-checkbox:disabled,
+.rds-radio:has(> .rds-radio__input:disabled) {
+  --rds-checkbox-fill-disabled: light-dark(var(--ref-color-gray-warm-100), var(--ref-color-gray-600));
+}
 .rds-checkbox:disabled {
-  --rds-checkbox-fill: light-dark(var(--ref-color-gray-warm-100), var(--ref-color-gray-600));
+  --rds-checkbox-fill: var(--rds-checkbox-fill-disabled);
   color: var(--rds-color-ink-disabled);
   cursor: not-allowed;
 }

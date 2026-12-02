@@ -282,12 +282,13 @@ export const INVENTORY: InventoryItem[] = [
     id: 'radio',
     name: 'Radio',
     category: 'primitive',
-    status: 'extracted',
+    status: 'needs-review',
     qipperSource: 'src/shared/ui/RadioGroup.tsx',
-    extractedPath: 'src/components/RadioGroup.tsx',
-    variants: ['RadioGroup (segmented)', 'RadioPills'],
-    notes: 'Segmented control, not a classic radio circle.',
-    designDecisionsNeeded: ['Keep as segmented control vs add classic radio'],
+    extractedPath: 'src/components/Radio.tsx',
+    variants: ['simple', 'item', 'item-desc'],
+    states: ['unchecked', 'checked', 'disabled', 'hover', 'pressed', 'focus-visible'],
+    notes: 'Native circular radio review candidate. Legacy segmented RadioGroup and RadioPills remain available.',
+    designDecisionsNeeded: ['Review and approve radio states'],
   },
   {
     id: 'switch',
@@ -396,6 +397,16 @@ export const INVENTORY: InventoryItem[] = [
   },
 
   // Overlays
+  {
+    id: 'floating-action-bar',
+    name: 'Floating Action Bar',
+    category: 'overlay',
+    status: 'needs-review',
+    extractedPath: 'src/components/FloatingActionBar.tsx',
+    dependencies: ['button', 'icon-button'],
+    states: ['raised', 'controlled-backdrop veil', 'opaque accessibility fallback', 'wrapped'],
+    designDecisionsNeeded: ['Review and approve the bar and its composed action states'],
+  },
   {
     id: 'dialog',
     name: 'Dialog / Modal',

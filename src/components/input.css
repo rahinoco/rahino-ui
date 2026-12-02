@@ -6,7 +6,6 @@
   --rds-input-radius: var(--rds-radius-12);
   display: grid;
   align-content: start;
-  gap: var(--rds-space-75);
   inline-size: 100%;
   min-inline-size: 0;
   font-family: var(--rds-font-family-content, var(--rds-font-family-fa));
@@ -27,7 +26,7 @@
   display: flex;
   align-items: baseline;
   gap: var(--rds-space-50);
-  margin-block-end: var(--rds-space-75);
+  margin-block-end: var(--rds-space-85);
   font-size: var(--rds-type-label-sm-font-size);
   font-weight: var(--rds-type-label-sm-font-weight);
   line-height: var(--rds-type-label-sm-line-height);
@@ -55,7 +54,7 @@
   padding-inline: var(--rds-input-padding-inline);
   border: 0;
   border-radius: var(--rds-input-radius);
-  background: var(--rds-color-surface-sunken);
+  background: var(--rds-field-surface-fill, var(--rds-color-surface-sunken));
   transition: background-color var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard);
 }
 .rds-input__field::before,
@@ -69,7 +68,7 @@
 }
 .rds-input__field::before {
   z-index: -1;
-  background: var(--rds-color-interaction-neutral-hover);
+  background: var(--rds-color-interaction-inset-hover);
   transition: opacity var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard);
 }
 .rds-input__field::after {
@@ -162,9 +161,9 @@
   padding-block: 0;
   box-shadow: none;
 }
-.rds-input__helper,
-.rds-input__error {
+.rds-input > :is(.rds-input__helper, .rds-input__error) {
   margin: 0;
+  margin-block-start: var(--rds-space-75);
   font-size: var(--rds-type-caption-sm-font-size);
   font-weight: var(--rds-type-caption-sm-font-weight);
   line-height: var(--rds-type-caption-sm-line-height);

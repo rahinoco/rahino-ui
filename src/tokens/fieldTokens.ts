@@ -3,8 +3,9 @@
  * Qipper-origin sizing remains a component recipe; shared visual values follow the adopted master.
  */
 export const FIELD = {
+  labelSpacing: 'mb-[var(--rds-space-85)]',
   label:
-    'flex items-center gap-1 h-[18px] mb-2 text-[11px] font-semibold text-fg-muted tracking-wide',
+    'flex items-center gap-1 h-[18px] text-[11px] font-semibold text-fg-muted tracking-wide',
   control: 'h-11',
   controlClass:
     'rds-fa rds-weight-structure rds-focus w-full h-11 px-4 rounded-[var(--rds-radius-8)] border-0 text-[length:var(--rds-type-input-touch-font-size)] outline-none transition-all duration-200 shadow-none ring-0',

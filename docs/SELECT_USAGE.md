@@ -22,6 +22,8 @@ Status: implemented review candidate, 2026-11-04. Human state approval is pendin
 
 Use visible radio buttons or checkboxes when the choices should remain visible. Do not use Select for commands, navigation, free text, creation, or a large data explorer. Nested groups, select-all, virtualization, and remote request management are outside this recipe.
 
+Use the [shared field width presets](../src/foundations/canonical/Layout.md#form-field-widths) for standard selects. Check realistic option labels in supported languages beside the chevron. Use Fill when the labels need more room. The filter variant sizes itself to its content.
+
 ## Filter variant
 
 ```tsx
@@ -55,11 +57,12 @@ Select uses the vertical chevron at `icon.size.md` for fields and `icon.size.sm`
 | Part/state | Existing foundation mapping |
 | --- | --- |
 | Default trigger | `surface.sunken`, `radius.12`, no border |
-| Hover / press layers | `interaction.neutral.hover` / `interaction.neutral.pressed` behind full-opacity content |
+| Hover / press layers | The field uses `interaction.inset.hover` at 4% alpha in both themes. Neutral option rows and filters use `interaction.neutral.hover` / `interaction.neutral.pressed` behind full-opacity content. |
 | Focus/open trigger | `focus.ring.width` (2px) + `color.focus.ring`, inset and independent of fill |
 | Error / disabled / readonly | `status.error.bg` / `surface.subtle` / `surface.base` |
 | Menu | Opaque `surface.raised`, `shadow.md`, native `radius.12` |
 | Field size | `space.500` / `space.600` / `space.700` for the 32 / 40 / 48px minimum heights, matching text input; all sizes use `radius.12` and 16px `type.input-touch` |
+| Field label and supporting text | `space.85` (6px) above the field and `space.75` (4px) below the field |
 | Row | `radius.8`, a minimum of 40px or the field height if larger, foundation spacing and label typography |
 | Previously selected row | No persistent row fill, ring or single-select marker; multi selection is shown only by Checkbox |
 | Active row | Neutral hover layer during keyboard navigation; pointer hover follows the actual hovered row. No option focus ring. |

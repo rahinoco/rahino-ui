@@ -50,13 +50,40 @@
   padding-inline: var(--rds-button-padding-inline);
   padding-block: var(--rds-button-padding-block);
   border-radius: inherit;
+}
+
+/* A labeled button compresses its paint while the content stays in place. */
+.rds-button:not([data-icon-only='true']) > .rds-button__face {
+  position: relative;
+  isolation: isolate;
+}
+
+.rds-button:not([data-icon-only='true']) > .rds-button__face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.rds-button[data-icon-only='true'] > .rds-button__face,
+.rds-button:not([data-icon-only='true']) > .rds-button__face::before {
   background: var(--rds-button-fill);
   box-shadow: var(--rds-button-shadow);
+  transform: scale(var(--rds-button-press-scale, var(--rds-motion-scale-rest)));
+  transition: var(--rds-button-press-transition,
+    var(--rds-button-face-press-transition),
+    background-color var(--rds-button-hover-duration, var(--rds-motion-duration-none)) var(--rds-motion-easing-standard));
 }
 
 :is(.rds-button__face, .rds-pill__face) {
+  --rds-button-face-press-transition: transform var(--rds-button-press-duration, var(--rds-motion-duration-feedback)) var(--rds-motion-easing-standard);
+}
+
+.rds-pill__face {
   transform: scale(var(--rds-button-press-scale, var(--rds-motion-scale-rest)));
-  transition: var(--rds-button-press-transition, transform var(--rds-button-press-duration, var(--rds-motion-duration-feedback)) var(--rds-motion-easing-standard));
+  transition: var(--rds-button-press-transition, var(--rds-button-face-press-transition));
 }
 
 .rds-button[data-radius='more'] {
@@ -115,6 +142,10 @@
   /* No paint at rest; absence of a fill is not a new transparent color. */
   --rds-button-bg: none;
   --rds-button-shadow: none;
+}
+
+.rds-button[data-appearance='ghost']:not([data-icon-only='true'], [data-pressed='true']) {
+  --rds-button-unfilled-press-cue: var(--rds-border-width-default) solid currentColor;
 }
 
 .rds-button[data-appearance='ghost'][data-intent='neutral'] {
@@ -199,16 +230,26 @@
 @media (hover: hover) and (pointer: fine) {
   .rds-button:hover:not(:disabled):not([aria-disabled='true']):where(:not([data-hover='false'], .rds-pill--label *)) {
     --rds-button-fill: var(--rds-button-bg-hover);
+    --rds-button-unfilled-press-cue: none;
     color: var(--rds-button-fg-hover);
   }
   .rds-button[data-pressed='true']:hover:not(:disabled):not([aria-disabled='true']):where(:not([data-hover='false'], .rds-pill--label *)) {
     --rds-button-fill: var(--rds-button-selected-bg-hover);
   }
 }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  /* Declare transitions at rest so pointer entry and exit both animate. */
+  .rds-button:where(:not(:disabled, [aria-disabled='true'], [data-hover='false'], .rds-pill--label *, [data-reduce-motion='on'] *)) {
+    --rds-button-hover-duration: var(--rds-motion-duration-feedback);
+    transition: color var(--rds-button-hover-duration) var(--rds-motion-easing-standard);
+  }
+}
+
 :is(.rds-button, .rds-pill):is(:active, [data-press-key], [data-press-pointer]):not(:disabled, [aria-disabled='true']) > :is(.rds-button__face, .rds-pill__face) {
   --rds-button-press-scale: var(--rds-button-press-scale-enabled, var(--rds-motion-scale-subtle));
   --rds-button-press-duration: var(--rds-button-press-enter-duration, var(--rds-motion-duration-feedback));
-  outline: var(--rds-button-press-cue, none);
+  outline: var(--rds-button-press-cue, var(--rds-button-unfilled-press-cue, none));
   outline-offset: calc(-1 * var(--rds-border-width-default));
 }
 

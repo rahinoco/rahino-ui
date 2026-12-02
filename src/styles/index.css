@@ -4,14 +4,18 @@
 @import "./rds-legacy-bridge.css";
 @import "./brandbook-legacy-palette.css";
 @import "./rds-foundations.css";
+@import "./field-width.css";
 @import "./products.css";
 @import "../qippo/qippo.css";
 @import "../rahino/rahino.css";
 @import "./fonts.css";
 @import "../components/button.css";
+@import "../components/floating-action-bar.css";
 @import "../components/sidebar.css";
 @import "../components/pill.css";
 @import "../components/checkbox.css";
+@import "../components/radio.css";
+@import "../components/field-surface.css";
 @import "../components/input.css";
 @import "../components/otp-input.css";
 @import "../components/progress.css";
@@ -24,6 +28,13 @@
 @import "../components/sub-table.css";
 @import "../components/data-state.css";
 @import "../components/dialog.css";
+
+/* Shared vertical line for adjacent table headers and floating action groups. */
+:is(.rds-table__resize, .rds-table__column-divider, .rds-floating-action-bar__group[data-divider])::before {
+  content: '';
+  block-size: var(--rds-space-300);
+  border-inline-start: var(--rds-border-width-strong) solid var(--rds-color-edge-subtle);
+}
 
 /*
  * Tailwind v4 must scan library components AND the workbench stories.

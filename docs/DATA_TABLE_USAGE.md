@@ -33,6 +33,7 @@ The heading sits above the scrollable rows and column headings. Enable search, t
   data={parts}
   columns={columns}
   rowKey={part => part.id}
+  surface="toolbar-card"
   features={{ globalSearch: true }}
   headingActions={<>
     <Button onClick={exportResults}>خروجی CSV</Button>
@@ -51,6 +52,7 @@ The heading sits above the scrollable rows and column headings. Enable search, t
 - Set each option's `value` to the string from the column's `filterValue` or `accessor`. A selected filter matches exact values. Within a MultiSelect, any selected value can match. A row must satisfy every active filter and the search query.
 - Filter changes and clearing return to the first page. An active single Select stores a string in `query.columnFilters`. MultiSelect stores a string array. Clearing the selection removes its entry. In server mode, the caller applies the same rules. `features.columnFilters: false` turns off column filtering and hides the filter row.
 - Search, Button, and Select keep their own recipes. The heading uses foundation toolbar spacing between controls and space.200 between rows.
+- Use `surface="toolbar-card"` to group search, actions, and filters in a padded toolbar on the parent surface. The column headers, row cards, and pagination also sit on that surface. It works with every row variant. The toolbar is rendered only when heading controls are present. The default `surface="frame"` uses a shared table surface.
 
 ### Column settings
 
@@ -91,7 +93,7 @@ TanStack React Table v8 runs the row models and table state. The logistics examp
 
 ## Foundation mapping
 
-The table frame uses `surface.subtle`, `edge.subtle`, and radius.16. Column settings use a `surface.base` recipe fill and the standard small Pill. An expanded row and its details share one full-width backdrop with the row variant radius. The bottom padding of the details matches their inline-end padding (8px in compact, 16px in card and asset). The detail text keeps its space.700 (48px) offset in addition to row padding, or aligns with the first data cell when selection checkboxes are shown. The showcase uses regular-weight body text in `ink.secondary` for the optional explanation.
+The table frame is borderless in every variant and state, including forced colors. The default frame uses `surface.subtle` and radius.16. The `toolbar-card` variation uses space.200 padding for its transparent toolbar. Column settings use a `surface.base` recipe fill and the standard small Pill. An expanded row and its details share one full-width backdrop with the row variant radius. The bottom padding of the details matches their inline-end padding (8px in compact, 16px in card and asset). The detail text keeps its space.700 (48px) offset in addition to row padding, or aligns with the first data cell when selection checkboxes are shown. The showcase uses regular-weight body text in `ink.secondary` for the optional explanation.
 
 - Rows use `surface.base` at rest and `interaction.surface.selected` when selected. Selected hover uses `brand.bg.hover`. Unselected hover uses `interaction.neutral.hover` by default, or `ref.color.plum.25` in light mode and `ref.color.plum.925` in dark mode for the branded hover variant. Active rows use the corresponding neutral or brand pressed token. Each state replaces the row fill, and the supplied neutral alpha composites against the containing canvas. Checkboxes continue to show selection.
 - Expansion keeps the matching hover fill visible on the summary and details until the row closes. The hover shadow still follows the pointer. In forced colors, a system Highlight outline marks the expanded surface.

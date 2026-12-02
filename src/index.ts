@@ -42,6 +42,13 @@ export { default as Button, type ButtonProps } from '@/components/Button';
 export type { ButtonAppearance, ButtonIntent, ButtonSize, ButtonRadius } from '@/components/Button';
 export { default as IconButton, type IconButtonProps } from '@/components/IconButton';
 export { default as ToggleButton, type ToggleButtonProps } from '@/components/ToggleButton';
+export {
+  FloatingActionBar,
+  FloatingActionBarGroup,
+  FloatingActionBarText,
+  type FloatingActionBarGroupProps,
+  type FloatingActionBarProps,
+} from '@/components/FloatingActionBar';
 export { Pill, PillLabel, PillGroup, type PillProps, type PillGroupProps, type PillGroupOption, type PillSize } from '@/components/Pill';
 export { SegmentedControl, type SegmentedControlProps, type SegmentedControlOption } from '@/components/SegmentedControl';
 export { default as Card, type CardProps } from '@/components/Card';
@@ -118,6 +125,7 @@ export {
   type SurfacePanelProps,
 } from '@/components/PageShell';
 export { default as RadioGroup, RadioPills, type RadioGroupProps, type RadioOption, type RadioPillsProps } from '@/components/RadioGroup';
+export { Radio, type RadioProps, type RadioVariant } from '@/components/Radio';
 export { default as SectionHeader, type SectionHeaderProps } from '@/components/SectionHeader';
 export { HorizontalAnimatedChevron, VerticalAnimatedChevron, type AnimatedChevronProps } from '@/components/AnimatedChevron';
 export { default as Select, type SelectOption, type SelectProps } from '@/components/Select';
@@ -298,3 +306,4 @@ export type { ColorTokenName, ColorPreferences, ColorEnvironment, ColorContext, 
 
 export { FOUNDATION_INTERACTION_CONTRAST_REVIEW } from '@/foundations';
 export { ICONOGRAPHY } from '@/foundations';
+export { FIELD_WIDTH } from '@/foundations';

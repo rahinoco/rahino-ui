@@ -87,7 +87,7 @@ export default function Select(props: SelectProps) {
   const [query, setQuery] = useState('');
   const [activeValue, setActiveValue] = useState<string | null>(null);
   const [keyboardNavigation, setKeyboardNavigation] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const filterButton = useRef<HTMLButtonElement>(null);
   const trigger = filter ? filterButton : input;
@@ -104,7 +104,8 @@ export default function Select(props: SelectProps) {
   const hasHint = !hasError && helperText != null && helperText !== false && helperText !== '';
   const description = [describedBy, hasError && `${id}-error`, hasHint && `${id}-hint`].filter(Boolean).join(' ') || undefined;
   const filterDescription = [description, extra && `${id}-selection`].filter(Boolean).join(' ') || undefined;
-  const close = () => { setOpen(false); setQuery(''); setActiveValue(null); setKeyboardNavigation(false); typeAhead.current.value = ''; };
+  // Preserve the filtered rows while the menu exits. Reset them on the next opening.
+  const close = () => { setOpen(false); typeAhead.current.value = ''; };
   const show = (last = false) => {
     if (blocked) return;
     setQuery(''); setOpen(true); setKeyboardNavigation(false);
@@ -156,11 +157,12 @@ export default function Select(props: SelectProps) {
   useEffect(() => {
     if (!expanded) return;
     const outside = (event: PointerEvent) => {
-      if (event.target instanceof Node && !root.current?.contains(event.target)) close();
+      const target = event.target;
+      if (target instanceof Node && !trigger.current?.contains(target) && !menu.current?.contains(target)) close();
     };
     document.addEventListener('pointerdown', outside, true);
     return () => document.removeEventListener('pointerdown', outside, true);
-  }, [expanded]);
+  }, [expanded, trigger]);
 
   useLayoutEffect(() => {
     if (expanded && active) document.getElementById(optionId(active.value))?.scrollIntoView({ block: 'nearest' });
@@ -223,10 +225,18 @@ export default function Select(props: SelectProps) {
     <VerticalAnimatedChevron expanded={expanded} size={filter ? 'sm' : 'md'} />
   );
 
-  return <div ref={root} className={clsx('rds-select', className)} dir={dir} data-control-size={controlSize} data-text-script={textScript}
+  return <div className={clsx('rds-select', className)} dir={dir} data-control-size={controlSize} data-text-script={textScript}
     data-variant={filter ? 'filter' : undefined}
     onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) close(); }}>
-    {!filter && label != null ? <label className="rds-select__label" id={`${id}-label`} htmlFor={id}>{label}{required ? <span aria-hidden="true">*</span> : null}</label> : null}
+    {!filter && label != null ? <label className="rds-select__label" id={`${id}-label`} htmlFor={id}
+      onClick={event => {
+        if (event.target instanceof Element && event.target.closest('a, button, input, select, textarea, [contenteditable]')) return;
+        if (event.defaultPrevented) return;
+        event.preventDefault();
+        input.current?.focus();
+      }}>
+      {label}{required ? <span aria-hidden="true">*</span> : null}
+    </label> : null}
     {filter ? <div className="rds-select__filter" {...fieldState} data-selected={selected.length > 0 || undefined}>
       <button {...controlProps} ref={filterButton} type="button" className={clsx('rds-select__filter-trigger', controlClassName)}
         aria-label={firstLabel ? `${ariaLabel ?? props.label}: ${firstLabel}${extra ? separator + extra : ''}` : ariaLabel ?? props.label}
@@ -249,12 +259,16 @@ export default function Select(props: SelectProps) {
         aria-autocomplete={searchable && !readOnly ? 'list' : 'none'} aria-describedby={description}
         value={expanded && searchable ? query : summary} placeholder={expanded && searchable ? summary || placeholder : placeholder}
         onCompositionStart={() => { composing.current = true; }} onCompositionEnd={() => { composing.current = false; }}
-        onChange={event => { if (!blocked && searchable) { setQuery(event.target.value); setActiveValue(null); setOpen(true); } }} />
+        onChange={event => {
+          if (blocked || !searchable) return;
+          if (!expanded) setKeyboardNavigation(false);
+          setQuery(event.target.value); setActiveValue(null); setOpen(true);
+        }} />
       <span className="rds-select__icon" aria-hidden="true">{icon}</span>
     </div>}
     {hasHint ? <p className="rds-select__hint" id={`${id}-hint`}>{helperText}</p> : null}
     {hasError ? <p className="rds-select__error" id={`${id}-error`} role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v8M12 19h.01" /></svg>{error}</p> : null}
-    <SelectMenu id={`${id}-list`} anchorRef={trigger} anchorParent={filter} fitContent={filter} expanded={expanded}
+    <SelectMenu ref={menu} id={`${id}-list`} anchorRef={trigger} anchorParent={filter} fitContent={filter} expanded={expanded}
       controlSize={controlSize} options={filtered} values={values} multiple={multiple} blocked={blocked} loading={loading}
       message={loading ? loadingText : emptyText} labelledBy={!filter && !ariaLabel && label != null ? `${id}-label` : undefined}
       label={ariaLabel ?? (filter ? props.label : label == null ? placeholder : undefined)}

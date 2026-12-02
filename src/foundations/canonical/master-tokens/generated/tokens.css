@@ -79,6 +79,8 @@
   --rds-layout-grid-wide-gutter: var(--rds-space-400);
   --rds-layout-grid-wide-margin: var(--rds-space-500);
   --rds-layout-content-max: 1600px;
+  --rds-layout-field-width-narrow: var(--ref-size-width-8-rem);
+  --rds-layout-field-width-standard: var(--ref-size-width-16-rem);
   --rds-icon-size-sm: var(--ref-size-16);
   --rds-icon-size-md: var(--ref-size-20);
   --rds-icon-size-lg: var(--ref-size-24);
@@ -175,6 +177,7 @@
   --ref-color-gray-935: #28252B;
   --ref-color-gray-950: #1A181B;
   --ref-color-gray-975: #030203;
+  --ref-color-gray-50-alpha-4: rgb(238 238 240 / 0.04);
   --ref-color-gray-50-alpha-8: rgb(238 238 240 / 0.08);
   --ref-color-gray-50-alpha-12: rgb(238 238 240 / 0.12);
   --ref-color-gray-825-alpha-4: rgb(43 43 43 / 0.04);
@@ -290,6 +293,8 @@
   --ref-size-20: 20px;
   --ref-size-24: 24px;
   --ref-size-32: 32px;
+  --ref-size-width-8-rem: 8rem;
+  --ref-size-width-16-rem: 16rem;
   --ref-number-24: 24;
   --ref-number-2-25: 2.25;
   --rds-color-brand-bg: var(--rds-color-brand-bg-default);
@@ -387,6 +392,7 @@
   --rds-color-edge-control: var(--ref-color-gray-cool-450);
   --rds-color-link-fg: var(--rds-color-brand-fg);
   --rds-color-focus-ring: var(--ref-color-plum-575);
+  --rds-color-interaction-inset-hover: var(--rds-color-interaction-neutral-hover);
   --rds-color-interaction-neutral-hover: var(--ref-color-gray-warm-875-alpha-4);
   --rds-color-interaction-neutral-pressed: var(--ref-color-gray-warm-875-alpha-8);
   --rds-color-interaction-surface-selected: var(--rds-color-brand-bg-default);
@@ -483,6 +489,7 @@
   --rds-color-edge-control: var(--ref-color-gray-cool-450);
   --rds-color-link-fg: var(--rds-color-brand-fg);
   --rds-color-focus-ring: var(--ref-color-plum-500);
+  --rds-color-interaction-inset-hover: var(--ref-color-gray-50-alpha-4);
   --rds-color-interaction-neutral-hover: var(--ref-color-gray-50-alpha-8);
   --rds-color-interaction-neutral-pressed: var(--ref-color-gray-50-alpha-12);
   --rds-color-interaction-surface-selected: var(--rds-color-brand-bg-default);
@@ -579,6 +586,7 @@
   --rds-color-edge-control: var(--ref-color-gray-cool-450);
   --rds-color-link-fg: var(--rds-color-brand-fg);
   --rds-color-focus-ring: var(--ref-color-plum-500);
+  --rds-color-interaction-inset-hover: var(--ref-color-gray-50-alpha-4);
   --rds-color-interaction-neutral-hover: var(--ref-color-gray-50-alpha-8);
   --rds-color-interaction-neutral-pressed: var(--ref-color-gray-50-alpha-12);
   --rds-color-interaction-surface-selected: var(--rds-color-brand-bg-default);
@@ -728,6 +736,7 @@
   --rds-color-edge-control: ButtonBorder !important;
   --rds-color-link-fg: LinkText !important;
   --rds-color-focus-ring: Highlight !important;
+  --rds-color-interaction-inset-hover: CanvasText !important;
   --rds-color-interaction-neutral-hover: CanvasText !important;
   --rds-color-interaction-neutral-pressed: CanvasText !important;
   --rds-color-interaction-surface-selected: Highlight !important;

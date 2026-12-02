@@ -62,6 +62,7 @@ export { FONT_FAMILY, FONT_FILES, FONT_WEIGHT, LATIN_LINE, LINE_PROFILES, TYPE_R
 export { VeilPanel } from './VeilPanel.tsx';
 
 export { BORDER_WIDTH, FOCUS_RING_GEOMETRY, DURATION, EASING, SCALE, TRANSLATION, FULL_RADIUS_CSS, SHADOW, SPACE, SPACING, VEIL, BREAKPOINTS, PAGE_GRID, PAGE_MAX_WIDTH } from './metrics.ts';
+export { FIELD_WIDTH } from './canonical/layout.ts';
 export { LINE_HEIGHT, TEXT_LAYOUT, TYPOGRAPHY, TYPOGRAPHY_BY_SCRIPT } from './type.ts';
 export type { TypographyProfile, TypographyRole, TypographyStyle } from './type.ts';
 export { REFERENCE } from './canonical/master-tokens/generated/reference.ts';

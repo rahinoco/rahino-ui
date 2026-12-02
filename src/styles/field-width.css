@@ -1,0 +1,13 @@
+[data-rds-field-width] {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+[data-rds-field-width='narrow'] {
+  max-inline-size: var(--rds-layout-field-width-narrow);
+}
+
+[data-rds-field-width='standard'] {
+  max-inline-size: var(--rds-layout-field-width-standard);
+}

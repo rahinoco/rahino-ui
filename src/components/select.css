@@ -4,7 +4,7 @@
   --rds-select-padding-inline: var(--rds-size-control-md-padding-inline);
   --rds-select-padding-block: var(--rds-space-75);
   --rds-select-radius: var(--rds-radius-12);
-  display: grid; align-content: start; gap: var(--rds-space-75);
+  display: grid; align-content: start;
   inline-size: 100%; min-inline-size: 0;
   color: var(--rds-color-ink-primary);
   font-family: var(--rds-font-family-content, var(--rds-font-family-fa)); font-synthesis: none;
@@ -22,18 +22,18 @@
 .rds-select[data-text-script='fa'] { font-family: var(--rds-font-family-fa); }
 .rds-select[data-text-script='latin'] { font-family: var(--rds-font-family-latin); }
 .rds-select__label {
-  display: flex; align-items: baseline; gap: var(--rds-space-50); margin-block-end: var(--rds-space-75);
+  display: flex; align-items: baseline; gap: var(--rds-space-50); margin-block-end: var(--rds-space-85);
   font-size: var(--rds-type-label-sm-font-size); font-weight: var(--rds-type-label-sm-font-weight); line-height: var(--rds-type-label-sm-line-height);
 }
 .rds-select__label > span { color: var(--rds-color-ink-secondary); }
 .rds-select__field {
   position: relative; isolation: isolate; min-inline-size: 0;
-  border: 0; border-radius: var(--rds-select-radius); background: var(--rds-color-surface-sunken);
+  border: 0; border-radius: var(--rds-select-radius); background: var(--rds-field-surface-fill, var(--rds-color-surface-sunken));
 }
 .rds-select__field::before, .rds-select__field::after {
   content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
 }
-.rds-select__field::before { z-index: -1; background: var(--rds-color-interaction-neutral-hover); transition: opacity var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard); }
+.rds-select__field::before { z-index: -1; background: var(--rds-color-interaction-inset-hover); transition: opacity var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard); }
 .rds-select__field::after { z-index: 2; box-shadow: inset 0 0 0 var(--rds-focus-ring-width) var(--rds-color-focus-ring); }
 .rds-select__field:focus-within::after, .rds-select__field[data-open]::after { opacity: 1; }
 .rds-select .rds-select__control {
@@ -136,10 +136,6 @@
 }
 .rds-select__filter-trigger:disabled { cursor: not-allowed; }
 .rds-select__filter[data-readonly] .rds-select__filter-trigger:not(:disabled) { cursor: default; }
-.rds-select[data-variant='filter'] .rds-select__menu:popover-open {
-  animation: rds-select-filter-enter var(--rds-motion-duration-overlay) var(--rds-motion-easing-enter);
-}
-@keyframes rds-select-filter-enter { from { opacity: 0; } to { opacity: 1; } }
 @media (pointer: coarse) {
   .rds-select__filter { --rds-select-filter-target: max(var(--rds-select-height), var(--rds-size-touch-min)); }
 }
@@ -153,7 +149,7 @@
 .rds-select__field[data-disabled] .rds-select__control, .rds-select__field[data-disabled] .rds-select__icon {
   color: var(--rds-color-ink-disabled); -webkit-text-fill-color: var(--rds-color-ink-disabled); opacity: 1; cursor: not-allowed;
 }
-.rds-select__hint, .rds-select__error { margin: 0; font-size: var(--rds-type-caption-sm-font-size); font-weight: var(--rds-type-caption-sm-font-weight); line-height: var(--rds-type-caption-sm-line-height); overflow-wrap: anywhere; }
+.rds-select > :is(.rds-select__hint, .rds-select__error) { margin: 0; margin-block-start: var(--rds-space-75); font-size: var(--rds-type-caption-sm-font-size); font-weight: var(--rds-type-caption-sm-font-weight); line-height: var(--rds-type-caption-sm-line-height); overflow-wrap: anywhere; }
 .rds-select__hint { color: var(--rds-color-ink-secondary); }
 .rds-select__error { display: flex; align-items: center; gap: var(--rds-space-50); color: var(--rds-color-status-error-fg); }
 .rds-select__error svg { flex: none; inline-size: var(--rds-icon-size-sm); block-size: var(--rds-icon-size-sm); fill: none; stroke: currentColor; stroke-width: var(--rds-icon-stroke-width); stroke-linecap: round; }
@@ -170,6 +166,38 @@
 .rds-select__menu[data-control-size='sm'] { --rds-select-menu-option-height: var(--rds-space-500); }
 .rds-select__menu[data-control-size='lg'] { --rds-select-menu-option-height: var(--rds-space-700); }
 .rds-select__menu::backdrop { background: transparent; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .rds-select > .rds-select__menu {
+    --rds-select-menu-offset: calc(-1 * var(--rds-motion-translation-popover-subtle));
+    opacity: 0;
+    translate: 0 var(--rds-select-menu-offset);
+    transition-property: opacity, translate;
+    transition-duration: var(--rds-motion-duration-dissolve);
+    transition-timing-function: var(--rds-motion-easing-exit);
+  }
+  .rds-select > .rds-select__menu[data-placement='top'] {
+    --rds-select-menu-offset: var(--rds-motion-translation-popover-subtle);
+  }
+  .rds-select > .rds-select__menu:popover-open {
+    opacity: 1;
+    translate: none;
+    transition-duration: var(--rds-motion-duration-overlay);
+    transition-timing-function: var(--rds-motion-easing-enter);
+  }
+  @supports (overlay: auto) and (transition-behavior: allow-discrete) {
+    .rds-select > .rds-select__menu {
+      transition-property: opacity, translate, display, overlay;
+      transition-behavior: allow-discrete;
+    }
+  }
+  @starting-style {
+    .rds-select > .rds-select__menu:popover-open {
+      opacity: 0;
+      translate: 0 var(--rds-select-menu-offset);
+    }
+  }
+}
+.rds-select > .rds-select__menu:where([data-reduce-motion='on'] *) { transition: none; }
 .rds-select__option, .rds-select__option.rds-checkbox {
   position: relative; isolation: isolate; box-sizing: border-box; display: flex; align-items: center; justify-content: flex-start;
   inline-size: 100%; min-inline-size: 0; min-block-size: max(var(--rds-select-menu-option-height), var(--rds-size-touch-min));
@@ -195,7 +223,6 @@
   .rds-select__field::before,
   .rds-select__filter-trigger, .rds-select__filter-clear,
   .rds-select__filter-trigger::before, .rds-select__filter-clear::before { transition: none; }
-  .rds-select[data-variant='filter'] .rds-select__menu:popover-open { animation: none; }
 }
 @media (forced-colors: active) {
   .rds-select__filter, .rds-select__filter[data-selected], .rds-select__filter[data-invalid], .rds-select__filter[data-readonly], .rds-select__filter[data-disabled] {

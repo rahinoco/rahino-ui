@@ -22,20 +22,28 @@ Implementation updated on 3 November 2026 from the owner's reviewed preview. Rep
 
 Use Textarea for multiple lines and Select for choosing options. Avoid placeholders unless they add nonessential information; essential examples and instructions belong outside the field. A placeholder never replaces an accessible name. `dense` visually hides a supplied label while preserving its association; use only when context makes the purpose clear. Without `label`, supply `aria-label` or `aria-labelledby`.
 
+Use the form layout to set field width. The [shared field width presets](../src/foundations/canonical/Layout.md#form-field-widths) apply to the wrapper around the full field. Use Narrow for a short value such as a year, Standard for a phone number, and Fill for values such as email addresses.
+
+## Fields inside panels
+
+Input, Search, and the standard field variant of Select use gray-975 (`#030203`) on Canvas and gray-950 (`#1A181B`) inside panels in dark mode with standard contrast. Modal and ModalFormCard set the panel context automatically. On a custom Base, Subtle, or Raised panel, put `data-rds-field-surface="panel"` on the container that paints the surface. Set `data-rds-field-surface="canvas"` on a nested Canvas section to restore the page fill. The attribute controls field fills and leaves the container's own background to its recipe.
+
+Light, higher-contrast, and forced-colors modes use the existing field fills. The usual hover overlay, focus ring, disabled, read-only, and error recipes still apply.
+
 ## Foundation recipe
 
 | Part | Foundation |
 | --- | --- |
-| Normal / filled / focused fill | `rds.color.surface.sunken` |
+| Normal / filled / focused fill | `rds.color.surface.sunken` by default, gray-950 in dark standard-contrast panel context |
 | Preview parent | `rds.color.surface.canvas` |
 | Read-only fill | `rds.color.surface.base` |
 | Invalid fill | `rds.color.status.error.bg`; value remains `ink.primary`, message uses `status.error.fg` |
 | Disabled fill / value | `surface.subtle` / `ink.disabled` |
-| Hover | Editable fields retain `interaction.neutral.hover`; valid enabled read-only fields use the existing `ref.color.white-alpha-10` overlay for a lighter treatment. No new color or alpha value is introduced. |
+| Hover | Editable fields use `interaction.inset.hover` at 4% alpha in both themes. Valid enabled read-only fields use `ref.color.white-alpha-10`. |
 | Radius | Native `rds.radius.12` in all sizes, themes and states |
 | Focus | Independent `focus.ring.width` and `color.focus.ring` inset; no field enlargement |
 | Text | `type.input-touch` size/weight/line height; inherited content font, with explicit `textScript` or existing `mono` override |
-| Label | `type.label-sm`; `space.100` (8px) above the field; required asterisk separated by `space.50` (2px) |
+| Label | `type.label-sm`; `space.85` (6px) above the field; required asterisk separated by `space.50` (2px) |
 | Helper / error | `type.caption-sm` (12px, regular, 1.8 line height); one message at a time, `space.75` (4px) after the field; `space.50` (2px) between error icon and message |
 | Icons | `icon.size.md` (20px) for field adornments; `icon.size.sm` (16px) for the bare error exclamation; `icon.stroke.width` (2.25) on the 24 × 24 grid, rounded caps/joins and proportional scaling |
 | Motion | `motion.duration.feedback` with `motion.easing.standard`; no transition with reduced motion |

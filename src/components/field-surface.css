@@ -1,0 +1,29 @@
+/* The surrounding surface supplies the default fill for text-entry controls. */
+:where(:root, .rds-stage) {
+  --rds-field-panel-fill: light-dark(var(--rds-color-surface-sunken), var(--ref-color-gray-950));
+  --rds-field-surface-fill: initial;
+}
+
+@media (prefers-contrast: more) {
+  :where(:root, .rds-stage):where(:not([data-rds-contrast='standard'], [data-contrast='standard'])) {
+    --rds-field-panel-fill: var(--rds-color-surface-sunken);
+  }
+}
+
+:where(:root, .rds-stage):where([data-rds-contrast='more'], [data-contrast='more']) {
+  --rds-field-panel-fill: var(--rds-color-surface-sunken);
+}
+
+@media (forced-colors: active) {
+  :where(:root, .rds-stage) {
+    --rds-field-panel-fill: var(--rds-color-surface-sunken);
+  }
+}
+
+:where([data-rds-field-surface='panel']) {
+  --rds-field-surface-fill: var(--rds-field-panel-fill);
+}
+
+:where([data-rds-field-surface='canvas']) {
+  --rds-field-surface-fill: initial;
+}

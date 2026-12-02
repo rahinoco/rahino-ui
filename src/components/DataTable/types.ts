@@ -99,6 +99,8 @@ export interface DataTableProps<T extends object> {
   columns: DataTableColumn<T>[];
   rowKey: (row: T) => string | number;
   variant?: DataTableVariant;
+  /** `toolbar-card` adds heading padding and leaves the heading and frame unfilled. */
+  surface?: 'frame' | 'toolbar-card';
   loading?: boolean;
   error?: string;
   onRetry?: () => void;

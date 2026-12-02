@@ -19,10 +19,10 @@ export interface FieldLabelProps {
 
 export function FieldLabel({ children, required, htmlFor, className, srOnly }: FieldLabelProps) {
   if (!children && !srOnly) {
-    return <div className="h-[18px] mb-2.5" aria-hidden="true" />;
+    return <div className={clsx('h-[18px]', FIELD.labelSpacing)} aria-hidden="true" />;
   }
   return (
-    <label htmlFor={htmlFor} className={twMerge(clsx(FIELD.label, srOnly && 'sr-only', className))}>
+    <label htmlFor={htmlFor} className={twMerge(clsx(FIELD.label, FIELD.labelSpacing, srOnly && 'sr-only', className))}>
       {children}
       {required && <span className="text-primary-500">*</span>}
     </label>
@@ -83,7 +83,7 @@ export default function FormField({
           {hideLabel ? null : label}
         </FieldLabel>
       ) : null}
-      <div className={clsx(FIELD.control, 'relative w-full flex items-center')}>{children}</div>
+      <div className="relative w-full min-h-[var(--rds-size-control-md-min-height)] flex items-center">{children}</div>
       <FieldError>{error}</FieldError>
     </div>
   );

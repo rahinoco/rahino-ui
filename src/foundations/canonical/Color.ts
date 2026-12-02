@@ -81,6 +81,8 @@ export const ACTION_BRAND_FG = INK["on-brand"];
 export const FOCUS_RING = pair("#99507A", "#A9638B");
 
 export const INTERACTION = {
+  /** @token rds.color.interaction.inset.hover @lightAlias rds.color.interaction.neutral.hover @darkAlias ref.color.gray.50-alpha-4 */
+  "inset-hover": pair("rgb(33 29 32 / 0.04)", "rgb(238 238 240 / 0.04)"),
   /** @token rds.color.interaction.neutral.hover @lightAlias ref.color.gray-warm.875-alpha-4 @darkAlias ref.color.gray.50-alpha-8 */
   "neutral-hover": pair("rgb(33 29 32 / 0.04)", "rgb(238 238 240 / 0.08)"),
   /** @token rds.color.interaction.neutral.pressed @lightAlias ref.color.gray-warm.875-alpha-8 @darkAlias ref.color.gray.50-alpha-12 */

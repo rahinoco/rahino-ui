@@ -1,0 +1,140 @@
+.rds-radio {
+  --rds-radio-indicator-size: var(--rds-icon-size-md);
+  --rds-radio-dot-size: var(--rds-space-100);
+  --rds-radio-fill: var(--rds-color-surface-sunken);
+  --rds-radio-dot: var(--rds-color-ink-on-brand);
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: var(--rds-radio-indicator-size) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--rds-space-100);
+  inline-size: fit-content;
+  min-inline-size: var(--rds-size-touch-min);
+  max-inline-size: 100%;
+  min-block-size: var(--rds-size-touch-min);
+  padding: var(--rds-space-50);
+  border-radius: var(--rds-radius-4);
+  color: var(--rds-color-ink-primary);
+  font-family: var(--rds-type-label-sm-font-family);
+  font-size: var(--rds-type-label-sm-font-size);
+  font-weight: var(--rds-font-weight-control);
+  line-height: var(--rds-type-label-sm-line-height);
+  cursor: pointer;
+}
+
+.rds-radio__input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: inherit;
+}
+
+.rds-radio__indicator {
+  display: grid;
+  place-items: center;
+  inline-size: var(--rds-radio-indicator-size);
+  block-size: var(--rds-radio-indicator-size);
+  box-sizing: border-box;
+  border-radius: var(--rds-radius-12);
+  background: var(--rds-radio-fill);
+}
+
+.rds-radio__input:checked + .rds-radio__indicator::after {
+  content: '';
+  inline-size: var(--rds-radio-dot-size);
+  block-size: var(--rds-radio-dot-size);
+  border-radius: var(--rds-radius-4);
+  background: var(--rds-radio-dot);
+}
+
+.rds-radio:has(:checked) {
+  --rds-radio-fill: var(--rds-color-action-brand-bg-default);
+}
+
+.rds-radio:has(:focus-visible) {
+  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
+  outline-offset: var(--rds-focus-offset);
+}
+
+.rds-radio__input:focus-visible { outline: none; }
+
+.rds-radio[data-variant='item'],
+.rds-radio[data-variant='item-desc'] {
+  inline-size: 100%;
+  column-gap: var(--rds-space-200);
+  padding: var(--rds-space-200);
+  border-radius: var(--rds-radius-12);
+  background: var(--rds-color-surface-subtle);
+}
+
+.rds-radio[data-variant]:not([data-variant='simple']):has(:checked) {
+  background: var(--rds-color-interaction-surface-selected);
+}
+
+.rds-radio[data-variant='item-desc'] {
+  row-gap: var(--rds-space-help-gap);
+}
+
+.rds-radio__label, .rds-radio__description { overflow-wrap: anywhere; }
+
+.rds-radio__description {
+  grid-column: 2;
+  color: var(--rds-color-ink-secondary);
+  font-size: var(--rds-type-body-sm-font-size);
+  font-weight: var(--rds-type-body-sm-font-weight);
+  line-height: var(--rds-type-body-sm-line-height);
+}
+
+.rds-radio:has(:disabled) {
+  --rds-radio-fill: var(--rds-checkbox-fill-disabled);
+  color: var(--rds-color-ink-disabled);
+  cursor: not-allowed;
+}
+
+.rds-radio:has(:checked:disabled) {
+  --rds-radio-fill: var(--rds-color-action-brand-bg-disabled);
+  --rds-radio-dot: var(--rds-color-ink-tertiary);
+}
+
+.rds-radio:has(:disabled) .rds-radio__description { color: inherit; }
+
+@media (forced-colors: none) {
+  .rds-radio__indicator {
+    box-shadow: inset 0 0 0 var(--rds-radio-indicator-size) var(--rds-radio-overlay, transparent);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .rds-radio:hover:has(:enabled:not(:checked)) { --rds-radio-overlay: var(--rds-color-interaction-neutral-hover); }
+    .rds-radio:hover:has(:enabled:checked) { --rds-radio-fill: var(--rds-color-action-brand-bg-hover); }
+  }
+
+  .rds-radio:has(:enabled:active:not(:checked)) { --rds-radio-overlay: var(--rds-color-interaction-neutral-pressed); }
+  .rds-radio:has(:enabled:active:checked) { --rds-radio-fill: var(--rds-color-action-brand-bg-pressed); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rds-radio__indicator {
+    transition: transform var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard);
+  }
+
+  .rds-radio:has(:enabled:active) .rds-radio__indicator { transform: scale(var(--rds-motion-scale-pressed)); }
+  [data-reduce-motion='on'] .rds-radio .rds-radio__indicator { transition: none; transform: none; }
+}
+
+@media (forced-colors: active) {
+  .rds-radio__indicator {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+
+  .rds-radio:has(:checked) .rds-radio__indicator { background: Highlight; }
+  .rds-radio:has(:checked) .rds-radio__indicator::after { background: HighlightText; }
+  .rds-radio:has(:disabled) .rds-radio__indicator { background: GrayText; }
+  .rds-radio:has(:disabled) .rds-radio__indicator::after { background: Canvas; }
+  .rds-radio:has(:focus-visible) { outline-color: Highlight; }
+}

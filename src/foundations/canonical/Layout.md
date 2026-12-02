@@ -15,6 +15,8 @@ Change the layout structure as space changes. Keep the current task clear and pr
 | `rds.layout.breakpoint.medium` | — | 48rem |
 | `rds.layout.breakpoint.wide` | — | 64rem |
 | `rds.layout.content.max` | — | 1600px |
+| `rds.layout.field-width.narrow` | `ref.size.width.8-rem` | 8rem |
+| `rds.layout.field-width.standard` | `ref.size.width.16-rem` | 16rem |
 | `rds.layout.grid.medium.columns` | — | 8 |
 | `rds.layout.grid.medium.gutter` | `rds.space.400` → `ref.space.24` | 24px |
 | `rds.layout.grid.medium.margin` | `rds.space.400` → `ref.space.24` | 24px |
@@ -70,6 +72,20 @@ Page margins apply to main content. The **sidebar, header and footer have 0px ou
 Content fills available space up to its cap. Caps exclude page margins and app navigation. Reading text keeps its own cap inside wider layouts.
 
 **Reading measure:** Use `rds.type.layout.measure.reading` as the single maximum for long-form text: `42rem`, equivalent to 672px when the root font size is 16px. Reading content fills its available width up to this cap and can shrink below it; never force a 42rem-wide column on a narrow container. The rem cap follows changes to the browser's default font size. A wider page, dashboard or marketing container does not increase the reading-text cap. There is no separate 48rem reading preset.
+
+### Form field widths
+
+Use the form grid to allocate space to each field. Standard `Input`, `Select`, and `Textarea` fill their slot by default. When a field should occupy less of its slot, apply a shared width preset to the layout wrapper around the control, label, and supporting text.
+
+| Preset | Use | Layout binding |
+| --- | --- | --- |
+| Narrow | Predictably short values, such as a four-digit year or a quantity | `rds.layout.field-width.narrow` |
+| Standard | Phone numbers and selects with short option labels | `rds.layout.field-width.standard` |
+| Fill | Default. Use the entire grid slot for email, longer options, and multiline text | Available width |
+
+Narrow and Standard are maximum widths. Fields align to the inline start and shrink when their slot is smaller. Use `controlSize` independently for control height and density. Check Persian and English labels, values, supporting text, and any icons or adornments before choosing a preset. Widen a select's slot when its chosen option needs more room beside the chevron. Keep its trigger width stable across choices. Filter selects and OTP inputs keep their content-sized recipes.
+
+Apply the preset using `data-rds-field-width="narrow"`, `"standard"`, or `"fill"` on the wrapper with the library stylesheet loaded. The layout guide at `/foundations/layout#field-widths` shows the presets with live fields.
 
 ## 4. Essential rules
 

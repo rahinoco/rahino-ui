@@ -95,7 +95,7 @@ for (const removal of semanticRemovals) {
 }
 for (const addition of semanticAdditions) {
   assert(decisions.items.some(item => item.status === 'resolved' && item.resolution?.approval === addition.approval), 'Semantic additions require a recorded decision');
-  assert(addition.paths.every(p => p.startsWith('rds.color.') && !/button|checkbox/.test(p)), 'Semantic color names must be component-independent');
+  assert(addition.paths.every(p => /^(rds\.color\.|rds\.layout\.field-width\.)/.test(p) && !/button|checkbox/.test(p)), 'Added semantic names must be component-independent');
 }
 const retiredReferences = new Map((manifest.retiredReferences ?? []).map(item => [item.publicPath, item]));
 for (const change of [...tokenChanges, ...retiredReferences.values()]) {
@@ -159,7 +159,8 @@ function checkShape(type, value, publicPath) {
   }
   assert(ok, `Invalid ${type} shape at ${publicPath}`);
   if (type === 'dimension') {
-    const expectedUnit = publicPath.startsWith('rds.type.layout.measure.') || publicPath.startsWith('rds.layout.breakpoint.') || publicPath.startsWith('ref.font.size.') ? 'rem' : 'px';
+    const remPrefixes = ['rds.type.layout.measure.', 'rds.layout.breakpoint.', 'rds.layout.field-width.', 'ref.font.size.', 'ref.size.width.'];
+    const expectedUnit = remPrefixes.some(prefix => publicPath.startsWith(prefix)) ? 'rem' : 'px';
     assert.equal(value.unit, expectedUnit, `Unit mismatch at ${publicPath}`);
   }
 }
@@ -199,7 +200,7 @@ for (const [name, config] of Object.entries(manifest.sets)) {
     const addition = semanticAdditions.find(item => item.sets.includes(name) && item.paths.includes(publicPath));
     if (addition) {
       assert.equal(meta.adoptionApproval, addition.approval, `Missing semantic addition approval: ${publicPath}`);
-      assert(isAlias(token.$value), `Added semantic colors must be aliases: ${publicPath}`);
+      assert(isAlias(token.$value), `Added semantic tokens must be aliases: ${publicPath}`);
     }
     mark(meta.source, meta.originalBundlePath ?? publicPath);
     if (!isAlias(token.$value) && token.$type !== 'shadow') checkShape(token.$type, token.$value, publicPath);
@@ -574,7 +575,9 @@ const expectedGrid = {
 assert.deepEqual(layoutModule.PAGE_GRID, expectedGrid);
 assert.equal(layoutModule.PAGE_MAX_WIDTH, '1600px');
 assert.equal(await readText(path.join(foundationDir, 'layout.ts')), await renderLayout(), 'Generated layout.ts is stale.');
-assert.equal([...sets.shared.keys()].filter(key => key.startsWith('rds.layout.')).length, 12);
+assert.equal([...sets.shared.keys()].filter(key => key.startsWith('rds.layout.')).length, 14);
+assert.equal(sets.shared.get('rds.layout.field-width.narrow').$value, '{ref.size.width.8-rem}');
+assert.equal(sets.shared.get('rds.layout.field-width.standard').$value, '{ref.size.width.16-rem}');
 for (const [range, indexes] of Object.entries({ narrow: [300, 300], medium: [400, 400], wide: [400, 500] })) {
   for (const [key, index] of [['gutter', indexes[0]], ['margin', indexes[1]]]) {
     assert.equal(sets.shared.get(`rds.layout.grid.${range}.${key}`).$value, `{rds.space.${index}}`);

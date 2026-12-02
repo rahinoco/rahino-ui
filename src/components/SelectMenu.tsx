@@ -3,6 +3,7 @@ import Checkbox from './Checkbox';
 import type { SelectOption } from './Select';
 
 interface SelectMenuProps {
+  ref?: RefObject<HTMLDivElement | null>;
   id: string;
   anchorRef: RefObject<HTMLElement | null>;
   anchorParent?: boolean;
@@ -27,10 +28,11 @@ interface SelectMenuProps {
 
 /** Shared surface and option rows for selectors and search suggestions. */
 export default function SelectMenu({
-  id, anchorRef, anchorParent, fitContent, expanded, controlSize, options, values, multiple, blocked,
+  ref, id, anchorRef, anchorParent, fitContent, expanded, controlSize, options, values, multiple, blocked,
   loading, message, label, labelledBy, activeValue, keyboardNavigation = true, scrollResetKey, optionId, onPointerOption, onChoose,
 }: SelectMenuProps) {
-  const menu = useRef<HTMLDivElement>(null);
+  const localMenu = useRef<HTMLDivElement>(null);
+  const menu = ref ?? localMenu;
 
   useLayoutEffect(() => {
     const popup = menu.current;
@@ -38,6 +40,10 @@ export default function SelectMenu({
     if (!expanded || !popup || !anchor) return;
     // The top layer escapes clipping while preserving inherited theme and modal DOM order.
     popup.showPopover();
+    if (!fitContent) {
+      popup.style.removeProperty('min-width');
+      popup.style.removeProperty('max-width');
+    }
     const position = () => {
       const field = anchor.getBoundingClientRect();
       const css = getComputedStyle(popup);
@@ -85,18 +91,15 @@ export default function SelectMenu({
       window.visualViewport?.removeEventListener('resize', position);
       window.visualViewport?.removeEventListener('scroll', position);
       popup.hidePopover();
-      if (fitContent) {
-        popup.style.removeProperty('min-width');
-        popup.style.removeProperty('max-width');
-      }
     };
-  }, [anchorParent, anchorRef, expanded, fitContent]);
+  }, [anchorParent, anchorRef, expanded, fitContent, menu]);
 
   useLayoutEffect(() => {
     if (expanded && scrollResetKey !== undefined && menu.current) menu.current.scrollTop = 0;
-  }, [expanded, scrollResetKey]);
+  }, [expanded, menu, scrollResetKey]);
 
-  return <div ref={menu} popover="manual" className="rds-select__menu" data-control-size={controlSize}
+  return <div ref={menu} popover="manual" inert={!expanded} aria-hidden={!expanded || undefined}
+    className="rds-select__menu" data-control-size={controlSize}
     onMouseDown={event => event.preventDefault()}>
     <div id={id} role="listbox" aria-multiselectable={multiple || undefined}
       aria-labelledby={labelledBy} aria-label={label} aria-busy={loading || undefined}>

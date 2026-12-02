@@ -47,10 +47,16 @@ try {
   ];
   for (const control of hoverDisabled) {
     await page.mouse.move(0, 0);
-    const colors = () => control.evaluate(node => ({
-      foreground: getComputedStyle(node).color,
-      background: getComputedStyle(node.querySelector('.rds-button__face')).backgroundColor,
-    }));
+    const colors = () => control.evaluate(node => {
+      const face = node.querySelector('.rds-button__face');
+      const paint = getComputedStyle(face, node.dataset.iconOnly === 'true' ? null : '::before');
+      return { foreground: getComputedStyle(node).color, background: paint.backgroundColor };
+    });
+    assert.equal(await control.evaluate(node => getComputedStyle(node).transitionDuration), '0s');
+    assert.equal(await control.evaluate(node => {
+      const face = node.querySelector('.rds-button__face');
+      return getComputedStyle(face, node.dataset.iconOnly === 'true' ? null : '::before').transitionDuration;
+    }), '0.15s, 0s');
     const resting = await colors();
     await control.hover();
     assert.deepEqual(await colors(), resting, 'Buttons with hover suppressed preserve their resting colors');
@@ -119,9 +125,12 @@ try {
         return nodes.map(node => {
         const css = getComputedStyle(node);
         const overlay = getComputedStyle(node, '::before');
-        const paint = getComputedStyle(node.querySelector('.rds-button__face'));
+        const face = node.querySelector('.rds-button__face');
+        const iconOnly = node.dataset.iconOnly === 'true';
+        const paint = getComputedStyle(face, iconOnly ? null : '::before');
         const scale = paint.transform === 'none' ? 1 : new DOMMatrix(paint.transform).a;
         const parent = node.parentElement;
+        if (!iconOnly && getComputedStyle(face).transform !== 'none') throw new Error(parent.dataset.case + ': labeled content must stay unscaled');
         const disabled = parent.dataset.state === 'disabled' || parent.dataset.state === 'loading';
         const selected = node.dataset.pressed === 'true' && !disabled;
         const feedback = state === 'hover' || state === 'active' ? '-hover' : '';
@@ -150,7 +159,7 @@ try {
           const size = parseFloat(iconography.size[node.dataset.size]);
           const matrix = svg.getScreenCTM();
           const visibleStroke = parseFloat(iconCss.strokeWidth) * Math.hypot(matrix.a, matrix.b);
-          const expectedStroke = iconography.stroke.width * size / iconography.grid.size * scale;
+          const expectedStroke = iconography.stroke.width * size / iconography.grid.size * (iconOnly ? scale : 1);
           if (parseFloat(iconCss.width) !== size || parseFloat(iconCss.height) !== size) throw new Error(parent.dataset.case + ': incorrect icon size');
           if (svg.getAttribute('viewBox') !== `0 0 ${iconography.grid.size} ${iconography.grid.size}`) throw new Error(parent.dataset.case + ': incorrect SVG reference grid');
           if (parseFloat(iconCss.strokeWidth) !== iconography.stroke.width || Math.abs(visibleStroke - expectedStroke) > .001) throw new Error(parent.dataset.case + ': stroke must scale with the icon grid');
@@ -166,7 +175,7 @@ try {
         }
         const foreground = composite(rgba(css.color), background);
         const a = luminance(foreground), b = luminance(background);
-        return { id: parent.dataset.case, radius: paint.borderTopLeftRadius, bg: paint.backgroundColor, fg: css.color, shadow: paint.boxShadow, smoothed: node.dataset.smoothed, controlClip: css.clipPath, focusMask: getComputedStyle(node, '::after').maskImage, focusWidth: css.outlineWidth, focusColor: css.outlineColor, disabled, transition: paint.transitionProperty, scale, controlTransform: css.transform, ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), state };
+        return { id: parent.dataset.case, radius: paint.borderTopLeftRadius, bg: paint.backgroundColor, fg: css.color, shadow: paint.boxShadow, smoothed: node.dataset.smoothed, controlClip: css.clipPath, focusMask: getComputedStyle(node, '::after').maskImage, focusWidth: css.outlineWidth, focusColor: css.outlineColor, disabled, faceTransition: paint.transitionProperty, controlTransition: css.transitionProperty, scale, controlTransform: css.transform, ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), state };
         });
       }, { state, iconography: ICONOGRAPHY });
       assert.equal(snapshots.length, 540);
@@ -184,7 +193,8 @@ try {
         assert.notEqual(sample.fg, '', sample.id + ' missing foreground');
         assert.equal(sample.shadow === 'none', sample.disabled || sample.id.includes('-ghost-'), sample.id + ' shadow');
         if (state === 'focus-visible' && !sample.disabled) assert.equal(sample.focusWidth, '2px', sample.id + ' focus');
-        assert.equal(sample.transition, sample.disabled ? 'none' : 'transform', sample.id + ' only an enabled face transform may transition');
+        assert.equal(sample.faceTransition, sample.disabled ? 'none' : 'transform, background-color', sample.id + ' face transition');
+        assert.equal(sample.controlTransition, sample.disabled ? 'all' : 'color', sample.id + ' foreground transition');
         assert.equal(sample.scale, state === 'active' && !sample.disabled ? 0.98 : 1, sample.id + '/' + state + ' face scale');
         assert.equal(sample.controlTransform, 'none', sample.id + ' target and focus geometry must stay fixed');
       }
@@ -287,7 +297,7 @@ try {
   });
   const { nodeIds: hoverToggleIds } = await cdp.send('DOM.querySelectorAll', { nodeId: doc.nodeId, selector: '#toggle-state-preview [data-review-toggle-state="hover"]' });
   await Promise.all(hoverToggleIds.map(nodeId => cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['hover'] })));
-  await page.locator('#toggle-state-preview').screenshot({ path: path.join(output, 'toggle-states.png') });
+  await page.locator('#toggle-state-preview').screenshot({ path: path.join(output, 'toggle-states.png'), animations: 'disabled' });
   await page.evaluate(() => document.querySelector('#toggle-state-preview').remove());
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const reducedToggle = page.locator('[data-toggle-size="md"] button').nth(1);
@@ -342,27 +352,61 @@ try {
     const { nodeIds: previewIds } = await cdp.send('DOM.querySelectorAll', { nodeId: doc.nodeId, selector: `#soft-feedback-review [data-review-state="${state}"]` });
     await Promise.all(previewIds.map(nodeId => cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: state === 'active' ? ['hover', 'active'] : ['hover'] })));
   }
-  await page.locator('#soft-feedback-review').screenshot({ path: path.join(output, 'soft-state-consistency.png') });
+  await page.locator('#soft-feedback-review').screenshot({ path: path.join(output, 'soft-state-consistency.png'), animations: 'disabled' });
   await page.evaluate(() => { document.querySelector('#soft-feedback-review').remove(); document.querySelector('#root').style.removeProperty('display'); });
   const save = page.locator('#behavior .rds-button').nth(0);
   const pointerButton = page.locator('[data-case="less-soft-brand-md-Button-default"] .rds-button');
+  const pointerFace = pointerButton.locator('.rds-button__face');
+  await page.mouse.move(0, 0);
+  const standardEasing = 'cubic-bezier(0, 0, 0.58, 1)';
+  assert.deepEqual(await pointerFace.evaluate(node => {
+    const face = getComputedStyle(node, '::before');
+    const button = getComputedStyle(node.parentElement);
+    return [button.transitionDuration, face.transitionDuration, button.transitionTimingFunction, face.transitionTimingFunction];
+  }), ['0.15s', '0.15s, 0.15s', standardEasing, `${standardEasing}, ${standardEasing}`]);
+  await pointerFace.evaluate(node => {
+    node.addEventListener('transitionend', event => {
+      if (event.propertyName === 'background-color' && event.pseudoElement === '::before') {
+        node.dataset.hoverTransition = node.parentElement.matches(':hover') ? 'entered' : 'left';
+      }
+    });
+  });
+  await pointerButton.hover();
+  await pointerButton.locator('[data-hover-transition="entered"]').waitFor({ timeout: 2000 });
+  await page.mouse.move(0, 0);
+  await pointerButton.locator('[data-hover-transition="left"]').waitFor({ timeout: 2000 });
+  await page.evaluate(() => { document.documentElement.dataset.reduceMotion = 'on'; });
+  assert.equal(await pointerFace.evaluate(node => getComputedStyle(node, '::before').transitionDuration), '0.15s, 0s');
+  assert.equal(await pointerButton.evaluate(node => getComputedStyle(node).transitionDuration), '0s');
+  await page.evaluate(() => { delete document.documentElement.dataset.reduceMotion; });
   await pointerButton.hover();
   const pointerTarget = await pointerButton.boundingBox();
-  const pointerFace = pointerButton.locator('.rds-button__face');
+  const contentBounds = () => pointerFace.evaluate(node => [...node.children].map(child => child.getBoundingClientRect().toJSON()));
+  const hoveredContent = await contentBounds();
   await page.mouse.down();
+  assert.deepEqual(await contentBounds(), hoveredContent, 'The label and icon stay fixed as the press starts');
   await pointerFace.evaluate(async node => {
-    getComputedStyle(node).transform;
-    await Promise.all(node.getAnimations().map(animation => animation.finished));
+    getComputedStyle(node, '::before').transform;
+    await Promise.all(node.getAnimations({ subtree: true }).map(animation => animation.finished));
   });
-  assert.equal(await pointerFace.evaluate(node => new DOMMatrix(getComputedStyle(node).transform).a), 0.98);
+  assert.equal(await pointerFace.evaluate(node => new DOMMatrix(getComputedStyle(node, '::before').transform).a), 0.98);
+  assert.deepEqual(await contentBounds(), hoveredContent, 'The label and icon stay fixed while pressed');
   assert.deepEqual(await pointerButton.boundingBox(), pointerTarget);
   await page.mouse.move(0, 0);
   await pointerFace.evaluate(async node => {
-    getComputedStyle(node).transform;
-    await Promise.all(node.getAnimations().map(animation => animation.finished));
+    getComputedStyle(node, '::before').transform;
+    await Promise.all(node.getAnimations({ subtree: true }).map(animation => animation.finished));
   });
-  assert.equal(await pointerFace.evaluate(node => new DOMMatrix(getComputedStyle(node).transform).a), 1);
+  assert.equal(await pointerFace.evaluate(node => new DOMMatrix(getComputedStyle(node, '::before').transform).a), 1);
+  assert.deepEqual(await contentBounds(), hoveredContent, 'The label and icon stay fixed on cancellation');
   await page.mouse.up();
+  const ghostButton = page.locator('[data-case="less-ghost-neutral-md-Button-default"] .rds-button');
+  const ghostFace = ghostButton.locator('.rds-button__face');
+  await ghostButton.focus();
+  await page.keyboard.down('Space');
+  assert.equal(await ghostFace.evaluate(node => getComputedStyle(node).outlineStyle), 'solid', 'A ghost button without a fill still gives press feedback');
+  await page.keyboard.up('Space');
+  assert.equal(await ghostFace.evaluate(node => getComputedStyle(node).outlineStyle), 'none');
   await save.focus();
   await page.keyboard.press('Enter');
   await page.waitForFunction(() => document.querySelector('#behavior output').textContent === '1');
@@ -374,12 +418,15 @@ try {
   const toggle = page.getByRole('button', { name: 'Toggle', exact: true });
   await toggle.focus();
   const toggleFace = toggle.locator('.rds-button__face');
+  const toggleLabel = toggle.locator('.rds-button__label');
+  const idleLabel = await toggleLabel.boundingBox();
   await page.keyboard.down('Space');
   await toggleFace.evaluate(async node => {
-    getComputedStyle(node).transform;
-    await Promise.all(node.getAnimations().map(animation => animation.finished));
+    getComputedStyle(node, '::before').transform;
+    await Promise.all(node.getAnimations({ subtree: true }).map(animation => animation.finished));
   });
-  assert.equal(await toggleFace.evaluate(node => new DOMMatrix(getComputedStyle(node).transform).a), 0.98);
+  assert.equal(await toggleFace.evaluate(node => new DOMMatrix(getComputedStyle(node, '::before').transform).a), 0.98);
+  assert.deepEqual(await toggleLabel.boundingBox(), idleLabel, 'A keyboard press keeps the toggle label fixed');
   assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
   await page.keyboard.up('Space');
   assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
@@ -393,12 +440,13 @@ try {
   assert(page.url().endsWith('#destination'));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   assert.equal(await page.locator('[data-state="loading"] .rds-button__spinner').first().evaluate(node => getComputedStyle(node).animationName), 'none');
-  assert.equal(await save.locator('.rds-button__face').evaluate(node => getComputedStyle(node).transitionDuration), '0s');
+  assert.equal(await save.locator('.rds-button__face').evaluate(node => getComputedStyle(node, '::before').transitionDuration), '0s');
+  assert.equal(await save.evaluate(node => getComputedStyle(node).transitionDuration), '0s');
   await toggle.focus();
   await page.keyboard.down('Space');
   assert.deepEqual(await toggleFace.evaluate(node => {
     const css = getComputedStyle(node);
-    return { scale: new DOMMatrix(css.transform).a, cue: css.outlineStyle, inset: css.outlineOffset };
+    return { scale: new DOMMatrix(getComputedStyle(node, '::before').transform).a, cue: css.outlineStyle, inset: css.outlineOffset };
   }), { scale: 1, cue: 'solid', inset: '-1px' });
   await page.keyboard.up('Space');
   await page.emulateMedia({ reducedMotion: 'no-preference', forcedColors: 'active' });
@@ -407,7 +455,7 @@ try {
     await Promise.all(document.getAnimations().filter(animation => animation.effect.getTiming().iterations !== Infinity).map(animation => animation.finished.catch(() => {})));
   });
   const forced = await page.locator('[data-case] .rds-button__face').evaluateAll(nodes => nodes.map(node => {
-    const css = getComputedStyle(node);
+    const css = getComputedStyle(node, node.parentElement.dataset.iconOnly === 'true' ? null : '::before');
     return { bg: css.backgroundColor, shadow: css.boxShadow };
   }));
   assert.equal(new Set(forced.map(sample => sample.bg)).size, 1, 'Forced-color backgrounds must use system colors for every variant');
@@ -416,7 +464,7 @@ try {
   await toggle.focus();
   await page.keyboard.down('Space');
   assert.equal(await toggleFace.evaluate(node => getComputedStyle(node).outlineStyle), 'solid');
-  assert.equal(await toggleFace.evaluate(node => new DOMMatrix(getComputedStyle(node).transform).a), 1);
+  assert.equal(await toggleFace.evaluate(node => new DOMMatrix(getComputedStyle(node, '::before').transform).a), 1);
   await page.keyboard.up('Space');
   await page.screenshot({ path: path.join(output, 'forced-colors.png') });
   await page.emulateMedia({ forcedColors: 'none' });

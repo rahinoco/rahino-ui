@@ -162,7 +162,7 @@ function OpenModal({
         }
       }}
     >
-      <div className="rds-dialog__panel">
+      <div className="rds-dialog__panel" data-rds-field-surface="panel">
         <div className="rds-dialog__content">
           {(title || subtitle || Icon || headerExtra || !hideClose) && (
             <div className="rds-dialog__header">
@@ -202,7 +202,7 @@ export interface ModalFormCardProps {
 }
 
 export function ModalFormCard({ children, className }: ModalFormCardProps) {
-  return <div className={['rds-dialog-form-card', className].filter(Boolean).join(' ')}>{children}</div>;
+  return <div className={['rds-dialog-form-card', className].filter(Boolean).join(' ')} data-rds-field-surface="panel">{children}</div>;
 }
 
 export interface ChoiceTileProps {

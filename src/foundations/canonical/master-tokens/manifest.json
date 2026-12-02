@@ -1120,6 +1120,39 @@
       ],
       "sourceExportsAfter": {},
       "scope": "Apply the requested light solid danger pressed reference."
+    },
+    {
+      "id": "shared-field-widths-2026-12-02",
+      "approvedOn": "2026-12-02",
+      "userInstruction": "Add the shared widths, documentation, tokens and Rahino UI frontend showcase.",
+      "scope": "Add shared Narrow and Standard field caps and document Fill as the default layout behavior.",
+      "changedFiles": [
+        {
+          "file": "Layout.md",
+          "beforeSha256": "a05d3d8c652aa599751f3d2921b2d0a40fc613795e26059182f009056d008ab0",
+          "afterSha256": "84214cb984519865c337251f53f8893d8bc5c584628543cb6b3efa36cca9b04f"
+        },
+        {
+          "file": "layout.ts",
+          "beforeSha256": "a01eea0e919364bba603e3ca0a19f2dfc56d61458e7d10ad5e79da4e81070a16",
+          "afterSha256": "abe7917202a55d74d4bd34ce8e8a06e03623c9f315d7566241fba49cc9f17446"
+        },
+        {
+          "file": "master-tokens/generated/reference.ts",
+          "beforeSha256": "5ac86cfb0221f7995066d42acae53e94474df3f85335fc0b5dc7282885ff7e69",
+          "afterSha256": "15adbe02ed67ac43f8291420b7f303d9adcd8a1dbc531a7ead6f7563d7184c14",
+          "observedBeforeSha256": "c731dca05530a2a0520b7d2fa22b7fd85fb2940a2b93e9c0f1fe4832268d347f",
+          "note": "The incoming repository source already differed from its recorded adoption hash."
+        }
+      ],
+      "sourceExportsAfter": {
+        "layout.ts": [
+          "BREAKPOINTS",
+          "FIELD_WIDTH",
+          "PAGE_GRID",
+          "PAGE_MAX_WIDTH"
+        ]
+      }
     }
   ],
   "derivedExports": [
@@ -1934,6 +1967,11 @@
   },
   "approvedReferenceAdditions": [
     {
+      "approval": "dark-inset-hover-alpha-2026-12-02",
+      "paths": ["ref.color.gray.50-alpha-4"],
+      "scope": "Gray 50 at 4% alpha for hover on dark inset fields."
+    },
+    {
       "approval": "light-sunken-gray-warm-140-2026-11-02",
       "paths": [
         "ref.color.gray-warm.140"
@@ -1988,9 +2026,23 @@
         "ref.color.plum.25"
       ],
       "scope": "Owner-requested #FFF5FC reference-only palette addition; no semantic mappings or component recipes change."
+    },
+    {
+      "approval": "shared-field-widths-2026-12-02",
+      "paths": [
+        "ref.size.width.8-rem",
+        "ref.size.width.16-rem"
+      ],
+      "scope": "Shared Narrow and Standard field caps and a default Fill behavior in form layout."
     }
   ],
   "approvedSemanticAdditions": [
+    {
+      "approval": "dark-inset-hover-alpha-2026-12-02",
+      "sets": ["light", "dark"],
+      "paths": ["rds.color.interaction.inset.hover"],
+      "scope": "Light inset hover follows the neutral hover role. Dark inset hover uses 4% gray 50."
+    },
     {
       "approval": "semantic-action-states-2026-11-03",
       "sets": [
@@ -2037,6 +2089,17 @@
         "rds.color.surface.disabled"
       ],
       "scope": "Match the disabled surface role and theme aliases shown in the supplied foundation screenshot; no consumer migration is implied."
+    },
+    {
+      "approval": "shared-field-widths-2026-12-02",
+      "sets": [
+        "shared"
+      ],
+      "paths": [
+        "rds.layout.field-width.narrow",
+        "rds.layout.field-width.standard"
+      ],
+      "scope": "Shared Narrow and Standard field caps and a default Fill behavior in form layout."
     }
   ],
   "approvedSemanticRemovals": [

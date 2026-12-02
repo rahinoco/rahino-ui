@@ -1049,6 +1049,32 @@
         "reference": "ref.color.red.750",
         "componentStatesApproved": false
       }
+    },
+    {
+      "id": "dark-inset-hover-alpha-2026-12-02",
+      "status": "resolved",
+      "title": "Inset field hover uses 4% alpha in both themes",
+      "currentEvidence": "The user requested restoring the light hover overlay to 4% and lowering dark hover from 8% to 4% on Input, Search, and standard Select.",
+      "nextStep": "Regenerate the foundation outputs and verify the hover overlay in the component showcase.",
+      "resolution": {
+        "approval": "dark-inset-hover-alpha-2026-12-02",
+        "approvedOn": "2026-12-02",
+        "scope": "Hover on inset text-entry fields in light and dark themes.",
+        "componentStatesApproved": false
+      }
+    },
+    {
+      "id": "shared-field-widths-2026-12-02",
+      "status": "resolved",
+      "title": "Shared form field widths",
+      "currentEvidence": "The owner approved shared Narrow, Standard and Fill presets, documentation, tokens and a frontend showcase.",
+      "nextStep": "Check the caps with representative Persian and English fields and keep component control sizes independent.",
+      "resolution": {
+        "approval": "shared-field-widths-2026-12-02",
+        "approvedOn": "2026-12-02",
+        "scope": "Shared Narrow and Standard field caps and a default Fill behavior in form layout.",
+        "componentStatesApproved": false
+      }
     }
   ]
 }
