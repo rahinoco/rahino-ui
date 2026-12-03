@@ -1,5 +1,7 @@
 export { cn } from '@/lib/cn';
-export { Sidebar, type SidebarItem, type SidebarLink, type SidebarProps } from '@/components/Sidebar';
+export {
+  Sidebar, type SidebarGroupParent, type SidebarHubParent, type SidebarItem, type SidebarLink, type SidebarProps,
+} from '@/components/Sidebar';
 export { FIELD } from '@/tokens/fieldTokens';
 export { useMediaQuery } from '@/hooks/useMediaQuery';
 export {
@@ -38,6 +40,7 @@ export {
 export { default as AppearanceControls } from '@/components/AppearanceControls';
 export { default as AuthShell, type AuthShellProps } from '@/components/AuthShell';
 export { default as Badge, type BadgeProps } from '@/components/Badge';
+export { Breadcrumb, type BreadcrumbLink, type BreadcrumbProps } from '@/components/Breadcrumb';
 export { default as Button, type ButtonProps } from '@/components/Button';
 export type { ButtonAppearance, ButtonIntent, ButtonSize, ButtonRadius } from '@/components/Button';
 export { default as IconButton, type IconButtonProps } from '@/components/IconButton';
@@ -306,4 +309,4 @@ export type { ColorTokenName, ColorPreferences, ColorEnvironment, ColorContext, 
 
 export { FOUNDATION_INTERACTION_CONTRAST_REVIEW } from '@/foundations';
 export { ICONOGRAPHY } from '@/foundations';
-export { FIELD_WIDTH } from '@/foundations';
+export { FIELD_WIDTH, TOUCH_TARGET } from '@/foundations';

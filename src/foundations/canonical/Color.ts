@@ -25,6 +25,8 @@ export const SURFACE = {
   "inverse": pair("#211D20", "#EEEEF0"),
   /** @token rds.color.surface.disabled @lightAlias ref.color.gray-warm.100 @darkAlias ref.color.gray.935 */
   "disabled": pair("#E8E3E5", "#28252B"),
+  /** @token rds.color.surface.inset @lightAlias rds.color.surface.sunken @darkAlias ref.color.gray.965 */
+  "inset": pair("#E3DFE1", "#0E0D0F"),
 } as const;
 
 export const SCRIM = {
@@ -81,8 +83,8 @@ export const ACTION_BRAND_FG = INK["on-brand"];
 export const FOCUS_RING = pair("#99507A", "#A9638B");
 
 export const INTERACTION = {
-  /** @token rds.color.interaction.inset.hover @lightAlias rds.color.interaction.neutral.hover @darkAlias ref.color.gray.50-alpha-4 */
-  "inset-hover": pair("rgb(33 29 32 / 0.04)", "rgb(238 238 240 / 0.04)"),
+  /** @token rds.color.interaction.inset.hover @lightAlias rds.color.interaction.neutral.hover @darkAlias ref.color.black-alpha-25 */
+  "inset-hover": pair("rgb(33 29 32 / 0.04)", "rgb(0 0 0 / 0.25)"),
   /** @token rds.color.interaction.neutral.hover @lightAlias ref.color.gray-warm.875-alpha-4 @darkAlias ref.color.gray.50-alpha-8 */
   "neutral-hover": pair("rgb(33 29 32 / 0.04)", "rgb(238 238 240 / 0.08)"),
   /** @token rds.color.interaction.neutral.pressed @lightAlias ref.color.gray-warm.875-alpha-8 @darkAlias ref.color.gray.50-alpha-12 */
@@ -282,8 +284,8 @@ export const PRESENTATION_GRADIENTS = {
 export const ACTION_NEUTRAL_BG = {
   /** @token rds.color.action.neutral.bg.default @lightAlias ref.color.gray.935 @darkAlias ref.color.gray.50 */
   "default": pair("#28252B", "#EEEEF0"),
-  /** @token rds.color.action.neutral.bg.hover @lightAlias ref.color.gray.975 @darkAlias ref.color.gray.225 */
-  "hover": pair("#030203", "#C0BDC6"),
+  /** @token rds.color.action.neutral.bg.hover @lightAlias ref.color.gray.975 @darkAlias ref.color.black-alpha-25 */
+  "hover": pair("#030203", "rgb(0 0 0 / 0.25)"),
   /** @token rds.color.action.neutral.bg.pressed @lightAlias ref.color.gray.975 @darkAlias ref.color.gray.275 */
   "pressed": pair("#030203", "#B5B2BC"),
 } as const;

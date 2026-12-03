@@ -36,7 +36,7 @@ import { Pill, PillGroup } from '@rahinoco/rahino-ui';
 
 Give each group a visible `label` or an accessible `aria-label`. Use unique option values. In single mode, use a string or `null` for no selection. In multiple mode, use an array of option values, or an empty array for no selection. Supply `value` and `onChange` when application state owns the selection. Use `defaultValue` when the group owns it.
 
-Every enabled pill is a native button and announces its selection through `aria-pressed`. Tab follows the visual reading order in both directions. Space and Enter activate the focused pill. The press effect scales the face while keeping the hit area and focus ring fixed. Reduced-motion and forced-colors settings use the Button family's static press cue.
+Every enabled pill is a native button and announces its selection through `aria-pressed`. Tab follows the visual reading order in both directions. Space and Enter activate the focused pill. Hover feedback transitions background and foreground color with `motion.duration.feedback` and `motion.easing.standard`, matching Button. The press effect scales the face while keeping the hit area and focus ring fixed. Reduced-motion and forced-colors settings disable hover transitions and use the Button family's static press cue.
 
 ## Recipe
 
@@ -49,13 +49,14 @@ Pill faces use fill without a border. The selected fill and semibold label ident
 | `plum.50` / `plum.875` | `interaction.surface.selected` via `--rds-color-interaction-selected-bg` | Selected fill |
 | `ref.font.weight.600` | `rds.font.weight.semibold` | Selected label weight |
 | `ref.space.32` | `rds.space.500` | Small face |
-| `ref.space.40` | `rds.space.600` | Default face and minimum touch target |
+| `ref.space.40` | `rds.space.600` | Default 40 px face |
+| `ref.size.40` | `rds.size.touch.min` | Minimum 40 px touch target on coarse pointers |
 | `ref.stroke.width.2` | `rds.focus.ring.width` | Keyboard focus outline width |
 | `ref.motion.scale.0-98` | `rds.motion.scale.subtle` | Shared Button press scale |
 
 The [radius foundation](../src/foundations/canonical/Radius.md) defines Full as a geometry rule for pills.
 
-PillLabel uses the same selected and hover fills as Pill. The pill face provides hover feedback across the label and action. Buttons inside PillLabel keep their resting colors and still respond to presses and keyboard focus. Use it for a draggable column label with an independent ghost brand IconButton that hides the column.
+PillLabel uses the same selected and hover fills as Pill and defaults to `size="sm"` (32 px). The pill face provides hover feedback across the label and action. Buttons inside PillLabel keep their resting colors and still respond to presses and keyboard focus. Use it at `size="sm"` for a draggable column label with an independent `size="sm"` ghost brand IconButton that hides the column (moving it to an unselected `size="sm"` Pill with a plus icon).
 
 ## Frontend preview
 

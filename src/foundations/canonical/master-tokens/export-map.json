@@ -107,6 +107,18 @@
             "path": "rds.color.surface.disabled",
             "set": "dark"
           }
+        },
+        "inset": {
+          "light": {
+            "$binding": "token",
+            "path": "rds.color.surface.inset",
+            "set": "light"
+          },
+          "dark": {
+            "$binding": "token",
+            "path": "rds.color.surface.inset",
+            "set": "dark"
+          }
         }
       },
       "SCRIM": {
@@ -1865,6 +1877,13 @@
         "standard": {
           "$binding": "token",
           "path": "rds.layout.field-width.standard",
+          "set": "shared"
+        }
+      },
+      "TOUCH_TARGET": {
+        "min": {
+          "$binding": "token",
+          "path": "rds.size.touch.min",
           "set": "shared"
         }
       }

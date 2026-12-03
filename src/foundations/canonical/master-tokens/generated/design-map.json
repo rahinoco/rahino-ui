@@ -1414,6 +1414,25 @@
       }
     },
     {
+      "path": "rds.size.touch.min",
+      "css": "--rds-size-touch-min",
+      "designName": "rds/size/touch/min",
+      "light": {
+        "type": "dimension",
+        "value": {
+          "value": 40,
+          "unit": "px"
+        }
+      },
+      "dark": {
+        "type": "dimension",
+        "value": {
+          "value": 40,
+          "unit": "px"
+        }
+      }
+    },
+    {
       "path": "rds.icon.size.sm",
       "css": "--rds-icon-size-sm",
       "designName": "rds/icon/size/sm",
@@ -3425,6 +3444,35 @@
             0.10196078431372549,
             0.09411764705882353,
             0.10588235294117647
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "ref.color.gray.965",
+      "css": "--ref-color-gray-965",
+      "designName": "ref/color/gray/965",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.054901960784313725,
+            0.050980392156862744,
+            0.058823529411764705
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.054901960784313725,
+            0.050980392156862744,
+            0.058823529411764705
           ],
           "alpha": 1
         }
@@ -6389,6 +6437,35 @@
       }
     },
     {
+      "path": "ref.color.black-alpha-25",
+      "css": "--ref-color-black-alpha-25",
+      "designName": "ref/color/black-alpha-25",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.25
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.25
+        }
+      }
+    },
+    {
       "path": "ref.shadow.offset.0",
       "css": "--ref-shadow-offset-0",
       "designName": "ref/shadow/offset/0",
@@ -6674,6 +6751,25 @@
       }
     },
     {
+      "path": "ref.size.40",
+      "css": "--ref-size-40",
+      "designName": "ref/size/40",
+      "light": {
+        "type": "dimension",
+        "value": {
+          "value": 40,
+          "unit": "px"
+        }
+      },
+      "dark": {
+        "type": "dimension",
+        "value": {
+          "value": 40,
+          "unit": "px"
+        }
+      }
+    },
+    {
       "path": "ref.size.width.8-rem",
       "css": "--ref-size-width-8-rem",
       "designName": "ref/size/width/8-rem",
@@ -6935,6 +7031,35 @@
             0.1568627450980392,
             0.1450980392156863,
             0.16862745098039217
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "rds.color.surface.inset",
+      "css": "--rds-color-surface-inset",
+      "designName": "rds/color/surface/inset",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8901960784313725,
+            0.8745098039215686,
+            0.8823529411764706
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.054901960784313725,
+            0.050980392156862744,
+            0.058823529411764705
           ],
           "alpha": 1
         }
@@ -7338,11 +7463,11 @@
         "value": {
           "colorSpace": "srgb",
           "components": [
-            0.7529411764705882,
-            0.7411764705882353,
-            0.7764705882352941
+            0,
+            0,
+            0
           ],
-          "alpha": 1
+          "alpha": 0.25
         }
       }
     },
@@ -7918,11 +8043,11 @@
         "value": {
           "colorSpace": "srgb",
           "components": [
-            0.9333333333333333,
-            0.9333333333333333,
-            0.9411764705882353
+            0,
+            0,
+            0
           ],
-          "alpha": 0.04
+          "alpha": 0.25
         }
       }
     },

@@ -49,3 +49,8 @@ export const FIELD_WIDTH = {
   /** @token rds.layout.field-width.standard @alias ref.size.width.16-rem */
   standard: "16rem",
 } as const;
+
+export const TOUCH_TARGET = {
+  /** @token rds.size.touch.min @alias ref.size.40 */
+  min: "40px",
+} as const;

@@ -15,7 +15,7 @@
   grid-template:
     "indicator content" auto
     / max-content minmax(0, 1fr);
-  align-items: center;
+  align-items: start;
   column-gap: var(--rds-space-100);
 }
 
@@ -28,15 +28,18 @@
 .rds-stepper__indicator {
   grid-area: indicator;
   display: grid;
+  margin-block-start: var(--rds-stepper-indicator-offset, 0px);
 }
 
 .rds-stepper__content {
   grid-area: content;
   overflow-wrap: anywhere;
+  margin-block-start: var(--rds-stepper-content-offset, 0px);
 }
 
 .rds-stepper__disclosure {
   grid-area: disclosure;
+  margin-block-start: var(--rds-stepper-disclosure-offset, 0px);
 }
 
 .rds-stepper__details {

@@ -3396,6 +3396,46 @@
         }
       }
     },
+    "size": {
+      "touch": {
+        "min": {
+          "$type": "dimension",
+          "$value": "{ref.size.40}",
+          "$description": "Minimum 40px interactive touch target on coarse pointers. Compact 32px controls keep their 32px visual face centered inside this 40px target box.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "shared",
+              "approval": "touch-target-separation-2026-12-03",
+              "source": {
+                "file": "layout.ts",
+                "exportPath": [
+                  "TOUCH_TARGET",
+                  "min"
+                ],
+                "line": 54
+              },
+              "sourceDocuments": [
+                "Layout.md"
+              ],
+              "sourceAnnotations": {
+                "token": "rds.size.touch.min"
+              },
+              "reviewIssues": [],
+              "adoptionApproval": "touch-target-separation-2026-12-03",
+              "capturedSource": {
+                "file": "layout.ts",
+                "exportPath": [
+                  "TOUCH_TARGET",
+                  "min"
+                ],
+                "line": 1
+              }
+            }
+          }
+        }
+      }
+    },
     "icon": {
       "size": {
         "sm": {
@@ -9294,6 +9334,50 @@
             }
           }
         },
+        "965": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.054901960784313725,
+              0.050980392156862744,
+              0.058823529411764705
+            ],
+            "alpha": 1
+          },
+          "$description": "Raw color #0E0D0F.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "dark-field-fill-and-neutral-action-hover-2026-12-02",
+              "adoptionApproval": "dark-field-fill-and-neutral-action-hover-2026-12-02",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.gray.965"
+                ],
+                "line": 181
+              },
+              "reviewIssues": [],
+              "localTokenConsumers": [
+                {
+                  "set": "dark",
+                  "publicPath": "rds.color.surface.inset"
+                }
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.gray.965"
+                ],
+                "line": 181
+              }
+            }
+          }
+        },
         "975": {
           "$type": "color",
           "$value": {
@@ -9317,7 +9401,7 @@
                   "REFERENCE",
                   "ref.color.gray.975"
                 ],
-                "line": 181
+                "line": 183
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -9400,15 +9484,10 @@
                   "REFERENCE",
                   "ref.color.gray.50-alpha-4"
                 ],
-                "line": 183
+                "line": 185
               },
               "reviewIssues": [],
-              "localTokenConsumers": [
-                {
-                  "set": "dark",
-                  "publicPath": "rds.color.interaction.inset.hover"
-                }
-              ],
+              "localTokenConsumers": [],
               "capturedSource": {
                 "file": "master-tokens/generated/reference.ts",
                 "exportPath": [
@@ -9442,7 +9521,7 @@
                   "REFERENCE",
                   "ref.color.gray.50-alpha-8"
                 ],
-                "line": 185
+                "line": 187
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -9505,7 +9584,7 @@
                   "REFERENCE",
                   "ref.color.gray.50-alpha-12"
                 ],
-                "line": 187
+                "line": 189
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -9568,7 +9647,7 @@
                   "REFERENCE",
                   "ref.color.gray.825-alpha-4"
                 ],
-                "line": 189
+                "line": 191
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -9635,7 +9714,7 @@
                   "REFERENCE",
                   "ref.color.gray.875-alpha-18"
                 ],
-                "line": 191
+                "line": 193
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -9702,7 +9781,7 @@
                   "REFERENCE",
                   "ref.color.gray.925-alpha-76"
                 ],
-                "line": 193
+                "line": 195
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -9769,7 +9848,7 @@
                   "REFERENCE",
                   "ref.color.gray.925-alpha-92"
                 ],
-                "line": 195
+                "line": 197
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -9838,7 +9917,7 @@
                   "REFERENCE",
                   "ref.color.plum.25"
                 ],
-                "line": 197
+                "line": 199
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -9880,7 +9959,7 @@
                   "REFERENCE",
                   "ref.color.plum.50"
                 ],
-                "line": 199
+                "line": 201
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -9943,7 +10022,7 @@
                   "REFERENCE",
                   "ref.color.plum.100"
                 ],
-                "line": 201
+                "line": 203
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10006,7 +10085,7 @@
                   "REFERENCE",
                   "ref.color.plum.200"
                 ],
-                "line": 203
+                "line": 205
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10069,7 +10148,7 @@
                   "REFERENCE",
                   "ref.color.plum.250"
                 ],
-                "line": 205
+                "line": 207
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10132,7 +10211,7 @@
                   "REFERENCE",
                   "ref.color.plum.300"
                 ],
-                "line": 207
+                "line": 209
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10195,7 +10274,7 @@
                   "REFERENCE",
                   "ref.color.plum.325"
                 ],
-                "line": 209
+                "line": 211
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10258,7 +10337,7 @@
                   "REFERENCE",
                   "ref.color.plum.350"
                 ],
-                "line": 211
+                "line": 213
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10338,7 +10417,7 @@
                   "REFERENCE",
                   "ref.color.plum.375"
                 ],
-                "line": 213
+                "line": 215
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10401,7 +10480,7 @@
                   "REFERENCE",
                   "ref.color.plum.400"
                 ],
-                "line": 215
+                "line": 217
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10464,7 +10543,7 @@
                   "REFERENCE",
                   "ref.color.plum.425"
                 ],
-                "line": 217
+                "line": 219
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10527,7 +10606,7 @@
                   "REFERENCE",
                   "ref.color.plum.450"
                 ],
-                "line": 219
+                "line": 221
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10590,7 +10669,7 @@
                   "REFERENCE",
                   "ref.color.plum.500"
                 ],
-                "line": 221
+                "line": 223
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10651,7 +10730,7 @@
                   "REFERENCE",
                   "ref.color.plum.525"
                 ],
-                "line": 223
+                "line": 225
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10714,7 +10793,7 @@
                   "REFERENCE",
                   "ref.color.plum.550"
                 ],
-                "line": 225
+                "line": 227
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10777,7 +10856,7 @@
                   "REFERENCE",
                   "ref.color.plum.575"
                 ],
-                "line": 227
+                "line": 229
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10838,7 +10917,7 @@
                   "REFERENCE",
                   "ref.color.plum.600"
                 ],
-                "line": 229
+                "line": 231
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10901,7 +10980,7 @@
                   "REFERENCE",
                   "ref.color.plum.625"
                 ],
-                "line": 231
+                "line": 233
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10964,7 +11043,7 @@
                   "REFERENCE",
                   "ref.color.plum.700"
                 ],
-                "line": 233
+                "line": 235
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11027,7 +11106,7 @@
                   "REFERENCE",
                   "ref.color.plum.725"
                 ],
-                "line": 235
+                "line": 237
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11090,7 +11169,7 @@
                   "REFERENCE",
                   "ref.color.plum.750"
                 ],
-                "line": 237
+                "line": 239
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11153,7 +11232,7 @@
                   "REFERENCE",
                   "ref.color.plum.775"
                 ],
-                "line": 239
+                "line": 241
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11335,7 +11414,7 @@
                   "REFERENCE",
                   "ref.color.plum.850"
                 ],
-                "line": 241
+                "line": 243
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11398,7 +11477,7 @@
                   "REFERENCE",
                   "ref.color.plum.875"
                 ],
-                "line": 243
+                "line": 245
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11461,7 +11540,7 @@
                   "REFERENCE",
                   "ref.color.plum.900"
                 ],
-                "line": 245
+                "line": 247
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11524,7 +11603,7 @@
                   "REFERENCE",
                   "ref.color.plum.925"
                 ],
-                "line": 247
+                "line": 249
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11587,7 +11666,7 @@
                   "REFERENCE",
                   "ref.color.plum.950"
                 ],
-                "line": 249
+                "line": 251
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11652,7 +11731,7 @@
                   "REFERENCE",
                   "ref.color.gray-cool.250"
                 ],
-                "line": 251
+                "line": 253
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11715,7 +11794,7 @@
                   "REFERENCE",
                   "ref.color.gray-cool.450"
                 ],
-                "line": 253
+                "line": 255
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11795,7 +11874,7 @@
                   "REFERENCE",
                   "ref.color.gray-cool.550"
                 ],
-                "line": 255
+                "line": 257
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11858,7 +11937,7 @@
                   "REFERENCE",
                   "ref.color.gray-cool.925-alpha-12"
                 ],
-                "line": 257
+                "line": 259
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11923,7 +12002,7 @@
                   "REFERENCE",
                   "ref.color.green.50"
                 ],
-                "line": 259
+                "line": 261
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11988,7 +12067,7 @@
                   "REFERENCE",
                   "ref.color.green.175"
                 ],
-                "line": 261
+                "line": 263
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12053,7 +12132,7 @@
                   "REFERENCE",
                   "ref.color.green.200"
                 ],
-                "line": 263
+                "line": 265
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12118,7 +12197,7 @@
                   "REFERENCE",
                   "ref.color.green.450"
                 ],
-                "line": 265
+                "line": 267
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12183,7 +12262,7 @@
                   "REFERENCE",
                   "ref.color.green.500"
                 ],
-                "line": 267
+                "line": 269
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12248,7 +12327,7 @@
                   "REFERENCE",
                   "ref.color.green.525"
                 ],
-                "line": 269
+                "line": 271
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12313,7 +12392,7 @@
                   "REFERENCE",
                   "ref.color.green.600"
                 ],
-                "line": 271
+                "line": 273
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12378,7 +12457,7 @@
                   "REFERENCE",
                   "ref.color.green.775"
                 ],
-                "line": 273
+                "line": 275
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12445,7 +12524,7 @@
                   "REFERENCE",
                   "ref.color.amber.50"
                 ],
-                "line": 275
+                "line": 277
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12510,7 +12589,7 @@
                   "REFERENCE",
                   "ref.color.amber.175"
                 ],
-                "line": 277
+                "line": 279
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12575,7 +12654,7 @@
                   "REFERENCE",
                   "ref.color.amber.200"
                 ],
-                "line": 279
+                "line": 281
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12640,7 +12719,7 @@
                   "REFERENCE",
                   "ref.color.amber.225"
                 ],
-                "line": 281
+                "line": 283
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12703,7 +12782,7 @@
                   "REFERENCE",
                   "ref.color.amber.400"
                 ],
-                "line": 283
+                "line": 285
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12768,7 +12847,7 @@
                   "REFERENCE",
                   "ref.color.amber.475"
                 ],
-                "line": 285
+                "line": 287
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12833,7 +12912,7 @@
                   "REFERENCE",
                   "ref.color.amber.500"
                 ],
-                "line": 287
+                "line": 289
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12898,7 +12977,7 @@
                   "REFERENCE",
                   "ref.color.amber.550"
                 ],
-                "line": 289
+                "line": 291
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12961,7 +13040,7 @@
                   "REFERENCE",
                   "ref.color.amber.575"
                 ],
-                "line": 291
+                "line": 293
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13026,7 +13105,7 @@
                   "REFERENCE",
                   "ref.color.amber.775"
                 ],
-                "line": 293
+                "line": 295
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13091,7 +13170,7 @@
                   "REFERENCE",
                   "ref.color.amber.925"
                 ],
-                "line": 295
+                "line": 297
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13158,7 +13237,7 @@
                   "REFERENCE",
                   "ref.color.red.50"
                 ],
-                "line": 297
+                "line": 299
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13223,7 +13302,7 @@
                   "REFERENCE",
                   "ref.color.red.225"
                 ],
-                "line": 299
+                "line": 301
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13288,7 +13367,7 @@
                   "REFERENCE",
                   "ref.color.red.275"
                 ],
-                "line": 301
+                "line": 303
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13353,7 +13432,7 @@
                   "REFERENCE",
                   "ref.color.red.300"
                 ],
-                "line": 303
+                "line": 305
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13416,7 +13495,7 @@
                   "REFERENCE",
                   "ref.color.red.525"
                 ],
-                "line": 305
+                "line": 307
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13481,7 +13560,7 @@
                   "REFERENCE",
                   "ref.color.red.550"
                 ],
-                "line": 307
+                "line": 309
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13546,7 +13625,7 @@
                   "REFERENCE",
                   "ref.color.red.575"
                 ],
-                "line": 309
+                "line": 311
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13611,7 +13690,7 @@
                   "REFERENCE",
                   "ref.color.red.600"
                 ],
-                "line": 311
+                "line": 313
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13674,7 +13753,7 @@
                   "REFERENCE",
                   "ref.color.red.625"
                 ],
-                "line": 313
+                "line": 315
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13739,7 +13818,7 @@
                   "REFERENCE",
                   "ref.color.red.750"
                 ],
-                "line": 315
+                "line": 317
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13786,7 +13865,7 @@
                   "REFERENCE",
                   "ref.color.red.800"
                 ],
-                "line": 317
+                "line": 319
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13853,7 +13932,7 @@
                   "REFERENCE",
                   "ref.color.blue.50"
                 ],
-                "line": 319
+                "line": 321
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13918,7 +13997,7 @@
                   "REFERENCE",
                   "ref.color.blue.200"
                 ],
-                "line": 321
+                "line": 323
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13983,7 +14062,7 @@
                   "REFERENCE",
                   "ref.color.blue.275"
                 ],
-                "line": 323
+                "line": 325
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14048,7 +14127,7 @@
                   "REFERENCE",
                   "ref.color.blue.300"
                 ],
-                "line": 325
+                "line": 327
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14111,7 +14190,7 @@
                   "REFERENCE",
                   "ref.color.blue.475"
                 ],
-                "line": 327
+                "line": 329
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14176,7 +14255,7 @@
                   "REFERENCE",
                   "ref.color.blue.500"
                 ],
-                "line": 329
+                "line": 331
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14241,7 +14320,7 @@
                   "REFERENCE",
                   "ref.color.blue.550"
                 ],
-                "line": 331
+                "line": 333
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14306,7 +14385,7 @@
                   "REFERENCE",
                   "ref.color.blue.575"
                 ],
-                "line": 333
+                "line": 335
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14369,7 +14448,7 @@
                   "REFERENCE",
                   "ref.color.blue.600"
                 ],
-                "line": 335
+                "line": 337
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14434,7 +14513,7 @@
                   "REFERENCE",
                   "ref.color.blue.775"
                 ],
-                "line": 337
+                "line": 339
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14501,7 +14580,7 @@
                   "REFERENCE",
                   "ref.color.teal.200"
                 ],
-                "line": 339
+                "line": 341
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14564,7 +14643,7 @@
                   "REFERENCE",
                   "ref.color.teal.250"
                 ],
-                "line": 341
+                "line": 343
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14627,7 +14706,7 @@
                   "REFERENCE",
                   "ref.color.teal.400"
                 ],
-                "line": 343
+                "line": 345
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14690,7 +14769,7 @@
                   "REFERENCE",
                   "ref.color.teal.425"
                 ],
-                "line": 345
+                "line": 347
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14753,7 +14832,7 @@
                   "REFERENCE",
                   "ref.color.teal.550"
                 ],
-                "line": 347
+                "line": 349
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14816,7 +14895,7 @@
                   "REFERENCE",
                   "ref.color.teal.575"
                 ],
-                "line": 349
+                "line": 351
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14881,7 +14960,7 @@
                   "REFERENCE",
                   "ref.color.purple.300"
                 ],
-                "line": 351
+                "line": 353
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14944,7 +15023,7 @@
                   "REFERENCE",
                   "ref.color.purple.625"
                 ],
-                "line": 353
+                "line": 355
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -15009,7 +15088,7 @@
                   "REFERENCE",
                   "ref.color.olive.200"
                 ],
-                "line": 355
+                "line": 357
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -15072,7 +15151,7 @@
                   "REFERENCE",
                   "ref.color.olive.550"
                 ],
-                "line": 357
+                "line": 359
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -15136,7 +15215,7 @@
                 "REFERENCE",
                 "ref.color.white-alpha-4"
               ],
-              "line": 359
+              "line": 361
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15203,7 +15282,7 @@
                 "REFERENCE",
                 "ref.color.white-alpha-18"
               ],
-              "line": 361
+              "line": 363
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15270,7 +15349,7 @@
                 "REFERENCE",
                 "ref.color.white-alpha-52"
               ],
-              "line": 363
+              "line": 365
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15337,7 +15416,7 @@
                 "REFERENCE",
                 "ref.color.white-alpha-72"
               ],
-              "line": 365
+              "line": 367
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15404,7 +15483,7 @@
                 "REFERENCE",
                 "ref.color.white-alpha-92"
               ],
-              "line": 367
+              "line": 369
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15471,7 +15550,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-6"
               ],
-              "line": 369
+              "line": 371
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15546,7 +15625,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-10"
               ],
-              "line": 371
+              "line": 373
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15621,7 +15700,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-14"
               ],
-              "line": 373
+              "line": 375
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15719,7 +15798,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-72"
               ],
-              "line": 375
+              "line": 377
             },
             "sourceDocuments": [],
             "sourceAnnotations": {},
@@ -15782,7 +15861,7 @@
                 "REFERENCE",
                 "ref.color.white-alpha-10"
               ],
-              "line": 377
+              "line": 379
             },
             "sourceDocuments": [],
             "sourceAnnotations": {},
@@ -15845,7 +15924,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-20"
               ],
-              "line": 379
+              "line": 381
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15920,7 +15999,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-26"
               ],
-              "line": 381
+              "line": 383
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15995,7 +16074,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-4"
               ],
-              "line": 383
+              "line": 385
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -16034,6 +16113,54 @@
             "amendmentApproval": "light-sm-and-modal-only-lg-2026-11-02"
           }
         }
+      },
+      "black-alpha-25": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.25
+        },
+        "$description": "Raw color rgb(0 0 0 / 0.25).",
+        "$extensions": {
+          "rahino": {
+            "status": "adopted",
+            "layer": "reference",
+            "approval": "dark-field-fill-and-neutral-action-hover-2026-12-02",
+            "adoptionApproval": "dark-field-fill-and-neutral-action-hover-2026-12-02",
+            "source": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.color.black-alpha-25"
+              ],
+              "line": 387
+            },
+            "reviewIssues": [],
+            "localTokenConsumers": [
+              {
+                "set": "dark",
+                "publicPath": "rds.color.action.neutral.bg.hover"
+              },
+              {
+                "set": "dark",
+                "publicPath": "rds.color.interaction.inset.hover"
+              }
+            ],
+            "capturedSource": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.color.black-alpha-25"
+              ],
+              "line": 280
+            }
+          }
+        }
       }
     },
     "shadow": {
@@ -16056,7 +16183,7 @@
                   "REFERENCE",
                   "ref.shadow.offset.0"
                 ],
-                "line": 385
+                "line": 389
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -16240,7 +16367,7 @@
                   "REFERENCE",
                   "ref.shadow.offset.2"
                 ],
-                "line": 387
+                "line": 391
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -16332,7 +16459,7 @@
                   "REFERENCE",
                   "ref.shadow.offset.3"
                 ],
-                "line": 389
+                "line": 393
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -16389,7 +16516,7 @@
                   "REFERENCE",
                   "ref.shadow.offset.6"
                 ],
-                "line": 391
+                "line": 395
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -16446,7 +16573,7 @@
                   "REFERENCE",
                   "ref.shadow.offset.8"
                 ],
-                "line": 393
+                "line": 397
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -16538,7 +16665,7 @@
                   "REFERENCE",
                   "ref.shadow.offset.16"
                 ],
-                "line": 395
+                "line": 399
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -16632,7 +16759,7 @@
                   "REFERENCE",
                   "ref.shadow.blur.6"
                 ],
-                "line": 397
+                "line": 401
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -16724,7 +16851,7 @@
                   "REFERENCE",
                   "ref.shadow.blur.10"
                 ],
-                "line": 399
+                "line": 403
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -16781,7 +16908,7 @@
                   "REFERENCE",
                   "ref.shadow.blur.20"
                 ],
-                "line": 401
+                "line": 405
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -16873,7 +17000,7 @@
                   "REFERENCE",
                   "ref.shadow.blur.36"
                 ],
-                "line": 403
+                "line": 407
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -16967,7 +17094,7 @@
                   "REFERENCE",
                   "ref.shadow.spread.0"
                 ],
-                "line": 405
+                "line": 409
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -17154,7 +17281,7 @@
                 "REFERENCE",
                 "ref.size.16"
               ],
-              "line": 407
+              "line": 411
             },
             "sourceDocuments": [
               "Icons.md"
@@ -17194,7 +17321,7 @@
                 "REFERENCE",
                 "ref.size.20"
               ],
-              "line": 409
+              "line": 413
             },
             "sourceDocuments": [
               "Icons.md"
@@ -17234,7 +17361,7 @@
                 "REFERENCE",
                 "ref.size.24"
               ],
-              "line": 411
+              "line": 415
             },
             "sourceDocuments": [
               "Icons.md"
@@ -17274,7 +17401,7 @@
                 "REFERENCE",
                 "ref.size.32"
               ],
-              "line": 413
+              "line": 417
             },
             "sourceDocuments": [
               "Icons.md"
@@ -17290,6 +17417,49 @@
               "exportPath": [
                 "REFERENCE",
                 "ref.size.32"
+              ],
+              "line": 1
+            }
+          }
+        }
+      },
+      "40": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$description": "Raw size 40px; independent of any component.",
+        "$extensions": {
+          "rahino": {
+            "status": "adopted",
+            "layer": "reference",
+            "approval": "touch-target-separation-2026-12-03",
+            "source": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.size.40"
+              ],
+              "line": 419
+            },
+            "sourceDocuments": [
+              "Layout.md"
+            ],
+            "sourceAnnotations": {
+              "token": "ref.size.40",
+              "usage": "Raw size 40px; independent of any component."
+            },
+            "reviewIssues": [],
+            "adoptionApproval": "touch-target-separation-2026-12-03",
+            "localTokenConsumers": [
+              "rds.size.touch.min"
+            ],
+            "capturedSource": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.size.40"
               ],
               "line": 1
             }
@@ -17315,7 +17485,7 @@
                   "REFERENCE",
                   "ref.size.width.8-rem"
                 ],
-                "line": 415
+                "line": 421
               },
               "sourceDocuments": [
                 "Layout.md"
@@ -17357,7 +17527,7 @@
                   "REFERENCE",
                   "ref.size.width.16-rem"
                 ],
-                "line": 417
+                "line": 423
               },
               "sourceDocuments": [
                 "Layout.md"
@@ -17399,7 +17569,7 @@
                 "REFERENCE",
                 "ref.number.24"
               ],
-              "line": 419
+              "line": 425
             },
             "sourceDocuments": [
               "Icons.md"
@@ -17436,7 +17606,7 @@
                 "REFERENCE",
                 "ref.number.2-25"
               ],
-              "line": 421
+              "line": 427
             },
             "sourceDocuments": [
               "Icons.md"

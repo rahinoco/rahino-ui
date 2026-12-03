@@ -16,11 +16,26 @@ export interface SidebarLink {
 
 type SidebarChildren = readonly [SidebarLink, ...SidebarLink[]];
 
-export type SidebarItem = { id: string; label: string; icon: ReactNode } & (
-  | { href: string; children?: never; submenuLabel?: never }
-  | { href?: never; children: SidebarChildren; submenuLabel?: never }
-  | { href: string; children: SidebarChildren; submenuLabel: string }
-);
+type SidebarRow = { id: string; label: string; icon: ReactNode };
+
+/** A group label that toggles its child links. */
+export type SidebarGroupParent = SidebarRow & {
+  href?: never;
+  children: SidebarChildren;
+  submenuLabel?: never;
+};
+
+/** A link to a hub page with a separate control for its child links. */
+export type SidebarHubParent = SidebarRow & {
+  href: string;
+  children: SidebarChildren;
+  submenuLabel: string;
+};
+
+export type SidebarItem =
+  | (SidebarRow & { href: string; children?: never; submenuLabel?: never })
+  | SidebarGroupParent
+  | SidebarHubParent;
 
 export interface SidebarProps {
   label: string;

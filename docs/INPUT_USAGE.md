@@ -26,26 +26,26 @@ Use the form layout to set field width. The [shared field width presets](../src/
 
 ## Fields inside panels
 
-Input, Search, and the standard field variant of Select use gray-975 (`#030203`) on Canvas and gray-950 (`#1A181B`) inside panels in dark mode with standard contrast. Modal and ModalFormCard set the panel context automatically. On a custom Base, Subtle, or Raised panel, put `data-rds-field-surface="panel"` on the container that paints the surface. Set `data-rds-field-surface="canvas"` on a nested Canvas section to restore the page fill. The attribute controls field fills and leaves the container's own background to its recipe.
+In standard dark mode, Input, Search, and the standard field variant of Select use `surface.inset` (`#0E0D0F`) on Canvas and gray-950 (`#1A181B`) inside panels. Their dark hover overlay is 25% black over the field fill. Modal and ModalFormCard set the panel context automatically. On a custom Base, Subtle, or Raised panel, put `data-rds-field-surface="panel"` on the container that paints the surface. Set `data-rds-field-surface="canvas"` on a nested Canvas section to restore the page recipe. The attribute controls the fields' paint.
 
-Light, higher-contrast, and forced-colors modes use the existing field fills. The usual hover overlay, focus ring, disabled, read-only, and error recipes still apply.
+Light, higher-contrast, and forced-colors modes use their existing resting fills. Disabled, read-only, and error fills still take priority over the default fill.
 
 ## Foundation recipe
 
 | Part | Foundation |
 | --- | --- |
-| Normal / filled / focused fill | `rds.color.surface.sunken` by default, gray-950 in dark standard-contrast panel context |
+| Normal / filled / focused fill | In standard dark mode, `surface.inset` on Canvas and gray-950 in panels. Otherwise, `surface.sunken`. |
 | Preview parent | `rds.color.surface.canvas` |
 | Read-only fill | `rds.color.surface.base` |
 | Invalid fill | `rds.color.status.error.bg`; value remains `ink.primary`, message uses `status.error.fg` |
 | Disabled fill / value | `surface.subtle` / `ink.disabled` |
-| Hover | Editable fields use `interaction.inset.hover` at 4% alpha in both themes. Valid enabled read-only fields use `ref.color.white-alpha-10`. |
+| Hover | Editable fields use `interaction.inset.hover` over the fill. The overlay is 4% warm gray in light mode and 25% black in dark mode. Valid enabled read-only fields use `ref.color.white-alpha-10`. |
 | Radius | Native `rds.radius.12` in all sizes, themes and states |
 | Focus | Independent `focus.ring.width` and `color.focus.ring` inset; no field enlargement |
 | Text | `type.input-touch` size/weight/line height; inherited content font, with explicit `textScript` or existing `mono` override |
 | Label | `type.label-sm`; `space.85` (6px) above the field; required asterisk separated by `space.50` (2px) |
-| Helper / error | `type.caption-sm` (12px, regular, 1.8 line height); one message at a time, `space.75` (4px) after the field; `space.50` (2px) between error icon and message |
-| Icons | `icon.size.md` (20px) for field adornments; `icon.size.sm` (16px) for the bare error exclamation; `icon.stroke.width` (2.25) on the 24 × 24 grid, rounded caps/joins and proportional scaling |
+| Helper / error | `type.caption-sm` (12px, regular, 1.8 line height); one message at a time, `space.75` (4px) after the field and `space.75` (4px) inline-start padding; no error icon |
+| Icons | `icon.size.md` (20px) for field adornments; `icon.stroke.width` (2.25) on the 24 × 24 grid, rounded caps/joins and proportional scaling |
 | Motion | `motion.duration.feedback` with `motion.easing.standard`; no transition with reduced motion |
 | Border / elevation | None in normal, hover, focused or invalid states; forced-colors system inset cue only |
 
@@ -55,11 +55,11 @@ Light, higher-contrast, and forced-colors modes use the existing field fills. Th
 | `md` (default) | Standard forms | 40px (`space.600`) | 16px | 4px |
 | `lg` | Forms with more room | 48px (`space.700`) | 20px | 8px |
 
-All sizes use 16px input text and 12px corners. Fields can grow with user font settings. The native HTML `size` prop retains its original meaning.
+All sizes use 14px for values and placeholders and 12px corners. Fields can grow with user font settings. The native HTML `size` prop retains its original meaning.
 
 ## Behavior and accessibility
 
-Field icons are centered within their slots and vertically within the control. The error uses a bare outline exclamation without a surrounding border or container, centered vertically beside the message, including wrapped messages. All icons inherit semantic foreground colors; decorative icons stay hidden from assistive technology. Password visibility actions use the button family's canonical icon recipe.
+Field icons are centered within their slots and vertically within the control. Supporting text (both helper and error) uses no icon and has `space.75` (4px) inline-start padding. All icons inherit semantic foreground colors; decorative icons stay hidden from assistive technology. Password visibility actions use the button family's canonical icon recipe.
 
 `label` is associated with the native input. The currently rendered `helperText` or `error` has a stable ID merged with any caller-provided `aria-describedby`. An error sets `aria-invalid`, replaces the helper message and is announced as an alert. Clearing the error restores the helper and its description ID. Error copy must include corrective guidance and any essential formatting instructions it replaces. Native props, handlers, controlled and uncontrolled values, refs, autocomplete, required, disabled and readOnly remain supported.
 

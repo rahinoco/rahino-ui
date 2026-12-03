@@ -96,7 +96,8 @@
 .rds-table__row-pair:has(> .rds-table__row[data-disabled]) { --rds-table-row-fill: var(--rds-table-row-bg-disabled); --rds-table-row-shadow: none; }
 .rds-table__row[data-disabled] .rds-table__primary, .rds-table__row[data-disabled] .rds-table__secondary { color: var(--rds-color-ink-disabled); }
 .rds-table .rds-table__sort { display: inline-flex; align-items: center; gap: var(--rds-space-75); min-block-size: var(--rds-size-control-md-min-height); min-inline-size: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: var(--rds-type-label-sm-font-weight); text-align: inherit; cursor: pointer; border-radius: var(--rds-radius-8); }
-.rds-table__sort svg { flex: none; inline-size: var(--rds-icon-size-sm); block-size: var(--rds-icon-size-sm); stroke-width: var(--rds-icon-stroke-width); }
+.rds-table__sort-indicator { display: inline-flex; flex: none; }
+.rds-table__sort-indicator svg { inline-size: var(--rds-icon-size-sm); block-size: var(--rds-icon-size-sm); stroke-width: var(--rds-icon-stroke-width); }
 .rds-table__sort:disabled { color: var(--rds-color-ink-disabled); cursor: default; }
 .rds-table [data-sorted] { color: var(--rds-color-brand-fg); }
 .rds-table .rds-table__sort:focus-visible { outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring); outline-offset: 0; }
@@ -340,6 +341,13 @@
 .rds-table__row-actions { justify-content: end; flex-wrap: nowrap; }
 .rds-table [data-hide-below='lg'], .rds-table [data-hide-below='xl'] { display: none; }
 @media (prefers-reduced-motion: no-preference) {
+  .rds-table .rds-table__sort:enabled {
+    transition: color var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard);
+  }
+  .rds-table__sort-indicator {
+    transition: transform var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard);
+  }
+  .rds-table__sort:enabled:active .rds-table__sort-indicator { transform: scale(var(--rds-motion-scale-subtle)); }
   .rds-table :is(.rds-table__header, .rds-table__desktop) > .rds-table__check {
     transition: opacity var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard);
   }

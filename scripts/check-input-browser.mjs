@@ -35,7 +35,6 @@ try {
       const css = getComputedStyle(field), text = getComputedStyle(input), hint = wrapper.querySelector('.rds-input__helper');
       const label = wrapper.querySelector('.rds-input__label'), error = wrapper.querySelector('.rds-input__error');
       const support = error || hint;
-      const mark = error?.querySelector('svg'), markBox = mark?.getBoundingClientRect(), errorBox = error?.getBoundingClientRect();
       const key = wrapper.dataset.case, state = key.split('/')[1];
       const role = state === 'disabled' ? 'surface-subtle' : ['readonly', 'pending'].includes(state) ? 'surface-base' : state === 'error' ? 'status-error-bg' : 'surface-sunken';
       const probe = document.createElement('span'); probe.style.background = `var(--rds-color-${role})`; field.append(probe); const expected = getComputedStyle(probe).backgroundColor; probe.remove();
@@ -44,25 +43,25 @@ try {
         padding: css.paddingInlineStart, duration: css.transitionDuration, described: input.getAttribute('aria-describedby')?.split(' ').includes(support.id),
         name: input.labels[0]?.textContent, invalid: input.getAttribute('aria-invalid'),
         helperSize: getComputedStyle(support).fontSize, helperLineHeight: getComputedStyle(support).lineHeight,
+        supportingStartPadding: getComputedStyle(support).paddingInlineStart, supportingEndPadding: getComputedStyle(support).paddingInlineEnd,
         helperVisible: Boolean(hint), supportingGap: support.getBoundingClientRect().top - field.getBoundingClientRect().bottom,
         labelGap: field.getBoundingClientRect().top - label.getBoundingClientRect().bottom,
         requiredGap: getComputedStyle(label).gap,
-        error: mark ? { tag: mark.tagName.toLowerCase(), size: getComputedStyle(mark).width, stroke: getComputedStyle(mark).strokeWidth,
-          border: getComputedStyle(mark).borderTopWidth, viewBox: mark.getAttribute('viewBox'),
-          linecap: getComputedStyle(mark).strokeLinecap, linejoin: getComputedStyle(mark).strokeLinejoin, vectorEffect: getComputedStyle(mark).vectorEffect,
-          fontSize: getComputedStyle(error).fontSize, gap: getComputedStyle(error).gap, centered: Math.abs(markBox.top + markBox.height / 2 - errorBox.top - errorBox.height / 2) < 0.1 } : null };
+        error: error ? { icons: error.querySelectorAll('svg').length, fontSize: getComputedStyle(error).fontSize,
+          paddingInlineStart: getComputedStyle(error).paddingInlineStart } : null };
     }));
     assert.equal(readings.length, 21);
     for (const sample of readings) {
       const [size, state] = sample.key.split('/');
       assert.equal(sample.height, sizes[size].height); assert.equal(sample.padding, sizes[size].padding);
       assert.equal(sample.radius, '12px'); assert.equal(sample.border, '0px'); assert.equal(sample.textBorder, '0px'); assert.equal(sample.outline, '0px', JSON.stringify({theme, contrast, dir, ...sample}));
-      assert.equal(sample.shadow, 'none'); assert.equal(sample.bg, sample.expected); assert.equal(sample.fontSize, '16px'); assert.equal(sample.weight, '400');
+      assert.equal(sample.shadow, 'none'); assert.equal(sample.bg, sample.expected); assert.equal(sample.fontSize, '14px'); assert.equal(sample.weight, '400');
       assert(sample.described && sample.name); assert.equal(sample.invalid, state === 'error' ? 'true' : null); assert.equal(sample.duration, '0.15s');
       assert.equal(sample.helperSize, '12px'); assert.equal(sample.helperLineHeight, '21.6px');
+      assert.equal(sample.supportingStartPadding, '4px'); assert.equal(sample.supportingEndPadding, '0px');
       assert.equal(sample.supportingGap, 4); assert.equal(sample.labelGap, 8); assert.equal(sample.requiredGap, '2px');
       assert.equal(sample.helperVisible, state !== 'error');
-      if (state === 'error') assert.deepEqual(sample.error, { tag: 'svg', size: '16px', stroke: '2.25px', border: '0px', viewBox: '0 0 24 24', linecap: 'round', linejoin: 'round', vectorEffect: 'none', fontSize: '12px', gap: '2px', centered: true });
+      if (state === 'error') assert.deepEqual(sample.error, { icons: 0, fontSize: '12px', paddingInlineStart: '4px' });
       samples.push({ theme, contrast, dir, ...sample });
     }
     const fields = page.locator('[data-case] input:not(:disabled)');

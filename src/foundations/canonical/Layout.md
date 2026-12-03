@@ -26,6 +26,7 @@ Change the layout structure as space changes. Keep the current task clear and pr
 | `rds.layout.grid.wide.columns` | — | 12 |
 | `rds.layout.grid.wide.gutter` | `rds.space.400` → `ref.space.24` | 24px |
 | `rds.layout.grid.wide.margin` | `rds.space.500` → `ref.space.32` | 32px |
+| `rds.size.touch.min` | `ref.size.40` | 40px |
 <!-- rds:generated:layoutBindings:end -->
 
 ## 1. Units
@@ -87,6 +88,17 @@ Narrow and Standard are maximum widths. Fields align to the inline start and shr
 
 Apply the preset using `data-rds-field-width="narrow"`, `"standard"`, or `"fill"` on the wrapper with the library stylesheet loaded. The layout guide at `/foundations/layout#field-widths` shows the presets with live fields.
 
+### Touch targets
+
+On coarse-pointer (touch) devices (`@media (pointer: coarse)`), interactive controls must expose at least `rds.size.touch.min` (`40px`, aliased to `ref.size.40`) as their hit area.
+
+| Visual control size | Touch hit target | Clearance behavior |
+| --- | --- | --- |
+| Compact (`32px`, e.g. `sm` Button, `sm` IconButton, `sm` ToggleButton, `sm` Pill) | `rds.size.touch.min` (`40px`) | The visual face remains `32px` and sits centered inside the `40px` control box, automatically reserving `4px` of empty clearance on the top and bottom (and `4px` on the inline sides for `32×32` icon-only controls). |
+| Regular (`40px`) and Large (`48px`) | Own height (`40px` / `48px`) | Already meets or exceeds `rds.size.touch.min`; no extra clearance box is added. |
+
+**Layout rule:** Because the component itself owns the `40px` hit box in layout flow, adjacent controls cannot overlap touch targets even when placed close together. Do not collapse or clip that `40px` box with negative margins or `overflow: hidden` containers shorter than `40px`. The layout guide at `/foundations/layout#touch-targets` and the Button guide at `/components/button#play-context` demonstrate this separation live.
+
 ## 4. Essential rules
 
 | Area | Decision |
@@ -119,6 +131,8 @@ The approved values above are exported from [layout.ts](layout.ts). That file is
 | `rds.layout.breakpoint.*` | `BREAKPOINTS` | Medium and wide inclusive lower bounds |
 | `rds.layout.grid.*` | `PAGE_GRID` | Columns, gutters and minimum page margins for each range |
 | `rds.layout.content.max` | `PAGE_MAX_WIDTH` | Shared marketing-page and dashboard cap |
+| `rds.layout.field-width.*` | `FIELD_WIDTH` | Shared Narrow and Standard form field caps |
+| `rds.size.touch.*` | `TOUCH_TARGET` | Minimum 40px touch hit target with 32px visual face separation |
 
 All 12 token definitions and their values appear in the generated [master list](master-tokens/Master-Token-List.md).
 

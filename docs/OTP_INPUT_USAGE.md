@@ -26,4 +26,5 @@ import { OtpInput } from '@rahinoco/rahino-ui';
 - The textbox uses `autocomplete="one-time-code"` for platform autofill. Availability depends on the browser and device.
 - Typing a digit in a filled box replaces its digit and advances to the next box if one is available.
 - Use `helperText` for delivery or entry instructions and `error` for an actionable failure, such as an incorrect or expired code. Use `disabled` when entry is unavailable. With `name`, the field contributes one value to native form submission.
+- The hover overlay over editable slots follows `interaction.inset.hover` at 4% warm gray in light mode and 25% black in dark mode.
 - Empty, hover, focus, filled, verified, error, and disabled states are available for review in the Rahino UI frontend at `/components/otp-input`. State approval is pending.

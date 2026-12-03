@@ -128,8 +128,7 @@
 .rds-input__icon svg,
 .rds-input__end > svg { inline-size: var(--rds-icon-size-md); block-size: var(--rds-icon-size-md); }
 .rds-input__icon svg,
-.rds-input__end > svg,
-.rds-input__error-mark {
+.rds-input__end > svg {
   display: block;
   fill: none;
   stroke: currentColor;
@@ -164,18 +163,14 @@
 .rds-input > :is(.rds-input__helper, .rds-input__error) {
   margin: 0;
   margin-block-start: var(--rds-space-75);
+  padding-inline-start: var(--rds-space-75);
   font-size: var(--rds-type-caption-sm-font-size);
   font-weight: var(--rds-type-caption-sm-font-weight);
   line-height: var(--rds-type-caption-sm-line-height);
   overflow-wrap: anywhere;
 }
 .rds-input__helper { color: var(--rds-color-ink-secondary); }
-.rds-input__error { display: flex; align-items: center; gap: var(--rds-space-50); color: var(--rds-color-status-error-fg); }
-.rds-input__error-mark {
-  flex: none;
-  inline-size: var(--rds-icon-size-sm);
-  block-size: var(--rds-icon-size-sm);
-}
+.rds-input__error { color: var(--rds-color-status-error-fg); }
 @media (prefers-reduced-motion: reduce) {
   .rds-input__field, .rds-input__field::before { transition-duration: var(--rds-motion-duration-none); }
 }

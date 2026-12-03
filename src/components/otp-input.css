@@ -61,7 +61,7 @@
 
 @media (hover: hover) {
   .rds-otp-input__field:not([data-disabled]):hover .rds-otp-input__slot {
-    background-image: linear-gradient(var(--rds-color-interaction-neutral-hover), var(--rds-color-interaction-neutral-hover));
+    background-image: linear-gradient(var(--rds-color-interaction-inset-hover), var(--rds-color-interaction-inset-hover));
   }
 }
 

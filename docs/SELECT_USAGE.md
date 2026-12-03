@@ -56,18 +56,18 @@ Select uses the vertical chevron at `icon.size.md` for fields and `icon.size.sm`
 
 | Part/state | Existing foundation mapping |
 | --- | --- |
-| Default trigger | `surface.sunken`, `radius.12`, no border |
-| Hover / press layers | The field uses `interaction.inset.hover` at 4% alpha in both themes. Neutral option rows and filters use `interaction.neutral.hover` / `interaction.neutral.pressed` behind full-opacity content. |
+| Default trigger | [Shared field fill](INPUT_USAGE.md#fields-inside-panels), `radius.12`, no border |
+| Hover / press layers | Standard fields use the [shared field surface recipe](INPUT_USAGE.md#fields-inside-panels). Neutral option rows and filters use `interaction.neutral.hover` / `interaction.neutral.pressed` behind full-opacity content. |
 | Focus/open trigger | `focus.ring.width` (2px) + `color.focus.ring`, inset and independent of fill |
 | Error / disabled / readonly | `status.error.bg` / `surface.subtle` / `surface.base` |
 | Menu | Opaque `surface.raised`, `shadow.md`, native `radius.12` |
-| Field size | `space.500` / `space.600` / `space.700` for the 32 / 40 / 48px minimum heights, matching text input; all sizes use `radius.12` and 16px `type.input-touch` |
-| Field label and supporting text | `space.85` (6px) above the field and `space.75` (4px) below the field |
+| Field size | `space.500` / `space.600` / `space.700` for the 32 / 40 / 48px minimum heights, matching text input. All sizes use `radius.12` and 14px `type.input-touch` for values and placeholders. |
+| Field label and supporting text | `space.85` (6px) above the field; `space.75` (4px) below the field and `space.75` (4px) inline-start padding; no error icon |
 | Row | `radius.8`, a minimum of 40px or the field height if larger, foundation spacing and label typography |
 | Previously selected row | No persistent row fill, ring or single-select marker; multi selection is shown only by Checkbox |
 | Active row | Neutral hover layer during keyboard navigation; pointer hover follows the actual hovered row. No option focus ring. |
 | Text / hint / disabled | `ink.primary` / `ink.secondary` / `ink.disabled` |
-| Icons | `icon.size.md`, `icon.stroke.width`; error mark uses `icon.size.sm` |
+| Icons | `icon.size.md` for fields, `icon.size.sm` for filters, `icon.stroke.width` |
 | Multi indicator | Actual existing Checkbox component, including its existing fills, disabled states, 4px radius and press motion |
 | Forced colors | System Canvas/ButtonText/Highlight/GrayText cues with inset focus |
 

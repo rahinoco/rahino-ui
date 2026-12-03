@@ -50,6 +50,10 @@ export async function renderLayout() {
     ...leaf('standard', 'rds.layout.field-width.standard', '  '),
     '} as const;',
     '',
+    'export const TOUCH_TARGET = {',
+    ...leaf('min', 'rds.size.touch.min', '  '),
+    '} as const;',
+    '',
   ].join('\n');
 }
 

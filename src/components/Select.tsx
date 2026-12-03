@@ -267,7 +267,7 @@ export default function Select(props: SelectProps) {
       <span className="rds-select__icon" aria-hidden="true">{icon}</span>
     </div>}
     {hasHint ? <p className="rds-select__hint" id={`${id}-hint`}>{helperText}</p> : null}
-    {hasError ? <p className="rds-select__error" id={`${id}-error`} role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v8M12 19h.01" /></svg>{error}</p> : null}
+    {hasError ? <p className="rds-select__error" id={`${id}-error`} role="alert">{error}</p> : null}
     <SelectMenu ref={menu} id={`${id}-list`} anchorRef={trigger} anchorParent={filter} fitContent={filter} expanded={expanded}
       controlSize={controlSize} options={filtered} values={values} multiple={multiple} blocked={blocked} loading={loading}
       message={loading ? loadingText : emptyText} labelledBy={!filter && !ariaLabel && label != null ? `${id}-label` : undefined}

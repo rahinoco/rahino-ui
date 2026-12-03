@@ -33,7 +33,7 @@ export async function renderDocuments(model) {
   const caps = supplementary.entries.find(e => e.id === 'layout-content-width').value.map(row => [...row]);
   for (const row of caps) if (row[0] === 'Reading') row[1] = value('rds.type.layout.measure.reading'); else if (['Marketing page', 'Dashboard'].includes(row[0])) row[1] = value('rds.layout.content.max');
   models.caps = table(['Content', 'Maximum width'], caps);
-  models.layoutBindings = table(['Token', 'Reference chain', 'Value'], sharedPaths('rds.layout.').map(p => [code(p), refs(p), value(p)]));
+  models.layoutBindings = table(['Token', 'Reference chain', 'Value'], [...sharedPaths('rds.layout.'), ...sharedPaths('rds.size.')].map(p => [code(p), refs(p), value(p)]));
   models.border = table(['Token', 'Light value / reference', 'Dark value / reference', 'Meaning'], [
     ['rds.border.width.default', value('rds.border.width.default'), value('rds.border.width.default'), 'Functional boundaries and separators'],
     ['rds.border.width.strong', value('rds.border.width.strong'), value('rds.border.width.strong'), 'Selection and drop targets'],

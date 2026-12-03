@@ -95,7 +95,7 @@ for (const removal of semanticRemovals) {
 }
 for (const addition of semanticAdditions) {
   assert(decisions.items.some(item => item.status === 'resolved' && item.resolution?.approval === addition.approval), 'Semantic additions require a recorded decision');
-  assert(addition.paths.every(p => /^(rds\.color\.|rds\.layout\.field-width\.)/.test(p) && !/button|checkbox/.test(p)), 'Added semantic names must be component-independent');
+  assert(addition.paths.every(p => /^(rds\.color\.|rds\.layout\.field-width\.|rds\.size\.touch\.)/.test(p) && !/button|checkbox/.test(p)), 'Added semantic names must be component-independent');
 }
 const retiredReferences = new Map((manifest.retiredReferences ?? []).map(item => [item.publicPath, item]));
 for (const change of [...tokenChanges, ...retiredReferences.values()]) {
@@ -578,6 +578,8 @@ assert.equal(await readText(path.join(foundationDir, 'layout.ts')), await render
 assert.equal([...sets.shared.keys()].filter(key => key.startsWith('rds.layout.')).length, 14);
 assert.equal(sets.shared.get('rds.layout.field-width.narrow').$value, '{ref.size.width.8-rem}');
 assert.equal(sets.shared.get('rds.layout.field-width.standard').$value, '{ref.size.width.16-rem}');
+assert.equal(sets.shared.get('rds.size.touch.min').$value, '{ref.size.40}');
+assert.equal(layoutModule.TOUCH_TARGET.min, '40px');
 for (const [range, indexes] of Object.entries({ narrow: [300, 300], medium: [400, 400], wide: [400, 500] })) {
   for (const [key, index] of [['gutter', indexes[0]], ['margin', indexes[1]]]) {
     assert.equal(sets.shared.get(`rds.layout.grid.${range}.${key}`).$value, `{rds.space.${index}}`);

@@ -10,6 +10,7 @@
 @import "../rahino/rahino.css";
 @import "./fonts.css";
 @import "../components/button.css";
+@import "../components/breadcrumb.css";
 @import "../components/floating-action-bar.css";
 @import "../components/sidebar.css";
 @import "../components/pill.css";

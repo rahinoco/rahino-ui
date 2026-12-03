@@ -71,7 +71,13 @@ try {
   assert.equal(await page.locator('#null').inputValue(), '');
   assert.equal(await page.getByRole('combobox', { name: 'Named filter' }).count(), 1);
   assert.equal(await page.locator('#hint').getAttribute('aria-describedby'), 'hint-hint');
+  assert.equal(await page.locator('#hint-hint').evaluate(hint => getComputedStyle(hint).paddingInlineStart), '4px');
   assert.equal(await page.locator('#error').getAttribute('aria-describedby'), 'error-error'); assert.equal(await page.locator('#error').getAttribute('aria-invalid'), 'true');
+  assert.deepEqual(await page.locator('#error-error').evaluate(error => ({
+    icons: error.querySelectorAll('svg').length,
+    paddingInlineStart: getComputedStyle(error).paddingInlineStart,
+    paddingInlineEnd: getComputedStyle(error).paddingInlineEnd,
+  })), { icons: 0, paddingInlineStart: '4px', paddingInlineEnd: '0px' });
   // Prop changes while open: stale menu must not accept input.
   await single.click(); await page.getByRole('button', { name: 'Toggle disabled', exact: true }).evaluate(node => node.click());
   assert.equal(await single.getAttribute('aria-expanded'), 'false'); assert(await single.isDisabled());

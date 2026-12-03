@@ -81,6 +81,7 @@
   --rds-layout-content-max: 1600px;
   --rds-layout-field-width-narrow: var(--ref-size-width-8-rem);
   --rds-layout-field-width-standard: var(--ref-size-width-16-rem);
+  --rds-size-touch-min: var(--ref-size-40);
   --rds-icon-size-sm: var(--ref-size-16);
   --rds-icon-size-md: var(--ref-size-20);
   --rds-icon-size-lg: var(--ref-size-24);
@@ -176,6 +177,7 @@
   --ref-color-gray-925: #262429;
   --ref-color-gray-935: #28252B;
   --ref-color-gray-950: #1A181B;
+  --ref-color-gray-965: #0E0D0F;
   --ref-color-gray-975: #030203;
   --ref-color-gray-50-alpha-4: rgb(238 238 240 / 0.04);
   --ref-color-gray-50-alpha-8: rgb(238 238 240 / 0.08);
@@ -278,6 +280,7 @@
   --ref-color-black-alpha-20: rgb(0 0 0 / 0.2);
   --ref-color-black-alpha-26: rgb(0 0 0 / 0.26);
   --ref-color-black-alpha-4: rgb(0 0 0 / 0.04);
+  --ref-color-black-alpha-25: rgb(0 0 0 / 0.25);
   --ref-shadow-offset-0: 0px;
   --ref-shadow-offset-2: 2px;
   --ref-shadow-offset-3: 3px;
@@ -293,6 +296,7 @@
   --ref-size-20: 20px;
   --ref-size-24: 24px;
   --ref-size-32: 32px;
+  --ref-size-40: 40px;
   --ref-size-width-8-rem: 8rem;
   --ref-size-width-16-rem: 16rem;
   --ref-number-24: 24;
@@ -341,7 +345,7 @@
   --rds-type-display-font-size: clamp(2rem, calc(1.428571rem + 2.857143vw), 4rem);
   --rds-type-display-font-weight: var(--rds-font-weight-bold);
   --rds-type-display-line-height: var(--rds-type-line-height-display);
-  --rds-type-input-touch-font-size: var(--ref-font-size-rem-1);
+  --rds-type-input-touch-font-size: var(--ref-font-size-rem-0-875);
   --rds-type-input-touch-font-weight: var(--rds-font-weight-regular);
   --rds-type-input-touch-line-height: var(--rds-type-line-height-ui);
   --rds-type-code-font-size: var(--ref-font-size-rem-0-875);
@@ -359,6 +363,7 @@
   --rds-color-surface-sunken: var(--ref-color-gray-warm-140);
   --rds-color-surface-inverse: var(--ref-color-gray-warm-875);
   --rds-color-surface-disabled: var(--ref-color-gray-warm-100);
+  --rds-color-surface-inset: var(--rds-color-surface-sunken);
   --rds-color-scrim-modal: var(--ref-color-gray-warm-950-alpha-52);
   --rds-color-ink-primary: var(--ref-color-gray-warm-875);
   --rds-color-ink-secondary: var(--ref-color-gray-warm-625);
@@ -456,6 +461,7 @@
   --rds-color-surface-sunken: var(--ref-color-gray-975);
   --rds-color-surface-inverse: var(--ref-color-gray-50);
   --rds-color-surface-disabled: var(--ref-color-gray-935);
+  --rds-color-surface-inset: var(--ref-color-gray-965);
   --rds-color-scrim-modal: var(--ref-color-black-alpha-72);
   --rds-color-ink-primary: var(--ref-color-gray-50);
   --rds-color-ink-secondary: var(--ref-color-gray-225);
@@ -469,7 +475,7 @@
   --rds-color-brand-bg-pressed: var(--ref-color-plum-775);
   --rds-color-brand-fg: var(--ref-color-plum-200);
   --rds-color-action-neutral-bg-default: var(--ref-color-gray-50);
-  --rds-color-action-neutral-bg-hover: var(--ref-color-gray-225);
+  --rds-color-action-neutral-bg-hover: var(--ref-color-black-alpha-25);
   --rds-color-action-neutral-bg-pressed: var(--ref-color-gray-275);
   --rds-color-action-danger-bg-default: var(--rds-color-status-error-fill);
   --rds-color-action-danger-bg-hover: var(--ref-color-red-575);
@@ -489,7 +495,7 @@
   --rds-color-edge-control: var(--ref-color-gray-cool-450);
   --rds-color-link-fg: var(--rds-color-brand-fg);
   --rds-color-focus-ring: var(--ref-color-plum-500);
-  --rds-color-interaction-inset-hover: var(--ref-color-gray-50-alpha-4);
+  --rds-color-interaction-inset-hover: var(--ref-color-black-alpha-25);
   --rds-color-interaction-neutral-hover: var(--ref-color-gray-50-alpha-8);
   --rds-color-interaction-neutral-pressed: var(--ref-color-gray-50-alpha-12);
   --rds-color-interaction-surface-selected: var(--rds-color-brand-bg-default);
@@ -553,6 +559,7 @@
   --rds-color-surface-sunken: var(--ref-color-gray-975);
   --rds-color-surface-inverse: var(--ref-color-gray-50);
   --rds-color-surface-disabled: var(--ref-color-gray-935);
+  --rds-color-surface-inset: var(--ref-color-gray-965);
   --rds-color-scrim-modal: var(--ref-color-black-alpha-72);
   --rds-color-ink-primary: var(--ref-color-gray-50);
   --rds-color-ink-secondary: var(--ref-color-gray-225);
@@ -566,7 +573,7 @@
   --rds-color-brand-bg-pressed: var(--ref-color-plum-775);
   --rds-color-brand-fg: var(--ref-color-plum-200);
   --rds-color-action-neutral-bg-default: var(--ref-color-gray-50);
-  --rds-color-action-neutral-bg-hover: var(--ref-color-gray-225);
+  --rds-color-action-neutral-bg-hover: var(--ref-color-black-alpha-25);
   --rds-color-action-neutral-bg-pressed: var(--ref-color-gray-275);
   --rds-color-action-danger-bg-default: var(--rds-color-status-error-fill);
   --rds-color-action-danger-bg-hover: var(--ref-color-red-575);
@@ -586,7 +593,7 @@
   --rds-color-edge-control: var(--ref-color-gray-cool-450);
   --rds-color-link-fg: var(--rds-color-brand-fg);
   --rds-color-focus-ring: var(--ref-color-plum-500);
-  --rds-color-interaction-inset-hover: var(--ref-color-gray-50-alpha-4);
+  --rds-color-interaction-inset-hover: var(--ref-color-black-alpha-25);
   --rds-color-interaction-neutral-hover: var(--ref-color-gray-50-alpha-8);
   --rds-color-interaction-neutral-pressed: var(--ref-color-gray-50-alpha-12);
   --rds-color-interaction-surface-selected: var(--rds-color-brand-bg-default);
@@ -703,6 +710,7 @@
   --rds-color-surface-sunken: Canvas !important;
   --rds-color-surface-inverse: Canvas !important;
   --rds-color-surface-disabled: GrayText !important;
+  --rds-color-surface-inset: Canvas !important;
   --rds-color-scrim-modal: Canvas !important;
   --rds-color-ink-primary: CanvasText !important;
   --rds-color-ink-secondary: CanvasText !important;

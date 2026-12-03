@@ -778,7 +778,7 @@
       },
       "sourceAnnotations": {
         "token": "rds.type.input-touch",
-        "usage": "Editable field values and placeholders on touch devices; remains 16px across screen sizes.",
+        "usage": "Editable field values and placeholders, including on touch devices. Uses 14px across screen sizes.",
         "avoid": "Input labels, helper text and buttons."
       },
       "status": "approved-semantic-text-style",
@@ -811,7 +811,7 @@
         "line": 216
       },
       "properties": {
-        "fontSize": "{ref.font.size.rem-1}",
+        "fontSize": "{ref.font.size.rem-0-875}",
         "fontWeight": "{rds.font.weight.regular}",
         "lineHeight": "{rds.type.line-height.ui}"
       },

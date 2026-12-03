@@ -115,7 +115,7 @@ The row-background replacement follows the owner's guidance for this recipe. The
 
 ## Behavior and accessibility
 
-Sorting is column-specific. With multi-sort enabled, Shift-click or Shift+Enter adds a sort criterion from the desktop header. The header displays priority and direction. In the logistics and review examples, مالک sets sortable: false, rendering a plain column heading with no sort icon, activation button or aria-sort. Supply a custom toolbar for product-specific controls such as per-column filtering or sorting on mobile.
+Sorting is column-specific. With multi-sort enabled, Shift-click or Shift+Enter adds a sort criterion from the desktop header. The arrow shows the direction, and priority numbers appear when two or more sort criteria are active. On client-side sort changes, rows that stay on the page move into position over `motion.duration.feedback` with `motion.easing.standard`. With reduced motion, they move immediately. In the logistics and review examples, مالک sets sortable: false, rendering a plain column heading with no sort icon, activation button or aria-sort. Supply a custom toolbar for product-specific controls such as per-column filtering or sorting on mobile.
 
 Headings and data values align to the right in both table directions. Cells use an 8px inset from `space.100`. Numeric and currency cells isolate the value's LTR direction within the right-aligned cell. The legacy column `align` prop is deprecated.
 

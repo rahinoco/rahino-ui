@@ -5,9 +5,9 @@ import { SHADOW } from './canonical/Shadow.ts';
 import { SPACE, SPACING } from './canonical/Spacing.ts';
 import { TEXT_LAYOUT } from './canonical/Typography.ts';
 import { VEIL } from './canonical/Veil.ts';
-import { BREAKPOINTS, PAGE_GRID, PAGE_MAX_WIDTH } from './canonical/layout.ts';
+import { BREAKPOINTS, PAGE_GRID, PAGE_MAX_WIDTH, TOUCH_TARGET } from './canonical/layout.ts';
 
-export { BORDER_WIDTH, FOCUS_RING_GEOMETRY, DURATION, EASING, RADIUS, SHADOW, SPACE, SPACING, VEIL, BREAKPOINTS, PAGE_GRID, PAGE_MAX_WIDTH };
+export { BORDER_WIDTH, FOCUS_RING_GEOMETRY, DURATION, EASING, RADIUS, SHADOW, SPACE, SPACING, VEIL, BREAKPOINTS, PAGE_GRID, PAGE_MAX_WIDTH, TOUCH_TARGET };
 export { SCALE, TRANSLATION } from './canonical/Motion.ts';
 export { FULL_RADIUS_CSS } from './canonical/Radius.ts';
 
@@ -35,7 +35,7 @@ export const DENSITY = {
 } as const;
 export const FOCUS = { width: FOCUS_RING_GEOMETRY.width, offset: SPACING[50] } as const;
 export const BUTTON_FOCUS = { width: FOCUS_RING_GEOMETRY.width, gap: SPACING[50], core: BORDER_WIDTH.default, soft: '40%' } as const;
-export const TOUCH_MIN = '40px';
+export const TOUCH_MIN = TOUCH_TARGET.min;
 export const ICON_STROKE = '2';
 export const ICON_SIZE = { sm: '16px', md: '20px', lg: '24px', display: '32px' } as const;
 export const EDGE_WIDTH = { thin: BORDER_WIDTH.default } as const;

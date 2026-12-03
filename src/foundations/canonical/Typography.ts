@@ -147,7 +147,7 @@ export const TYPOGRAPHY = {
   } as TypographyStyle,
   /** @token rds.type.input-touch */
   "input-touch": {
-    "fontSize": "1rem",
+    "fontSize": "0.875rem",
     "fontWeight": 400,
     "lineHeight": 1.8,
     "profile": "ui"

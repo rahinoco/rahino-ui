@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { useId, useState, type ComponentPropsWithoutRef, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode, type RefObject } from 'react';
 
 import { VerticalAnimatedChevron } from './AnimatedChevron';
 import Checkbox from './Checkbox';
@@ -131,28 +131,29 @@ function ChecklistSubstepList({ substeps, onCheckedChange }: {
   );
 }
 
-function StepIndicator({ step, status, progress, locale }: {
+function StepIndicator({ step, status, progress, locale, indicatorRef }: {
   step: StepContent;
   status: VerticalStepperStatus;
   progress?: number;
   locale: string;
+  indicatorRef?: RefObject<HTMLDivElement | null>;
 }) {
   const { title, indicator, indicatorSize = 'sm' } = step;
   if (indicator) {
     if (indicator.kind === 'progress') {
       const { kind, ...progressProps } = indicator;
-      return <div className="rds-stepper__indicator"><CircularProgress locale={locale} {...progressProps} /></div>;
+      return <div ref={indicatorRef} className="rds-stepper__indicator"><CircularProgress locale={locale} {...progressProps} /></div>;
     }
 
     const { kind, ...statusProps } = indicator;
-    return <div className="rds-stepper__indicator"><CircularProgressStatus {...statusProps} /></div>;
+    return <div ref={indicatorRef} className="rds-stepper__indicator"><CircularProgressStatus {...statusProps} /></div>;
   }
 
   const hasProgress = status === 'active' && progress !== undefined;
 
   // The visible status already provides the meaning of these indicators.
   return (
-    <div className="rds-stepper__indicator" aria-hidden={hasProgress ? undefined : true}>
+    <div ref={indicatorRef} className="rds-stepper__indicator" aria-hidden={hasProgress ? undefined : true}>
       <CircularProgress size={indicatorSize} status={stepProgressStatuses[status]} label={title}
         locale={locale} value={status === 'completed' ? 100 : progress ?? 0}
         showLabel={hasProgress} showStatusIcon={!hasProgress} />
@@ -173,22 +174,56 @@ function StepRow({ step, status, progress, statusLabel, locale, language, subste
 }) {
   const detailsId = useId();
   const [expanded, setExpanded] = useState(step.defaultExpanded ?? checklist);
+  const stepRef = useRef<HTMLLIElement>(null);
+  const titleRef = useRef<HTMLDivElement>(null);
+  const indicatorRef = useRef<HTMLDivElement>(null);
+  const disclosureRef = useRef<HTMLButtonElement>(null);
   const { expandedContent } = step;
   const hasExpandedContent = expandedContent != null && typeof expandedContent !== 'boolean' && expandedContent !== '';
   const expandable = Boolean(substepList) || hasExpandedContent;
 
+  useLayoutEffect(() => {
+    const stepNode = stepRef.current;
+    const titleNode = titleRef.current;
+    const indicatorNode = indicatorRef.current;
+    if (!stepNode || !titleNode || !indicatorNode) return;
+
+    const align = () => {
+      const titleHeight = titleNode.getBoundingClientRect().height;
+      const indicatorHeight = indicatorNode.getBoundingClientRect().height;
+      const disclosureHeight = disclosureRef.current?.getBoundingClientRect().height ?? 0;
+      const headerHeight = Math.max(titleHeight, indicatorHeight, disclosureHeight);
+      const setOffset = (name: string, height: number) => {
+        const value = `${Math.max(0, (headerHeight - height) / 2)}px`;
+        if (stepNode.style.getPropertyValue(name) !== value) stepNode.style.setProperty(name, value);
+      };
+      setOffset('--rds-stepper-content-offset', titleHeight);
+      setOffset('--rds-stepper-indicator-offset', indicatorHeight);
+      setOffset('--rds-stepper-disclosure-offset', disclosureHeight);
+    };
+
+    align();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(align);
+    observer.observe(titleNode);
+    observer.observe(indicatorNode);
+    if (disclosureRef.current) observer.observe(disclosureRef.current);
+    return () => observer.disconnect();
+  }, [expandable, step.title, step.indicatorSize, step.indicator?.kind, step.indicator?.size]);
+
   return (
-    <li className="rds-stepper__step" data-status={status} data-expandable={expandable || undefined}
+    <li ref={stepRef} className="rds-stepper__step" data-status={status} data-expandable={expandable || undefined}
       aria-current={current ? 'step' : undefined}>
       <div className="rds-stepper__content">
-        <div className="rds-type-label-md">{step.title}</div>
+        <div ref={titleRef} className="rds-type-label-md">{step.title}</div>
         <div className="rds-type-caption-sm rds-stepper__secondary" aria-live={checklist ? 'polite' : undefined}>{statusLabel}</div>
         {step.description && <div className="rds-type-body-sm rds-stepper__secondary">{step.description}</div>}
       </div>
-      <StepIndicator step={step} status={status} progress={progress} locale={locale} />
+      <StepIndicator indicatorRef={indicatorRef} step={step} status={status} progress={progress} locale={locale} />
       {expandable && (
         <>
           <IconButton
+            ref={disclosureRef}
             appearance="ghost"
             size="sm"
             className="rds-stepper__disclosure"

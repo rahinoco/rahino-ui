@@ -479,7 +479,10 @@ export const INVENTORY: InventoryItem[] = [
     id: 'breadcrumb',
     name: 'Breadcrumb',
     category: 'navigation',
-    status: 'missing',
+    status: 'needs-review',
+    extractedPath: 'src/components/Breadcrumb.tsx',
+    states: ['default', 'hover', 'pressed', 'focus-visible', 'current-page', 'wrapped'],
+    designDecisionsNeeded: ['Review the first recipe and its interaction states before product use'],
   },
   {
     id: 'pagination',

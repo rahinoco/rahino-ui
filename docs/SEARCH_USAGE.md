@@ -34,7 +34,7 @@ const branches: SearchOption[] = [
 - Each option has a unique, nonempty `value` and a text `label`. Duplicate IDs keep the first entry. `disabled` prevents choosing a row, and `keywords` adds alternate search terms.
 - Omit `options` for a plain search field. The visible label, clear action, and change callback work in both modes.
 - `value` is the visible text. Use `onChange` to update it in controlled mode, or `defaultValue` to initialize uncontrolled text. Typing, clearing, and accepting a different label all change the text. `onOptionSelect` fires when a user explicitly accepts an option and receives the original option object, including its ID.
-- `sm`, `md`, and `lg` use the Text Field's 32, 40, and 48 px minimum heights. On touch, the 40 px minimum target for the clear action also applies to `sm`. The default is `md`. `dir` controls layout, `textScript` sets the input and menu script, and `lang` identifies the language. Omit `placeholder` to show the visible label above an empty field.
+- `sm`, `md`, and `lg` use the Text Field's 32, 40, and 48 px minimum heights and 14px `type.input-touch` for values and placeholders. On touch, the 40 px minimum target for the clear action also applies to `sm`. The default is `md`. `dir` controls layout, `textScript` sets the input and menu script, and `lang` identifies the language. Omit `placeholder` to show the visible label above an empty field.
 - `helperText` and `error` appear outside the field. `disabled` disables the field. `emptyText` and `clearLabel` customize the no-results message and clear button label.
 
 ## Matching and interaction

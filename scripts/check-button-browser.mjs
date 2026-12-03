@@ -139,7 +139,12 @@ try {
           : selected ? '--rds-button-selected-bg' + feedback : '--rds-button-bg' + feedback;
         const fgRole = disabled ? (solidBrand ? '--rds-color-ink-primary' : '--rds-button-fg-disabled') : '--rds-button-fg' + feedback;
         const disabledGhost = parent.dataset.state === 'disabled' && node.dataset.appearance === 'ghost';
-        const expectedBg = disabledGhost ? 'none' : css.getPropertyValue(bgRole).trim();
+        const solidNeutral = node.dataset.appearance === 'solid' && node.dataset.intent === 'neutral';
+        const solidNeutralHover = solidNeutral && !disabled && !selected && feedback === '-hover';
+        const darkOverlay = solidNeutralHover && css.colorScheme === 'dark';
+        const expectedBg = disabledGhost ? 'none' : css.getPropertyValue(solidNeutralHover
+          ? darkOverlay ? '--rds-button-solid-neutral-bg' : '--rds-button-solid-neutral-bg-hover'
+          : bgRole).trim();
         const expectedFg = css.getPropertyValue(fgRole).trim();
         if (expectedBg !== 'none' && JSON.stringify(rgba(paint.backgroundColor)) !== JSON.stringify(rgba(expectedBg))) throw new Error(parent.dataset.case + '/' + state + ': incorrect state fill');
         if (expectedBg === 'none' && rgba(paint.backgroundColor)[3] !== 0) throw new Error(parent.dataset.case + '/' + state + ': ghost button must have no fill in this state');
@@ -153,6 +158,10 @@ try {
           if (JSON.stringify(rgba(paint.backgroundColor)) !== JSON.stringify(rgba(hover))) throw new Error(parent.dataset.case + ': ghost neutral hover must use the interaction hover fill');
         }
         if (css.opacity !== '1' || overlay.content !== 'none') throw new Error(parent.dataset.case + ': opacity or overlay modifies semantic colors');
+        const hoverLayer = rgba(paint.getPropertyValue('--rds-button-solid-neutral-hover-layer').trim());
+        if (solidNeutral && JSON.stringify(hoverLayer) !== JSON.stringify(rgba(darkOverlay ? 'rgba(0, 0, 0, 0.25)' : 'transparent'))) {
+          throw new Error(parent.dataset.case + ': incorrect solid neutral hover overlay');
+        }
         if ([...node.querySelectorAll('svg')].some(svg => getComputedStyle(svg).opacity !== '1')) throw new Error(parent.dataset.case + ': icon/spinner opacity modifies foreground');
         for (const svg of node.querySelectorAll('.rds-button__icon svg')) {
           const iconCss = getComputedStyle(svg);
@@ -168,6 +177,7 @@ try {
           if (svg.closest('.rds-button__icon').getAttribute('aria-hidden') !== 'true') throw new Error(parent.dataset.case + ': decorative icon must be hidden from assistive technology');
         }
         let background = composite(rgba(paint.backgroundColor), base);
+        if (solidNeutral) background = composite(hoverLayer, background);
         if (overlay.content !== 'none' && overlay.display !== 'none' && Number(overlay.opacity) > 0) {
           const layer = rgba(overlay.backgroundColor);
           layer[3] *= Number(overlay.opacity);
@@ -193,7 +203,10 @@ try {
         assert.notEqual(sample.fg, '', sample.id + ' missing foreground');
         assert.equal(sample.shadow === 'none', sample.disabled || sample.id.includes('-ghost-'), sample.id + ' shadow');
         if (state === 'focus-visible' && !sample.disabled) assert.equal(sample.focusWidth, '2px', sample.id + ' focus');
-        assert.equal(sample.faceTransition, sample.disabled ? 'none' : 'transform, background-color', sample.id + ' face transition');
+        const faceTransition = sample.id.includes('-solid-neutral-')
+          ? 'transform, background-color, --rds-button-solid-neutral-hover-layer'
+          : 'transform, background-color';
+        assert.equal(sample.faceTransition, sample.disabled ? 'none' : faceTransition, sample.id + ' face transition');
         assert.equal(sample.controlTransition, sample.disabled ? 'all' : 'color', sample.id + ' foreground transition');
         assert.equal(sample.scale, state === 'active' && !sample.disabled ? 0.98 : 1, sample.id + '/' + state + ' face scale');
         assert.equal(sample.controlTransform, 'none', sample.id + ' target and focus geometry must stay fixed');
@@ -376,8 +389,16 @@ try {
   await page.mouse.move(0, 0);
   await pointerButton.locator('[data-hover-transition="left"]').waitFor({ timeout: 2000 });
   await page.evaluate(() => { document.documentElement.dataset.reduceMotion = 'on'; });
-  assert.equal(await pointerFace.evaluate(node => getComputedStyle(node, '::before').transitionDuration), '0.15s, 0s');
+  assert.equal(await pointerFace.evaluate(node => getComputedStyle(node, '::before').transitionDuration), '0s');
   assert.equal(await pointerButton.evaluate(node => getComputedStyle(node).transitionDuration), '0s');
+  assert.equal(await page.locator('[data-state="loading"] .rds-button__spinner').first().evaluate(node => getComputedStyle(node).animationName), 'none');
+  await pointerButton.focus();
+  await page.keyboard.down('Space');
+  assert.deepEqual(await pointerFace.evaluate(node => {
+    const css = getComputedStyle(node);
+    return { scale: new DOMMatrix(getComputedStyle(node, '::before').transform).a, cue: css.outlineStyle };
+  }), { scale: 1, cue: 'none' });
+  await page.keyboard.up('Space');
   await page.evaluate(() => { delete document.documentElement.dataset.reduceMotion; });
   await pointerButton.hover();
   const pointerTarget = await pointerButton.boundingBox();
@@ -404,7 +425,7 @@ try {
   const ghostFace = ghostButton.locator('.rds-button__face');
   await ghostButton.focus();
   await page.keyboard.down('Space');
-  assert.equal(await ghostFace.evaluate(node => getComputedStyle(node).outlineStyle), 'solid', 'A ghost button without a fill still gives press feedback');
+  assert.equal(await ghostFace.evaluate(node => getComputedStyle(node).outlineStyle), 'none', 'Ghost buttons do not add an inset press border outside forced colors');
   await page.keyboard.up('Space');
   assert.equal(await ghostFace.evaluate(node => getComputedStyle(node).outlineStyle), 'none');
   await save.focus();
@@ -446,8 +467,8 @@ try {
   await page.keyboard.down('Space');
   assert.deepEqual(await toggleFace.evaluate(node => {
     const css = getComputedStyle(node);
-    return { scale: new DOMMatrix(getComputedStyle(node, '::before').transform).a, cue: css.outlineStyle, inset: css.outlineOffset };
-  }), { scale: 1, cue: 'solid', inset: '-1px' });
+    return { scale: new DOMMatrix(getComputedStyle(node, '::before').transform).a, cue: css.outlineStyle };
+  }), { scale: 1, cue: 'none' });
   await page.keyboard.up('Space');
   await page.emulateMedia({ reducedMotion: 'no-preference', forcedColors: 'active' });
   await page.evaluate(async () => {
@@ -514,13 +535,21 @@ try {
   const targets = await touch.locator('[data-case] .rds-button').evaluateAll(nodes => nodes.map(node => ({ id: node.parentElement.dataset.case, height: node.getBoundingClientRect().height, width: node.getBoundingClientRect().width })));
   assert(targets.every(target => target.height >= 40 && target.width >= 40), 'Touch targets must be at least 40 CSS pixels');
   const touchButton = touch.locator('[data-case="less-ghost-neutral-sm-IconButton-default"] .rds-button');
+  const touchFace = touchButton.locator('.rds-button__face');
   assert.equal((await touchButton.boundingBox()).width, 40);
   assert.equal((await touchButton.boundingBox()).height, 40);
+  assert.equal((await touchFace.boundingBox()).width, 32);
+  assert.equal((await touchFace.boundingBox()).height, 32);
+  const labeledSmTouch = touch.locator('[data-case="less-solid-brand-sm-Button-default"] .rds-button');
+  assert.equal((await labeledSmTouch.boundingBox()).height, 40);
+  assert.equal((await labeledSmTouch.locator('.rds-button__face').boundingBox()).height, 32);
   await touchButton.scrollIntoViewIfNeeded();
   const touchTarget = await touchButton.boundingBox();
+  const touchFaceBox = await touchFace.boundingBox();
+  assert.equal(Math.round(touchFaceBox.x - touchTarget.x), 4);
+  assert.equal(Math.round(touchFaceBox.y - touchTarget.y), 4);
   const touchCdp = await touch.context().newCDPSession(touch);
   await touchCdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: touchTarget.x + touchTarget.width / 2, y: touchTarget.y + touchTarget.height / 2 }] });
-  const touchFace = touchButton.locator('.rds-button__face');
   await touch.waitForFunction(() => {
     const face = document.querySelector('[data-case="less-ghost-neutral-sm-IconButton-default"] .rds-button__face');
     return new DOMMatrix(getComputedStyle(face).transform).a === 0.98;

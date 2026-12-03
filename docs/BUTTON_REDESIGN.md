@@ -19,7 +19,7 @@ The browser review covers both radii, all appearances/intents/sizes and family m
 | Less radius (default) | `--rds-radius-8` |
 | More radius | `--rds-radius-12` |
 | Solid brand | `color.action.brand.bg.default/hover` with `color.ink.on-brand` |
-| Solid neutral | `color.action.neutral.bg.default/hover` with `color.ink.inverse` |
+| Solid neutral | `color.action.neutral.bg.default/hover` with `color.ink.inverse`. Dark hover paints 25% black over the default fill. |
 | Soft neutral | `color.surface.subtle` at rest and `color.interaction.neutral.hover` on hover, with `color.ink.primary` |
 | Soft brand | `color.brand.bg.default/hover` with `color.brand.fg` |
 | Solid danger | `color.action.danger.bg.default/hover` with `color.status.error.on-fill` |
@@ -30,10 +30,11 @@ The browser review covers both radii, all appearances/intents/sizes and family m
 | Disabled/loading | Blocked activation and no elevation. Disabled ghost uses disabled ink with no fill in standard and enhanced contrast. Loading and other disabled appearances use the existing fill and ink roles, including `action.brand.bg.disabled` for solid brand. |
 | Selected | Branded selection plate and `aria-pressed`; retain the supplied icon, or show a checkmark for a text-only toggle. Never add a second icon. |
 | Shadow | Solid and soft explicitly retain `shadow.sm`: light `0 3px 6px 0 rgb(0 0 0 / 0.04)`, dark `0 2px 6px 0 rgb(0 0 0 / 0.14)`; ghost and blocked controls have none |
-| Press feedback | The button surface scales to `motion.scale.subtle` (0.98) using `motion.duration.feedback` and `motion.easing.standard`. The label and accompanying icon stay fixed on labeled buttons. An unfilled labeled ghost button uses the inset press outline. Icon-only buttons compress the entire face, with `motion.duration.none` on press inside text inputs for immediate feedback. Release or cancel to return to rest over the standard feedback interval. The hit target, focus outline and current colors stay fixed. |
+| Press feedback | The button surface scales to `motion.scale.subtle` (0.98) using `motion.duration.feedback` and `motion.easing.standard`. The label and accompanying icon stay fixed on labeled buttons. Icon-only buttons compress the entire face, with `motion.duration.none` on press inside text inputs for immediate feedback. Release or cancel to return to rest over the standard feedback interval. The hit target, focus outline and current colors stay fixed. |
 | Loading motion | One rotation is six feedback intervals (900ms) with `motion.easing.linear`; a component recipe, not an overlay timing or a new foundation token |
-| Reduced motion | An immediate inset outline uses the current foreground and `border.width.default`. Spinner rotation stops and toggle slot changes are immediate. |
+| Reduced motion | Both `prefers-reduced-motion: reduce` and `data-reduce-motion="on"` disable press scaling and hover/press transitions without adding a pressed border. Spinner rotation stops and toggle slot changes are immediate. |
 | Focus | Independent `focus.ring.width` (2px), `color.focus.ring`, offset `space.50` (2px), follows either radius |
+| Touch target | `rds.size.touch.min` (`ref.size.40`, 40px). On `@media (pointer: coarse)` or `data-touch-target="on"`, `sm` buttons keep their 32px visual face centered inside a real 40px hit box with automatic 4px empty clearance. |
 | Forced colors | System colors preserve the face boundary, disabled state, selection and focus cues. The inset press outline uses the current system foreground. |
 
 Radius is independent of size, viewport, density, theme and intent. No pill shape, alternate reference palette or motion library is introduced. Reusable semantic action-state aliases were added on 2026-11-03.

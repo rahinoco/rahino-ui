@@ -1075,6 +1075,31 @@
         "scope": "Shared Narrow and Standard field caps and a default Fill behavior in form layout.",
         "componentStatesApproved": false
       }
+    },
+    {
+      "id": "dark-field-fill-and-neutral-action-hover-2026-12-02",
+      "status": "resolved",
+      "title": "Dark inset fields and neutral action hover",
+      "currentEvidence": "The user approved #0E0D0F for editable inset fields and specified 25% black for dark hover on all inset inputs and the neutral action.",
+      "nextStep": "Verify the text-entry fill steps and the dark neutral solid action overlay in the component guides.",
+      "resolution": {
+        "approval": "dark-field-fill-and-neutral-action-hover-2026-12-02",
+        "approvedOn": "2026-12-02",
+        "componentStatesApproved": false
+      }
+    },
+    {
+      "id": "touch-target-separation-2026-12-03",
+      "status": "resolved",
+      "title": "Canonical 40px touch target with 32px visual face separation",
+      "currentEvidence": "The owner requested promoting ref.size.40 and rds.size.touch.min to canonical foundation tokens, keeping 32px buttons visually 32px on touch inside a 40px layout hit box with automatic 4px clearance, and showcasing it in the frontend.",
+      "nextStep": "Regenerate foundation outputs, verify Button and Pill coarse-pointer target geometry, and review the frontend preview.",
+      "resolution": {
+        "approval": "touch-target-separation-2026-12-03",
+        "approvedOn": "2026-12-03",
+        "scope": "Canonical 40px touch-target token (ref.size.40 / rds.size.touch.min) and component-enforced 40px hit box around 32px visual faces.",
+        "componentStatesApproved": false
+      }
     }
   ]
 }

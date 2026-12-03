@@ -360,7 +360,8 @@
           "raised": 2.9693966326,
           "sunken": 4.7782807529,
           "inverse": 3.7410031702,
-          "disabled": 3.4859587171
+          "disabled": 3.4859587171,
+          "inset": 4.4726959351
         }
       },
       "reviewIssues": [],
@@ -405,7 +406,8 @@
           "raised": 3.4013821346,
           "sunken": 5.4734213034,
           "inverse": 3.2658848011,
-          "disabled": 3.9930932676
+          "disabled": 3.9930932676,
+          "inset": 5.1233802451
         }
       },
       "capturedValue": {

@@ -1,5 +1,5 @@
 import contextPolicy from './canonical/master-tokens/context-policy.json' with { type: 'json' };
-import { BUTTON_FOCUS, CONTROL_SIZE, DENSITY, FOCUS, ICON_SIZE, ICON_STROKE, LAYER, SPACE_ROLE, SPACING, TOUCH_MIN } from './metrics.ts';
+import { BUTTON_FOCUS, CONTROL_SIZE, DENSITY, FOCUS, ICON_SIZE, ICON_STROKE, LAYER, SPACE_ROLE, SPACING } from './metrics.ts';
 import { FONT_FILES, FONT_WEIGHT, TYPE_ROLES } from './type.ts';
 
 /** Recipes only alias reusable semantic colors; no color calculations. */
@@ -108,7 +108,6 @@ function staticTokens() {
   set('--rds-button-focus-width', BUTTON_FOCUS.width);
   set('--rds-button-focus-gap', BUTTON_FOCUS.gap);
   set('--rds-button-focus-core', BUTTON_FOCUS.core);
-  set('--rds-size-touch-min', TOUCH_MIN);
   set('--rds-icon-stroke', ICON_STROKE);
   for (const [key, value] of Object.entries(LAYER)) set('--rds-layer-' + key, value);
   set('--rds-lift-none', 'none');

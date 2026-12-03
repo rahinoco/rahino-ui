@@ -21,7 +21,8 @@
   line-height: var(--rds-type-label-sm-line-height);
 }
 .rds-segmented[data-tone='brand'] {
-  --rds-segmented-selected-bg: var(--rds-color-interaction-surface-selected);
+  --rds-segmented-selected-bg: light-dark(var(--ref-color-plum-25), var(--rds-color-interaction-surface-selected));
+  --rds-segmented-selected-bg-hover: light-dark(var(--rds-color-brand-bg-default), var(--rds-color-brand-bg-hover));
   --rds-segmented-selected-fg: var(--rds-color-brand-fg);
 }
 .rds-segmented[data-size='sm'] {
@@ -116,7 +117,7 @@
 @media (hover: hover) and (pointer: fine) {
   .rds-segmented__item:hover:not(:disabled) { background: var(--rds-segmented-item-hover-bg); }
   .rds-segmented[data-tone='brand'] .rds-segmented__track:has(> .rds-segmented__item[aria-pressed='true']:hover:not(:disabled)) {
-    --rds-segmented-selected-bg: var(--rds-color-brand-bg-hover);
+    --rds-segmented-selected-bg: var(--rds-segmented-selected-bg-hover);
   }
 }
 .rds-segmented__item:active:not(:disabled) { background: var(--rds-segmented-item-pressed-bg); }

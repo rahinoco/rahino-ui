@@ -4,7 +4,7 @@
   --rds-pill-bg-hover: var(--rds-color-interaction-neutral-hover);
   --rds-pill-fg: var(--rds-color-ink-primary);
   --rds-pill-label-weight: var(--rds-type-label-sm-font-weight);
-  --rds-pill-target-min: var(--rds-space-600);
+  --rds-pill-target-min: var(--rds-size-touch-min);
   --rds-pill-face-min: var(--rds-pill-target-min);
   --rds-pill-padding-inline: var(--rds-space-200);
   --rds-pill-padding-block: var(--rds-space-75);
@@ -36,6 +36,12 @@
     min-block-size: var(--rds-pill-target-min);
     min-inline-size: var(--rds-pill-target-min);
   }
+}
+
+.rds-pill[data-size='sm']:where([data-touch-target='on'], [data-touch-target='on'] *) {
+  align-items: center;
+  min-block-size: var(--rds-pill-target-min);
+  min-inline-size: var(--rds-pill-target-min);
 }
 
 .rds-pill__face {
@@ -91,6 +97,7 @@
 .rds-pill:is(:disabled, [aria-disabled='true']) {
   --rds-pill-bg: var(--rds-color-surface-disabled);
   --rds-pill-fg: var(--rds-color-ink-disabled);
+  --rds-button-press-transition: none;
   cursor: not-allowed;
 }
 

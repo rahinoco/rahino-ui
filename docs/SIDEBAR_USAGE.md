@@ -2,10 +2,20 @@
 
 `Sidebar` is the desktop navigation rail for an application shell. The router owns the current page, and the application owns the saved compact preference, permission filtering, and account actions.
 
-## Sidebar navigation decision
+## Sidebar types
 
-- When a parent only groups related pages, give it `children`. Its label is a disclosure button that opens and closes the submenu.
-- When a parent has meaningful content of its own, give it an `href` to its overview, `children`, and a localized `submenuLabel` such as “Products submenu.” The parent label opens the overview and the separate button controls the submenu. Each child stays a normal link. Reserve the parent destination for its own content and never redirect it to the first child.
+### Sidebar with hub pages
+
+Use this pattern when a parent has a landing page with content of its own, such as an inventory hub that summarizes stock and open requests. Define the parent as a `SidebarHubParent` with the hub `href`, its `children`, and a localized `submenuLabel` such as “Inventory submenu.” The parent label is a link to the hub. A separate button opens and closes the submenu. The hub URL leads to a dedicated page, and each child links to its own destination.
+
+### Sidebar with group labels
+
+Use this pattern when the parent is the name of a group of related destinations, such as tasks with links to projects and daily duties. Define the parent as a `SidebarGroupParent` with `children`. Its label is a disclosure button that opens and closes the submenu. The child links are the destinations within that group.
+
+### Behavior shared by both types
+
+Both types use `Sidebar`, support direct links such as the dashboard, and offer expanded and compact layouts.
+
 - Open the parent automatically when its overview or a child is the current destination. Keep open groups expanded when users move between destinations or switch sidebar layouts. Each group can still be toggled independently.
 - Apply `aria-current="page"` and the primary highlight to the actual destination link. When a child is current, the parent gets an accent icon and section line. Both kinds of disclosure button expose `aria-expanded` and `aria-controls`.
 - Keep one level of children in the sidebar. Use tabs or local navigation within the page when more depth is needed.
@@ -31,12 +41,13 @@ Reference patterns [W3C disclosure navigation](https://www.w3.org/WAI/ARIA/apg/p
 
 ## Foundation mapping
 
-Both layouts use `surface.canvas` and native radius 12 for navigation rows. Current top-level links use the solid brand fill. A current child uses the soft brand fill, `brand.fg` for its dot, and a semibold label. Child dots use `space.100` for their size. Their centers align with the start of the parent label in expanded mode and with the center of the parent icon in compact mode. They move as part of the width transition, which respects reduced motion. An overview group’s submenu button sits beside the link when space allows and wraps beneath it in compact mode. Compact label cues use `surface.base` and `shadow.md`. Dragging the resize edge updates the width directly.
+Both layouts use `surface.canvas` and native radius 12 for navigation rows. Current top-level links use a `space.600` radius-12 solid brand icon tile (`shadow.sm`) with `ink.on-brand` for the icon and `brand.fg` with a semibold label. A current child uses the soft brand fill, `brand.fg` for its dot, and a semibold label. Child dots use `space.100` for their size. Their centers align with the start of the parent label in expanded mode and with the center of the parent icon in compact mode. They move as part of the width transition, which respects reduced motion. An overview group’s submenu button sits beside the link when space allows and wraps beneath it in compact mode. Compact label cues use `surface.base` and `shadow.md`. Dragging the resize edge updates the width directly.
 
 ## State review
 
 | State | Review behavior |
 | --- | --- |
+| Parent activation | The hub link opens the hub page, and the adjacent disclosure toggles its children independently. The group label toggles its children while the current destination stays the same. |
 | Expanded and compact | Verify that dots glide between the start of the parent label and the center of the parent icon. Check that open child links stay visible, labels appear on expand, and compact cues work with pointer and keyboard. |
 | Group open and closed | Enter or Space toggles each group independently. The shared chevron and submenu animate together. Focus stays on the trigger, closed links leave the tab sequence immediately, and reduced motion removes the transition. |
 | Current destination | Verify that only the current link has `aria-current="page"` and the destination highlight. The brand line sits at the rail’s inline-start edge and spans the active section and its open children. Check arrival on a child, navigation between siblings, and layout changes. |

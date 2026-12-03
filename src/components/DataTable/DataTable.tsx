@@ -8,8 +8,7 @@ import Checkbox from '@/components/Checkbox';
 import IconButton from '@/components/IconButton';
 import { Pill, PillLabel } from '@/components/Pill';
 import { DataEmptyState, DataErrorState, DataLoadingState } from '@/components/DataState';
-import { SPACING } from '@/foundations/metrics';
-import { DURATION, EASING } from '@/foundations/canonical/Motion';
+import { DURATION, EASING, SPACING } from '@/foundations/metrics';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { toPersianDigits } from '@/utils/persianDigits';
 import { DataTableControls, minimumColumnWidth } from './DataTableControls';
@@ -146,6 +145,10 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
   }, []);
   const activeTier = Math.max(tier, columnTier.md);
   const { table, rows, columnsById, query, setQuery, pageIndex, pageCount, rowCount, beginLayoutEdit, saveLayoutEdit } = useDataTableModel(props);
+  const sorting = table.getState().sorting;
+  const showSortPriority = features?.multiSort && sorting.length > 1;
+  const animateSort = showHeader && features?.sorting !== false && !props.server && !reducedMotion;
+  const sortLayoutDependency = animateSort ? JSON.stringify(sorting) : undefined;
   const visible = table.getVisibleLeafColumns().map(column => columnsById.get(column.id)!);
   if (visible[0] && visible.every(column => column.hideBelow && columnTier[column.hideBelow] > columnTier.md)) {
     visible[0] = { ...visible[0], hideBelow: undefined };
@@ -302,7 +305,7 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
     {reducedMotion ? hiddenColumnTray : <AnimatePresence initial={false}>
       {hiddenColumnTray && <TableReveal key="hidden-columns">{hiddenColumnTray}</TableReveal>}
     </AnimatePresence>}
-    <div ref={content} role="table" aria-label={ariaLabel} aria-busy={loading || undefined} className="rds-table__content"
+    <motion.div ref={content} role="table" aria-label={ariaLabel} aria-busy={loading || undefined} className="rds-table__content" layoutScroll={animateSort}
       tabIndex={sized || tier === 0 ? 0 : undefined}>
       <div role="presentation" className="rds-table__tracks">
         {showHeader && <div role="rowgroup" className="rds-table__headgroup"><div ref={header} role="row" className="rds-table__header rds-table__grid" onKeyDown={exitEditing}>
@@ -360,9 +363,11 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
               </PillLabel>
               : sortable ? <button type="button" className="rds-table__sort" disabled={unavailable}
                 aria-label={column.label}
-                aria-description={sorted && features?.multiSort ? `اولویت ${toPersianDigits(position + 1)}، ${sorted === 'asc' ? 'صعودی' : 'نزولی'}` : undefined}
-                onClick={model.getToggleSortingHandler()}><span title={typeof column.header === 'string' ? column.header : undefined}>{column.header}</span><Icon aria-hidden="true" />
-                {sorted && features?.multiSort && <span aria-hidden="true">{toPersianDigits(position + 1)}</span>}
+                aria-description={sorted && showSortPriority ? `اولویت ${toPersianDigits(position + 1)}، ${sorted === 'asc' ? 'صعودی' : 'نزولی'}` : undefined}
+                onClick={model.getToggleSortingHandler()}>
+                <span title={typeof column.header === 'string' ? column.header : undefined}>{column.header}</span>
+                <span className="rds-table__sort-indicator" aria-hidden="true"><Icon /></span>
+                {sorted && showSortPriority && <span aria-hidden="true">{toPersianDigits(position + 1)}</span>}
               </button> : <span className="rds-table__header-label" title={typeof column.header === 'string' ? column.header : undefined}>{column.header}</span>}
               {column !== gridColumns.at(-1) && (editingColumns && model.getCanResize()
                 ? <ColumnResize table={table} column={column} disabled={unavailable} onResize={width => resizeColumn(column, width)} />
@@ -406,7 +411,8 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
                 onClick={toggleDetails}><VerticalAnimatedChevron expanded={expanded} size="sm" /></IconButton>}
               {!disabled && renderRowActions?.(original)}
             </>;
-            return <div key={row.id} role="presentation" className="rds-table__row-pair" data-expanded={expanded || undefined}>
+            return <motion.div key={row.id} role="presentation" className="rds-table__row-pair" data-expanded={expanded || undefined}
+              layout={animateSort ? 'position' : false} layoutDependency={sortLayoutDependency} transition={revealTransition}>
                 <div className="rds-table__row-backdrop" aria-hidden="true" />
                 <div role="row" aria-disabled={disabled || undefined} className="rds-table__row rds-table__grid rds-table__desktop"
                   data-selected={selected || undefined} data-disabled={disabled || undefined} data-clickable={Boolean(activate || onSurfaceClick) || undefined} onClick={onSurfaceClick}>
@@ -431,11 +437,11 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
                     <div role="cell" id={detailId} className="rds-table__detail-content">{renderExpandedRow?.(original)}</div>
                   </TableReveal>}
                 </AnimatePresence>}
-            </div>;
+            </motion.div>;
           })}
         </div>
       </div>
-    </div>
+    </motion.div>
     {pagination && !unavailable && rowCount > 0 && (renderPagination ? renderPagination(paginationContext)
       : <DataTablePagination page={pageIndex} pageCount={pageCount} pageSize={query.pagination.pageSize}
         totalRows={rowCount} pageSizeOptions={pageSizeOptions} onPageChange={paginationContext.setPageIndex} onPageSizeChange={paginationContext.setPageSize} />)}
