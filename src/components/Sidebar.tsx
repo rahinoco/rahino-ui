@@ -174,8 +174,8 @@ export function Sidebar({
     <aside ref={rail} className={clsx('rds-sidebar', className)} dir={dir} data-collapsed={collapsed}
       style={{ '--rds-sidebar-expanded-width': `${width}px` } as CSSProperties} onClickCapture={compactLabels.hide}>
       <div className="rds-sidebar__header">
-        {brand != null && <div className="rds-sidebar__brand" inert={collapsed}>{brand}</div>}
-        <IconButton appearance="ghost" className="rds-sidebar__toggle" aria-label={toggleLabel} aria-controls={navId}
+        {brand != null && <div className="rds-sidebar__brand">{brand}</div>}
+        <IconButton appearance="ghost" size="sm" className="rds-sidebar__toggle" aria-label={toggleLabel} aria-controls={navId}
           aria-expanded={!collapsed} mirror onClick={() => onCollapsedChange(!collapsed)}
           {...compactLabels.forLabel(toggleLabel)}>
           {collapsed ? <ChevronRight /> : <ChevronLeft />}

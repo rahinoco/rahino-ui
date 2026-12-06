@@ -115,7 +115,12 @@ try {
             contrastFindings.push({ theme, contrast, dir, state, id: sample.id, ratio: sample.controlRatio, threshold: 3, status: 'review-required', reason: 'User-selected sunken default fill' });
           } else assert(sample.controlRatio >= 3, sample.id + ' box/mark contrast ' + sample.controlRatio);
         }
-        if (sample.disabled && sample.marks) assert(sample.controlRatio >= 3, sample.id + ' retained disabled mark remains readable ' + sample.controlRatio);
+        if (sample.disabled && sample.marks) {
+          assert.equal(sample.markColor, 'rgb(255, 255, 255)', sample.id + ' retains its white mark');
+          if (theme === 'light' && sample.controlRatio < 3) {
+            contrastFindings.push({ theme, contrast, dir, state, id: sample.id, ratio: sample.controlRatio, threshold: 3, status: 'review-required', reason: 'White mark on the light disabled fill' });
+          } else assert(sample.controlRatio >= 3, sample.id + ' disabled mark contrast ' + sample.controlRatio);
+        }
         if (sample.disabled && state === 'default' && dir === 'rtl') disabledColors.push({ theme, contrast, id: sample.id, fill: sample.fill, mark: sample.marks ? sample.markColor : null, contrastRatio: sample.controlRatio });
         assert(dir === 'rtl' ? sample.boxX > sample.textX : sample.boxX < sample.textX, sample.id + ' logical order');
       }
@@ -132,9 +137,24 @@ try {
   await page.keyboard.press('Enter'); assert.equal(await delivery.getAttribute('aria-checked'), 'false');
   await delivery.locator('.rds-checkbox__description').click(); assert.equal(await delivery.getAttribute('aria-checked'), 'true');
   const mixed = page.getByRole('checkbox', { name: 'Select all', exact: true });
-  assert.equal(await mixed.getAttribute('aria-checked'), 'mixed'); await mixed.click();
-  assert.equal(await mixed.getAttribute('aria-checked'), 'true'); assert.equal(await delivery.getAttribute('aria-checked'), 'true');
-  await mixed.click(); assert.equal(await mixed.getAttribute('aria-checked'), 'false');
+  assert.equal(await mixed.getAttribute('aria-checked'), 'mixed');
+  const inlineSelectionGeometry = () => page.locator('#inline-selection .rds-checkbox').evaluateAll(nodes =>
+    nodes.map(node => [node, ...node.children].map(element => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return { x, y, width, height };
+    })),
+  );
+  // Use keyboard activation so focusing or pressing the control cannot scroll this row into view mid-measurement.
+  await mixed.focus();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const mixedGeometry = await inlineSelectionGeometry();
+  for (const state of ['true', 'false', 'true']) {
+    await page.keyboard.press('Space');
+    assert.equal(await mixed.getAttribute('aria-checked'), state);
+    assert.deepEqual(await inlineSelectionGeometry(), mixedGeometry, `Inline checkbox row stays fixed when select-all becomes ${state}`);
+  }
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  assert.equal(await delivery.getAttribute('aria-checked'), 'true');
   const disabled = page.getByRole('checkbox', { name: 'Unavailable', exact: true });
   const before = await page.locator('output').textContent(); await disabled.click({ force: true });
   assert.equal(await page.locator('output').textContent(), before);
@@ -154,6 +174,8 @@ try {
   assert.equal(await scale(), pressScale);
   assert.equal(await delivery.getAttribute('aria-checked'), valueBeforePress, 'Pointer down does not select early');
   assert.deepEqual(await delivery.boundingBox(), targetBefore, 'Press leaves the hit target fixed');
+  const heldBox = await box.boundingBox();
+  assert(Math.abs(heldBox.y + heldBox.height / 2 - (pressAt.y + pressAt.height / 2)) < 0.01, 'Press compression keeps the box at the same vertical center');
   await page.evaluate(() => document.documentElement.style.setProperty('--rds-motion-scale-pressed', '0.9'));
   await settle(); assert.equal(await scale(), 0.9, 'Recipe consumes its semantic token');
   await page.evaluate(() => {
@@ -263,5 +285,5 @@ try {
     await page.locator('#disabled-color-comparison').screenshot({ path: path.join(output, `disabled-comparison-${theme}.png`) });
   }
   fs.writeFileSync(path.join(output, 'results.json'), JSON.stringify({ motionRecipe: { reference: 'ref.motion.scale.0-923', semantic: 'rds.motion.scale.pressed', scale: pressScale, overrideChecks: 'passed' }, findings, disabledColors, contrastFindings, interactions: 'passed', visualContrast: contrastFindings.length ? 'review-required' : 'passed', approval: 'pending' }, null, 2));
-  console.log(`Checked ${findings.length * 18} style cases and interactions. ${contrastFindings.length} unchecked-fill contrast findings require review; this is not an overall accessibility pass. Human approval pending.`);
+  console.log(`Checked ${findings.length * 18} style cases and interactions. ${contrastFindings.length} contrast findings require review. Human approval pending.`);
 } finally { await browser.close(); }

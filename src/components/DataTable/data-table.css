@@ -34,7 +34,7 @@
   --rds-table-scrollbar-thumb: var(--rds-color-ink-tertiary);
   --rds-table-scrollbar-track: var(--rds-color-surface-sunken);
   min-inline-size: 0;
-  overflow: auto;
+  overflow: auto hidden;
   container-type: inline-size;
   scrollbar-width: thin;
   scrollbar-color: var(--rds-table-scrollbar-thumb) var(--rds-table-scrollbar-track);
@@ -60,7 +60,14 @@
   grid-template-columns: var(--rds-table-grid-columns);
   min-inline-size: 24rem;
 }
-.rds-table__reveal { display: flow-root; flex-shrink: 0; }
+/* Measure the content at its current width throughout the reveal. */
+.rds-table__reveal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  flex-shrink: 0;
+  opacity: var(--rds-table-reveal-progress, 1);
+}
 .rds-table__body { gap: var(--rds-table-gap); padding-block: var(--rds-space-25); }
 .rds-table__row-pair {
   position: relative;
@@ -72,7 +79,12 @@
   transition: background-color var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard), box-shadow var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard);
 }
 .rds-table[data-filled] { min-block-size: 0; }
-.rds-table[data-filled] .rds-table__content { flex: 1; min-block-size: 0; }
+.rds-table[data-filled] .rds-table__content {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
 .rds-table__grid { row-gap: var(--rds-space-200); align-items: center; }
 .rds-table__header { min-block-size: var(--rds-size-control-md-min-height); margin-block-end: var(--rds-space-100); padding-inline: var(--rds-table-padding-inline); color: var(--rds-color-ink-secondary); }
 .rds-table__row { position: relative; isolation: isolate; box-sizing: border-box; min-inline-size: 0; min-block-size: var(--rds-table-row-min-height); padding: var(--rds-table-padding-block) var(--rds-table-padding-inline); }

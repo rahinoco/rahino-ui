@@ -98,7 +98,6 @@
 
 .rds-radio:has(:checked:disabled) {
   --rds-radio-fill: var(--rds-color-action-brand-bg-disabled);
-  --rds-radio-dot: var(--rds-color-ink-tertiary);
 }
 
 .rds-radio:has(:disabled) .rds-radio__description { color: inherit; }

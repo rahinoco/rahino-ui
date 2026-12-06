@@ -20,21 +20,21 @@ All types support unchecked, checked and indeterminate states, enabled or disabl
 | --- | --- |
 | Unchecked box | User-selected `surface.sunken` fill, backed by light `ref.color.gray-warm.140` (`#E3DFE1`) and dark `ref.color.gray.975` (`#030203`); no border or shadow. Hover/pressed use the existing `interaction.neutral.hover/pressed` alpha reference aliases as supplied. |
 | Checked/mixed box | `action.brand.bg.default/hover/pressed`; check or minus in `ink.on-brand`. |
-| Disabled box | Unchecked references: light `ref.color.gray-warm.100` (`#E8E3E5`), dark `ref.color.gray.600` (`#625F69`). Selected: `action.brand.bg.disabled` with `ink.tertiary` mark. Labels use `ink.disabled`. |
+| Disabled box | Unchecked references: light `ref.color.gray-warm.100` (`#E8E3E5`), dark `ref.color.gray.600` (`#625F69`). Selected: `action.brand.bg.disabled` with a white `ink.on-brand` mark. Labels use `ink.disabled`. |
 | Geometry / icons | Recipe box size maps to `icon.size.md` (20px); mark size maps to `icon.size.sm` (16px). Lucide's 24×24 grid uses `icon.stroke.width` (unitless 2.25), giving a proportional 1.5px visible stroke at 16px. Rounded ends/joins, no fixed-screen stroke, 4px box corners and minimum 40px target. |
 | Row | `surface.subtle`, selected `interaction.surface.selected`; 12px corners, spacing from foundation tokens. |
-| Description layout | Checkbox and name share the first row. Description spans both columns below, aligned with the checkbox's logical start. Horizontal gap `space.200` (12px); row gap `space.100` (8px). The box aligns with the label's first line, including wrapped names. |
+| Description layout | Checkbox and name share the first row. Description spans both columns below, aligned with the checkbox's logical start. Horizontal gap `space.200` (12px); row gap `space.75` (4px). The box aligns with the label's first line, including wrapped names. |
 | Text | `label.sm` and `font.weight.control`; description `body.sm` and `ink.secondary`. |
 | Focus / motion | Foundation focus color and 2px width, 2px offset; feedback duration (150ms) and standard easing. Only the box scales from `motion.scale.rest` (1) to `motion.scale.pressed` (0.923) while pressed. Reduced motion removes transitions and scaling. |
 | Elevation | None in every state. |
 
-All colors must resolve to existing reference tokens. The previous computed light gray and charcoal recipes were rejected and removed. The user selected `surface.sunken` for the enabled unchecked fill in this review candidate; `edge.control` is no longer used for this fill. The missing control-specific foundation role and proposed state family are documented in [Checkbox control fill proposal](CHECKBOX_TOKEN_PROPOSAL.md). That proposal is not an adopted token or an approval for product use. Selected and disabled mappings are unchanged by the default-fill edit; disabled colors will be reviewed separately later.
+All colors must resolve to existing reference tokens. The user selected `surface.sunken` for the enabled unchecked fill in this review candidate. The missing control-specific foundation role and proposed state family are documented in [Checkbox control fill proposal](CHECKBOX_TOKEN_PROPOSAL.md).
 
 ### Disabled color review
 
-Disabled color editing is deferred at the user's request. The prior review replaced the dark unchecked `surface.sunken` fill (`#030203`) with existing `ref.color.gray.600` (`#625F69`). Light disabled unchecked remains existing `ref.color.gray-warm.100` (`#E8E3E5`). These explicit disabled mappings are preserved when the enabled default changes to `surface.sunken`.
+Unchecked disabled boxes use `ref.color.gray-warm.100` in light mode and `ref.color.gray.600` in dark mode.
 
-Selected disabled checks and mixed marks use `ink.tertiary`: `#6D656B` in light (lighter than the previous `#211D20`) and `#AAA6B0` in dark (darker than the previous `#EEEEF0`). These preserve mark/fill contrast of approximately 3.53:1 and 4.59:1 respectively. `ink.disabled` was considered for the marks, but at about 1.55:1 and 1.75:1 it obscures the retained selection. The 3:1 mark target here is a deliberate readability choice for the candidate, not a mandatory disabled-control conformance threshold.
+Disabled checked and mixed marks use the same white `ink.on-brand` token as enabled marks. Against `action.brand.bg.disabled`, the mark has approximately 1.60:1 contrast in light mode and 10.96:1 in dark mode. The light pairing falls below the candidate’s 3:1 readability target and is recorded for review.
 
 No shared foundation colors are changed. The proposed `color.control.bg.unselected` state family would replace these temporary direct references after foundation review. `light-dark()` selects between existing refs using the foundation's color scheme, including nested review stages and system theme; it does not calculate a new color. Native disabled behavior, fixed geometry and forced-color system cues remain in place. All disabled states still need visual approval before product use.
 
@@ -49,6 +49,8 @@ Windows forced-colors mode uses system colors and a 1px system border so an unch
 The `item-desc` type follows the supplied Spectrum layout: the checkbox and name form one row, then the explanation starts on its own full-width row. In RTL the explanation aligns with the right edge of the checkbox column; in LTR it aligns with the left edge. The explanation can use the full inner width rather than remaining indented under the name. Keep the existing selectable row surface and foundation typography. The entire row, including the explanation, remains one checkbox hit target with the label and description connected through ARIA.
 
 The `simple` and `item` types vertically center the box with the label; the item row also keeps both centered within its surface, including wrapped labels. The `item-desc` type centers the box against the label's first line and keeps its explanation separate below. Check and minus artwork stay centered inside the box at rest and during press scaling, with the same proportional foundation stroke across all states.
+
+The mark sits outside the layout flow so switching between unchecked, checked and mixed keeps the checkbox, label and neighboring controls in place, including in inline groups.
 
 ### Click motion
 

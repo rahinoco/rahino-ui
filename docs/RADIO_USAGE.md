@@ -12,7 +12,7 @@ Tab enters an enabled group. Arrow keys move and select within the group, and Sp
 
 ## Foundation recipe
 
-- The borderless indicator follows [the Checkbox color recipe](CHECKBOX_USAGE.md). Unchecked uses `surface.sunken` with `interaction.neutral.hover` and `interaction.neutral.pressed` feedback. Checked uses `action.brand.bg` state tokens with an `ink.on-brand` dot. Disabled unchecked shares the Checkbox candidate fill. Disabled checked uses `action.brand.bg.disabled` with an `ink.tertiary` dot.
+- The borderless indicator follows [the Checkbox color recipe](CHECKBOX_USAGE.md). Unchecked uses `surface.sunken` with `interaction.neutral.hover` and `interaction.neutral.pressed` feedback. Checked uses `action.brand.bg` state tokens with a white `ink.on-brand` dot. Disabled unchecked shares the Checkbox candidate fill. Disabled checked uses `action.brand.bg.disabled` with the same white dot. The light disabled pairing has approximately 1.60:1 contrast and requires design review.
 - In forced colors, solid system-color fills and a contrasting checked dot distinguish the states. The keyboard focus ring is independent of the indicator.
 - The `item-desc` label and description use `space.help-gap`, which maps to `space.75` (4 px) in the [spacing foundation](../src/foundations/guides.ts). The foundation identifies this value for tight label relationships. Row padding and the indicator-to-label spacing follow the selectable row recipe.
 

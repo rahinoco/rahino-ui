@@ -32,9 +32,6 @@
 .rds-checkbox__box {
   position: relative;
   isolation: isolate;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   flex: none;
   inline-size: var(--rds-checkbox-box-size);
   block-size: var(--rds-checkbox-box-size);
@@ -57,6 +54,10 @@
   transition: opacity var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard), background-color var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard);
 }
 .rds-checkbox__box svg {
+  /* Keep the button's inline baseline stable when the mark appears or disappears. */
+  position: absolute;
+  inset: 0;
+  margin: auto;
   display: block;
   inline-size: var(--rds-checkbox-mark-size);
   block-size: var(--rds-checkbox-mark-size);
@@ -91,7 +92,7 @@
   display: inline-grid;
   grid-template-columns: var(--rds-checkbox-box-size) minmax(0, 1fr);
   column-gap: var(--rds-space-200);
-  row-gap: var(--rds-space-100);
+  row-gap: var(--rds-space-75);
   align-items: start;
 }
 .rds-checkbox[data-type='item-desc'] .rds-checkbox__box {
@@ -109,7 +110,7 @@
   color: var(--rds-color-ink-disabled);
   cursor: not-allowed;
 }
-.rds-checkbox[data-selected='true']:disabled { --rds-checkbox-fill: var(--rds-color-action-brand-bg-disabled); --rds-checkbox-mark: var(--rds-color-ink-tertiary); }
+.rds-checkbox[data-selected='true']:disabled { --rds-checkbox-fill: var(--rds-color-action-brand-bg-disabled); }
 .rds-checkbox:disabled .rds-checkbox__description { color: var(--rds-color-ink-disabled); }
 @media (prefers-reduced-motion: reduce) {
   .rds-checkbox, .rds-checkbox__box, .rds-checkbox__box::before { transition: none; }

@@ -33,6 +33,7 @@
   --rds-sidebar-selected-shadow: var(--rds-shadow-sm);
   --rds-sidebar-width-motion: var(--rds-motion-duration-overlay) var(--rds-motion-easing-standard);
   --rds-sidebar-label-motion: var(--rds-motion-duration-dissolve) var(--rds-motion-easing-standard);
+  --rds-sidebar-fill-duration: var(--rds-motion-duration-feedback);
   --rds-sidebar-submenu-duration: var(--rds-motion-duration-feedback);
 
   box-sizing: border-box;
@@ -60,7 +61,14 @@
   padding-inline-start: var(--rds-sidebar-start-inset);
 }
 
-.rds-sidebar__header,
+.rds-sidebar__header {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(var(--rds-sidebar-row-height), max-content);
+  justify-items: center;
+  gap: var(--rds-space-75);
+}
+
 .rds-sidebar__footer {
   display: flex;
   flex: none;
@@ -69,17 +77,8 @@
 }
 
 .rds-sidebar__brand {
-  flex: 1;
-  min-inline-size: 0;
+  max-inline-size: 100%;
   overflow: hidden;
-}
-
-.rds-sidebar__brand > * { margin-inline-start: var(--rds-sidebar-icon-inset); }
-
-.rds-sidebar .rds-sidebar__toggle {
-  --rds-button-height: var(--rds-sidebar-row-height);
-  flex: none;
-  margin-inline-start: auto;
 }
 
 .rds-sidebar__nav {
@@ -140,7 +139,12 @@
 .rds-sidebar__children > :last-child { padding-block-end: var(--rds-space-75); }
 
 .rds-sidebar__row {
+  --rds-sidebar-fill: transparent;
+  --rds-sidebar-hover-fill: var(--rds-color-interaction-neutral-hover);
+  --rds-sidebar-pressed-fill: var(--rds-color-interaction-neutral-pressed);
+
   position: relative;
+  isolation: isolate;
   box-sizing: border-box;
   display: grid;
   grid-template-columns: var(--rds-sidebar-row-height) minmax(0, 1fr);
@@ -170,6 +174,24 @@
 
 .rds-sidebar__row:not(.rds-sidebar__child) > .rds-sidebar__label {
   margin-inline-start: var(--rds-sidebar-label-gap);
+}
+
+/* Top-level rows keep a single paint surface under their icon in every state. */
+.rds-sidebar__row:not(.rds-sidebar__child)::before {
+  content: '';
+  grid-area: 1 / 1;
+  place-self: center;
+  z-index: -1;
+  inline-size: var(--rds-sidebar-icon-tile-size);
+  block-size: var(--rds-sidebar-icon-tile-size);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.rds-sidebar__row:not(.rds-sidebar__child)::before,
+.rds-sidebar__child {
+  background-color: var(--rds-sidebar-fill);
+  transition: background-color var(--rds-sidebar-fill-duration) var(--rds-motion-easing-standard);
 }
 
 .rds-sidebar__icon {
@@ -257,7 +279,9 @@
 }
 
 .rds-sidebar__child[aria-current='page'] {
-  background: var(--rds-sidebar-current-child-surface);
+  --rds-sidebar-fill: var(--rds-sidebar-current-child-surface);
+  --rds-sidebar-hover-fill: var(--rds-sidebar-current-child-hover);
+  --rds-sidebar-pressed-fill: var(--rds-sidebar-current-child-pressed);
   color: var(--rds-sidebar-current-dot);
   font-weight: var(--rds-font-weight-semibold);
 }
@@ -267,14 +291,19 @@
 }
 
 .rds-sidebar__row[data-selected] {
+  --rds-sidebar-fill: var(--rds-sidebar-selected-surface);
+  --rds-sidebar-hover-fill: var(--rds-sidebar-selected-hover);
+  --rds-sidebar-pressed-fill: var(--rds-sidebar-selected-pressed);
   color: var(--rds-sidebar-selected-label);
   font-weight: var(--rds-font-weight-semibold);
 }
 
-.rds-sidebar__row[data-selected] > .rds-sidebar__icon {
-  background: var(--rds-sidebar-selected-surface);
-  color: var(--rds-sidebar-selected-ink);
+.rds-sidebar__row[data-selected]::before {
   box-shadow: var(--rds-sidebar-selected-shadow);
+}
+
+.rds-sidebar__row[data-selected] > .rds-sidebar__icon {
+  color: var(--rds-sidebar-selected-ink);
 }
 
 .rds-sidebar__group[data-current-section] .rds-sidebar__icon:not(.rds-sidebar__chevron) {
@@ -282,14 +311,10 @@
 }
 
 @media (hover: hover) {
-  .rds-sidebar__row:hover { background: var(--rds-color-interaction-neutral-hover); }
-  .rds-sidebar__row[data-selected]:hover > .rds-sidebar__icon { background: var(--rds-sidebar-selected-hover); }
-  .rds-sidebar__child[aria-current='page']:hover { background: var(--rds-sidebar-current-child-hover); }
+  .rds-sidebar__row:hover { --rds-sidebar-fill: var(--rds-sidebar-hover-fill); }
 }
 
-.rds-sidebar__row:active { background: var(--rds-color-interaction-neutral-pressed); }
-.rds-sidebar__row[data-selected]:active > .rds-sidebar__icon { background: var(--rds-sidebar-selected-pressed); }
-.rds-sidebar__child[aria-current='page']:active { background: var(--rds-sidebar-current-child-pressed); }
+.rds-sidebar__row:active { --rds-sidebar-fill: var(--rds-sidebar-pressed-fill); }
 
 :is(.rds-sidebar__row, .rds-sidebar__resize):focus-visible {
   outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
@@ -312,11 +337,11 @@
   white-space: nowrap;
 }
 
-:is(.rds-sidebar__brand, .rds-sidebar__label, .rds-sidebar__chevron, .rds-sidebar__action .rds-button__label) {
+:is(.rds-sidebar__label, .rds-sidebar__chevron, .rds-sidebar__action .rds-button__label) {
   transition: opacity var(--rds-sidebar-label-motion);
 }
 
-.rds-sidebar[data-collapsed='true'] :is(.rds-sidebar__brand, .rds-sidebar__label, .rds-sidebar__chevron, .rds-sidebar__action .rds-button__label) {
+.rds-sidebar[data-collapsed='true'] :is(.rds-sidebar__label, .rds-sidebar__chevron, .rds-sidebar__action .rds-button__label) {
   opacity: 0;
 }
 
@@ -352,6 +377,7 @@
 .rds-sidebar:where([data-reduce-motion='on'] *) {
   --rds-sidebar-width-motion: var(--rds-motion-duration-none);
   --rds-sidebar-label-motion: var(--rds-motion-duration-none);
+  --rds-sidebar-fill-duration: var(--rds-motion-duration-none);
   --rds-sidebar-submenu-duration: var(--rds-motion-duration-none);
 }
 
@@ -359,6 +385,7 @@
   .rds-sidebar {
     --rds-sidebar-width-motion: var(--rds-motion-duration-none);
     --rds-sidebar-label-motion: var(--rds-motion-duration-none);
+    --rds-sidebar-fill-duration: var(--rds-motion-duration-none);
     --rds-sidebar-submenu-duration: var(--rds-motion-duration-none);
   }
 }
@@ -379,6 +406,7 @@
   }
 
   .rds-sidebar :is(.rds-sidebar__header, .rds-sidebar__footer) .rds-button[data-appearance][data-intent] { border: 0; }
+  .rds-sidebar__row[data-selected]::before,
   .rds-sidebar__row[data-selected] > .rds-sidebar__icon,
   .rds-sidebar__child[aria-current='page'],
   .rds-sidebar__child::before { forced-color-adjust: none; }

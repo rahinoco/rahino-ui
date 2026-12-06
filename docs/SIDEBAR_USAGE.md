@@ -26,7 +26,7 @@ Reference patterns [W3C disclosure navigation](https://www.w3.org/WAI/ARIA/apg/p
 
 - Navigate between top-level modules such as the dashboard, finance, assets, and knowledge.
 - Browse related destinations under modules such as inventory and tasks. Groups open and close independently. The current destination opens its parent on arrival from a link or browser history, and other open groups stay open.
-- Recover workspace width using the compact rail. Open groups remain visible across layouts. Their child links reveal their labels when the rail expands. In compact mode, labels are available on hover and focus.
+- Recover workspace width using the compact rail. Use the small icon button centered beneath the logo to switch layouts. Open groups remain visible across layouts. Their child links reveal their labels when the rail expands. In compact mode, labels are available on hover and focus.
 - Resize the expanded rail by dragging the edge between it and the workspace. The default width is 280px and the adjustable range is 224–400px. The rail remembers the expanded width when switching layouts during the session.
 - Use the optional footer for an account-level action. For Qipper sign-out, show progress until the application completes its existing sign-out flow.
 - Build navigation from the routes a user can access. Omit empty groups and entries the user cannot access. Keep authorization enforcement in the application.
@@ -48,10 +48,11 @@ Both layouts use `surface.canvas` and native radius 12 for navigation rows. Curr
 | State | Review behavior |
 | --- | --- |
 | Parent activation | The hub link opens the hub page, and the adjacent disclosure toggles its children independently. The group label toggles its children while the current destination stays the same. |
+| Layout toggle | Confirm the small button stays centered beneath the brand in both layouts and that focus stays on it when switching with Enter or Space. Check the hover cue in compact mode and the larger touch target. |
 | Expanded and compact | Verify that dots glide between the start of the parent label and the center of the parent icon. Check that open child links stay visible, labels appear on expand, and compact cues work with pointer and keyboard. |
 | Group open and closed | Enter or Space toggles each group independently. The shared chevron and submenu animate together. Focus stays on the trigger, closed links leave the tab sequence immediately, and reduced motion removes the transition. |
 | Current destination | Verify that only the current link has `aria-current="page"` and the destination highlight. The brand line sits at the rail’s inline-start edge and spans the active section and its open children. Check arrival on a child, navigation between siblings, and layout changes. |
-| Hover, press, and focus | Check ordinary and current rows. Focus must remain visible when a row is current and in forced colors. |
+| Hover, press, and focus | Compare ordinary and current top-level links and group labels in both layouts. The hover, pressed, and current fills use the same icon-tile bounds. Child links use the same rounded row for each fill. The color transitions use `motion.duration.feedback` and `motion.easing.standard` and are immediate with reduced motion. Check the independent keyboard focus ring, including in forced colors. |
 | Footer idle and busy | The spinner replaces the existing icon, status is announced, and activation is blocked during the request. |
 | Light, dark, and higher contrast | Verify icon and dot contrast, current fills, and compact label cues. Check reduced motion for the footer spinner. |
 | Resize | Drag the expanded rail edge or focus it and use Left and Right. Home moves to the minimum and End to the maximum. Verify RTL direction, width limits, and restoration after compact mode. |

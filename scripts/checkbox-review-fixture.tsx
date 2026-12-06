@@ -14,6 +14,8 @@ function Review() {
     <h1>Checkbox · state review</h1><p>Candidate · human approval pending</p>
     <div id="behavior">
       <Checkbox checked={checked} onChange={next => { setChecked(next); setCalls(n => n + 1); }} label="Delivery updates" description="A description" type="item-desc" />
+    </div>
+    <div id="inline-selection">
       <Checkbox checked={all} indeterminate={mixed} onChange={next => { setMixed(false); setAll(next); }} label="Select all" />
       <Checkbox disabled label="Unavailable" onChange={() => setCalls(n => n + 1)} />
       <Checkbox aria-label="Standalone" />

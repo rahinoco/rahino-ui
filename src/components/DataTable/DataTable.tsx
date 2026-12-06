@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import { ArrowDown, ArrowUp, ArrowUpDown, Check, Pencil, Plus, X } from 'lucide-react';
-import { AnimatePresence, motion, useIsPresent, type Transition } from 'framer-motion';
+import { AnimatePresence, motion, useIsPresent, useMotionValue, useTransform, type Transition } from 'framer-motion';
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import type { Table } from '@tanstack/react-table';
 import { VerticalAnimatedChevron } from '@/components/AnimatedChevron';
@@ -26,15 +26,20 @@ const revealTransition: Transition = {
   duration: Number.parseFloat(DURATION.feedback) / 1000,
   ease: [x1, y1, x2, y2],
 };
+const collapsedReveal = { '--rds-table-reveal-progress': 0 };
 
 function TableReveal({ className, role, children }: { className?: string; role?: 'row'; children: ReactNode }) {
   const present = useIsPresent();
-  const [animating, setAnimating] = useState(false);
+  const progress = useMotionValue(1);
+  const gridTemplateRows = useTransform(progress, value => `minmax(0, ${value}fr)`);
+  const overflow = useTransform(progress, value => value === 1 ? 'visible' : 'clip');
+  const style = { '--rds-table-reveal-progress': progress, gridTemplateRows, overflow };
   return <motion.div role={role} className={clsx('rds-table__reveal', className)} inert={!present}
-    style={{ overflow: present && !animating ? 'visible' : 'clip' }}
-    initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
-    transition={revealTransition}
-    onAnimationStart={() => setAnimating(true)} onAnimationComplete={() => setAnimating(false)}>
+    style={style}
+    initial={{ ...collapsedReveal, gridTemplateRows: 'minmax(0, 0fr)', overflow: 'clip' }}
+    animate={{ '--rds-table-reveal-progress': 1 }}
+    exit={collapsedReveal}
+    transition={revealTransition}>
     {children}
   </motion.div>;
 }
@@ -268,6 +273,7 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
     '--rds-table-grid-lg': tracksAt(columnTier.lg),
     '--rds-table-grid-xl': tracksAt(columnTier.xl),
   } as CSSProperties;
+  const filled = height != null || /\bh-full\b/.test(className ?? '');
   const activationColumn = visible.findIndex(column => !column.hideBelow || column.hideBelow === 'sm' || column.hideBelow === 'md');
   const rowLabel = (row: T) => getRowLabel?.(row) ?? `باز کردن ${columns.map(column => column.accessor?.(row)).filter(value => value != null && value !== '').join('، ') || rowKey(row)}`;
   const toolbar = renderToolbar?.({ query, setQuery });
@@ -293,7 +299,7 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
   };
 
   return <div ref={frame} className={clsx('qipper-table rahino-table rds-table', className)} data-variant={variant} data-surface={surface} data-hover-tone={hoverTone}
-    data-filled={height != null || /\bh-full\b/.test(className ?? '') || undefined} data-sized={sized || undefined}
+    data-filled={filled || undefined} data-sized={sized || undefined}
     data-editing-columns={editingColumns || undefined} dir={dir} style={style}>
     <DataTableControls table={table} columnsById={columnsById} visibleColumns={visible} unavailableColumns={unavailableColumns}
       features={features} showColumnSettings={!showHeader} headingActions={headingActions} filters={filters} />
@@ -306,7 +312,7 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
       {hiddenColumnTray && <TableReveal key="hidden-columns">{hiddenColumnTray}</TableReveal>}
     </AnimatePresence>}
     <motion.div ref={content} role="table" aria-label={ariaLabel} aria-busy={loading || undefined} className="rds-table__content" layoutScroll={animateSort}
-      tabIndex={sized || tier === 0 ? 0 : undefined}>
+      tabIndex={filled || sized || tier === 0 ? 0 : undefined}>
       <div role="presentation" className="rds-table__tracks">
         {showHeader && <div role="rowgroup" className="rds-table__headgroup"><div ref={header} role="row" className="rds-table__header rds-table__grid" onKeyDown={exitEditing}>
           {withSelection && <div role="columnheader" className="rds-table__check" inert={editingColumns}>{pageSelection()}</div>}
