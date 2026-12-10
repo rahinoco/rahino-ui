@@ -185,7 +185,8 @@ try {
         }
         const foreground = composite(rgba(css.color), background);
         const a = luminance(foreground), b = luminance(background);
-        return { id: parent.dataset.case, radius: paint.borderTopLeftRadius, bg: paint.backgroundColor, fg: css.color, shadow: paint.boxShadow, smoothed: node.dataset.smoothed, controlClip: css.clipPath, focusMask: getComputedStyle(node, '::after').maskImage, focusWidth: css.outlineWidth, focusColor: css.outlineColor, disabled, faceTransition: paint.transitionProperty, controlTransition: css.transitionProperty, scale, controlTransform: css.transform, ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), state };
+        const focus = getComputedStyle(node.querySelector('.rds-button__face'), '::after');
+        return { id: parent.dataset.case, radius: paint.borderTopLeftRadius, bg: paint.backgroundColor, fg: css.color, shadow: paint.boxShadow, smoothed: node.dataset.smoothed, controlClip: css.clipPath, focusMask: focus.maskImage, focusWidth: focus.outlineWidth, focusColor: focus.outlineColor, disabled, faceTransition: paint.transitionProperty, controlTransition: css.transitionProperty, scale, controlTransform: css.transform, ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), state };
         });
       }, { state, iconography: ICONOGRAPHY });
       assert.equal(snapshots.length, 540);

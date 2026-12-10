@@ -1185,6 +1185,62 @@
           "TOUCH_TARGET"
         ]
       }
+    },
+    {
+      "id": "translucent-color-overlays-2026-12-06",
+      "changedFiles": [
+        {
+          "file": "Color.ts",
+          "beforeSha256": "be9997663cdb635a7dc6c90c209a79a0d28b79b4716a8882cd3e180d4be434bb",
+          "afterSha256": "fb3946cef3ef502c02dcb22262080dcaaef917b3b8c4e97cd51faabfd17fdd83"
+        },
+        {
+          "file": "master-tokens/generated/reference.ts",
+          "beforeSha256": "53c31a3b25bedeff080d6af716afa43eb5724b346a10a23d1e82cac18150d6b2",
+          "afterSha256": "c57dfaabdbb1d89abd0581ae5217c8aef7f1ed236e35f18f6bf674ce71b1e2d9"
+        }
+      ],
+      "sourceExportsAfter": {
+        "Color.ts": [
+          "ACTION_BRAND_BG",
+          "ACTION_BRAND_FG",
+          "ACTION_DANGER_BG",
+          "ACTION_DANGER_SUBTLE_BG",
+          "ACTION_DANGER_SUBTLE_FG",
+          "ACTION_NEUTRAL_BG",
+          "BRAND",
+          "CONTRAST_REFERENCE",
+          "DATA_CATEGORICAL",
+          "DATA_CATEGORICAL_TOKENS",
+          "DATA_DIVERGING",
+          "DATA_DIVERGING_TOKENS",
+          "DATA_ON_FILL",
+          "DATA_SEQUENTIAL",
+          "DATA_SEQUENTIAL_TOKENS",
+          "EDGE",
+          "FOCUS_RING",
+          "HIGH_CONTRAST",
+          "INK",
+          "INTERACTION",
+          "INTERACTION_SELECTED_SURFACE",
+          "LINK_FG",
+          "OVERLAY",
+          "PRESENTATION_GRADIENTS",
+          "SCRIM",
+          "STATUS",
+          "SURFACE"
+        ]
+      }
+    },
+    {
+      "id": "data-area-fade-2026-12-09",
+      "changedFiles": [
+        {
+          "file": "master-tokens/generated/reference.ts",
+          "beforeSha256": "c57dfaabdbb1d89abd0581ae5217c8aef7f1ed236e35f18f6bf674ce71b1e2d9",
+          "afterSha256": "aac6961c9d6749f620931716c426d813e6f32ded84080ed085008ecf47ea6f40"
+        }
+      ]
     }
   ],
   "derivedExports": [
@@ -2133,6 +2189,30 @@
         "ref.size.40"
       ],
       "scope": "Component-independent 40px raw size reference for canonical minimum touch target sizing."
+    },
+    {
+      "approval": "translucent-color-overlays-2026-12-06",
+      "paths": [
+        "ref.color.red.575-alpha-18",
+        "ref.color.red.275-alpha-18",
+        "ref.color.green.600-alpha-18",
+        "ref.color.green.200-alpha-18",
+        "ref.color.blue.575-alpha-18",
+        "ref.color.blue.275-alpha-18",
+        "ref.color.amber.575-alpha-18",
+        "ref.color.amber.175-alpha-18",
+        "ref.color.plum.625-alpha-18",
+        "ref.color.plum.350-alpha-18"
+      ],
+      "scope": "18% alpha references using existing opaque palette swatches."
+    },
+    {
+      "approval": "data-area-fade-2026-12-09",
+      "paths": [
+        "ref.opacity.data-area-fade.start",
+        "ref.opacity.data-area-fade.end"
+      ],
+      "scope": "Reusable opacity stops for single-series data area gradients."
     }
   ],
   "approvedSemanticAdditions": [
@@ -2225,6 +2305,32 @@
         "rds.size.touch.min"
       ],
       "scope": "Minimum 40px interactive touch target on coarse pointers, keeping compact 32px controls visually 32px centered inside a 40px hit box."
+    },
+    {
+      "approval": "translucent-color-overlays-2026-12-06",
+      "sets": [
+        "light",
+        "dark"
+      ],
+      "paths": [
+        "rds.color.overlay.error",
+        "rds.color.overlay.success",
+        "rds.color.overlay.info",
+        "rds.color.overlay.warning",
+        "rds.color.overlay.brand"
+      ],
+      "scope": "Theme-mapped translucent tints for secondary background layers."
+    },
+    {
+      "approval": "data-area-fade-2026-12-09",
+      "sets": [
+        "shared"
+      ],
+      "paths": [
+        "rds.opacity.data-area-fade.start",
+        "rds.opacity.data-area-fade.end"
+      ],
+      "scope": "Reusable opacity stops for single-series data area gradients."
     }
   ],
   "approvedSemanticRemovals": [

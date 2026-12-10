@@ -1,0 +1,14 @@
+.rds-number-input .rds-input__control {
+  appearance: textfield;
+  font-feature-settings: normal;
+  text-align: center;
+}
+
+/* IRANYekanX ss01 renders ASCII digits as Persian glyphs in the native number editor. */
+.rds-number-input:dir(rtl) .rds-input .rds-input__control {
+  font-family: var(--rds-font-family-fa);
+  font-feature-settings: 'ss01';
+}
+
+.rds-number-input .rds-input__control::-webkit-inner-spin-button,
+.rds-number-input .rds-input__control::-webkit-outer-spin-button { appearance: none; }

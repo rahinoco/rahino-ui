@@ -9,6 +9,8 @@ export interface ProgressStateProps {
   status: ProgressStateStatus;
   size?: ProgressSize;
   variant?: ProgressStateVariant;
+  /** Override the status color while retaining the glyph. */
+  tone?: 'brand' | 'neutral';
   /** Supply an accessible name when the icon conveys status without nearby text. */
   label?: string;
   'aria-describedby'?: string;
@@ -27,7 +29,7 @@ const glyphPaths = {
 const cutoutScales = { info: 1, success: 1.21, warning: 1.1, error: 1.1, unidentified: 1 } satisfies Record<ProgressStateStatus, number>;
 
 export function ProgressState({
-  status, size = 'md', variant = 'stroke', label, 'aria-describedby': describedBy, className,
+  status, size = 'md', variant = 'stroke', tone, label, 'aria-describedby': describedBy, className,
 }: ProgressStateProps) {
   const maskId = useId();
   const glyph = glyphPaths[status];
@@ -36,7 +38,7 @@ export function ProgressState({
 
   return (
     <svg className={clsx('rds-progress-state', className)} viewBox="0 0 24 24"
-      data-status={status} data-size={size} data-variant={variant} focusable="false"
+      data-status={status} data-size={size} data-variant={variant} data-tone={tone} focusable="false"
       role={label ? 'img' : undefined} aria-label={label} aria-describedby={label ? describedBy : undefined}
       aria-hidden={label ? undefined : true} strokeLinecap="round" strokeLinejoin="round">
       {variant === 'fill' ? (

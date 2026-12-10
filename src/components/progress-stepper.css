@@ -1,0 +1,43 @@
+.rds-progress-stepper {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(3, auto);
+  column-gap: var(--rds-space-100);
+  row-gap: var(--rds-space-75);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  color: var(--rds-color-ink-primary);
+}
+
+.rds-progress-stepper__step {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  align-items: end;
+  overflow-wrap: anywhere;
+}
+
+.rds-progress-stepper__status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  align-self: start;
+  gap: var(--rds-space-50);
+  color: var(--rds-color-ink-secondary);
+}
+
+.rds-progress-stepper[data-status-display='none'] {
+  grid-template-rows: repeat(2, auto);
+}
+
+.rds-progress-stepper[data-status-placement='above']:not([data-status-display='none']) {
+  row-gap: 0;
+}
+
+.rds-progress-stepper[data-status-placement='above'] .rds-progress-stepper__status {
+  margin-block: var(--rds-space-50) var(--rds-space-75);
+}

@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import { Check, Clock, createLucideIcon, X, type LucideIcon } from 'lucide-react';
-import { useId, type CSSProperties } from 'react';
+import { useId, type ComponentPropsWithoutRef, type CSSProperties } from 'react';
 import { ProgressState, type ProgressStateVariant } from './ProgressState';
 
 export type ProgressSize = 'sm' | 'md' | 'lg';
@@ -61,6 +61,14 @@ function formatPercentage(value: number, locale: string) {
   return new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1 }).format(value / 100);
 }
 
+function LinearProgressTrack({ className, ...props }: ComponentPropsWithoutRef<'div'>) {
+  return <div {...props} className={clsx('rds-progress__track', className)} />;
+}
+
+export function LinearStepProgress({ state }: { state: 'completed' | 'active' | 'upcoming' }) {
+  return <LinearProgressTrack className="rds-progress rds-progress--linear" data-step-state={state} aria-hidden="true" />;
+}
+
 export function LinearProgress({
   label, value, size = 'md', status = 'neutral', locale = 'fa-IR', dir, className,
   showPercentage = false, showStatusIcon = false, statusIconVariant, supportingText, 'aria-describedby': describedBy,
@@ -74,10 +82,10 @@ export function LinearProgress({
       {showStatusIcon && <ProgressState status={status === 'neutral' ? 'unidentified' : status} size={size} variant={statusIconVariant} />}
       <div className="rds-progress__body">
         {showPercentage && <bdi className="rds-progress__label" aria-hidden="true">{formatPercentage(percentage, locale)}</bdi>}
-        <div className="rds-progress__track" role="progressbar" aria-label={label} aria-describedby={description}
+        <LinearProgressTrack role="progressbar" aria-label={label} aria-describedby={description}
           aria-valuemin={0} aria-valuemax={100} aria-valuenow={percentage}>
           <div className="rds-progress__fill" style={{ inlineSize: `${percentage}%` }} />
-        </div>
+        </LinearProgressTrack>
         {supportingText && <span className="rds-progress__description" id={descriptionId}>{supportingText}</span>}
       </div>
     </div>

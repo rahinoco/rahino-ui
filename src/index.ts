@@ -40,11 +40,22 @@ export {
 export { default as AppearanceControls } from '@/components/AppearanceControls';
 export { default as AuthShell, type AuthShellProps } from '@/components/AuthShell';
 export { default as Badge, type BadgeProps } from '@/components/Badge';
-export { Breadcrumb, type BreadcrumbLink, type BreadcrumbProps } from '@/components/Breadcrumb';
+export { Breadcrumb, type BreadcrumbLink, type BreadcrumbGroup, type BreadcrumbProps } from '@/components/Breadcrumb';
+export {
+  Chart, type ChartColorSlot, type ChartCurve, type ChartDomain, type ChartLabels,
+  type ChartLegend, type ChartPoint, type ChartProps, type ChartSeries,
+} from '@/components/Chart';
 export { default as Button, type ButtonProps } from '@/components/Button';
+export { Accordion, AccordionItem, type AccordionMode, type AccordionProps, type AccordionItemProps } from '@/components/Accordion';
 export type { ButtonAppearance, ButtonIntent, ButtonSize, ButtonRadius } from '@/components/Button';
+export { ButtonGroup, type ButtonGroupProps, type ButtonGroupCommand } from '@/components/ButtonGroup';
 export { default as IconButton, type IconButtonProps } from '@/components/IconButton';
 export { default as ToggleButton, type ToggleButtonProps } from '@/components/ToggleButton';
+export { Tooltip, TooltipPopup, TOOLTIP_PLACEMENTS, type TooltipPlacement, type TooltipProps } from '@/components/Tooltip';
+export {
+  Avatar, AvatarLabel, AvatarGroup,
+  type AvatarSize, type AvatarProps, type AvatarLabelProps, type AvatarGroupMember, type AvatarGroupProps,
+} from '@/components/Avatar';
 export {
   FloatingActionBar,
   FloatingActionBarGroup,
@@ -56,6 +67,7 @@ export { Pill, PillLabel, PillGroup, type PillProps, type PillGroupProps, type P
 export { SegmentedControl, type SegmentedControlProps, type SegmentedControlOption } from '@/components/SegmentedControl';
 export { default as Card, type CardProps } from '@/components/Card';
 export { default as Checkbox, type CheckboxProps, type CheckboxType } from '@/components/Checkbox';
+export { Toggle, type ToggleProps, type ToggleSize, type ToggleVariant } from '@/components/Toggle';
 export { default as ConfirmationModal, type ConfirmationModalProps } from '@/components/ConfirmationModal';
 export {
   DataEmptyState,
@@ -80,7 +92,9 @@ export {
   type FormRowProps,
 } from '@/components/FormField';
 export { InlineNotice, type InlineNoticeProps } from '@/components/InlineNotice';
+export { Toast, type ToastCountdownTone, type ToastProps, type ToastVariant } from '@/components/Toast';
 export { default as Input, type InputProps } from '@/components/Input';
+export { default as NumberInput, type NumberInputProps } from '@/components/NumberInput';
 export { default as OtpInput, type OtpInputProps } from '@/components/OtpInput';
 export {
   DrillDownList,
@@ -90,7 +104,10 @@ export {
   normalizeMetricTone,
   type DrillDownItem,
   type MetricCardGridProps,
+  type MetricCardHeader,
+  type MetricCardPeriod,
   type MetricCardProps,
+  type MetricCardSize,
   type MetricLayout,
   type MetricTone,
 } from '@/components/MetricCard';
@@ -110,6 +127,10 @@ export {
   type ProgressSize, type ProgressStatus,
 } from '@/components/Progress';
 export { ProgressState, type ProgressStateProps, type ProgressStateStatus, type ProgressStateVariant } from '@/components/ProgressState';
+export {
+  ProgressStepper, type ProgressStepperCurrentStatus, type ProgressStepperProps, type ProgressStepperStep,
+  type ProgressStepperStatusDisplay, type ProgressStepperStatusPlacement, type ProgressStepperVariant,
+} from '@/components/ProgressStepper';
 export {
   VerticalStepper,
   type VerticalStepperChecklistStep,

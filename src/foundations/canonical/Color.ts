@@ -54,8 +54,8 @@ export const BRAND = {
   "seed": pair("#631244", "#631244"),
   /** @token rds.color.brand.bg.default @lightAlias ref.color.plum.50 @darkAlias ref.color.plum.875 */
   "bg": pair("#F0E5EB", "#321A29"),
-  /** @token rds.color.brand.bg.hover @lightAlias ref.color.plum.100 @darkAlias ref.color.plum.850 */
-  "bg-hover": pair("#E8D9E1", "#4A0D33"),
+  /** @token rds.color.brand.bg.hover @lightAlias ref.color.plum.100 @darkAlias ref.color.plum.900 */
+  "bg-hover": pair("#E8D9E1", "#400C2C"),
   /** @token rds.color.brand.fg @lightAlias ref.color.plum.775 @darkAlias ref.color.plum.200 */
   "fg": pair("#631244", "#E7B6D0"),
   /** @token rds.color.brand.bg.pressed @lightAlias ref.color.plum.200 @darkAlias ref.color.plum.775 */
@@ -315,4 +315,17 @@ export const ACTION_DANGER_SUBTLE_BG = {
   "hover": pair("#EDB3B8", "#562A2F"),
   /** @token rds.color.action.danger-subtle.bg.pressed @lightAlias ref.color.red.275 @darkAlias ref.color.red.625 */
   "pressed": pair("#F4979F", "#A33A43"),
+} as const;
+
+export const OVERLAY = {
+  /** @token rds.color.overlay.error @lightAlias ref.color.red.575-alpha-18 @darkAlias ref.color.red.275-alpha-18 */
+  "error": pair("rgb(181 70 80 / 0.18)", "rgb(244 151 159 / 0.18)"),
+  /** @token rds.color.overlay.success @lightAlias ref.color.green.600-alpha-18 @darkAlias ref.color.green.200-alpha-18 */
+  "success": pair("rgb(33 110 67 / 0.18)", "rgb(135 220 164 / 0.18)"),
+  /** @token rds.color.overlay.info @lightAlias ref.color.blue.575-alpha-18 @darkAlias ref.color.blue.275-alpha-18 */
+  "info": pair("rgb(56 110 170 / 0.18)", "rgb(134 185 238 / 0.18)"),
+  /** @token rds.color.overlay.warning @lightAlias ref.color.amber.575-alpha-18 @darkAlias ref.color.amber.175-alpha-18 */
+  "warning": pair("rgb(138 90 18 / 0.18)", "rgb(240 200 111 / 0.18)"),
+  /** @token rds.color.overlay.brand @lightAlias ref.color.plum.625-alpha-18 @darkAlias ref.color.plum.350-alpha-18 */
+  "brand": pair("rgb(130 68 101 / 0.18)", "rgb(225 143 189 / 0.18)"),
 } as const;

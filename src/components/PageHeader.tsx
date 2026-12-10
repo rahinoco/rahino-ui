@@ -4,10 +4,11 @@
  */
 
 import { clsx } from 'clsx';
-import { ChevronRight } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import type { UiIcon } from '@/types/icon';
+import IconButton from './IconButton';
 
 export interface PageHeaderProps {
   title: ReactNode;
@@ -45,14 +46,9 @@ export default function PageHeader({
       <div className="flex items-center gap-5 min-w-0">
         {showBackButton && (
           <>
-            <button
-              type="button"
-              onClick={handleBack}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-bg-surface text-fg-subtle outline-none transition-all hover:text-fg hover:shadow-md"
-              aria-label="بازگشت"
-            >
-              <ChevronRight size={20} />
-            </button>
+            <IconButton appearance="soft" radius="more" onClick={handleBack} aria-label="بازگشت" mirror>
+              <ChevronLeft />
+            </IconButton>
             <div className="h-6 w-px shrink-0 bg-border" />
           </>
         )}

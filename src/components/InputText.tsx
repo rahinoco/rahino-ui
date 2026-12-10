@@ -4,14 +4,17 @@ export function hasInputText(text: ReactNode) {
   return text != null && text !== false && text !== '';
 }
 
-export function InputLabel({ id, label, required, hidden }: {
+export function InputLabel({ id, label, required, hidden, activateOnClick = true }: {
   id: string;
   label: ReactNode;
   required?: boolean;
   hidden?: boolean;
+  activateOnClick?: boolean;
 }) {
   if (label == null) return null;
-  return <label htmlFor={id} className={hidden ? 'rds-input__label rds-input__label--hidden' : 'rds-input__label'}>
+  return <label htmlFor={id} className={hidden ? 'rds-input__label rds-input__label--hidden' : 'rds-input__label'}
+    onMouseDown={activateOnClick ? undefined : event => event.preventDefault()}
+    onClick={activateOnClick ? undefined : event => event.preventDefault()}>
     {label}{required ? <span className="rds-input__required" aria-hidden="true">*</span> : null}
   </label>;
 }

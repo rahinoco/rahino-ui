@@ -9,7 +9,7 @@
 .rds-sub-table-list[data-layout='rows'] { flex-flow: column nowrap; }
 
 .rds-sub-table {
-  --rds-sub-table-bg: var(--rds-color-surface-subtle);
+  --rds-sub-table-bg: light-dark(var(--rds-color-surface-subtle), var(--rds-color-surface-raised));
   --rds-sub-table-radius: var(--rds-radius-8);
   --rds-sub-table-padding-block: var(--rds-space-75);
   --rds-sub-table-padding-inline: var(--rds-space-100);

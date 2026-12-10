@@ -88,6 +88,8 @@
   --rds-icon-size-display: var(--ref-size-32);
   --rds-icon-grid-size: var(--ref-number-24);
   --rds-icon-stroke-width: var(--ref-number-2-25);
+  --rds-opacity-data-area-fade-start: var(--ref-opacity-data-area-fade-start);
+  --rds-opacity-data-area-fade-end: var(--ref-opacity-data-area-fade-end);
   --ref-space-0: 0px;
   --ref-space-1: 1px;
   --ref-space-2: 2px;
@@ -213,6 +215,8 @@
   --ref-color-plum-900: #400C2C;
   --ref-color-plum-925: #291823;
   --ref-color-plum-950: #1E0515;
+  --ref-color-plum-625-alpha-18: rgb(130 68 101 / 0.18);
+  --ref-color-plum-350-alpha-18: rgb(225 143 189 / 0.18);
   --ref-color-gray-cool-250: #A4BECD;
   --ref-color-gray-cool-450: #7A8493;
   --ref-color-gray-cool-550: #526C7B;
@@ -225,6 +229,8 @@
   --ref-color-green-525: #2F7D50;
   --ref-color-green-600: #216E43;
   --ref-color-green-775: #203B2A;
+  --ref-color-green-600-alpha-18: rgb(33 110 67 / 0.18);
+  --ref-color-green-200-alpha-18: rgb(135 220 164 / 0.18);
   --ref-color-amber-50: #FEF3DF;
   --ref-color-amber-175: #F0C86F;
   --ref-color-amber-200: #E8C98C;
@@ -236,6 +242,8 @@
   --ref-color-amber-575: #8A5A12;
   --ref-color-amber-775: #40341D;
   --ref-color-amber-925: #1B1407;
+  --ref-color-amber-575-alpha-18: rgb(138 90 18 / 0.18);
+  --ref-color-amber-175-alpha-18: rgb(240 200 111 / 0.18);
   --ref-color-red-50: #FCE9EB;
   --ref-color-red-225: #EDB3B8;
   --ref-color-red-275: #F4979F;
@@ -247,6 +255,8 @@
   --ref-color-red-625: #A33A43;
   --ref-color-red-750: #562A2F;
   --ref-color-red-800: #42262B;
+  --ref-color-red-575-alpha-18: rgb(181 70 80 / 0.18);
+  --ref-color-red-275-alpha-18: rgb(244 151 159 / 0.18);
   --ref-color-blue-50: #E2ECF8;
   --ref-color-blue-200: #B6CCE6;
   --ref-color-blue-275: #86B9EE;
@@ -257,6 +267,8 @@
   --ref-color-blue-575: #386EAA;
   --ref-color-blue-600: #345E91;
   --ref-color-blue-775: #23354B;
+  --ref-color-blue-575-alpha-18: rgb(56 110 170 / 0.18);
+  --ref-color-blue-275-alpha-18: rgb(134 185 238 / 0.18);
   --ref-color-teal-200: #8AD3BF;
   --ref-color-teal-250: #74CCB4;
   --ref-color-teal-400: #64988D;
@@ -301,6 +313,8 @@
   --ref-size-width-16-rem: 16rem;
   --ref-number-24: 24;
   --ref-number-2-25: 2.25;
+  --ref-opacity-data-area-fade-start: 0.14;
+  --ref-opacity-data-area-fade-end: 0;
   --rds-color-brand-bg: var(--rds-color-brand-bg-default);
   --rds-color-interaction-selected-surface: var(--rds-color-interaction-surface-selected);
   --rds-type-caption-sm-font-size: var(--ref-font-size-rem-0-75);
@@ -440,6 +454,11 @@
   --rds-color-data-diverging-03: var(--ref-color-gray-warm-200);
   --rds-color-data-diverging-04: var(--ref-color-plum-550);
   --rds-color-data-diverging-05: var(--ref-color-plum-775);
+  --rds-color-overlay-error: var(--ref-color-red-575-alpha-18);
+  --rds-color-overlay-success: var(--ref-color-green-600-alpha-18);
+  --rds-color-overlay-info: var(--ref-color-blue-575-alpha-18);
+  --rds-color-overlay-warning: var(--ref-color-amber-575-alpha-18);
+  --rds-color-overlay-brand: var(--ref-color-plum-625-alpha-18);
   --rds-veil-100-color: var(--ref-color-white-alpha-4);
   --rds-veil-200-color: var(--ref-color-white-alpha-18);
   --rds-veil-300-color: var(--ref-color-white-alpha-52);
@@ -471,7 +490,7 @@
   --rds-color-ink-inverse: var(--ref-color-gray-warm-875);
   --rds-color-brand-seed: var(--ref-color-plum-775);
   --rds-color-brand-bg-default: var(--ref-color-plum-875);
-  --rds-color-brand-bg-hover: var(--ref-color-plum-850);
+  --rds-color-brand-bg-hover: var(--ref-color-plum-900);
   --rds-color-brand-bg-pressed: var(--ref-color-plum-775);
   --rds-color-brand-fg: var(--ref-color-plum-200);
   --rds-color-action-neutral-bg-default: var(--ref-color-gray-50);
@@ -538,6 +557,11 @@
   --rds-color-data-diverging-03: var(--ref-color-gray-warm-650);
   --rds-color-data-diverging-04: var(--ref-color-plum-450);
   --rds-color-data-diverging-05: var(--ref-color-plum-350);
+  --rds-color-overlay-error: var(--ref-color-red-275-alpha-18);
+  --rds-color-overlay-success: var(--ref-color-green-200-alpha-18);
+  --rds-color-overlay-info: var(--ref-color-blue-275-alpha-18);
+  --rds-color-overlay-warning: var(--ref-color-amber-175-alpha-18);
+  --rds-color-overlay-brand: var(--ref-color-plum-350-alpha-18);
   --rds-veil-100-color: var(--ref-color-gray-825-alpha-4);
   --rds-veil-200-color: var(--ref-color-gray-875-alpha-18);
   --rds-veil-300-color: var(--ref-color-gray-warm-900-alpha-56);
@@ -569,7 +593,7 @@
   --rds-color-ink-inverse: var(--ref-color-gray-warm-875);
   --rds-color-brand-seed: var(--ref-color-plum-775);
   --rds-color-brand-bg-default: var(--ref-color-plum-875);
-  --rds-color-brand-bg-hover: var(--ref-color-plum-850);
+  --rds-color-brand-bg-hover: var(--ref-color-plum-900);
   --rds-color-brand-bg-pressed: var(--ref-color-plum-775);
   --rds-color-brand-fg: var(--ref-color-plum-200);
   --rds-color-action-neutral-bg-default: var(--ref-color-gray-50);
@@ -636,6 +660,11 @@
   --rds-color-data-diverging-03: var(--ref-color-gray-warm-650);
   --rds-color-data-diverging-04: var(--ref-color-plum-450);
   --rds-color-data-diverging-05: var(--ref-color-plum-350);
+  --rds-color-overlay-error: var(--ref-color-red-275-alpha-18);
+  --rds-color-overlay-success: var(--ref-color-green-200-alpha-18);
+  --rds-color-overlay-info: var(--ref-color-blue-275-alpha-18);
+  --rds-color-overlay-warning: var(--ref-color-amber-175-alpha-18);
+  --rds-color-overlay-brand: var(--ref-color-plum-350-alpha-18);
   --rds-veil-100-color: var(--ref-color-gray-825-alpha-4);
   --rds-veil-200-color: var(--ref-color-gray-875-alpha-18);
   --rds-veil-300-color: var(--ref-color-gray-warm-900-alpha-56);
@@ -787,6 +816,11 @@
   --rds-color-data-diverging-03: CanvasText !important;
   --rds-color-data-diverging-04: CanvasText !important;
   --rds-color-data-diverging-05: CanvasText !important;
+  --rds-color-overlay-error: transparent !important;
+  --rds-color-overlay-success: transparent !important;
+  --rds-color-overlay-info: transparent !important;
+  --rds-color-overlay-warning: transparent !important;
+  --rds-color-overlay-brand: transparent !important;
   --rds-veil-100-color: Canvas !important;
   --rds-veil-200-color: Canvas !important;
   --rds-veil-300-color: Canvas !important;

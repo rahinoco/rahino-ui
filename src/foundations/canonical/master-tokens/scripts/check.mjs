@@ -95,7 +95,7 @@ for (const removal of semanticRemovals) {
 }
 for (const addition of semanticAdditions) {
   assert(decisions.items.some(item => item.status === 'resolved' && item.resolution?.approval === addition.approval), 'Semantic additions require a recorded decision');
-  assert(addition.paths.every(p => /^(rds\.color\.|rds\.layout\.field-width\.|rds\.size\.touch\.)/.test(p) && !/button|checkbox/.test(p)), 'Added semantic names must be component-independent');
+  assert(addition.paths.every(p => /^(rds\.color\.|rds\.layout\.field-width\.|rds\.size\.touch\.|rds\.opacity\.data-area-fade\.)/.test(p) && !/button|checkbox/.test(p)), 'Added semantic names must be component-independent');
 }
 const retiredReferences = new Map((manifest.retiredReferences ?? []).map(item => [item.publicPath, item]));
 for (const change of [...tokenChanges, ...retiredReferences.values()]) {

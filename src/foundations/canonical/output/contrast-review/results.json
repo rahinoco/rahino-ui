@@ -1375,8 +1375,8 @@
           "foreground": "rds.color.brand.fg",
           "background": "rds.color.brand.bg.hover",
           "foregroundValue": "#E7B6D0",
-          "backgroundValue": "#4A0D33",
-          "ratio": 8.5924930664,
+          "backgroundValue": "#400C2C",
+          "ratio": 9.1814679302,
           "threshold": 4.5,
           "passes": true
         },
@@ -1385,8 +1385,8 @@
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.brand.bg.hover",
           "foregroundValue": "#A9638B",
-          "backgroundValue": "#4A0D33",
-          "ratio": 3.4689649955,
+          "backgroundValue": "#400C2C",
+          "ratio": 3.7067461808,
           "threshold": 3,
           "passes": true
         }
@@ -1863,8 +1863,8 @@
           "foreground": "rds.color.brand.fg",
           "background": "rds.color.brand.bg.hover",
           "foregroundValue": "#E7B6D0",
-          "backgroundValue": "#4A0D33",
-          "ratio": 8.5924930664,
+          "backgroundValue": "#400C2C",
+          "ratio": 9.1814679302,
           "threshold": 4.5,
           "passes": true
         },
@@ -1873,8 +1873,8 @@
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.brand.bg.hover",
           "foregroundValue": "#A9638B",
-          "backgroundValue": "#4A0D33",
-          "ratio": 3.4689649955,
+          "backgroundValue": "#400C2C",
+          "ratio": 3.7067461808,
           "threshold": 3,
           "passes": true
         }

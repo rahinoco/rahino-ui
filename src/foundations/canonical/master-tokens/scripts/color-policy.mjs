@@ -15,6 +15,7 @@ export function selectContext(policy, settings = {}, environment = {}) {
 }
 
 export function forcedColorFor(p) {
+  if (p.startsWith('rds.color.overlay.')) return 'transparent';
   if (p === 'rds.color.focus.ring') return 'Highlight';
   if (p === 'rds.color.link.fg') return 'LinkText';
   if (p.endsWith('.disabled')) return 'GrayText';

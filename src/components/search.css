@@ -8,11 +8,3 @@
 /* Reserve the clear target so typing leaves the input dimensions stable. */
 .rds-search input::-webkit-search-cancel-button { display: none; }
 .rds-search__clear[data-hidden] { visibility: hidden; }
-.rds-search__clear:focus-visible > .rds-button__face {
-  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
-  outline-offset: calc(-1 * var(--rds-focus-ring-width));
-}
-
-@media (forced-colors: active) {
-  .rds-search__clear:focus-visible > .rds-button__face { outline-color: Highlight; }
-}

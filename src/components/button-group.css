@@ -1,0 +1,68 @@
+.rds-button-group {
+  --rds-button-group-gap: var(--rds-space-toolbar-gap);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.rds-button-group:is([data-pattern='actions'], [data-pattern='wrap']) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--rds-button-group-gap);
+}
+
+.rds-button-group[data-pattern='actions'] {
+  inline-size: max-content;
+  max-inline-size: 100%;
+}
+
+/* A pair takes its intrinsic width on one line and fills each line when split. */
+.rds-button-group[data-pattern='actions'] > .rds-button {
+  flex: 1 0 max-content;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.rds-button-group[data-pattern='wrap'] > .rds-button {
+  flex: 0 0 max-content;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.rds-button-group[data-pattern='overflow'] {
+  position: relative;
+}
+
+.rds-button-group__row {
+  display: flex;
+  align-items: center;
+  gap: var(--rds-button-group-gap);
+}
+
+.rds-button-group__row > .rds-button {
+  flex: none;
+}
+
+.rds-button-group__row > .rds-button-group__more {
+  flex-shrink: 1;
+  min-inline-size: 0;
+}
+
+.rds-button-group__overflow:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--rds-button-group-gap);
+  margin-block-start: var(--rds-button-group-gap);
+}
+
+.rds-button-group__measure {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  visibility: hidden;
+}
+
+.rds-button-group__measure > .rds-button-group__row {
+  inline-size: max-content;
+}

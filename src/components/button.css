@@ -50,6 +50,7 @@
 
 .rds-button__face {
   box-sizing: border-box;
+  position: relative;
   display: flex;
   flex: 1;
   align-self: stretch;
@@ -64,7 +65,6 @@
 
 /* A labeled button compresses its paint while the content stays in place. */
 .rds-button:not([data-icon-only='true']) > .rds-button__face {
-  position: relative;
   isolation: isolate;
 }
 
@@ -185,6 +185,20 @@
   width: var(--rds-button-height);
   min-width: var(--rds-button-height);
   --rds-button-padding-inline: 0;
+}
+
+.rds-button[data-attached] {
+  --rds-button-face-focus-offset: calc(-1 * var(--rds-focus-ring-width));
+}
+
+.rds-button[data-attached='start'] {
+  border-start-start-radius: var(--rds-radius-0);
+  border-end-start-radius: var(--rds-radius-0);
+}
+
+.rds-button[data-attached='end'] {
+  border-start-end-radius: var(--rds-radius-0);
+  border-end-end-radius: var(--rds-radius-0);
 }
 
 @media (pointer: coarse) {
@@ -317,9 +331,19 @@
   }
 }
 
-.rds-button:focus-visible {
-  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
-  outline-offset: var(--rds-space-50);
+:is(.rds-button, .rds-pill):has(> :is(.rds-button__face, .rds-pill__face)):focus-visible {
+  outline: 0;
+}
+
+/* Anchor the ring to the hover paint while keeping the full hit target. */
+:is(.rds-button, .rds-pill):focus-visible > :is(.rds-button__face, .rds-pill__face)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  outline: var(--rds-focus-ring-width) solid var(--rds-button-face-focus-color, var(--rds-color-focus-ring));
+  outline-offset: var(--rds-button-face-focus-offset, var(--rds-space-50));
+  pointer-events: none;
 }
 
 .rds-button__label {
@@ -429,6 +453,7 @@
     --rds-button-press-scale-enabled: var(--rds-motion-scale-rest);
     --rds-button-press-transition: none;
     --rds-button-press-cue: var(--rds-border-width-default) solid currentColor;
+    --rds-button-face-focus-color: Highlight;
   }
   .rds-button[data-appearance][data-intent],
   .rds-button[data-appearance][data-intent]:is(:hover:where(:not([data-hover='false'], .rds-pill--label *)), :active, [data-pressed='true']):not(:disabled):not([aria-disabled='true']) {
@@ -449,10 +474,4 @@
     border-color: Highlight;
     color: Highlight;
   }
-
-  .rds-button:focus-visible {
-    outline: var(--rds-focus-ring-width) solid Highlight;
-    outline-offset: var(--rds-focus-offset, var(--rds-space-50));
-  }
-
 }

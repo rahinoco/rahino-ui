@@ -1167,6 +1167,68 @@
             "set": "dark"
           }
         }
+      },
+      "OVERLAY": {
+        "error": {
+          "light": {
+            "$binding": "token",
+            "path": "rds.color.overlay.error",
+            "set": "light"
+          },
+          "dark": {
+            "$binding": "token",
+            "path": "rds.color.overlay.error",
+            "set": "dark"
+          }
+        },
+        "success": {
+          "light": {
+            "$binding": "token",
+            "path": "rds.color.overlay.success",
+            "set": "light"
+          },
+          "dark": {
+            "$binding": "token",
+            "path": "rds.color.overlay.success",
+            "set": "dark"
+          }
+        },
+        "info": {
+          "light": {
+            "$binding": "token",
+            "path": "rds.color.overlay.info",
+            "set": "light"
+          },
+          "dark": {
+            "$binding": "token",
+            "path": "rds.color.overlay.info",
+            "set": "dark"
+          }
+        },
+        "warning": {
+          "light": {
+            "$binding": "token",
+            "path": "rds.color.overlay.warning",
+            "set": "light"
+          },
+          "dark": {
+            "$binding": "token",
+            "path": "rds.color.overlay.warning",
+            "set": "dark"
+          }
+        },
+        "brand": {
+          "light": {
+            "$binding": "token",
+            "path": "rds.color.overlay.brand",
+            "set": "light"
+          },
+          "dark": {
+            "$binding": "token",
+            "path": "rds.color.overlay.brand",
+            "set": "dark"
+          }
+        }
       }
     },
     "Motion.ts": {

@@ -9,6 +9,7 @@ export interface AnimatedChevronProps {
   expanded: boolean;
   size?: keyof typeof ICONOGRAPHY.size;
   className?: string;
+  reduceMotion?: boolean;
 }
 
 // Lucide ChevronDown and ChevronUp with matching path commands and point order.
@@ -21,7 +22,7 @@ const transition: Transition = {
   ease: [x1, y1, x2, y2],
 };
 
-function AnimatedChevron({ expanded, size = 'md', className, horizontal }: AnimatedChevronProps & { horizontal?: boolean }) {
+function AnimatedChevron({ expanded, size = 'md', className, horizontal, reduceMotion }: AnimatedChevronProps & { horizontal?: boolean }) {
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const path = expanded ? UP : DOWN;
 
@@ -34,7 +35,7 @@ function AnimatedChevron({ expanded, size = 'md', className, horizontal }: Anima
       aria-hidden="true"
       focusable="false"
     >
-      {reducedMotion ? <path key="static" d={path} /> : (
+      {reduceMotion || reducedMotion ? <path key="static" d={path} /> : (
         <motion.path key="animated" initial={false} animate={{ d: path }} transition={transition} />
       )}
     </Icon>

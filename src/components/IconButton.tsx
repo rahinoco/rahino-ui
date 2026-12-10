@@ -16,6 +16,8 @@ export interface IconButtonProps extends Omit<NativeButtonProps, 'children' | 'a
   'aria-label': string;
   children: ReactNode;
   mirror?: boolean;
+  /** Join this button to a sibling on its logical start or end edge. */
+  attached?: 'start' | 'end';
 }
 
 const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
@@ -28,6 +30,7 @@ const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconB
     loadingLabel = 'در حال انجام',
     fullWidth,
     mirror,
+    attached,
     children,
     className,
     disabled,
@@ -46,6 +49,7 @@ const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconB
       {...props}
       {...buttonData({ appearance, intent, size, radius, fullWidth, loading, iconOnly: true })}
       {...pressFeedback}
+      data-attached={attached}
       className={classNameOf(className)}
       style={{ ...widthStyle, ...style }}
       type={type}

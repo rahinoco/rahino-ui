@@ -116,6 +116,14 @@ try {
     for (const wrapper of await page.locator('[data-case]').all()) {
       const key = await wrapper.getAttribute('data-case');
       const field = wrapper.locator('.rds-select__field'), control = wrapper.locator('input');
+      const bounds = await control.evaluate(input => {
+        const field = input.parentElement, outer = field.getBoundingClientRect(), inner = input.getBoundingClientRect();
+        const css = getComputedStyle(input), fieldCss = getComputedStyle(field);
+        return { fullWidth: inner.left === outer.left && inner.right === outer.right,
+          fieldPadding: [fieldCss.paddingInlineStart, fieldCss.paddingInlineEnd],
+          hasIconSpace: parseFloat(css.paddingInlineEnd) > parseFloat(css.paddingInlineStart) && parseFloat(css.paddingInlineStart) > 0 };
+      });
+      assert.deepEqual(bounds, { fullWidth: true, fieldPadding: ['0px', '0px'], hasIconSpace: true });
       const css = await field.evaluate(node => { const style = getComputedStyle(node); return { radius: style.borderRadius, border: style.borderTopWidth, height: node.getBoundingClientRect().height, bg: style.backgroundColor }; });
       const expectedHeight = fieldHeights[key.split('/')[1]];
       assert.equal(css.radius, '12px'); assert.equal(css.border, '0px');

@@ -1,0 +1,212 @@
+.rds-chart {
+  --recipe-chart-row-min: var(--rds-space-750);
+  display: grid;
+  gap: var(--rds-space-300);
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--rds-space-300);
+  isolation: isolate;
+  border: var(--rds-border-width-default) solid var(--rds-color-edge-subtle);
+  border-radius: var(--rds-radius-16);
+  background: var(--rds-color-surface-base);
+  color: var(--rds-color-ink-primary);
+  font: var(--rds-type-caption-sm-font-weight) var(--rds-type-caption-sm-font-size) / var(--rds-type-caption-sm-line-height) var(--rds-font-family-content, var(--rds-font-family-fa));
+}
+
+.rds-chart[data-size='sm'] {
+  --recipe-chart-row-min: var(--rds-space-400);
+  gap: var(--rds-space-200);
+  padding: var(--rds-space-200);
+  border-radius: var(--rds-radius-12);
+}
+
+.rds-chart[data-embedded] {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.rds-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rds-space-100);
+}
+
+.rds-chart__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rds-space-75);
+  color: var(--rds-color-ink-secondary);
+}
+
+.rds-chart__swatch {
+  flex: none;
+  inline-size: var(--rds-space-300);
+  block-size: var(--rds-space-100);
+}
+
+.rds-chart__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rds-space-100);
+  padding-block-start: var(--rds-space-200);
+  color: var(--rds-color-ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.rds-chart__layout[data-y-axis] {
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+}
+
+.rds-chart[data-size='sm'] .rds-chart__layout:not([data-y-axis]) {
+  padding-block-start: 0;
+}
+
+.rds-chart__viewport,
+.rds-chart__plot {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.rds-chart__plot:has(.rds-chart__navigator:focus-visible) {
+  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
+  outline-offset: var(--rds-focus-offset);
+  border-radius: var(--rds-radius-4);
+}
+
+.rds-chart__navigator {
+  pointer-events: none;
+}
+
+.rds-chart__guides,
+.rds-chart__y-axis,
+.rds-chart__state {
+  display: grid;
+  grid-template-rows: repeat(var(--recipe-chart-grid-intervals), minmax(var(--recipe-chart-row-min), auto)) 0;
+}
+
+.rds-chart__guides > :is([data-grid], [data-axis]) {
+  border-block-start: var(--rds-border-width-default) solid var(--rds-color-edge-subtle);
+}
+
+.rds-chart[data-embedded] .rds-chart__guides > [data-axis] {
+  border-block-start: 0;
+}
+
+.rds-chart__y-axis > span {
+  align-self: start;
+  max-inline-size: var(--rds-space-900);
+  overflow: hidden;
+  text-align: end;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  translate: 0 -50%;
+}
+
+.rds-chart__x-axis {
+  grid-column: -2 / -1;
+  display: grid;
+  text-align: center;
+}
+
+.rds-chart__x-axis > span {
+  grid-area: 1 / 1;
+  margin-inline-start: clamp(0%, calc(var(--recipe-chart-tick-x) - var(--recipe-chart-tick-width) / 2), calc(100% - var(--recipe-chart-tick-width)));
+  inline-size: var(--recipe-chart-tick-width);
+  padding-inline: var(--rds-space-50);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rds-chart__paths, .rds-chart__marks {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.rds-chart__paths { overflow: hidden; }
+.rds-chart:dir(rtl) .rds-chart__paths { scale: -1 1; }
+
+.rds-chart__stroke {
+  fill: none;
+  stroke: var(--recipe-chart-series-color);
+  stroke-width: var(--rds-border-width-strong);
+}
+
+.rds-chart__stroke[data-slot='2'] { stroke-dasharray: var(--rds-space-100) var(--rds-space-75); }
+.rds-chart__stroke[data-slot='3'] { stroke-dasharray: var(--rds-space-50) var(--rds-space-75); }
+.rds-chart__stroke[data-slot='4'] { stroke-dasharray: var(--rds-space-85) var(--rds-space-50) var(--rds-space-50) var(--rds-space-50); }
+.rds-chart__stroke[data-slot='5'] { stroke-dasharray: var(--rds-space-85) var(--rds-space-85); }
+.rds-chart__stroke[data-slot='6'] { stroke-dasharray: var(--rds-space-75) var(--rds-space-50); }
+.rds-chart__stroke[data-slot='7'] { stroke-dasharray: var(--rds-space-75) var(--rds-space-50) var(--rds-space-50) var(--rds-space-50) var(--rds-space-50) var(--rds-space-50); }
+.rds-chart__stroke[data-slot='8'] { stroke-dasharray: var(--rds-space-75) var(--rds-space-50) var(--rds-space-75) var(--rds-space-85); }
+
+.rds-chart__area-gradient stop { stop-color: var(--recipe-chart-series-color); }
+.rds-chart__area-stop-start { stop-opacity: var(--rds-opacity-data-area-fade-start); }
+.rds-chart__area-stop-end { stop-opacity: var(--rds-opacity-data-area-fade-end); }
+
+.rds-chart__cursor {
+  position: absolute;
+  inset-block: 0;
+  border-inline-start: var(--rds-border-width-default) dashed var(--rds-color-edge-control);
+}
+
+.rds-chart__dot {
+  position: absolute;
+  inset-inline-start: 0;
+  inline-size: var(--rds-space-85);
+  block-size: var(--rds-space-85);
+  border-radius: 50%;
+  background: var(--recipe-chart-series-color);
+  translate: -50% -50%;
+}
+
+.rds-chart__dot:dir(rtl) { translate: 50% -50%; }
+
+.rds-chart__dot[data-active] {
+  inline-size: var(--rds-space-200);
+  block-size: var(--rds-space-200);
+  border: var(--rds-border-width-strong) solid var(--rds-color-surface-base);
+}
+
+.rds-chart__viewport > .rds-chart__popup {
+  position: absolute;
+  inset-block-start: var(--rds-space-100);
+  inset-inline-start: clamp(0%, calc(var(--recipe-chart-active-x) + var(--rds-space-100)), calc(100% - var(--recipe-chart-popup-width)));
+  max-inline-size: 100%;
+}
+
+.rds-chart__popup-content {
+  display: grid;
+  gap: var(--rds-space-75);
+}
+
+.rds-chart__popup-content strong { font-weight: var(--rds-font-weight-semibold); }
+
+.rds-chart__readout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, auto);
+  align-items: center;
+  gap: var(--rds-space-100);
+  overflow-wrap: anywhere;
+}
+
+.rds-chart__readout bdi {
+  color: var(--rds-color-ink-secondary);
+  text-align: end;
+}
+
+.rds-chart__state > * { grid-row: 1 / -1; }
+
+@media (forced-colors: active) {
+  .rds-chart__stroke { stroke: CanvasText; }
+  .rds-chart__area { fill: none; }
+  .rds-chart__dot { background: CanvasText; forced-color-adjust: none; }
+  .rds-chart__dot[data-active] { border-color: Canvas; }
+  .rds-chart__cursor { border-color: Highlight; }
+  .rds-chart__plot:has(.rds-chart__navigator:focus-visible) { outline-color: Highlight; }
+}

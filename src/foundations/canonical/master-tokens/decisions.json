@@ -1100,6 +1100,31 @@
         "scope": "Canonical 40px touch-target token (ref.size.40 / rds.size.touch.min) and component-enforced 40px hit box around 32px visual faces.",
         "componentStatesApproved": false
       }
+    },
+    {
+      "id": "translucent-color-overlays-2026-12-06",
+      "status": "resolved",
+      "title": "Theme-mapped translucent color overlays",
+      "currentEvidence": "The user requested new reusable translucent red, green, blue, amber, and plum reference colors for the Toast countdown.",
+      "nextStep": "Review the five overlays on representative backdrops in both appearances.",
+      "resolution": {
+        "approval": "translucent-color-overlays-2026-12-06",
+        "approvedOn": "2026-12-06",
+        "scope": "Add 18% alpha palette references and reusable semantic overlays. Existing palette values stay intact.",
+        "componentStatesApproved": false
+      }
+    },
+    {
+      "id": "data-area-fade-2026-12-09",
+      "status": "resolved",
+      "title": "Data area gradient stops",
+      "currentEvidence": "The user supplied a chart styling reference and authorized a new gradient reference if needed.",
+      "resolution": {
+        "approval": "data-area-fade-2026-12-09",
+        "approvedOn": "2026-12-09",
+        "scope": "Reusable opacity stops for single-series data area gradients.",
+        "componentStatesApproved": false
+      }
     }
   ]
 }

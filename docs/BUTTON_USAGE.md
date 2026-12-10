@@ -70,6 +70,8 @@ Classify the consequence, including bulk scope and effects on related items, bef
 
 ## Persian content and placement — owner-confirmed policy
 
+Use [Button Group](BUTTON_GROUP_USAGE.md) for a primary action and Cancel, related peer actions, or a single-row set of commands.
+
 In horizontal RTL action groups, put the principal action on the right and Cancel on the left. Preserve reading/DOM/focus order; do not use CSS reversal to disguise a different keyboard sequence. On a narrow screen, stack the principal action above its supporting action. The horizontal choice keeps our current pattern and matches the RTL placement described by [Fluent](https://fluent2.microsoft.design/components/web/react/core/button/usage). It is not claimed as a universal Iranian standard.
 
 Use a clear verb and object when needed: ثبت هزینه، دریافت گزارش، حذف هزینه. Use ادامه for an intermediate step, and name the actual commitment at the final step. انصراف dismisses the current operation; لغو درخواست can change persisted state and needs consequence-specific treatment. Keep labels consistent with the following status message. Technical props use Latin text; user-facing counts use Persian digits. Retain readable labels under text growth and RTL.
@@ -102,11 +104,12 @@ These are minimum visual face heights: long labels can make a button taller. Lab
 | md | Default forms, dialogs and general product actions |
 | lg | A prominent standalone or mobile CTA when the layout warrants it; size is not a substitute for hierarchy |
 | less / more radius | 8px default / 12px softer context; use consistently within a group. Radius does not communicate priority, risk or selection |
+| IconButton attached edge | Use `attached="start"` or `attached="end"` on the edge facing a sibling in an approved compound control. That edge uses radius 0 and the button draws its focus ring inside the face. |
 | fullWidth | A constrained form or mobile action area where it improves reach and clarity; not automatic at a viewport breakpoint |
 | hover | Defaults to `true` on `Button`. Use `hover={false}` when an interactive action or link needs to keep its resting colors under the pointer. Press feedback and keyboard focus still apply. |
 | loading | The operation is pending; keep the label and width stable, replace the icon with one spinner, announce progress and block duplicate activation |
 | disabled | A known unmet prerequisite. Explain how to proceed in nearby accessible text so the guidance is available without hovering over the disabled control. Disabled ghost actions, such as Previous on the first page, use disabled ink with no fill in standard and enhanced contrast. |
-| active press | Mouse, touch and keyboard presses scale the painted surface to 98%. Labels and their accompanying icons stay fixed. Icon-only buttons scale the entire face. Release or cancel to restore the scale. The hit target, focus ring and current colors stay steady. Reduced motion disables press scaling and transitions without adding an inset border; forced colors use a static inset stroke in the current system foreground. |
+| active press | Mouse, touch and keyboard presses scale the painted surface to 98%. Labels and their accompanying icons stay fixed. Icon-only buttons scale the entire face, including its focus ring. Release or cancel to restore the scale. The hit target and current colors stay steady. Reduced motion disables press scaling and transitions. Forced colors use a static inset stroke in the current system foreground. |
 | selected | Toggle state only, controlled with `pressed` or `defaultPressed`; separate from transient active/hover/focus |
 | error / success | Communicate the outcome outside the button. Existing API has no success/error appearance. For an unknown outcome, verify status before offering a potentially duplicate commit |
 

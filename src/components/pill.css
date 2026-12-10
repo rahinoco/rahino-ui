@@ -46,6 +46,7 @@
 
 .rds-pill__face {
   box-sizing: border-box;
+  position: relative;
   display: flex;
   flex: 1;
   align-items: center;
@@ -87,11 +88,6 @@
   .rds-pill:hover:not(:disabled, [aria-disabled='true']) {
     --rds-pill-bg: var(--rds-pill-bg-hover);
   }
-}
-
-.rds-pill:focus-visible {
-  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
-  outline-offset: var(--rds-space-50);
 }
 
 .rds-pill:is(:disabled, [aria-disabled='true']) {
@@ -141,9 +137,5 @@
   .rds-pill[aria-pressed='true']:is(:disabled, [aria-disabled='true']) {
     --rds-pill-bg: GrayText;
     --rds-pill-fg: Canvas;
-  }
-
-  .rds-pill:focus-visible {
-    outline-color: Highlight;
   }
 }

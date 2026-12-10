@@ -3,6 +3,7 @@ import { LoaderCircle, X } from 'lucide-react';
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { toPersianDigits } from '../utils/persianDigits';
 import { VerticalAnimatedChevron } from './AnimatedChevron';
+import IconButton from './IconButton';
 import SelectMenu from './SelectMenu';
 
 export interface SelectOption {
@@ -37,6 +38,8 @@ export type SelectProps = SelectBaseProps & ({
   variant?: 'field';
   label?: ReactNode;
   searchable?: boolean;
+  /** Fit the trigger to its text. Use with a non-searchable select. */
+  width?: 'fill' | 'fit';
 } | {
   variant: 'filter';
   label: string;
@@ -227,6 +230,7 @@ export default function Select(props: SelectProps) {
 
   return <div className={clsx('rds-select', className)} dir={dir} data-control-size={controlSize} data-text-script={textScript}
     data-variant={filter ? 'filter' : undefined}
+    data-width={!filter && !searchable && props.width === 'fit' ? 'fit' : undefined}
     onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) close(); }}>
     {!filter && label != null ? <label className="rds-select__label" id={`${id}-label`} htmlFor={id}
       onClick={event => {
@@ -247,10 +251,10 @@ export default function Select(props: SelectProps) {
         </span>
         {icon}
       </button>
-      {selected.length > 0 && !blocked ? <button type="button" className="rds-select__filter-clear"
+      {selected.length > 0 && !blocked ? <IconButton appearance="ghost" size="sm" attached="start" className="rds-select__filter-clear"
         aria-label={props.clearLabel ?? (latin ? `Clear ${props.label} filter` : `پاک کردن فیلتر ${props.label}`)} onClick={clear}>
         <X aria-hidden="true" />
-      </button> : null}
+      </IconButton> : null}
       {extra ? <span id={`${id}-selection`} hidden>{summary}</span> : null}
     </div> : <div className="rds-select__field" {...fieldState}>
       <input {...controlProps} ref={input} type="text" autoComplete="off" spellCheck={false}

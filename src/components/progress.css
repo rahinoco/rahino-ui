@@ -79,6 +79,14 @@
   --rds-progress-status-ink: var(--rds-color-surface-sunken);
 }
 
+.rds-progress-state[data-tone='brand'] {
+  --rds-progress-status-ink: var(--rds-color-brand-fg);
+}
+
+.rds-progress-state[data-tone='neutral'] {
+  --rds-progress-status-ink: var(--rds-color-ink-tertiary);
+}
+
 .rds-progress-state[data-size='sm'] { --rds-progress-icon: var(--rds-icon-size-sm); }
 .rds-progress-state[data-size='lg'] { --rds-progress-icon: var(--rds-icon-size-lg); }
 
@@ -130,6 +138,14 @@
 .rds-progress__track {
   background: var(--rds-progress-track);
   transition: background-color var(--rds-progress-duration) var(--rds-motion-easing-standard);
+}
+
+.rds-progress[data-step-state='completed'] {
+  --rds-progress-track: var(--rds-color-brand-fg);
+}
+
+.rds-progress[data-step-state='active'] {
+  --rds-progress-track: var(--rds-color-surface-subtle);
 }
 
 .rds-progress__fill {
@@ -268,6 +284,10 @@
     --rds-progress-track: GrayText;
     --rds-progress-fill: Highlight;
   }
+
+  .rds-progress[data-step-state='completed'] { --rds-progress-track: Highlight; }
+  .rds-progress[data-step-state='active'] { --rds-progress-track: CanvasText; }
+  .rds-progress[data-step-state='upcoming'] { --rds-progress-track: GrayText; }
 
   :is(.rds-progress--outcome, .rds-progress-state, .rds-progress[data-center])[data-status] {
     --rds-progress-status-ink: CanvasText;

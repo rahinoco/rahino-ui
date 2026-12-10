@@ -213,7 +213,7 @@ export const COMPARISON_REGISTRY: ComparisonEntry[] = [
     'outline',
     'sm | md | lg',
   ]),
-  entry('metric-card', 'کارت متریک', ['hero | radar | stat | progress', 'formatAsMoney', 'drillContent', 'tone']),
+  entry('metric-card', 'کارت متریک', ['hero | radar | stat | progress', 'size', 'header', 'showTrend', 'showDetails', 'showMedia']),
 ];
 
 export function getComparison(componentId: string) {

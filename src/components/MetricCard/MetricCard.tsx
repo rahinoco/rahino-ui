@@ -2,11 +2,13 @@
  * @fileoverview MetricCard — unified KPI / stat card with rich layout variants.
  */
 import { clsx } from 'clsx';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, TrendingDown, TrendingUp } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { TrendingDown, TrendingUp } from 'lucide-react';
 import { isValidElement, type ReactNode } from 'react';
 import { twMerge } from 'tailwind-merge';
 
+import Card from '@/components/Card';
+import Select from '@/components/Select';
 import {
   METRIC_CARD_HOVER,
   METRIC_CARD_SHELL,
@@ -19,18 +21,39 @@ import type { UiIcon } from '@/types/icon';
 import { formatMoney } from '@/utils/currency';
 import { toPersianDigits } from '@/utils/persianDigits';
 
-const expandVariant = {
-  collapsed: { height: 0, opacity: 0, marginTop: 0 },
-  expanded: {
-    height: 'auto',
-    opacity: 1,
-    marginTop: 16,
-    transition: { type: 'spring' as const, stiffness: 300, damping: 26 },
-  },
-};
+import './metric-card.css';
+
+const trendFormat = new Intl.NumberFormat('fa-IR', {
+  style: 'percent',
+  signDisplay: 'exceptZero',
+  maximumFractionDigits: 2,
+});
+
+export type MetricCardSize = 'sm' | 'md' | 'lg';
+export type MetricCardHeader = 'icon' | 'dropdown' | 'none';
+
+const metricPeriods = [
+  { value: 'weekly', label: 'هفتگی' },
+  { value: 'monthly', label: 'ماهانه' },
+  { value: 'daily', label: 'روزانه' },
+  { value: 'yearly', label: 'سالانه' },
+] as const;
+
+export type MetricCardPeriod = (typeof metricPeriods)[number]['value'];
 
 export interface MetricCardProps {
   layout?: MetricLayout;
+  /** Density of the hero layout. */
+  size?: MetricCardSize;
+  /** Surface treatment for the hero layout. */
+  surface?: 'solid' | 'veil';
+  /** Enable translucency only over a known, contrast-checked backdrop. */
+  veilBackdrop?: 'controlled' | 'unknown';
+  /** Hero header control. Defaults to icon, or none when showIcon is false. */
+  header?: MetricCardHeader;
+  /** Controlled reporting period for a dropdown header. Defaults to weekly when uncontrolled. */
+  period?: MetricCardPeriod;
+  onPeriodChange?: (period: MetricCardPeriod) => void;
   tone?: MetricTone | string;
   label: string;
   value: ReactNode;
@@ -40,9 +63,15 @@ export interface MetricCardProps {
   trend?: number;
   /** Pulse alert dot when value > 0 */
   alert?: boolean;
-  expanded?: boolean;
-  onToggle?: () => void;
-  drillContent?: ReactNode;
+  /** Supporting content shown below the hero metric. */
+  details?: ReactNode;
+  /** Chart or image shown inside the hero card. */
+  media?: ReactNode;
+  /** Hero visibility flags. Each defaults to true when its content is supplied. */
+  showIcon?: boolean;
+  showTrend?: boolean;
+  showDetails?: boolean;
+  showMedia?: boolean;
   onClick?: () => void;
   className?: string;
   loading?: boolean;
@@ -80,6 +109,11 @@ function renderIcon(icon: UiIcon | ReactNode | undefined, iconClass: string, siz
 
 export function MetricCard({
   layout = 'stat',
+  size = 'md',
+  surface = 'solid',
+  veilBackdrop = 'unknown',
+  period,
+  onPeriodChange,
   tone: toneProp = 'primary',
   label,
   value,
@@ -88,9 +122,13 @@ export function MetricCard({
   icon,
   trend,
   alert,
-  expanded,
-  onToggle,
-  drillContent,
+  details,
+  media,
+  showIcon = true,
+  header = showIcon ? 'icon' : 'none',
+  showTrend = true,
+  showDetails = true,
+  showMedia = true,
   onClick,
   className,
   loading,
@@ -102,13 +140,11 @@ export function MetricCard({
   const tone = normalizeMetricTone(toneProp);
   const theme = METRIC_TONE[tone];
   const displayValue = loading ? '...' : formatValue(value, formatAsMoney);
-  const interactive = Boolean(onClick || onToggle);
-  const isExpanded = expanded ?? false;
   const numericAlert = alert && typeof value === 'number' && value > 0;
 
   const shellClass = twMerge(
     'relative overflow-hidden transition-all duration-300',
-    interactive && 'cursor-pointer',
+    onClick && 'cursor-pointer',
     className
   );
 
@@ -288,81 +324,73 @@ export function MetricCard({
   }
 
   if (layout === 'hero') {
-    const isPositive = (trend ?? 0) > 0;
+    const hasTrend = showTrend && !loading && trend !== undefined && Number.isFinite(trend) && trend !== 0;
+    const TrendIcon = (trend ?? 0) < 0 ? TrendingDown : TrendingUp;
+    const activate = header === 'dropdown' ? undefined : onClick;
+
     return (
-      <div
-        onClick={onToggle ?? onClick}
-        className={twMerge(
-          shellClass,
-          METRIC_CARD_SHELL,
-          'p-4 sm:p-5',
-          isExpanded
-            ? 'shadow-[0_4px_20px_rgba(15,23,42,0.06)]'
-            : clsx(theme.border, METRIC_CARD_HOVER)
-        )}
+      <Card
+        padding={false}
+        className={clsx('rds-metric-card', className)}
+        data-tone={tone}
+        data-size={size}
+        data-surface={surface}
+        data-veil-backdrop={surface === 'veil' ? veilBackdrop : undefined}
+        aria-busy={loading || undefined}
+        onClick={activate}
+        role={activate ? 'button' : undefined}
+        tabIndex={activate ? 0 : undefined}
+        onKeyDown={activate && (event => {
+          if (event.target !== event.currentTarget) return;
+          if (event.key === ' ') event.preventDefault();
+          if (event.key === 'Enter' && !event.repeat) activate();
+        })}
+        onKeyUp={activate && (event => {
+          if (event.target === event.currentTarget && event.key === ' ') activate();
+        })}
       >
-        <div className="flex justify-between items-start gap-3">
-          <div className={clsx('p-2.5 sm:p-3 rounded-xl shrink-0', theme.iconSoft)}>
-            {renderIcon(icon, '', 20)}
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            {trend !== undefined && trend !== 0 ? (
-              <div className="flex items-center gap-1 text-[10px] font-semibold px-2 py-1 rounded-lg bg-slate-50 text-slate-600">
-                {isPositive ? (
-                  <TrendingUp size={12} className="text-slate-500" />
-                ) : (
-                  <TrendingDown size={12} className="text-slate-500" />
-                )}
-                {toPersianDigits(Math.abs(trend))}٪
-              </div>
-            ) : null}
-            {onToggle ? (
-              <div
-                className={clsx(
-                  'w-7 h-7 rounded-lg flex items-center justify-center transition-colors bg-bg-muted',
-                  isExpanded ? 'bg-slate-100 text-slate-700' : 'bg-slate-50 text-slate-400'
-                )}
-              >
-                <motion.div
-                  animate={{ rotate: isExpanded ? 180 : 0 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <ChevronDown size={14} strokeWidth={2.5} />
-                </motion.div>
-              </div>
-            ) : null}
-          </div>
+        <div className="rds-metric-card__header">
+          <span className="rds-metric-card__label">{label}</span>
+          {header === 'icon' && icon && <span className="rds-metric-card__icon" aria-hidden="true">{renderIcon(icon, '')}</span>}
+          {header === 'dropdown' && (
+            <div className="rds-metric-card__period">
+              <Select
+                aria-label={`بازه زمانی ${label}`}
+                controlSize="sm"
+                searchable={false}
+                width="fit"
+                options={metricPeriods}
+                value={period}
+                defaultValue="weekly"
+                onChange={value => {
+                  const selected = metricPeriods.find(option => option.value === value);
+                  if (selected) onPeriodChange?.(selected.value);
+                }}
+              />
+            </div>
+          )}
         </div>
-
-        <div className="mt-4 sm:mt-5">
-          <div className="flex items-baseline gap-1.5 flex-wrap">
-            <span className="text-2xl sm:text-3xl font-bold text-slate-800 tracking-tight tabular-nums">
-              {displayValue}
+        <div className="rds-metric-card__reading">
+          <div className="rds-metric-card__amount">
+            <bdi className="rds-metric-card__value">{displayValue}</bdi>
+            {!loading && (unit || suffix) && (
+              <span className="rds-metric-card__unit">{[unit, suffix].filter(Boolean).join(' ')}</span>
+            )}
+          </div>
+          {hasTrend && (
+            <span className="rds-metric-card__trend">
+              <TrendIcon aria-hidden="true" focusable="false" />
+              <bdi dir="ltr">{trendFormat.format(trend / 100)}</bdi>
             </span>
-            {suffix ? (
-              <span className="text-[10px] font-medium text-slate-400">{suffix}</span>
-            ) : null}
-          </div>
-          <p className="text-[11px] sm:text-xs font-semibold text-slate-500 mt-1.5 leading-snug">
-            {label}
-          </p>
+          )}
         </div>
-
-        <AnimatePresence initial={false}>
-          {isExpanded && drillContent ? (
-            <motion.div
-              initial="collapsed"
-              animate="expanded"
-              exit="collapsed"
-              variants={expandVariant}
-              className="pt-4 mt-4"
-            >
-              {drillContent}
-            </motion.div>
-          ) : null}
-        </AnimatePresence>
-      </div>
+        {!loading && showMedia && media != null && typeof media !== 'boolean' && (
+          <div className="rds-metric-card__media">{media}</div>
+        )}
+        {!loading && showDetails && details != null && typeof details !== 'boolean' && (
+          <div className="rds-metric-card__details">{details}</div>
+        )}
+      </Card>
     );
   }
 

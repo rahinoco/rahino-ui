@@ -43,15 +43,16 @@
 }
 .rds-input__required { color: var(--rds-color-ink-secondary); }
 .rds-input__field {
+  --rds-input-text-inset-start: var(--rds-input-padding-inline);
+  --rds-input-text-inset-end: var(--rds-input-padding-inline);
+  --rds-input-icon-inset: calc(var(--rds-input-padding-inline) + var(--rds-icon-size-md) + var(--rds-space-100));
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: var(--rds-space-100);
   position: relative;
   isolation: isolate;
   min-inline-size: 0;
   min-block-size: var(--rds-input-height);
-  padding-inline: var(--rds-input-padding-inline);
   border: 0;
   border-radius: var(--rds-input-radius);
   background: var(--rds-field-surface-fill, var(--rds-color-surface-sunken));
@@ -75,7 +76,7 @@
   z-index: 2;
   box-shadow: inset 0 0 0 var(--rds-focus-ring-width) var(--rds-color-focus-ring);
 }
-.rds-input__field:focus-within::after { opacity: 1; }
+.rds-input__field:has(> .rds-input__control:focus)::after { opacity: 1; }
 @media (hover: hover) {
   .rds-input__field:not([data-disabled]):hover::before { opacity: 1; }
   .rds-input__field[data-readonly]:not([data-disabled]):not([data-invalid]):hover::before {
@@ -83,11 +84,14 @@
   }
 }
 .rds-input .rds-input__control {
+  align-self: stretch;
   box-sizing: border-box;
   inline-size: 100%;
   min-inline-size: 0;
   min-block-size: var(--rds-input-height);
-  padding: var(--rds-input-padding-block) 0;
+  padding-block: var(--rds-input-padding-block);
+  padding-left: var(--rds-input-text-inset-start);
+  padding-right: var(--rds-input-text-inset-end);
   margin: 0;
   border: 0;
   border-radius: inherit;
@@ -101,6 +105,22 @@
   line-height: var(--rds-type-input-touch-line-height);
   text-align: start;
   caret-color: var(--rds-color-brand-fg);
+}
+/* The slot positions follow the field direction, even when credential text is LTR. */
+.rds-input .rds-input__field:dir(rtl) > .rds-input__control {
+  padding-right: var(--rds-input-text-inset-start);
+  padding-left: var(--rds-input-text-inset-end);
+}
+.rds-input__field:has(> .rds-input__start) { --rds-input-text-inset-start: var(--rds-space-100); }
+.rds-input__field:has(> .rds-input__icon[data-position='start']) { --rds-input-text-inset-start: var(--rds-input-icon-inset); }
+.rds-input__field:has(> .rds-input__end) { --rds-input-text-inset-end: var(--rds-space-100); }
+.rds-input__field:has(> .rds-input__icon[data-position='end']:last-child) { --rds-input-text-inset-end: var(--rds-input-icon-inset); }
+@media (forced-colors: none) {
+  .rds-input .rds-input__control:is(:autofill, :-webkit-autofill) {
+    /* Let the field's tokenized surface and hover overlay show through Chromium's autofill paint. */
+    background-clip: text;
+    -webkit-text-fill-color: var(--rds-color-ink-primary);
+  }
 }
 .rds-input .rds-input__control[data-text-script='fa'] { font-family: var(--rds-font-family-fa); }
 .rds-input .rds-input__control[data-text-script='latin'] { font-family: var(--rds-font-family-latin); }
@@ -125,6 +145,13 @@
   flex: none;
   color: var(--rds-color-ink-secondary);
 }
+.rds-input__icon[data-position='start'],
+.rds-input__icon[data-position='end']:last-child {
+  position: absolute;
+  z-index: 1;
+}
+.rds-input__icon[data-position='start'] { inset-inline-start: var(--rds-input-padding-inline); }
+.rds-input__icon[data-position='end']:last-child { inset-inline-end: var(--rds-input-padding-inline); }
 .rds-input__icon svg,
 .rds-input__end > svg { inline-size: var(--rds-icon-size-md); block-size: var(--rds-icon-size-md); }
 .rds-input__icon svg,
@@ -139,8 +166,10 @@
 }
 .rds-input__start,
 .rds-input__end { display: inline-flex; align-items: center; justify-content: center; flex: none; color: var(--rds-color-ink-secondary); }
-.rds-input__field:has(.rds-input__start button) { padding-inline-start: 0; }
-.rds-input__field:has(.rds-input__end button) { padding-inline-end: 0; }
+.rds-input__field > :is(.rds-input__icon, .rds-input__end) + .rds-input__end { margin-inline-start: var(--rds-space-100); }
+.rds-input__field:not(:has(> .rds-input__end button)) > .rds-input__end:last-child {
+  margin-inline-end: var(--rds-input-padding-inline);
+}
 .rds-input__field :is(.rds-input__start, .rds-input__end) button {
   min-inline-size: var(--rds-size-touch-min);
   min-block-size: var(--rds-input-height);
@@ -150,12 +179,11 @@
     min-block-size: max(var(--rds-input-height), var(--rds-size-touch-min));
   }
 }
-.rds-input__start button:focus-visible,
-.rds-input__end button:focus-visible { outline: 0; }
 /* Keep the button paint away from the field's focus ring. */
 .rds-input__start .rds-button[data-icon-only='true'] > .rds-button__face,
 .rds-input__end .rds-button[data-icon-only='true'] > .rds-button__face {
   --rds-button-press-enter-duration: var(--rds-motion-duration-none);
+  --rds-button-face-focus-offset: calc(-1 * var(--rds-focus-ring-width));
   margin: var(--rds-space-75);
   padding-block: 0;
   box-shadow: none;
@@ -183,7 +211,7 @@
     outline-offset: calc(-1 * var(--rds-border-width-default));
   }
   .rds-input__field::before, .rds-input__field::after { display: none; }
-  .rds-input__field:focus-within {
+  .rds-input__field:has(> .rds-input__control:focus) {
     outline: var(--rds-focus-ring-width) solid Highlight;
     outline-offset: calc(-1 * var(--rds-focus-ring-width));
   }

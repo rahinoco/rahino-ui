@@ -329,7 +329,10 @@
   gap: calc(var(--rds-sidebar-icon-inset) + var(--rds-sidebar-label-gap));
 }
 
-.rds-sidebar__action > .rds-button__face { overflow: hidden; }
+.rds-sidebar__action > .rds-button__face {
+  --rds-button-face-focus-offset: calc(-1 * var(--rds-focus-ring-width));
+  overflow: hidden;
+}
 
 :is(.rds-sidebar__label, .rds-sidebar__action .rds-button__label) {
   overflow: hidden;
@@ -347,20 +350,14 @@
 
 .rds-sidebar__cue {
   position: fixed;
-  z-index: 1;
   inset: auto;
   margin: 0;
   translate: 0 -50%;
   max-inline-size: min(15rem, calc(100vi - var(--rds-sidebar-compact-width)));
-  padding: var(--rds-space-85) var(--rds-space-200);
+  padding: 0;
+  padding-inline-start: var(--rds-space-75);
   border: 0;
-  border-radius: var(--rds-sidebar-radius);
-  background: var(--rds-color-surface-base);
-  color: inherit;
-  box-shadow: var(--rds-shadow-md);
-  font: inherit;
-  font-size: var(--rds-type-label-sm-font-size);
-  line-height: var(--rds-type-label-sm-line-height);
+  background: transparent;
 }
 
 .rds-sidebar__resize {

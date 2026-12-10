@@ -2,7 +2,7 @@ import { clsx } from 'clsx';
 import { forwardRef, type InputHTMLAttributes, type MouseEventHandler, type ReactNode, useId } from 'react';
 import { twMerge } from 'tailwind-merge';
 import { credentialDirection } from '../lib/credentialDirection';
-import IconButton from './IconButton';
+import IconButton, { type IconButtonProps } from './IconButton';
 import { hasInputText, InputLabel, InputSupportingText } from './InputText';
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id' | 'dir'> {
@@ -14,7 +14,7 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   /** Logical edge: start is right in RTL and left in LTR. */
   iconPosition?: 'start' | 'end';
   /** Clickable icon with a 40px minimum target on touch devices. */
-  iconAction?: { label: string; onClick: MouseEventHandler<HTMLButtonElement>; disabled?: boolean };
+  iconAction?: { label: string; onClick: MouseEventHandler<HTMLButtonElement>; disabled?: boolean; size?: IconButtonProps['size'] };
   /** Content at the reading end, such as a unit or a labeled password visibility button. */
   endAdornment?: ReactNode;
   className?: string;
@@ -43,12 +43,12 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   const invalid = hasError || ariaInvalid === true || ariaInvalid === 'true';
   const description = [describedBy, hasHelper && `${id}-hint`, hasError && `${id}-error`].filter(Boolean).join(' ') || undefined;
   const iconSlot = icon ? iconAction ? <span className={`rds-input__${iconPosition}`}>
-    <IconButton appearance="ghost" aria-label={iconAction.label} onClick={iconAction.onClick}
+    <IconButton appearance="ghost" size={iconAction.size} aria-label={iconAction.label} onClick={iconAction.onClick}
       disabled={disabled || iconAction.disabled}>{icon}</IconButton>
-  </span> : <span className="rds-input__icon" aria-hidden="true">{icon}</span> : null;
+  </span> : <span className="rds-input__icon" data-position={iconPosition} aria-hidden="true">{icon}</span> : null;
 
   return <div className={twMerge(clsx('rds-input', className))} data-control-size={controlSize}>
-    <InputLabel id={id} label={label} required={required} hidden={dense} />
+    <InputLabel id={id} label={label} required={required} hidden={dense} activateOnClick={false} />
     <div className="rds-input__field" dir={dir === 'auto' ? undefined : dir}
       onClick={event => {
         if (!(event.target instanceof Element) || event.target.closest('button, a, input, select, textarea, [role="button"]')) return;

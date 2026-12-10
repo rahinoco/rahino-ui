@@ -1,12 +1,12 @@
 import { clsx } from 'clsx';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import {
-  useEffect, useId, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type MouseEventHandler, type ReactNode,
+  useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type MouseEventHandler, type ReactNode,
 } from 'react';
 
-import { VerticalAnimatedChevron } from './AnimatedChevron';
+import { HorizontalAnimatedChevron, VerticalAnimatedChevron } from './AnimatedChevron';
 import Button from './Button';
 import IconButton from './IconButton';
+import { TooltipPopup } from './Tooltip';
 
 export interface SidebarLink {
   id: string;
@@ -25,7 +25,7 @@ export type SidebarGroupParent = SidebarRow & {
   submenuLabel?: never;
 };
 
-/** A link to a hub page with a separate control for its child links. */
+/** A link to a hub page with a separate submenu control in the expanded layout. */
 export type SidebarHubParent = SidebarRow & {
   href: string;
   children: SidebarChildren;
@@ -60,7 +60,7 @@ export interface SidebarProps {
   className?: string;
 }
 
-type LabelCue = { label: string; top: number; edge: number; rtl: boolean };
+type LabelCue = { label: string; target: HTMLElement; open: boolean };
 
 const expandedWidth = { default: 280, min: 224, max: 400, step: 16 };
 
@@ -72,38 +72,55 @@ function useCompactLabels(collapsed: boolean) {
   function show(target: HTMLElement, label: string) {
     if (!collapsed) return;
     clearTimeout(closeTimer.current);
-    const rect = target.getBoundingClientRect();
-    const rtl = getComputedStyle(target).direction === 'rtl';
-    setCue({ label, top: rect.top + rect.height / 2,
-      edge: rtl ? document.documentElement.clientWidth - rect.left : rect.right, rtl });
+    setCue({ label, target, open: true });
   }
 
   function hide() {
     clearTimeout(closeTimer.current);
-    setCue(null);
+    setCue(current => current?.open ? { ...current, open: false } : current);
   }
 
   function scheduleHide() {
     clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setCue(null), 160);
+    closeTimer.current = setTimeout(hide, 160);
   }
 
   useEffect(() => () => clearTimeout(closeTimer.current), []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = popover.current;
-    if (!element || !collapsed || !cue) return;
-    element.showPopover?.();
-    const dismiss = () => setCue(null);
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') dismiss(); };
+    if (!element) return;
+    if (!collapsed || !cue?.open) {
+      if (element.matches(':popover-open')) element.hidePopover();
+      if (!collapsed && cue?.open) hide();
+      return;
+    }
+    const { target } = cue;
+    const nav = target.closest('.rds-sidebar__nav');
+    const position = () => {
+      const rect = target.getBoundingClientRect();
+      const navRect = nav?.getBoundingClientRect();
+      const center = rect.top + rect.height / 2;
+      if (center < 0 || center > window.innerHeight ||
+        (navRect && (center < navRect.top || center > navRect.bottom))) return false;
+      const rtl = getComputedStyle(target).direction === 'rtl';
+      element.style.insetBlockStart = `${center}px`;
+      element.style.insetInlineStart = `${rtl ? document.documentElement.clientWidth - rect.left : rect.right}px`;
+      return true;
+    };
+    if (position()) element.showPopover?.();
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') hide(); };
+    const onScroll = () => {
+      if (document.activeElement !== target || !position()) hide();
+      else if (!element.matches(':popover-open')) element.showPopover?.();
+    };
     window.addEventListener('keydown', onKey);
-    window.addEventListener('resize', dismiss);
-    window.addEventListener('scroll', dismiss, true);
+    window.addEventListener('resize', hide);
+    window.addEventListener('scroll', onScroll, true);
     return () => {
-      element.hidePopover?.();
       window.removeEventListener('keydown', onKey);
-      window.removeEventListener('resize', dismiss);
-      window.removeEventListener('scroll', dismiss, true);
+      window.removeEventListener('resize', hide);
+      window.removeEventListener('scroll', onScroll, true);
     };
   }, [collapsed, cue]);
 
@@ -119,12 +136,11 @@ function useCompactLabels(collapsed: boolean) {
 
   return {
     forLabel, hide,
-    content: collapsed && cue && (
-      <span ref={popover} popover="manual" aria-hidden="true" className="rds-sidebar__cue"
-        style={{ insetBlockStart: cue.top, [cue.rtl ? 'right' : 'left']: cue.edge }}
+    content: cue && (
+      <TooltipPopup popupRef={popover} open={collapsed && cue.open} popover="manual" aria-hidden="true" className="rds-sidebar__cue"
         onMouseEnter={() => clearTimeout(closeTimer.current)} onMouseLeave={scheduleHide}>
         {cue.label}
-      </span>
+      </TooltipPopup>
     ),
   };
 }
@@ -174,12 +190,12 @@ export function Sidebar({
     <aside ref={rail} className={clsx('rds-sidebar', className)} dir={dir} data-collapsed={collapsed}
       style={{ '--rds-sidebar-expanded-width': `${width}px` } as CSSProperties} onClickCapture={compactLabels.hide}>
       <div className="rds-sidebar__header">
-        {brand != null && <div className="rds-sidebar__brand">{brand}</div>}
         <IconButton appearance="ghost" size="sm" className="rds-sidebar__toggle" aria-label={toggleLabel} aria-controls={navId}
-          aria-expanded={!collapsed} mirror onClick={() => onCollapsedChange(!collapsed)}
+          aria-expanded={!collapsed} onClick={() => onCollapsedChange(!collapsed)}
           {...compactLabels.forLabel(toggleLabel)}>
-          {collapsed ? <ChevronRight /> : <ChevronLeft />}
+          <HorizontalAnimatedChevron expanded={!collapsed} size="sm" />
         </IconButton>
+        {brand != null && <div className="rds-sidebar__brand">{brand}</div>}
       </div>
       <nav id={navId} className="rds-sidebar__nav" aria-label={label}>
         <ul className="rds-sidebar__list" role="list">
@@ -193,8 +209,18 @@ export function Sidebar({
             const identifier = <span className="rds-sidebar__icon" aria-hidden="true">{item.icon}</span>;
             const itemLabel = <span className="rds-sidebar__label">{item.label}</span>;
             const destination = item.href !== undefined && (
-              <a className="rds-sidebar__row" href={item.href} onClick={onNavigate}
+              <a className="rds-sidebar__row" href={item.href} onClick={event => {
+                if (group && isCurrentPage && !event.defaultPrevented && event.button === 0 &&
+                  !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+                  event.preventDefault();
+                  toggleGroup(item.id);
+                  return;
+                }
+                onNavigate?.(event);
+              }}
                 aria-current={isCurrentPage ? 'page' : undefined} data-selected={isCurrentPage || undefined}
+                aria-expanded={group && isCurrentPage ? expanded : undefined}
+                aria-controls={group && isCurrentPage ? groupId : undefined}
                 {...compactLabels.forLabel(item.label)}>{identifier}{itemLabel}</a>
             );
             return (
@@ -217,13 +243,13 @@ export function Sidebar({
                     ) : (
                       <>
                         {destination}
-                        <IconButton className="rds-sidebar__submenu-toggle" appearance="ghost" size="sm"
+                        {!collapsed && <IconButton className="rds-sidebar__submenu-toggle" appearance="ghost" size="sm"
                           aria-label={item.submenuLabel} aria-expanded={expanded} aria-controls={groupId}
                           aria-current={isCurrentLocation ? 'location' : undefined}
                           onClick={() => toggleGroup(item.id)}
                           {...compactLabels.forLabel(item.submenuLabel)}>
                           <VerticalAnimatedChevron expanded={expanded} size="sm" />
-                        </IconButton>
+                        </IconButton>}
                       </>
                     )}
                   </div>

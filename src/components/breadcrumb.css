@@ -1,4 +1,5 @@
 .rds-breadcrumb {
+  position: relative;
   --rds-breadcrumb-gap: var(--rds-space-75);
   --rds-breadcrumb-target: var(--rds-size-touch-min);
   --rds-breadcrumb-link-ink: var(--rds-color-link-fg);
@@ -24,8 +25,7 @@
   min-block-size: var(--rds-breadcrumb-target);
 }
 
-.rds-breadcrumb__link,
-.rds-breadcrumb__current {
+.rds-breadcrumb__item > span {
   overflow-wrap: anywhere;
 }
 
@@ -39,19 +39,7 @@
   padding-inline: var(--rds-breadcrumb-gap);
   border-radius: var(--rds-radius-4);
   color: var(--rds-breadcrumb-link-ink);
-  text-decoration: underline;
-  text-decoration-thickness: var(--rds-border-width-default);
-  text-underline-offset: var(--rds-space-50);
-}
-
-@media (hover: hover) {
-  .rds-breadcrumb__link:hover {
-    text-decoration-thickness: var(--rds-border-width-strong);
-  }
-}
-
-.rds-breadcrumb__link:active {
-  text-decoration-thickness: var(--rds-border-width-strong);
+  text-decoration: none;
 }
 
 .rds-breadcrumb__current {
@@ -69,4 +57,23 @@
 
 .rds-breadcrumb__separator:dir(rtl) {
   transform: scaleX(-1);
+}
+
+.rds-breadcrumb__measurement,
+.rds-breadcrumb__visually-hidden {
+  position: absolute;
+  inline-size: var(--rds-space-0);
+  block-size: var(--rds-space-0);
+  overflow: hidden;
+}
+
+.rds-breadcrumb__measurement {
+  visibility: hidden;
+  inset-block-start: var(--rds-space-0);
+  inset-inline-start: var(--rds-space-0);
+}
+
+.rds-breadcrumb__measurement .rds-breadcrumb__list {
+  inline-size: max-content;
+  flex-wrap: nowrap;
 }

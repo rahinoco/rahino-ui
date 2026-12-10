@@ -71,11 +71,11 @@ Each cell compares the named color with the neutral parent surface. The existing
 | dark | standard | Enabled primary label | 10.4363:1 | No |
 | dark | standard | Status text on soft background | 6.0559:1 | No |
 | dark | standard | Status text on solid fill | 4.5181:1 | No |
-| dark | standard | Brand text on soft background | 8.5925:1 | No |
+| dark | standard | Brand text on soft background | 9.1225:1 | No |
 | dark | more | Enabled primary label | 10.4363:1 | No |
 | dark | more | Status text on soft background | 6.0559:1 | No |
 | dark | more | Status text on solid fill | 4.5181:1 | No |
-| dark | more | Brand text on soft background | 8.5925:1 | No |
+| dark | more | Brand text on soft background | 9.1225:1 | No |
 
 ## Scope and history
 

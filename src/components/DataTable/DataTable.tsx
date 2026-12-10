@@ -17,6 +17,7 @@ import { DataTablePagination } from './DataTablePagination';
 import { formatCellValue } from './formatCellValue';
 import { DATA_TABLE_PAGE_SIZES, type DataTableColumn, type DataTableProps } from './types';
 import { useDataTableModel } from './useDataTableModel';
+import { useDataTableTooltip } from './useDataTableTooltip';
 
 // sm and md columns both fit in the first grid layout.
 const columnTier = { sm: 1, md: 1, lg: 2, xl: 3 };
@@ -116,6 +117,7 @@ function ColumnResize<T extends object>({ table, column, disabled, onResize }: {
 }
 
 export function DataTable<T extends object>(props: DataTableProps<T>) {
+  const tooltips = useDataTableTooltip();
   const {
     columns, rowKey, variant = 'compact', surface = 'frame', loading = false, error, onRetry, features,
     pagination = true, pageSizeOptions = [...DATA_TABLE_PAGE_SIZES],
@@ -286,7 +288,8 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
       return <Pill key={model.id} id={pillId(model.id)} size="sm" selected={false}
         icon={Plus} iconPosition={dir === 'rtl' ? 'start' : 'end'}
         disabled={!model.getCanHide() || !fits} aria-label={`نمایش ستون ${label}`}
-        title={fits ? undefined : 'این ستون در عرض فعلی نمایش داده نمی‌شود'}
+        aria-description={fits ? undefined : 'این ستون در عرض فعلی نمایش داده نمی‌شود'}
+        data-table-tooltip={fits ? undefined : 'این ستون در عرض فعلی نمایش داده نمی‌شود'}
         onSelectedChange={selected => changeVisibility(model.id, selected)}>{label}</Pill>;
     })}
   </div>;
@@ -298,7 +301,7 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
     },
   };
 
-  return <div ref={frame} className={clsx('qipper-table rahino-table rds-table', className)} data-variant={variant} data-surface={surface} data-hover-tone={hoverTone}
+  return <div ref={frame} {...tooltips.handlers} className={clsx('qipper-table rahino-table rds-table', className)} data-variant={variant} data-surface={surface} data-hover-tone={hoverTone}
     data-filled={filled || undefined} data-sized={sized || undefined}
     data-editing-columns={editingColumns || undefined} dir={dir} style={style}>
     <DataTableControls table={table} columnsById={columnsById} visibleColumns={visible} unavailableColumns={unavailableColumns}
@@ -350,7 +353,7 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
               } : undefined}>
               {editingColumns ? <PillLabel className="rds-table__header-pill"
                 labelProps={{
-                  title: label,
+                  ...{ 'data-table-tooltip': label, 'data-table-tooltip-overflow': true },
                   ...(canReorder && {
                     id: moveId(column.id), tabIndex: 0, draggable: true,
                     'aria-description': 'برای جابه‌جایی ستون، Alt و کلید جهت چپ یا راست را بزنید.',
@@ -368,13 +371,14 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
                 {label}
               </PillLabel>
               : sortable ? <button type="button" className="rds-table__sort" disabled={unavailable}
+                data-table-tooltip={typeof column.header === 'string' ? column.header : undefined} data-table-tooltip-overflow
                 aria-label={column.label}
                 aria-description={sorted && showSortPriority ? `اولویت ${toPersianDigits(position + 1)}، ${sorted === 'asc' ? 'صعودی' : 'نزولی'}` : undefined}
                 onClick={model.getToggleSortingHandler()}>
-                <span title={typeof column.header === 'string' ? column.header : undefined}>{column.header}</span>
+                <span data-table-tooltip-text>{column.header}</span>
                 <span className="rds-table__sort-indicator" aria-hidden="true"><Icon /></span>
                 {sorted && showSortPriority && <span aria-hidden="true">{toPersianDigits(position + 1)}</span>}
-              </button> : <span className="rds-table__header-label" title={typeof column.header === 'string' ? column.header : undefined}>{column.header}</span>}
+              </button> : <span className="rds-table__header-label" data-table-tooltip={typeof column.header === 'string' ? column.header : undefined} data-table-tooltip-overflow>{column.header}</span>}
               {column !== gridColumns.at(-1) && (editingColumns && model.getCanResize()
                 ? <ColumnResize table={table} column={column} disabled={unavailable} onResize={width => resizeColumn(column, width)} />
                 : <span className="rds-table__column-divider" aria-hidden="true" />)}
@@ -383,7 +387,7 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
           {withEndColumn && <div role="columnheader" className="rds-table__cell rds-table__row-actions" aria-label={withTools ? 'عملیات ردیف' : 'عملیات جدول'}>
             {withSettings && <IconButton ref={editButton} appearance="ghost" intent={editingColumns ? 'brand' : 'neutral'} size="sm"
               aria-label={editingColumns ? 'ذخیره تنظیمات جدول' : 'تنظیم جدول'}
-              title={editingColumns ? 'ذخیره تنظیمات جدول' : 'تنظیم جدول'} aria-pressed={editingColumns}
+              data-table-tooltip={editingColumns ? 'ذخیره تنظیمات جدول' : 'تنظیم جدول'} aria-pressed={editingColumns}
               onClick={() => {
                 clearColumnDrag();
                 if (editingColumns) saveLayoutEdit();
@@ -427,8 +431,9 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
                   {visible.map((column, columnIndex) => {
                     const raw = column.accessor?.(original);
                     return <div key={column.id} role="cell" className={clsx('rds-table__cell', column.className)}
-                      data-hide-below={column.hideBelow} data-latin={column.latin || undefined} data-divider={column.desktopDivider || undefined}>
-                      <div className="rds-table__cell-value" title={raw == null ? undefined : formatCellValue(raw, column.latin)}>
+                      data-hide-below={column.hideBelow} data-latin={column.latin || undefined} data-divider={column.desktopDivider || undefined}
+                      data-table-tooltip={raw == null ? undefined : formatCellValue(raw, column.latin)} data-table-tooltip-overflow>
+                      <div className="rds-table__cell-value" data-table-tooltip-text>
                         {column.cell?.({ row: original, index }) ?? formatCellValue(raw, column.latin)}
                       </div>
                       {columnIndex === Math.max(0, activationColumn) && activate && <button type="button" className="rds-table__activate" aria-label={label} onClick={activate} />}
@@ -448,6 +453,7 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
         </div>
       </div>
     </motion.div>
+    {tooltips.popup}
     {pagination && !unavailable && rowCount > 0 && (renderPagination ? renderPagination(paginationContext)
       : <DataTablePagination page={pageIndex} pageCount={pageCount} pageSize={query.pagination.pageSize}
         totalRows={rowCount} pageSizeOptions={pageSizeOptions} onPageChange={paginationContext.setPageIndex} onPageSizeChange={paginationContext.setPageSize} />)}

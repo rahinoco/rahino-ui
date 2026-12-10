@@ -27,6 +27,6 @@ Pass `renderExpandedRow` to `DataTable`. `layout="columns"` is the default. It p
 
 ## Foundation and review
 
-Both emphasis levels use `surface.subtle`, `ink.secondary` for the label, `ink.primary` for the value, and `radius.8` (8px). Standard uses `type.caption-sm` (12px at the default root font size) with `space.75` (4px) vertical and `space.100` (8px) horizontal padding. High uses `type.caption-md` (14px) with `space.85` (6px) vertical and `space.200` (12px) horizontal padding. An inset system-color outline distinguishes cards in forced-colors mode.
+Both emphasis levels use `surface.subtle` in light mode and `surface.raised` in dark mode, `ink.secondary` for the label, `ink.primary` for the value, and `radius.8` (8px). Standard uses `type.caption-sm` (12px at the default root font size) with `space.75` (4px) vertical and `space.100` (8px) horizontal padding. High uses `type.caption-md` (14px) with `space.85` (6px) vertical and `space.200` (12px) horizontal padding. An inset system-color outline distinguishes cards in forced-colors mode.
 
 The Data Table playground at `/components/data-table#play-v1` has separate layout and emphasis toggles that update open rows. Review each combination in light, dark, increased contrast, and forced colors. Check reading order and wrapping with long values at narrow widths. Human approval is pending.

@@ -3677,6 +3677,76 @@
           }
         }
       }
+    },
+    "opacity": {
+      "data-area-fade": {
+        "start": {
+          "$type": "number",
+          "$value": "{ref.opacity.data-area-fade.start}",
+          "$description": "Tint at the upper stop of the data area gradient.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "shared",
+              "approval": "data-area-fade-2026-12-09",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.opacity.data-area-fade.start"
+                ],
+                "line": 2
+              },
+              "sourceAnnotations": {
+                "token": "rds.opacity.data-area-fade.start"
+              },
+              "reviewIssues": [],
+              "adoptionApproval": "data-area-fade-2026-12-09",
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.opacity.data-area-fade.start"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
+        "end": {
+          "$type": "number",
+          "$value": "{ref.opacity.data-area-fade.end}",
+          "$description": "Transparent lower stop of the data area gradient.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "shared",
+              "approval": "data-area-fade-2026-12-09",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.opacity.data-area-fade.end"
+                ],
+                "line": 2
+              },
+              "sourceAnnotations": {
+                "token": "rds.opacity.data-area-fade.end"
+              },
+              "reviewIssues": [],
+              "adoptionApproval": "data-area-fade-2026-12-09",
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.opacity.data-area-fade.end"
+                ],
+                "line": 1
+              }
+            }
+          }
+        }
+      }
     }
   },
   "ref": {
@@ -11705,6 +11775,92 @@
               }
             }
           }
+        },
+        "625-alpha-18": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5098039215686274,
+              0.26666666666666666,
+              0.396078431372549
+            ],
+            "alpha": 0.18
+          },
+          "$description": "Raw plum 625 with 18% alpha for translucent color layers.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "translucent-color-overlays-2026-12-06",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.plum.625-alpha-18"
+                ],
+                "line": 253
+              },
+              "reviewIssues": [],
+              "localTokenConsumers": [
+                {
+                  "set": "light",
+                  "publicPath": "rds.color.overlay.brand"
+                }
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.plum.625-alpha-18"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
+        "350-alpha-18": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8823529411764706,
+              0.5607843137254902,
+              0.7411764705882353
+            ],
+            "alpha": 0.18
+          },
+          "$description": "Raw plum 350 with 18% alpha for translucent color layers.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "translucent-color-overlays-2026-12-06",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.plum.350-alpha-18"
+                ],
+                "line": 255
+              },
+              "reviewIssues": [],
+              "localTokenConsumers": [
+                {
+                  "set": "dark",
+                  "publicPath": "rds.color.overlay.brand"
+                }
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.plum.350-alpha-18"
+                ],
+                "line": 1
+              }
+            }
+          }
         }
       },
       "gray-cool": {
@@ -11731,7 +11887,7 @@
                   "REFERENCE",
                   "ref.color.gray-cool.250"
                 ],
-                "line": 253
+                "line": 257
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11794,7 +11950,7 @@
                   "REFERENCE",
                   "ref.color.gray-cool.450"
                 ],
-                "line": 255
+                "line": 259
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11874,7 +12030,7 @@
                   "REFERENCE",
                   "ref.color.gray-cool.550"
                 ],
-                "line": 257
+                "line": 261
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11937,7 +12093,7 @@
                   "REFERENCE",
                   "ref.color.gray-cool.925-alpha-12"
                 ],
-                "line": 259
+                "line": 263
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12002,7 +12158,7 @@
                   "REFERENCE",
                   "ref.color.green.50"
                 ],
-                "line": 261
+                "line": 265
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12067,7 +12223,7 @@
                   "REFERENCE",
                   "ref.color.green.175"
                 ],
-                "line": 263
+                "line": 267
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12132,7 +12288,7 @@
                   "REFERENCE",
                   "ref.color.green.200"
                 ],
-                "line": 265
+                "line": 269
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12197,7 +12353,7 @@
                   "REFERENCE",
                   "ref.color.green.450"
                 ],
-                "line": 267
+                "line": 271
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12262,7 +12418,7 @@
                   "REFERENCE",
                   "ref.color.green.500"
                 ],
-                "line": 269
+                "line": 273
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12327,7 +12483,7 @@
                   "REFERENCE",
                   "ref.color.green.525"
                 ],
-                "line": 271
+                "line": 275
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12392,7 +12548,7 @@
                   "REFERENCE",
                   "ref.color.green.600"
                 ],
-                "line": 273
+                "line": 277
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12457,7 +12613,7 @@
                   "REFERENCE",
                   "ref.color.green.775"
                 ],
-                "line": 275
+                "line": 279
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12498,6 +12654,92 @@
               }
             }
           }
+        },
+        "600-alpha-18": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.12941176470588237,
+              0.43137254901960786,
+              0.2627450980392157
+            ],
+            "alpha": 0.18
+          },
+          "$description": "Raw green 600 with 18% alpha for translucent color layers.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "translucent-color-overlays-2026-12-06",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.green.600-alpha-18"
+                ],
+                "line": 281
+              },
+              "reviewIssues": [],
+              "localTokenConsumers": [
+                {
+                  "set": "light",
+                  "publicPath": "rds.color.overlay.success"
+                }
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.green.600-alpha-18"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
+        "200-alpha-18": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5294117647058824,
+              0.8627450980392157,
+              0.6431372549019608
+            ],
+            "alpha": 0.18
+          },
+          "$description": "Raw green 200 with 18% alpha for translucent color layers.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "translucent-color-overlays-2026-12-06",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.green.200-alpha-18"
+                ],
+                "line": 283
+              },
+              "reviewIssues": [],
+              "localTokenConsumers": [
+                {
+                  "set": "dark",
+                  "publicPath": "rds.color.overlay.success"
+                }
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.green.200-alpha-18"
+                ],
+                "line": 1
+              }
+            }
+          }
         }
       },
       "amber": {
@@ -12524,7 +12766,7 @@
                   "REFERENCE",
                   "ref.color.amber.50"
                 ],
-                "line": 277
+                "line": 285
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12589,7 +12831,7 @@
                   "REFERENCE",
                   "ref.color.amber.175"
                 ],
-                "line": 279
+                "line": 287
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12654,7 +12896,7 @@
                   "REFERENCE",
                   "ref.color.amber.200"
                 ],
-                "line": 281
+                "line": 289
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12719,7 +12961,7 @@
                   "REFERENCE",
                   "ref.color.amber.225"
                 ],
-                "line": 283
+                "line": 291
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12782,7 +13024,7 @@
                   "REFERENCE",
                   "ref.color.amber.400"
                 ],
-                "line": 285
+                "line": 293
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12847,7 +13089,7 @@
                   "REFERENCE",
                   "ref.color.amber.475"
                 ],
-                "line": 287
+                "line": 295
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12912,7 +13154,7 @@
                   "REFERENCE",
                   "ref.color.amber.500"
                 ],
-                "line": 289
+                "line": 297
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12977,7 +13219,7 @@
                   "REFERENCE",
                   "ref.color.amber.550"
                 ],
-                "line": 291
+                "line": 299
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13040,7 +13282,7 @@
                   "REFERENCE",
                   "ref.color.amber.575"
                 ],
-                "line": 293
+                "line": 301
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13105,7 +13347,7 @@
                   "REFERENCE",
                   "ref.color.amber.775"
                 ],
-                "line": 295
+                "line": 303
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13170,7 +13412,7 @@
                   "REFERENCE",
                   "ref.color.amber.925"
                 ],
-                "line": 297
+                "line": 305
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13211,6 +13453,92 @@
               }
             }
           }
+        },
+        "575-alpha-18": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5411764705882353,
+              0.35294117647058826,
+              0.07058823529411765
+            ],
+            "alpha": 0.18
+          },
+          "$description": "Raw amber 575 with 18% alpha for translucent color layers.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "translucent-color-overlays-2026-12-06",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.amber.575-alpha-18"
+                ],
+                "line": 307
+              },
+              "reviewIssues": [],
+              "localTokenConsumers": [
+                {
+                  "set": "light",
+                  "publicPath": "rds.color.overlay.warning"
+                }
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.amber.575-alpha-18"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
+        "175-alpha-18": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9411764705882353,
+              0.7843137254901961,
+              0.43529411764705883
+            ],
+            "alpha": 0.18
+          },
+          "$description": "Raw amber 175 with 18% alpha for translucent color layers.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "translucent-color-overlays-2026-12-06",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.amber.175-alpha-18"
+                ],
+                "line": 309
+              },
+              "reviewIssues": [],
+              "localTokenConsumers": [
+                {
+                  "set": "dark",
+                  "publicPath": "rds.color.overlay.warning"
+                }
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.amber.175-alpha-18"
+                ],
+                "line": 1
+              }
+            }
+          }
         }
       },
       "red": {
@@ -13237,7 +13565,7 @@
                   "REFERENCE",
                   "ref.color.red.50"
                 ],
-                "line": 299
+                "line": 311
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13302,7 +13630,7 @@
                   "REFERENCE",
                   "ref.color.red.225"
                 ],
-                "line": 301
+                "line": 313
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13367,7 +13695,7 @@
                   "REFERENCE",
                   "ref.color.red.275"
                 ],
-                "line": 303
+                "line": 315
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13432,7 +13760,7 @@
                   "REFERENCE",
                   "ref.color.red.300"
                 ],
-                "line": 305
+                "line": 317
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13495,7 +13823,7 @@
                   "REFERENCE",
                   "ref.color.red.525"
                 ],
-                "line": 307
+                "line": 319
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13560,7 +13888,7 @@
                   "REFERENCE",
                   "ref.color.red.550"
                 ],
-                "line": 309
+                "line": 321
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13625,7 +13953,7 @@
                   "REFERENCE",
                   "ref.color.red.575"
                 ],
-                "line": 311
+                "line": 323
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13690,7 +14018,7 @@
                   "REFERENCE",
                   "ref.color.red.600"
                 ],
-                "line": 313
+                "line": 325
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13753,7 +14081,7 @@
                   "REFERENCE",
                   "ref.color.red.625"
                 ],
-                "line": 315
+                "line": 327
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13818,7 +14146,7 @@
                   "REFERENCE",
                   "ref.color.red.750"
                 ],
-                "line": 317
+                "line": 329
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13865,7 +14193,7 @@
                   "REFERENCE",
                   "ref.color.red.800"
                 ],
-                "line": 319
+                "line": 331
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13906,6 +14234,92 @@
               }
             }
           }
+        },
+        "575-alpha-18": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7098039215686275,
+              0.27450980392156865,
+              0.3137254901960784
+            ],
+            "alpha": 0.18
+          },
+          "$description": "Raw red 575 with 18% alpha for translucent color layers.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "translucent-color-overlays-2026-12-06",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.red.575-alpha-18"
+                ],
+                "line": 333
+              },
+              "reviewIssues": [],
+              "localTokenConsumers": [
+                {
+                  "set": "light",
+                  "publicPath": "rds.color.overlay.error"
+                }
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.red.575-alpha-18"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
+        "275-alpha-18": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9568627450980393,
+              0.592156862745098,
+              0.6235294117647059
+            ],
+            "alpha": 0.18
+          },
+          "$description": "Raw red 275 with 18% alpha for translucent color layers.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "translucent-color-overlays-2026-12-06",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.red.275-alpha-18"
+                ],
+                "line": 335
+              },
+              "reviewIssues": [],
+              "localTokenConsumers": [
+                {
+                  "set": "dark",
+                  "publicPath": "rds.color.overlay.error"
+                }
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.red.275-alpha-18"
+                ],
+                "line": 1
+              }
+            }
+          }
         }
       },
       "blue": {
@@ -13932,7 +14346,7 @@
                   "REFERENCE",
                   "ref.color.blue.50"
                 ],
-                "line": 321
+                "line": 337
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13997,7 +14411,7 @@
                   "REFERENCE",
                   "ref.color.blue.200"
                 ],
-                "line": 323
+                "line": 339
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14062,7 +14476,7 @@
                   "REFERENCE",
                   "ref.color.blue.275"
                 ],
-                "line": 325
+                "line": 341
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14127,7 +14541,7 @@
                   "REFERENCE",
                   "ref.color.blue.300"
                 ],
-                "line": 327
+                "line": 343
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14190,7 +14604,7 @@
                   "REFERENCE",
                   "ref.color.blue.475"
                 ],
-                "line": 329
+                "line": 345
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14255,7 +14669,7 @@
                   "REFERENCE",
                   "ref.color.blue.500"
                 ],
-                "line": 331
+                "line": 347
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14320,7 +14734,7 @@
                   "REFERENCE",
                   "ref.color.blue.550"
                 ],
-                "line": 333
+                "line": 349
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14385,7 +14799,7 @@
                   "REFERENCE",
                   "ref.color.blue.575"
                 ],
-                "line": 335
+                "line": 351
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14448,7 +14862,7 @@
                   "REFERENCE",
                   "ref.color.blue.600"
                 ],
-                "line": 337
+                "line": 353
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14513,7 +14927,7 @@
                   "REFERENCE",
                   "ref.color.blue.775"
                 ],
-                "line": 339
+                "line": 355
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14554,6 +14968,92 @@
               }
             }
           }
+        },
+        "575-alpha-18": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2196078431372549,
+              0.43137254901960786,
+              0.6666666666666666
+            ],
+            "alpha": 0.18
+          },
+          "$description": "Raw blue 575 with 18% alpha for translucent color layers.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "translucent-color-overlays-2026-12-06",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.blue.575-alpha-18"
+                ],
+                "line": 357
+              },
+              "reviewIssues": [],
+              "localTokenConsumers": [
+                {
+                  "set": "light",
+                  "publicPath": "rds.color.overlay.info"
+                }
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.blue.575-alpha-18"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
+        "275-alpha-18": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5254901960784314,
+              0.7254901960784313,
+              0.9333333333333333
+            ],
+            "alpha": 0.18
+          },
+          "$description": "Raw blue 275 with 18% alpha for translucent color layers.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "translucent-color-overlays-2026-12-06",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.blue.275-alpha-18"
+                ],
+                "line": 359
+              },
+              "reviewIssues": [],
+              "localTokenConsumers": [
+                {
+                  "set": "dark",
+                  "publicPath": "rds.color.overlay.info"
+                }
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.blue.275-alpha-18"
+                ],
+                "line": 1
+              }
+            }
+          }
         }
       },
       "teal": {
@@ -14580,7 +15080,7 @@
                   "REFERENCE",
                   "ref.color.teal.200"
                 ],
-                "line": 341
+                "line": 361
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14643,7 +15143,7 @@
                   "REFERENCE",
                   "ref.color.teal.250"
                 ],
-                "line": 343
+                "line": 363
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14706,7 +15206,7 @@
                   "REFERENCE",
                   "ref.color.teal.400"
                 ],
-                "line": 345
+                "line": 365
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14769,7 +15269,7 @@
                   "REFERENCE",
                   "ref.color.teal.425"
                 ],
-                "line": 347
+                "line": 367
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14832,7 +15332,7 @@
                   "REFERENCE",
                   "ref.color.teal.550"
                 ],
-                "line": 349
+                "line": 369
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14895,7 +15395,7 @@
                   "REFERENCE",
                   "ref.color.teal.575"
                 ],
-                "line": 351
+                "line": 371
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14960,7 +15460,7 @@
                   "REFERENCE",
                   "ref.color.purple.300"
                 ],
-                "line": 353
+                "line": 373
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -15023,7 +15523,7 @@
                   "REFERENCE",
                   "ref.color.purple.625"
                 ],
-                "line": 355
+                "line": 375
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -15088,7 +15588,7 @@
                   "REFERENCE",
                   "ref.color.olive.200"
                 ],
-                "line": 357
+                "line": 377
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -15151,7 +15651,7 @@
                   "REFERENCE",
                   "ref.color.olive.550"
                 ],
-                "line": 359
+                "line": 379
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -15215,7 +15715,7 @@
                 "REFERENCE",
                 "ref.color.white-alpha-4"
               ],
-              "line": 361
+              "line": 381
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15282,7 +15782,7 @@
                 "REFERENCE",
                 "ref.color.white-alpha-18"
               ],
-              "line": 363
+              "line": 383
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15349,7 +15849,7 @@
                 "REFERENCE",
                 "ref.color.white-alpha-52"
               ],
-              "line": 365
+              "line": 385
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15416,7 +15916,7 @@
                 "REFERENCE",
                 "ref.color.white-alpha-72"
               ],
-              "line": 367
+              "line": 387
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15483,7 +15983,7 @@
                 "REFERENCE",
                 "ref.color.white-alpha-92"
               ],
-              "line": 369
+              "line": 389
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15550,7 +16050,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-6"
               ],
-              "line": 371
+              "line": 391
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15625,7 +16125,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-10"
               ],
-              "line": 373
+              "line": 393
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15700,7 +16200,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-14"
               ],
-              "line": 375
+              "line": 395
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15798,7 +16298,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-72"
               ],
-              "line": 377
+              "line": 397
             },
             "sourceDocuments": [],
             "sourceAnnotations": {},
@@ -15861,7 +16361,7 @@
                 "REFERENCE",
                 "ref.color.white-alpha-10"
               ],
-              "line": 379
+              "line": 399
             },
             "sourceDocuments": [],
             "sourceAnnotations": {},
@@ -15924,7 +16424,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-20"
               ],
-              "line": 381
+              "line": 401
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15999,7 +16499,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-26"
               ],
-              "line": 383
+              "line": 403
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -16074,7 +16574,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-4"
               ],
-              "line": 385
+              "line": 405
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -16138,7 +16638,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-25"
               ],
-              "line": 387
+              "line": 407
             },
             "reviewIssues": [],
             "localTokenConsumers": [
@@ -16183,7 +16683,7 @@
                   "REFERENCE",
                   "ref.shadow.offset.0"
                 ],
-                "line": 389
+                "line": 409
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -16367,7 +16867,7 @@
                   "REFERENCE",
                   "ref.shadow.offset.2"
                 ],
-                "line": 391
+                "line": 411
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -16459,7 +16959,7 @@
                   "REFERENCE",
                   "ref.shadow.offset.3"
                 ],
-                "line": 393
+                "line": 413
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -16516,7 +17016,7 @@
                   "REFERENCE",
                   "ref.shadow.offset.6"
                 ],
-                "line": 395
+                "line": 415
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -16573,7 +17073,7 @@
                   "REFERENCE",
                   "ref.shadow.offset.8"
                 ],
-                "line": 397
+                "line": 417
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -16665,7 +17165,7 @@
                   "REFERENCE",
                   "ref.shadow.offset.16"
                 ],
-                "line": 399
+                "line": 419
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -16759,7 +17259,7 @@
                   "REFERENCE",
                   "ref.shadow.blur.6"
                 ],
-                "line": 401
+                "line": 421
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -16851,7 +17351,7 @@
                   "REFERENCE",
                   "ref.shadow.blur.10"
                 ],
-                "line": 403
+                "line": 423
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -16908,7 +17408,7 @@
                   "REFERENCE",
                   "ref.shadow.blur.20"
                 ],
-                "line": 405
+                "line": 425
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -17000,7 +17500,7 @@
                   "REFERENCE",
                   "ref.shadow.blur.36"
                 ],
-                "line": 407
+                "line": 427
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -17094,7 +17594,7 @@
                   "REFERENCE",
                   "ref.shadow.spread.0"
                 ],
-                "line": 409
+                "line": 429
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -17281,7 +17781,7 @@
                 "REFERENCE",
                 "ref.size.16"
               ],
-              "line": 411
+              "line": 431
             },
             "sourceDocuments": [
               "Icons.md"
@@ -17321,7 +17821,7 @@
                 "REFERENCE",
                 "ref.size.20"
               ],
-              "line": 413
+              "line": 433
             },
             "sourceDocuments": [
               "Icons.md"
@@ -17361,7 +17861,7 @@
                 "REFERENCE",
                 "ref.size.24"
               ],
-              "line": 415
+              "line": 435
             },
             "sourceDocuments": [
               "Icons.md"
@@ -17401,7 +17901,7 @@
                 "REFERENCE",
                 "ref.size.32"
               ],
-              "line": 417
+              "line": 437
             },
             "sourceDocuments": [
               "Icons.md"
@@ -17441,7 +17941,7 @@
                 "REFERENCE",
                 "ref.size.40"
               ],
-              "line": 419
+              "line": 439
             },
             "sourceDocuments": [
               "Layout.md"
@@ -17485,7 +17985,7 @@
                   "REFERENCE",
                   "ref.size.width.8-rem"
                 ],
-                "line": 421
+                "line": 441
               },
               "sourceDocuments": [
                 "Layout.md"
@@ -17527,7 +18027,7 @@
                   "REFERENCE",
                   "ref.size.width.16-rem"
                 ],
-                "line": 423
+                "line": 443
               },
               "sourceDocuments": [
                 "Layout.md"
@@ -17569,7 +18069,7 @@
                 "REFERENCE",
                 "ref.number.24"
               ],
-              "line": 425
+              "line": 445
             },
             "sourceDocuments": [
               "Icons.md"
@@ -17606,7 +18106,7 @@
                 "REFERENCE",
                 "ref.number.2-25"
               ],
-              "line": 427
+              "line": 447
             },
             "sourceDocuments": [
               "Icons.md"
@@ -17624,6 +18124,82 @@
                 "ref.number.2-25"
               ],
               "line": 1
+            }
+          }
+        }
+      }
+    },
+    "opacity": {
+      "data-area-fade": {
+        "start": {
+          "$type": "number",
+          "$value": 0.14,
+          "$description": "Tint at the upper stop of the data area gradient.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "data-area-fade-2026-12-09",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.opacity.data-area-fade.start"
+                ],
+                "line": 449
+              },
+              "sourceAnnotations": {
+                "token": "ref.opacity.data-area-fade.start"
+              },
+              "reviewIssues": [],
+              "adoptionApproval": "data-area-fade-2026-12-09",
+              "localTokenConsumers": [
+                "rds.opacity.data-area-fade.start"
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.opacity.data-area-fade.start"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
+        "end": {
+          "$type": "number",
+          "$value": 0,
+          "$description": "Transparent lower stop of the data area gradient.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "data-area-fade-2026-12-09",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.opacity.data-area-fade.end"
+                ],
+                "line": 451
+              },
+              "sourceAnnotations": {
+                "token": "ref.opacity.data-area-fade.end"
+              },
+              "reviewIssues": [],
+              "adoptionApproval": "data-area-fade-2026-12-09",
+              "localTokenConsumers": [
+                "rds.opacity.data-area-fade.end"
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.opacity.data-area-fade.end"
+                ],
+                "line": 1
+              }
             }
           }
         }

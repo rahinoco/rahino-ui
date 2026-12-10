@@ -29,7 +29,7 @@ export function MetricCardGrid({
   className,
   gap = 'md',
 }: MetricCardGridProps) {
-  const gapClass = gap === 'sm' ? 'gap-3' : gap === 'lg' ? 'gap-6' : 'gap-4';
+  const gapClass = gap === 'sm' ? 'gap-(--rds-space-200)' : gap === 'lg' ? 'gap-(--rds-space-400)' : 'gap-(--rds-space-300)';
 
   return (
     <div className={twMerge(clsx(PRESET_CLASS[preset], gapClass, 'items-stretch'), className)}>

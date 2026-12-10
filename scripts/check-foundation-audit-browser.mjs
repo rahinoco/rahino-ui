@@ -55,7 +55,7 @@ try {
   await time.click(); assert(await modal.getByRole('button', { name: '09', exact: true }).isVisible());
   await time.press('Escape'); assert(await modal.isVisible());
   const close = modal.getByRole('button', { name: 'Close', exact: true }); await close.focus(); await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab');
-  assert.equal(await close.evaluate(el => getComputedStyle(el).outlineWidth), '2px'); assert.equal(await close.locator('svg').count(), 1);
+  assert.equal(await close.locator('.rds-button__face').evaluate(face => getComputedStyle(face, '::after').outlineWidth), '2px'); assert.equal(await close.locator('svg').count(), 1);
   await close.click(); await modal.waitFor({ state: 'detached' }); assert.deepEqual(errors, []);
   console.log('PASS: table helper semantic colors in both themes, native radius, one-icon row action and propagation, reduced-motion loading, RTL confirmation DOM/visual order and canonical modal close focus.');
 } finally { await browser.close(); }

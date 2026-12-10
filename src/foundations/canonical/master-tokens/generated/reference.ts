@@ -250,6 +250,10 @@ export const REFERENCE = {
   "ref.color.plum.925": "#291823",
   /** @token ref.color.plum.950 */
   "ref.color.plum.950": "#1E0515",
+  /** @token ref.color.plum.625-alpha-18 */
+  "ref.color.plum.625-alpha-18": "rgb(130 68 101 / 0.18)",
+  /** @token ref.color.plum.350-alpha-18 */
+  "ref.color.plum.350-alpha-18": "rgb(225 143 189 / 0.18)",
   /** @token ref.color.gray-cool.250 */
   "ref.color.gray-cool.250": "#A4BECD",
   /** @token ref.color.gray-cool.450 */
@@ -274,6 +278,10 @@ export const REFERENCE = {
   "ref.color.green.600": "#216E43",
   /** @token ref.color.green.775 */
   "ref.color.green.775": "#203B2A",
+  /** @token ref.color.green.600-alpha-18 */
+  "ref.color.green.600-alpha-18": "rgb(33 110 67 / 0.18)",
+  /** @token ref.color.green.200-alpha-18 */
+  "ref.color.green.200-alpha-18": "rgb(135 220 164 / 0.18)",
   /** @token ref.color.amber.50 */
   "ref.color.amber.50": "#FEF3DF",
   /** @token ref.color.amber.175 */
@@ -296,6 +304,10 @@ export const REFERENCE = {
   "ref.color.amber.775": "#40341D",
   /** @token ref.color.amber.925 */
   "ref.color.amber.925": "#1B1407",
+  /** @token ref.color.amber.575-alpha-18 */
+  "ref.color.amber.575-alpha-18": "rgb(138 90 18 / 0.18)",
+  /** @token ref.color.amber.175-alpha-18 */
+  "ref.color.amber.175-alpha-18": "rgb(240 200 111 / 0.18)",
   /** @token ref.color.red.50 */
   "ref.color.red.50": "#FCE9EB",
   /** @token ref.color.red.225 */
@@ -318,6 +330,10 @@ export const REFERENCE = {
   "ref.color.red.750": "#562A2F",
   /** @token ref.color.red.800 */
   "ref.color.red.800": "#42262B",
+  /** @token ref.color.red.575-alpha-18 */
+  "ref.color.red.575-alpha-18": "rgb(181 70 80 / 0.18)",
+  /** @token ref.color.red.275-alpha-18 */
+  "ref.color.red.275-alpha-18": "rgb(244 151 159 / 0.18)",
   /** @token ref.color.blue.50 */
   "ref.color.blue.50": "#E2ECF8",
   /** @token ref.color.blue.200 */
@@ -338,6 +354,10 @@ export const REFERENCE = {
   "ref.color.blue.600": "#345E91",
   /** @token ref.color.blue.775 */
   "ref.color.blue.775": "#23354B",
+  /** @token ref.color.blue.575-alpha-18 */
+  "ref.color.blue.575-alpha-18": "rgb(56 110 170 / 0.18)",
+  /** @token ref.color.blue.275-alpha-18 */
+  "ref.color.blue.275-alpha-18": "rgb(134 185 238 / 0.18)",
   /** @token ref.color.teal.200 */
   "ref.color.teal.200": "#8AD3BF",
   /** @token ref.color.teal.250 */
@@ -426,4 +446,8 @@ export const REFERENCE = {
   "ref.number.24": 24,
   /** @token ref.number.2-25 */
   "ref.number.2-25": 2.25,
+  /** @token ref.opacity.data-area-fade.start */
+  "ref.opacity.data-area-fade.start": 0.14,
+  /** @token ref.opacity.data-area-fade.end */
+  "ref.opacity.data-area-fade.end": 0,
 } as const;

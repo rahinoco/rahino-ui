@@ -9,10 +9,10 @@ Breadcrumbs describe the page hierarchy. The sidebar provides primary navigation
 
 ## First recipe
 
-- Pass parent links in root-to-leaf order and use a stable, real URL per parent. The current page is text with `aria-current="page"`. With no parents, the component renders nothing.
+- Pass ancestors in root-to-leaf order. Provide an href for each destination. Omit the href for a parent without a page to prefix the next destination or current page with its name and a colon. The current page is text with `aria-current="page"`. With no parents, the component renders nothing.
 - The named `nav` contains an ordered list. Tab follows native link order, and decorative chevrons are hidden from assistive technology. Override `label` for localized navigation names. [W3C APG](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/)
-- The list inherits direction and the chevron mirrors in RTL. Narrow layouts wrap the trail, keeping separators together with the items they introduce. Long labels can wrap without clipping.
+- The list inherits direction and the chevron mirrors in RTL. When the trail exceeds the available width, an ellipsis hides ancestor links while keeping the current page visible. The root stays visible when it fits alongside the ellipsis and current page. Activate the ellipsis to reveal the hidden links. The expanded trail and long labels can wrap.
 - The recipe uses `label.sm`, `ink.primary` for the current page, `link.fg` for parent links, and `ink.tertiary` for separators. Lucide separators use `icon.size.sm` and `icon.stroke.width`.
-- Links use `size.touch.min`, `space.75`, `radius.4`, and the shared focus ring. The underline uses `border.width.default` and `space.50`, and thickens to `border.width.strong` on hover and press.
+- Links use `size.touch.min`, `space.75`, `radius.4`, and the shared focus ring. Breadcrumb links omit underlines in every state.
 
-The design-system frontend showcase at `/components/breadcrumb` has live parent links and direction and appearance controls. Review is required before adopting the recipe in a product.
+The design-system frontend showcase at `/components/breadcrumb` has live parent links and controls for direction, appearance, and trail length. Review is required before adopting the recipe in a product.

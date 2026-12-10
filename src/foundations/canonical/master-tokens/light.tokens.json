@@ -3465,6 +3465,163 @@
             }
           }
         }
+      },
+      "overlay": {
+        "error": {
+          "$type": "color",
+          "$value": "{ref.color.red.575-alpha-18}",
+          "$description": "Translucent error tint for a secondary background layer on a readable surface.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "semantic",
+              "adoptionApproval": "translucent-color-overlays-2026-12-06",
+              "source": {
+                "file": "Color.ts",
+                "exportPath": [
+                  "OVERLAY",
+                  "error",
+                  "light"
+                ],
+                "line": 321
+              },
+              "reviewIssues": [],
+              "capturedSource": {
+                "file": "Color.ts",
+                "exportPath": [
+                  "OVERLAY",
+                  "error",
+                  "light"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
+        "success": {
+          "$type": "color",
+          "$value": "{ref.color.green.600-alpha-18}",
+          "$description": "Translucent success tint for a secondary background layer on a readable surface.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "semantic",
+              "adoptionApproval": "translucent-color-overlays-2026-12-06",
+              "source": {
+                "file": "Color.ts",
+                "exportPath": [
+                  "OVERLAY",
+                  "success",
+                  "light"
+                ],
+                "line": 323
+              },
+              "reviewIssues": [],
+              "capturedSource": {
+                "file": "Color.ts",
+                "exportPath": [
+                  "OVERLAY",
+                  "success",
+                  "light"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
+        "info": {
+          "$type": "color",
+          "$value": "{ref.color.blue.575-alpha-18}",
+          "$description": "Translucent info tint for a secondary background layer on a readable surface.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "semantic",
+              "adoptionApproval": "translucent-color-overlays-2026-12-06",
+              "source": {
+                "file": "Color.ts",
+                "exportPath": [
+                  "OVERLAY",
+                  "info",
+                  "light"
+                ],
+                "line": 325
+              },
+              "reviewIssues": [],
+              "capturedSource": {
+                "file": "Color.ts",
+                "exportPath": [
+                  "OVERLAY",
+                  "info",
+                  "light"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
+        "warning": {
+          "$type": "color",
+          "$value": "{ref.color.amber.575-alpha-18}",
+          "$description": "Translucent warning tint for a secondary background layer on a readable surface.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "semantic",
+              "adoptionApproval": "translucent-color-overlays-2026-12-06",
+              "source": {
+                "file": "Color.ts",
+                "exportPath": [
+                  "OVERLAY",
+                  "warning",
+                  "light"
+                ],
+                "line": 327
+              },
+              "reviewIssues": [],
+              "capturedSource": {
+                "file": "Color.ts",
+                "exportPath": [
+                  "OVERLAY",
+                  "warning",
+                  "light"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
+        "brand": {
+          "$type": "color",
+          "$value": "{ref.color.plum.625-alpha-18}",
+          "$description": "Translucent brand tint for a secondary background layer on a readable surface.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "semantic",
+              "adoptionApproval": "translucent-color-overlays-2026-12-06",
+              "source": {
+                "file": "Color.ts",
+                "exportPath": [
+                  "OVERLAY",
+                  "brand",
+                  "light"
+                ],
+                "line": 329
+              },
+              "reviewIssues": [],
+              "capturedSource": {
+                "file": "Color.ts",
+                "exportPath": [
+                  "OVERLAY",
+                  "brand",
+                  "light"
+                ],
+                "line": 1
+              }
+            }
+          }
+        }
       }
     },
     "veil": {

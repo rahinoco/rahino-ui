@@ -8,6 +8,7 @@ The progress components are review candidates.
 | `CircularProgress` | Standalone percentages, steps, and compact indicators for tasks such as synchronization. Use `showLabel` for the default value, `centerLabel` for short custom text, or `centerIcon={Clock}` for in-progress feedback at any size. Use `size="lg"` and `centerDate="۸ اسفند"` to show a milestone date with the day above the month. |
 | `CircularProgressStatus` | Show a completed, failed, or needs-attention outcome when the result is the relevant information. Use `success` for a green check, `error` for a red cross, or `warning` for a yellow exclamation mark. Supply a label that names the outcome and task. |
 | `ProgressState` | Show a compact status next to a task, upload, or operation in a list or table. Use `info` for work in progress (clock), `success` for completion (check), `warning` for work that needs review (exclamation mark), `error` for a failure (cross), and `unidentified` for an unknown or not-yet-started task (plain gray circle). |
+| `ProgressStepper` | Show the stages of a sequential wizard such as checkout, signup, or initial setup. Use short stage titles that fit across the form. |
 
 Pass a task-specific `label` for the accessible name. All three components accept `aria-describedby` for external context. Pair a meaningful status with visible text so it can be understood without distinguishing colors. The progress icons are decorative. A center date is included in the accessible description, and the progress value remains available to assistive technology.
 
@@ -32,6 +33,16 @@ Combine `centerDate` with `status` to show how work is tracking against a milest
 The `error` progress status tints the track and any internal text with foundation error colors. At zero, the tinted track remains visible and the value is still 0% or zero completed steps.
 
 Percentages are constrained to 0–100. Step mode takes `step` and `totalSteps`, displays the completed count, and exposes the step range to assistive technology. Step values are truncated to integers, totals are constrained to at least 1, and non-finite progress values render as 0. Direction inherits from the surrounding layout and can be overridden with `dir`. The `locale` prop defaults to `fa-IR`.
+
+## Wizard progress
+
+`ProgressStepper` shows stages in reading order with a label, status, and linear track for each stage. The wizard owns navigation and validation. Set the zero-based `currentStep` to the active stage and pass `steps.length` when the wizard is complete. Earlier stages are complete and later stages are upcoming. Supply `currentProgress` only when the current stage has a measurable percentage. Set `currentStatus` to `warning` or `error` when that stage needs attention, and explain what the user needs to address in the form.
+
+Both variants support `statusDisplay="icon-and-text"` (default), `"icon"` with an accessible name, `"text"`, and `"none"`. With `"none"`, the status stays available to assistive technology and takes up no space in the layout. Use `statusPlacement="below"` to show visible status under each bar. The default `"above"` places it between the stage title and bar.
+
+Use `variant="solid"` for wizard stages that are tracked by state alone. Each bar uses a single color across its full width: brand for completed stages, `surface.subtle` for the current stage, and `surface.sunken` for upcoming stages. Solid status icons use brand ink for completed stages and neutral ink for current and upcoming stages. Warning and error keep their glyphs and labels. Bar colors transition with foundation feedback motion and respect reduced motion. The default `variant="progress"` supports percentages and uses semantic status colors.
+
+The ordered list exposes the current stage with `aria-current="step"`. Direction inherits from the form and can be overridden with `dir`. The built-in status text is Persian or English based on `locale`. Override `statusLabels` for other languages. Review the stepper under `/components/progress#wizard-stepper`.
 
 ## Sizing for review
 
