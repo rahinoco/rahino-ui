@@ -1,77 +1,123 @@
-/**
- * @fileoverview Badge — semantic + palette variants. Purple removed (use primary).
- */
-
 import { clsx } from 'clsx';
-import type { ComponentPropsWithoutRef, ReactNode } from 'react';
+import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from 'react';
 
+import type { SPACING } from '@/foundations/metrics';
 import type { UiIcon } from '@/types/icon';
+import { toPersianDigits } from '@/utils/persianDigits';
 
-type BadgeVariant =
-  | 'emerald'
-  | 'success'
-  | 'blue'
-  | 'primary'
-  | 'rose'
-  | 'error'
-  | 'danger'
-  | 'amber'
-  | 'warning'
-  | 'purple'
-  | 'slate'
-  | 'outline';
+export type BadgeColor = 'neutral' | 'primary' | 'info' | 'success' | 'warning' | 'danger';
+export type BadgeAppearance = 'solid' | 'subtle';
+export type BadgeShape = 'circle' | 'pill' | 'rounded';
+export type BadgeSize = 'xs' | 'sm' | 'md' | 'lg';
+export type BadgeOverlap = 'none' | 'half' | 'full';
+type SpacingStep = `${keyof typeof SPACING}`;
+export type BadgeOffset = SpacingStep | `-${Exclude<SpacingStep, '0'>}`;
 
-type BadgeSize = 'sm' | 'md' | 'lg';
+export const BADGE_PLACEMENTS = [
+  'top-start', 'top-center', 'top-end',
+  'center-start', 'center-end',
+  'bottom-start', 'bottom-center', 'bottom-end',
+] as const;
+export type BadgePlacement = typeof BADGE_PLACEMENTS[number];
 
-const VARIANTS: Record<BadgeVariant, string> = {
-  emerald: 'bg-success-100 text-success-700',
-  success: 'bg-success-100 text-success-700',
-  blue: 'bg-primary-100 text-primary-700',
-  primary: 'bg-primary-100 text-primary-700',
-  rose: 'bg-error-100 text-error-700',
-  error: 'bg-error-100 text-error-700',
-  danger: 'bg-error-100 text-error-700',
-  amber: 'bg-warning-50 text-warning-700',
-  warning: 'bg-warning-50 text-warning-700',
-  purple: 'bg-primary-100 text-primary-700',
-  slate: 'bg-slate-100 text-slate-600',
-  outline: 'bg-bg-muted text-fg-muted',
-};
+const legacyColors = {
+  emerald: 'success', success: 'success', blue: 'primary', primary: 'primary',
+  rose: 'danger', error: 'danger', danger: 'danger', amber: 'warning',
+  warning: 'warning', purple: 'primary', slate: 'neutral', outline: 'neutral',
+} as const satisfies Record<string, BadgeColor>;
 
-const SIZES: Record<BadgeSize, string> = {
-  sm: 'text-[9px] px-2 py-0.5 rounded-md uppercase tracking-widest',
-  md: 'text-[11px] px-2.5 py-1.5 rounded-xl',
-  lg: 'text-xs px-3 py-2 rounded-xl',
-};
+type IndicatorLabel =
+  | { 'aria-label': string }
+  | { 'aria-labelledby': string }
+  | { 'aria-hidden': true | 'true' };
 
-export interface BadgeProps extends ComponentPropsWithoutRef<'span'> {
-  children?: ReactNode;
-  variant?: BadgeVariant;
+type BadgeContent =
+  | { content?: 'text' | 'icon-text'; children?: ReactNode; icon?: UiIcon; count?: never }
+  | ({ content: 'dot'; children?: never; icon?: never; count?: never } & IndicatorLabel)
+  | ({ content: 'icon'; children?: never; icon: UiIcon; count?: never } & IndicatorLabel)
+  | { content?: 'counter'; children?: never; icon?: never; count: number };
+
+export type BadgeProps = Omit<ComponentPropsWithoutRef<'span'>, 'color' | 'content' | 'children'> & BadgeContent & {
+  color?: BadgeColor;
+  appearance?: BadgeAppearance;
+  shape?: BadgeShape;
   size?: BadgeSize;
-  icon?: UiIcon;
-  className?: string;
+  /** @deprecated Use color and appearance instead. */
+  variant?: keyof typeof legacyColors;
+  max?: number;
+  hideZero?: boolean;
+  locale?: 'en' | 'fa';
+  /** Positions the badge against its containing block. Omit for an inline badge. */
+  placement?: BadgePlacement;
+  /** Fraction of the badge inside the parent on an anchored edge. */
+  overlap?: BadgeOverlap;
+  /** Signed spacing tokens. Positive values move toward inline-end and block-end. */
+  offset?: { inline?: BadgeOffset; block?: BadgeOffset };
+};
+
+function spacingOffset(offset: BadgeOffset) {
+  return offset.startsWith('-')
+    ? `calc(-1 * var(--rds-space-${offset.slice(1)}))`
+    : `var(--rds-space-${offset})`;
 }
 
 export default function Badge({
-  children,
-  variant = 'slate',
-  size = 'md',
-  icon: Icon,
-  className,
-  ...props
+  content, children, icon: Icon, count, max = 99, hideZero = false, locale = 'en',
+  color, appearance, shape, size = 'md', variant, placement, overlap = 'half', offset,
+  className, style, role, 'aria-label': label, 'aria-labelledby': labelledBy, ...props
 }: BadgeProps) {
+  const kind = content ?? (count !== undefined ? 'counter' : Icon ? (children == null ? 'icon' : 'icon-text') : 'text');
+  const indicator = kind === 'dot' || kind === 'icon';
+  const counter = kind === 'counter';
+  const value = count !== undefined && Number.isFinite(count) ? Math.max(0, Math.trunc(count)) : undefined;
+  if (counter && (value === undefined || (hideZero && value === 0))) return null;
+
+  const limit = Number.isFinite(max) ? Math.max(0, Math.trunc(max)) : Infinity;
+  const overflow = value !== undefined && value > limit;
+  const badgeShape = shape ?? (indicator || counter ? 'circle' : 'rounded');
+  const square = indicator || (badgeShape === 'circle' && value !== undefined && value < 10 && !overflow);
+  const formatCount = (number: number) => {
+    const digits = number.toLocaleString('en-US', { useGrouping: false });
+    return locale === 'fa' ? toPersianDigits(digits) : digits;
+  };
+  const countText = value === undefined ? undefined : overflow ? `${formatCount(limit)}+` : formatCount(value);
+  const countLabel = value !== undefined && !labelledBy
+    ? label || (overflow ? formatCount(value) : undefined)
+    : undefined;
+  const roleLabel = countLabel === undefined ? label : undefined;
+  const hidden = props['aria-hidden'] ?? (indicator && !label && !labelledBy ? true : undefined);
+
+  const badgeStyle = {
+    ...(placement && offset?.inline !== undefined && { '--rds-badge-offset-inline': spacingOffset(offset.inline) }),
+    ...(placement && offset?.block !== undefined && { '--rds-badge-offset-block': spacingOffset(offset.block) }),
+    ...style,
+  } as CSSProperties;
+
   return (
     <span
-      className={clsx(
-        'inline-flex items-center gap-1.5 border-0 font-black shadow-sm tabular-nums font-sans transition-colors',
-        VARIANTS[variant] || VARIANTS.slate,
-        SIZES[size],
-        className
-      )}
       {...props}
+      className={clsx('rds-badge', className)}
+      style={badgeStyle}
+      role={role ?? (roleLabel || labelledBy ? (indicator ? 'img' : 'group') : undefined)}
+      aria-label={roleLabel}
+      aria-labelledby={labelledBy}
+      aria-hidden={hidden}
+      data-content={kind}
+      data-color={color ?? (variant && legacyColors[variant]) ?? 'neutral'}
+      data-appearance={appearance ?? (kind === 'dot' || counter ? 'solid' : 'subtle')}
+      data-shape={badgeShape}
+      data-square={square || undefined}
+      data-size={size}
+      data-placement={placement}
+      data-overlap={placement ? overlap : undefined}
     >
-      {Icon && <Icon size={size === 'sm' ? 10 : 14} strokeWidth={2.5} />}
-      {children}
+      {Icon && <Icon className="rds-badge__icon" aria-hidden="true" focusable="false" />}
+      {counter ? (
+        <>
+          {countLabel && <span className="sr-only">{countLabel}</span>}
+          <bdi className="rds-badge__count" dir="ltr" aria-hidden={Boolean(countLabel || labelledBy) || undefined}>{countText}</bdi>
+        </>
+      ) : children}
     </span>
   );
 }

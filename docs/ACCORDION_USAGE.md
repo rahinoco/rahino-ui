@@ -16,15 +16,17 @@ import { Accordion, AccordionItem } from '@rahinoco/rahino-ui';
 ```
 
 - Start closed by default, or pass `defaultExpandedIds` to open relevant items initially. Pass `expandedIds` and `onExpandedChange` to own the state in the parent. Both modes allow closing every item. Use stable, unique item values.
+- Use the default `solid` variant for standalone items. Use `variant="plain"` to show the surrounding surface through the accordion, with feedback on the header during interaction.
+- Use `variant="veil"` with `veil={{ background: 'controlled', environment }}` on a backdrop where you have checked text, control, and focus contrast. Supply the active `VeilEnvironment` for the surface. Choose `background: 'unknown'` if the backdrop varies unpredictably. The Veil resolver picks the opaque fallback for unknown backdrops, higher contrast, reduced transparency, forced colors, or unavailable backdrop blur.
 - Set `headingLevel` to fit the document outline. Keep labels short and place links and form controls inside the panel. Add `region` selectively for substantial panels that benefit from a named landmark.
 - Use `disabled` when an item needs to remain visible and is temporarily unavailable. Explain the reason in visible copy. Collapsing keeps panel content mounted and makes it inert, so local form state survives reopening. If a form needs to exclude collapsed fields from validation or submission, manage that in the form.
 - Enter and Space toggle the focused header. Tab and Shift+Tab follow document order. Up and Down wrap between enabled headers in the same accordion, and Home and End go to the first and last enabled headers. The layout inherits direction, so the chevron stays at inline-end and points down or up in both directions. The OS reduced-motion preference is honored, and `reduceMotion` can also be set explicitly.
 
 ## Design decisions
 
-The [Data Table disclosure](../src/components/DataTable/DataTable.tsx) supplied the vertical chevron, surface relationship and natural-height reveal. Accordion reuses the shared ghost Button and the same chevron. Its panel animates on the foundation feedback duration and standard easing, and expanded content stays mounted so controls can keep their state. The Data Table retains its own row state and markup.
+The [Data Table disclosure](../src/components/DataTable/DataTable.tsx) supplied the vertical chevron, surface relationship and natural-height reveal. The accordion heading contains a native disclosure button styled by the Accordion recipe and reuses the vertical chevron. Its panel animates on the foundation feedback duration and standard easing, and expanded content stays mounted so controls can keep their state. The Veil variant uses the shared level 400 VeilPanel without lift.
 
-The candidate uses one visual recipe and two expansion modes. Additional density settings, icon positions and persistent expansion have no current product requirement. A page that needs bulk expansion can compose it with controlled state. The [showcase](/components/accordion) covers both modes, disabled and interactive states, RTL/LTR, and light and dark appearance. Design approval is pending before product adoption.
+The [showcase](/components/accordion) covers all three variants, both expansion modes, disabled and interactive states, RTL/LTR, light and dark appearance, and the reduced-transparency fallback. Design approval is pending before product adoption.
 
 ## Reference review
 

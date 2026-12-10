@@ -3622,6 +3622,161 @@
             }
           }
         }
+      },
+      "identity": {
+        "on-fill": {
+          "$type": "color",
+          "$value": "{ref.color.gray-warm.875}",
+          "$description": "Text and icons on identity color fills.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "semantic",
+              "adoptionApproval": "identity-fallback-colors-2026-12-10",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.gray-warm.875"
+                ],
+                "line": 2
+              },
+              "reviewIssues": [],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.gray-warm.875"
+                ],
+                "line": 147
+              }
+            }
+          }
+        },
+        "teal": {
+          "bg": {
+            "$type": "color",
+            "$value": "{ref.color.teal.250}",
+            "$description": "Decorative teal fill for an identity marker such as a monogram.",
+            "$extensions": {
+              "rahino": {
+                "status": "adopted",
+                "layer": "semantic",
+                "adoptionApproval": "identity-fallback-colors-2026-12-10",
+                "source": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.teal.250"
+                  ],
+                  "line": 2
+                },
+                "reviewIssues": [],
+                "capturedSource": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.teal.250"
+                  ],
+                  "line": 363
+                }
+              }
+            }
+          }
+        },
+        "blue": {
+          "bg": {
+            "$type": "color",
+            "$value": "{ref.color.blue.300}",
+            "$description": "Decorative blue fill for an identity marker such as a monogram.",
+            "$extensions": {
+              "rahino": {
+                "status": "adopted",
+                "layer": "semantic",
+                "adoptionApproval": "identity-fallback-colors-2026-12-10",
+                "source": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.blue.300"
+                  ],
+                  "line": 2
+                },
+                "reviewIssues": [],
+                "capturedSource": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.blue.300"
+                  ],
+                  "line": 343
+                }
+              }
+            }
+          }
+        },
+        "purple": {
+          "bg": {
+            "$type": "color",
+            "$value": "{ref.color.purple.300}",
+            "$description": "Decorative purple fill for an identity marker such as a monogram.",
+            "$extensions": {
+              "rahino": {
+                "status": "adopted",
+                "layer": "semantic",
+                "adoptionApproval": "identity-fallback-colors-2026-12-10",
+                "source": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.purple.300"
+                  ],
+                  "line": 2
+                },
+                "reviewIssues": [],
+                "capturedSource": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.purple.300"
+                  ],
+                  "line": 373
+                }
+              }
+            }
+          }
+        },
+        "amber": {
+          "bg": {
+            "$type": "color",
+            "$value": "{ref.color.amber.225}",
+            "$description": "Decorative amber fill for an identity marker such as a monogram.",
+            "$extensions": {
+              "rahino": {
+                "status": "adopted",
+                "layer": "semantic",
+                "adoptionApproval": "identity-fallback-colors-2026-12-10",
+                "source": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.amber.225"
+                  ],
+                  "line": 2
+                },
+                "reviewIssues": [],
+                "capturedSource": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.amber.225"
+                  ],
+                  "line": 291
+                }
+              }
+            }
+          }
+        }
       }
     },
     "veil": {

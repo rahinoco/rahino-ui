@@ -2331,6 +2331,21 @@
         "rds.opacity.data-area-fade.end"
       ],
       "scope": "Reusable opacity stops for single-series data area gradients."
+    },
+    {
+      "approval": "identity-fallback-colors-2026-12-10",
+      "sets": [
+        "light",
+        "dark"
+      ],
+      "paths": [
+        "rds.color.identity.on-fill",
+        "rds.color.identity.teal.bg",
+        "rds.color.identity.blue.bg",
+        "rds.color.identity.purple.bg",
+        "rds.color.identity.amber.bg"
+      ],
+      "scope": "Decorative identity fills and matching ink for monograms and profile placeholders, using existing palette references."
     }
   ],
   "approvedSemanticRemovals": [

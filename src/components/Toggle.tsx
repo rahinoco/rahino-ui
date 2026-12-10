@@ -60,8 +60,8 @@ export function Toggle({
         if (!event.defaultPrevented) setChecked(!isChecked);
       }}
     >
-      <span className="rds-toggle__track" aria-hidden="true">
-        <span className="rds-toggle__thumb" />
+      <span className="rds-toggle__track-slot" aria-hidden="true">
+        <span className="rds-toggle__track" />
       </span>
       {(label != null || description != null) && (
         <span className="rds-toggle__copy">

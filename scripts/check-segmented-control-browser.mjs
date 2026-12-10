@@ -7,11 +7,12 @@ import { build } from 'vite';
 import react from '@vitejs/plugin-react';
 const require = createRequire(import.meta.url);
 let playwright;
-try { playwright = require('playwright'); } catch { playwright = require(path.join(process.env.USERPROFILE, '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright')); }
+try { playwright = require('playwright'); }
+catch { playwright = require(process.env.RAHINO_PLAYWRIGHT_PATH || path.join(process.env.USERPROFILE, '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright')); }
 const root = fileURLToPath(new URL('..', import.meta.url));
 const output = path.join(root, 'tmp-verify/segmented-control');
 fs.mkdirSync(output, { recursive: true });
-const bundle = await build({ root, configFile: false, plugins: [react()], define: { 'process.env.NODE_ENV': '"production"' }, build: { write: false, lib: { entry: path.join(root, 'scripts/segmented-control-review-fixture.tsx'), formats: ['es'], fileName: 'review' } } });
+const bundle = await build({ root, configFile: false, plugins: [react()], resolve: { alias: { '@': path.join(root, 'src') } }, define: { 'process.env.NODE_ENV': '"production"' }, build: { write: false, lib: { entry: path.join(root, 'scripts/segmented-control-review-fixture.tsx'), formats: ['es'], fileName: 'review' } } });
 const assets = (Array.isArray(bundle) ? bundle : [bundle]).flatMap(result => result.output);
 const styles = assets.filter(asset => asset.type === 'asset' && asset.fileName.endsWith('.css')).map(asset => asset.source).join('\n');
 const script = assets.find(asset => asset.type === 'chunk').code;
@@ -95,48 +96,58 @@ try {
   for (const dir of ['ltr', 'rtl']) await checkClippedSelection(page, dir, (x, y) => page.mouse.click(x, y));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await checkClippedSelection(page, 'rtl', (x, y) => page.mouse.click(x, y), true);
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  // Measure settled paint across the matrix without waiting for transitions per state.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
 
-  for (const theme of ['light', 'dark']) for (const contrast of ['standard', 'more']) for (const dir of ['rtl', 'ltr']) for (const tone of ['neutral', 'brand']) for (const size of ['sm', 'md', 'lg']) for (const icons of [false, true]) {
-    await configure(page, { theme, contrast, dir, tone, size, icons, disabled: false });
+  const appearances = ['contained', 'ghost'];
+  const tones = ['neutral', 'brand', 'inverse'];
+  for (const theme of ['light', 'dark']) for (const contrast of ['standard', 'more']) for (const dir of ['rtl', 'ltr']) for (const appearance of appearances) for (const tone of tones) for (const size of ['sm', 'md', 'lg']) for (const icons of [false, true]) {
+    await configure(page, { theme, contrast, dir, appearance, tone, size, icons, disabled: false, selectedDisabled: false, manual: true });
     assert((await page.locator('main').evaluate(el => getComputedStyle(el).colorScheme)).includes(theme), 'Theme actually resolves on the fixture');
-    const context = { theme, contrast, dir, tone, size, icons };
-    for (const reviewState of ['rest', 'hover-unselected', 'press-unselected', 'hover-selected', 'press-selected', 'focus', 'disabled']) {
+    const context = { theme, contrast, dir, appearance, tone, size, icons };
+    for (const reviewState of ['rest-selected', 'rest-unselected', 'hover-unselected', 'press-unselected', 'hover-selected', 'press-selected', 'focus-selected', 'focus-unselected', 'disabled-option', 'disabled-selected', 'disabled-group']) {
       await page.mouse.move(950, 800); await items.nth(0).evaluate(el => el.blur());
-      const selectedIndex = 0, target = reviewState.includes('unselected') ? items.nth(2) : items.nth(selectedIndex);
-      if (reviewState === 'disabled') await configure(page, { disabled: true });
+      const target = items.nth(reviewState === 'disabled-option' ? 1 : reviewState.includes('unselected') ? 2 : 0);
+      if (reviewState === 'disabled-selected') await configure(page, { selectedDisabled: true });
+      if (reviewState === 'disabled-group') await configure(page, { disabled: true });
       if (reviewState.includes('hover') || reviewState.includes('press')) await target.hover();
       if (reviewState.includes('press')) await page.mouse.down();
-      if (reviewState === 'focus') { await page.locator('#before').focus(); await page.keyboard.press('Tab'); }
-      // Finish paint transitions so contrast measurements use the actual end state.
-      await page.waitForTimeout(165);
+      if (reviewState.startsWith('focus')) {
+        await page.locator('#before').focus(); await page.keyboard.press('Tab');
+        if (reviewState === 'focus-unselected') await page.keyboard.press(dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight');
+      }
       const actual = await target.evaluate(el => {
         const style = getComputedStyle(el), track = el.closest('.rds-segmented__track');
         const plate = track.querySelector('.rds-segmented__plate');
-        return { radius: style.borderRadius, trackHeight: track.getBoundingClientRect().height, plateHeight: plate.getBoundingClientRect().height, border: style.borderWidth, shadow: style.boxShadow, color: style.color, overlay: style.backgroundColor, selected: el.getAttribute('aria-pressed') === 'true', plate: getComputedStyle(plate).backgroundColor, track: getComputedStyle(el.closest('.rds-segmented__viewport')).backgroundColor, focus: style.outlineColor, focusWidth: style.outlineWidth, focusOffset: style.outlineOffset, icons: el.querySelectorAll('svg').length, mark: getComputedStyle(el, '::after').backgroundColor };
+        return { radius: style.borderRadius, trackHeight: track.getBoundingClientRect().height, plateHeight: plate.getBoundingClientRect().height, border: style.borderWidth, shadow: style.boxShadow, color: style.color, overlay: style.backgroundColor, selected: el.getAttribute('aria-pressed') === 'true', plate: getComputedStyle(plate).backgroundColor, track: getComputedStyle(el.closest('.rds-segmented__viewport')).backgroundColor, canvas: getComputedStyle(el.closest('main')).backgroundColor, focus: style.outlineColor, focusWidth: style.outlineWidth, focusOffset: style.outlineOffset, icons: el.querySelectorAll('svg').length, disabled: el.disabled, plateDisabled: plate.hasAttribute('data-disabled') };
       });
       assert.equal(actual.radius, '8px'); assert.equal(actual.border, '0px'); assert.equal(actual.shadow, 'none'); assert.equal(actual.icons, icons ? 1 : 0);
       assert.equal(actual.trackHeight, { sm: 32, md: 40, lg: 48 }[size]);
       assert.equal(actual.plateHeight, actual.trackHeight - 8);
       assert.equal(await page.locator('#subject button[aria-pressed="true"]').count(), 1);
-      if (reviewState === 'focus') { assert.equal(actual.focusWidth, '2px'); assert.equal(actual.focusOffset, '0px'); }
-      if (reviewState !== 'disabled') {
-        const bg = over(rgb(actual.overlay), actual.selected ? rgb(actual.plate) : rgb(actual.track));
+      assert.equal(actual.track === 'rgba(0, 0, 0, 0)', appearance === 'ghost');
+      assert.equal(actual.disabled, reviewState.startsWith('disabled'));
+      assert.equal(actual.plateDisabled, reviewState === 'disabled-selected' || reviewState === 'disabled-group');
+      if (reviewState.startsWith('focus')) { assert.equal(actual.focusWidth, '2px'); assert.equal(actual.focusOffset, '0px'); }
+      if (!actual.disabled) {
+        const trackBg = over(rgb(actual.track), rgb(actual.canvas));
+        const bg = over(rgb(actual.overlay), actual.selected ? over(rgb(actual.plate), trackBg) : trackBg);
         const textContrast = ratio(rgb(actual.color), bg);
         if (textContrast < 4.5) findings.push({ ...context, state: reviewState, role: 'text', ratio: Number(textContrast.toFixed(4)), target: 4.5 });
-        if (reviewState === 'focus') { const focusContrast = ratio(rgb(actual.focus), bg); if (focusContrast < 3) findings.push({ ...context, state: reviewState, role: 'focus', ratio: Number(focusContrast.toFixed(4)), target: 3 }); }
+        if (reviewState.startsWith('focus')) { const focusContrast = ratio(rgb(actual.focus), trackBg); if (focusContrast < 3) findings.push({ ...context, state: reviewState, role: 'focus', ratio: Number(focusContrast.toFixed(4)), target: 3 }); }
       }
       if (reviewState.includes('press')) { await page.mouse.move(950, 800); await page.mouse.up(); }
       cases++;
     }
   }
-  await configure(page, { disabled: false, dir: 'rtl', size: 'md', icons: true, contrast: 'standard', theme: 'light' });
-  for (const tone of ['neutral', 'brand']) for (const theme of ['light', 'dark']) {
-    await configure(page, { tone, theme }); await page.locator('#before').focus(); await page.keyboard.press('Tab');
-    await page.screenshot({ path: path.join(output, `${tone}-${theme}.png`) });
+  await configure(page, { disabled: false, selectedDisabled: false, manual: false, dir: 'rtl', size: 'md', icons: true, contrast: 'standard', theme: 'light' });
+  for (const appearance of appearances) for (const tone of tones) for (const theme of ['light', 'dark']) {
+    await configure(page, { appearance, tone, theme }); await page.locator('#before').focus(); await page.keyboard.press('Tab');
+    await page.screenshot({ path: path.join(output, `${appearance}-${tone}-${theme}.png`) });
   }
   // Rapid retargeting settles over the selected item without changing other instances.
-  await configure(page, { dir: 'ltr', theme: 'light', tone: 'neutral' });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await configure(page, { dir: 'ltr', theme: 'light', appearance: 'contained', tone: 'neutral' });
   await items.nth(0).focus(); await page.keyboard.press('End'); await page.keyboard.press('Home'); await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(190);
   const aligned = await page.locator('#subject').evaluate(el => { const a = el.querySelector('[aria-pressed=true]').getBoundingClientRect(), b = el.querySelector('.rds-segmented__plate').getBoundingClientRect(); return Math.abs(a.x - b.x) < 1 && Math.abs(a.width - b.width) < 1; }); assert(aligned);

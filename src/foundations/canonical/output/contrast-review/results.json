@@ -463,6 +463,46 @@
           "ratio": 4.0824059338,
           "threshold": 3,
           "passes": true
+        },
+        {
+          "family": "Identity text on fill",
+          "foreground": "rds.color.identity.on-fill",
+          "background": "rds.color.identity.teal.bg",
+          "foregroundValue": "#211D20",
+          "backgroundValue": "#74CCB4",
+          "ratio": 8.7521382482,
+          "threshold": 4.5,
+          "passes": true
+        },
+        {
+          "family": "Identity text on fill",
+          "foreground": "rds.color.identity.on-fill",
+          "background": "rds.color.identity.blue.bg",
+          "foregroundValue": "#211D20",
+          "backgroundValue": "#85B7ED",
+          "ratio": 7.9234366602,
+          "threshold": 4.5,
+          "passes": true
+        },
+        {
+          "family": "Identity text on fill",
+          "foreground": "rds.color.identity.on-fill",
+          "background": "rds.color.identity.purple.bg",
+          "foregroundValue": "#211D20",
+          "backgroundValue": "#B8A1E6",
+          "ratio": 7.3565972427,
+          "threshold": 4.5,
+          "passes": true
+        },
+        {
+          "family": "Identity text on fill",
+          "foreground": "rds.color.identity.on-fill",
+          "background": "rds.color.identity.amber.bg",
+          "foregroundValue": "#211D20",
+          "backgroundValue": "#E5B567",
+          "ratio": 8.8299979699,
+          "threshold": 4.5,
+          "passes": true
         }
       ],
       "failures": [
@@ -931,6 +971,46 @@
           "ratio": 4.0824059338,
           "threshold": 3,
           "passes": true
+        },
+        {
+          "family": "Identity text on fill",
+          "foreground": "rds.color.identity.on-fill",
+          "background": "rds.color.identity.teal.bg",
+          "foregroundValue": "#211D20",
+          "backgroundValue": "#74CCB4",
+          "ratio": 8.7521382482,
+          "threshold": 4.5,
+          "passes": true
+        },
+        {
+          "family": "Identity text on fill",
+          "foreground": "rds.color.identity.on-fill",
+          "background": "rds.color.identity.blue.bg",
+          "foregroundValue": "#211D20",
+          "backgroundValue": "#85B7ED",
+          "ratio": 7.9234366602,
+          "threshold": 4.5,
+          "passes": true
+        },
+        {
+          "family": "Identity text on fill",
+          "foreground": "rds.color.identity.on-fill",
+          "background": "rds.color.identity.purple.bg",
+          "foregroundValue": "#211D20",
+          "backgroundValue": "#B8A1E6",
+          "ratio": 7.3565972427,
+          "threshold": 4.5,
+          "passes": true
+        },
+        {
+          "family": "Identity text on fill",
+          "foreground": "rds.color.identity.on-fill",
+          "background": "rds.color.identity.amber.bg",
+          "foregroundValue": "#211D20",
+          "backgroundValue": "#E5B567",
+          "ratio": 8.8299979699,
+          "threshold": 4.5,
+          "passes": true
         }
       ],
       "failures": [
@@ -1388,6 +1468,46 @@
           "backgroundValue": "#400C2C",
           "ratio": 3.7067461808,
           "threshold": 3,
+          "passes": true
+        },
+        {
+          "family": "Identity text on fill",
+          "foreground": "rds.color.identity.on-fill",
+          "background": "rds.color.identity.teal.bg",
+          "foregroundValue": "#FFFFFF",
+          "backgroundValue": "#287569",
+          "ratio": 5.4705687835,
+          "threshold": 4.5,
+          "passes": true
+        },
+        {
+          "family": "Identity text on fill",
+          "foreground": "rds.color.identity.on-fill",
+          "background": "rds.color.identity.blue.bg",
+          "foregroundValue": "#FFFFFF",
+          "backgroundValue": "#386EAA",
+          "ratio": 5.2777362942,
+          "threshold": 4.5,
+          "passes": true
+        },
+        {
+          "family": "Identity text on fill",
+          "foreground": "rds.color.identity.on-fill",
+          "background": "rds.color.identity.purple.bg",
+          "foregroundValue": "#FFFFFF",
+          "backgroundValue": "#654D91",
+          "ratio": 6.9450003151,
+          "threshold": 4.5,
+          "passes": true
+        },
+        {
+          "family": "Identity text on fill",
+          "foreground": "rds.color.identity.on-fill",
+          "background": "rds.color.identity.amber.bg",
+          "foregroundValue": "#FFFFFF",
+          "backgroundValue": "#926119",
+          "ratio": 5.3216917643,
+          "threshold": 4.5,
           "passes": true
         }
       ],
@@ -1876,6 +1996,46 @@
           "backgroundValue": "#400C2C",
           "ratio": 3.7067461808,
           "threshold": 3,
+          "passes": true
+        },
+        {
+          "family": "Identity text on fill",
+          "foreground": "rds.color.identity.on-fill",
+          "background": "rds.color.identity.teal.bg",
+          "foregroundValue": "#FFFFFF",
+          "backgroundValue": "#287569",
+          "ratio": 5.4705687835,
+          "threshold": 4.5,
+          "passes": true
+        },
+        {
+          "family": "Identity text on fill",
+          "foreground": "rds.color.identity.on-fill",
+          "background": "rds.color.identity.blue.bg",
+          "foregroundValue": "#FFFFFF",
+          "backgroundValue": "#386EAA",
+          "ratio": 5.2777362942,
+          "threshold": 4.5,
+          "passes": true
+        },
+        {
+          "family": "Identity text on fill",
+          "foreground": "rds.color.identity.on-fill",
+          "background": "rds.color.identity.purple.bg",
+          "foregroundValue": "#FFFFFF",
+          "backgroundValue": "#654D91",
+          "ratio": 6.9450003151,
+          "threshold": 4.5,
+          "passes": true
+        },
+        {
+          "family": "Identity text on fill",
+          "foreground": "rds.color.identity.on-fill",
+          "background": "rds.color.identity.amber.bg",
+          "foregroundValue": "#FFFFFF",
+          "backgroundValue": "#926119",
+          "ratio": 5.3216917643,
+          "threshold": 4.5,
           "passes": true
         }
       ],

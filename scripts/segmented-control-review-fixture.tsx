@@ -7,10 +7,10 @@ import '../src/styles/fonts.css';
 import '../src/components/segmented-control.css';
 
 const options = [{ value: 'a', label: 'فهرست', icon: List }, { value: 'b', label: 'شبکه', icon: LayoutGrid, disabled: true }, { value: 'c', label: 'تابلو', icon: Columns3 }, { value: 'd', label: 'تقویم', icon: Calendar }];
-type Config = { theme: 'light' | 'dark'; contrast: 'standard' | 'more'; dir: 'rtl' | 'ltr'; tone: 'neutral' | 'brand'; size: 'sm' | 'md' | 'lg'; icons: boolean; disabled: boolean; selectedDisabled: boolean; removed: boolean; fullWidth: boolean; manual: boolean; long: boolean; allDisabled: boolean; invalid: boolean };
+type Config = { theme: 'light' | 'dark'; contrast: 'standard' | 'more'; dir: 'rtl' | 'ltr'; appearance: NonNullable<SegmentedControlProps['appearance']>; tone: NonNullable<SegmentedControlProps['tone']>; size: 'sm' | 'md' | 'lg'; icons: boolean; disabled: boolean; selectedDisabled: boolean; removed: boolean; fullWidth: boolean; manual: boolean; long: boolean; allDisabled: boolean; invalid: boolean };
 declare global { interface Window { configureSegments: (patch: Partial<Config>) => void } }
 function Review() {
-  const [config, setConfig] = useState<Config>({ theme: 'light', contrast: 'standard', dir: 'ltr', tone: 'neutral', size: 'md', icons: true, disabled: false, selectedDisabled: false, removed: false, fullWidth: false, manual: false, long: false, allDisabled: false, invalid: false });
+  const [config, setConfig] = useState<Config>({ theme: 'light', contrast: 'standard', dir: 'ltr', appearance: 'contained', tone: 'neutral', size: 'md', icons: true, disabled: false, selectedDisabled: false, removed: false, fullWidth: false, manual: false, long: false, allDisabled: false, invalid: false });
   window.configureSegments = patch => setConfig(current => ({ ...current, ...patch }));
   const [value, setValue] = useState('a');
   const [calls, setCalls] = useState(0);
@@ -19,7 +19,7 @@ function Review() {
     disabled: config.allDisabled || (config.selectedDisabled && option.value === value) || option.disabled,
     label: config.long ? `${option.label} برای بررسی عنوان بلند و فضای محدود` : option.label,
   }));
-  const props: Partial<SegmentedControlProps> = { tone: config.tone, size: config.size, disabled: config.disabled, fullWidth: config.fullWidth, keyboardActivation: config.manual ? 'manual' : 'automatic' };
+  const props: Partial<SegmentedControlProps> = { appearance: config.appearance, tone: config.tone, size: config.size, disabled: config.disabled, fullWidth: config.fullWidth, keyboardActivation: config.manual ? 'manual' : 'automatic' };
   return <main className="rds-stage" data-rds-theme={config.theme} data-rds-contrast={config.contrast} data-appearance={config.theme} data-contrast={config.contrast} dir={config.dir}>
     <h1>Segmented control — review candidate</h1>
     <button id="before" type="button">Before</button>

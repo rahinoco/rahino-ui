@@ -42,6 +42,11 @@ export async function renderColorReview(model) {
       test('Brand text on soft background', 'rds.color.brand.fg', `rds.color.brand.bg.${state}`, 4.5);
       test('Focus on brand parent', 'rds.color.focus.ring', `rds.color.brand.bg.${state}`, 3);
     }
+    for (const path of tokens.keys()) {
+      if (path.startsWith('rds.color.identity.') && path.endsWith('.bg')) {
+        test('Identity text on fill', 'rds.color.identity.on-fill', path, 4.5);
+      }
+    }
     context.failures = context.tests.filter(test => !test.passes);
     contexts.push(context);
   }
@@ -70,7 +75,7 @@ export async function renderColorReview(model) {
     'Each cell compares the named color with the neutral parent surface. The existing target is 3:1. Validate actual adjacency and component states separately.',
     boundaryTable,
     '## Other opaque text pairs',
-    table(['Theme', 'Contrast', 'Family', 'Minimum ratio', 'Below target'], contexts.flatMap(context => ['Enabled primary label', 'Status text on soft background', 'Status text on solid fill', 'Brand text on soft background'].map(family => { const tests = context.tests.filter(test => test.family === family); return [context.appearance, context.contrast, family, Math.min(...tests.map(test => test.ratio)).toFixed(4) + ':1', tests.some(test => !test.passes) ? 'Yes' : 'No']; }))),
+    table(['Theme', 'Contrast', 'Family', 'Minimum ratio', 'Below target'], contexts.flatMap(context => ['Enabled primary label', 'Status text on soft background', 'Status text on solid fill', 'Brand text on soft background', 'Identity text on fill'].map(family => { const tests = context.tests.filter(test => test.family === family); return [context.appearance, context.contrast, family, Math.min(...tests.map(test => test.ratio)).toFixed(4) + ':1', tests.some(test => !test.passes) ? 'Yes' : 'No']; }))),
     '## Scope and history',
     'The checks cover opaque resting text, enabled primary labels, status text, brand text, focus on neutral/brand/status parents, and control edges on neutral parents. Disabled text, hover/pressed overlay composites, glass, charts, gradients and rendered components require their own checks. Native forced colors use system colors, so no fixed hex contrast is inferred for that mode. These are calculations, not browser or application certification.',
     'The [earlier borderless review](archive/before-color-update-2026-10-28/Contrast-Review.md) and its [calculated results](archive/before-color-update-2026-10-28/results.json) are archived with the previous palette. Its inverted field pair was rejected as a default, and its dark-button proposal with black labels was not approved. Enabled primary labels continue to use `rds.color.ink.on-brand`.',

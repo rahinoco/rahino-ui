@@ -4,7 +4,7 @@ Generated from the current [master collection](../../master-tokens/Master-Token-
 
 ## Current findings
 
-176 opaque color-pair checks cover light/dark and standard/enhanced contrast. 11 context/pair checks fall below their existing targets. Targets are evaluated before rounding.
+192 opaque color-pair checks cover light/dark and standard/enhanced contrast. 11 context/pair checks fall below their existing targets. Targets are evaluated before rounding.
 
 | Theme | Contrast | Foreground | Background | Ratio | Target |
 | --- | --- | --- | --- | --- | --- |
@@ -64,18 +64,22 @@ Each cell compares the named color with the neutral parent surface. The existing
 | light | standard | Status text on soft background | 5.3775:1 | No |
 | light | standard | Status text on solid fill | 4.6363:1 | No |
 | light | standard | Brand text on soft background | 9.0816:1 | No |
+| light | standard | Identity text on fill | 7.3566:1 | No |
 | light | more | Enabled primary label | 12.3491:1 | No |
 | light | more | Status text on soft background | 5.3775:1 | No |
 | light | more | Status text on solid fill | 4.6363:1 | No |
 | light | more | Brand text on soft background | 9.0816:1 | No |
+| light | more | Identity text on fill | 7.3566:1 | No |
 | dark | standard | Enabled primary label | 10.4363:1 | No |
 | dark | standard | Status text on soft background | 6.0559:1 | No |
 | dark | standard | Status text on solid fill | 4.5181:1 | No |
 | dark | standard | Brand text on soft background | 9.1225:1 | No |
+| dark | standard | Identity text on fill | 5.2777:1 | No |
 | dark | more | Enabled primary label | 10.4363:1 | No |
 | dark | more | Status text on soft background | 6.0559:1 | No |
 | dark | more | Status text on solid fill | 4.5181:1 | No |
 | dark | more | Brand text on soft background | 9.1225:1 | No |
+| dark | more | Identity text on fill | 5.2777:1 | No |
 
 ## Scope and history
 

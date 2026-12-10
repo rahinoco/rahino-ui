@@ -1125,6 +1125,19 @@
         "scope": "Reusable opacity stops for single-series data area gradients.",
         "componentStatesApproved": false
       }
+    },
+    {
+      "id": "identity-fallback-colors-2026-12-10",
+      "status": "resolved",
+      "title": "Identity fallback colors",
+      "currentEvidence": "The user requested more avatar fallback colors and authorized dedicated tokens where needed.",
+      "nextStep": "Validate the identity pairs in both appearances and review the avatar showcase.",
+      "resolution": {
+        "approval": "identity-fallback-colors-2026-12-10",
+        "approvedOn": "2026-12-10",
+        "scope": "Add teal, blue, purple and amber identity fills with matching ink in light and dark appearances.",
+        "componentStatesApproved": false
+      }
     }
   ]
 }

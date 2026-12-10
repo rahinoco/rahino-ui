@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react';
 import Checkbox from './Checkbox';
+import { floatingViewport, observeFloatingPosition } from './floatingPopover';
 import type { SelectOption } from './Select';
 
 interface SelectMenuProps {
@@ -50,11 +51,7 @@ export default function SelectMenu({
       const gap = parseFloat(css.getPropertyValue('--rds-select-menu-gap')) || 8;
       const gutter = parseFloat(css.getPropertyValue('--rds-select-viewport-gutter')) || 8;
       const cap = parseFloat(css.getPropertyValue('--rds-select-menu-max-height')) || 280;
-      const view = window.visualViewport;
-      const leftEdge = (view?.offsetLeft ?? 0) + gutter;
-      const topEdge = (view?.offsetTop ?? 0) + gutter;
-      const rightEdge = (view?.offsetLeft ?? 0) + (view?.width ?? innerWidth) - gutter;
-      const bottomEdge = (view?.offsetTop ?? 0) + (view?.height ?? innerHeight) - gutter;
+      const { left: leftEdge, top: topEdge, right: rightEdge, bottom: bottomEdge } = floatingViewport(gutter);
       const below = Math.max(0, bottomEdge - field.bottom - gap);
       const above = Math.max(0, field.top - gap - topEdge);
       const availableWidth = rightEdge - leftEdge;
@@ -75,21 +72,9 @@ export default function SelectMenu({
       popup.style.top = `${upwards ? field.top - gap - Math.min(popup.scrollHeight, height) : field.bottom + gap}px`;
       popup.dataset.placement = upwards ? 'top' : 'bottom';
     };
-    position();
-    const scroll = (event: Event) => { if (!(event.target instanceof Node) || !popup.contains(event.target)) position(); };
-    const observer = new ResizeObserver(position);
-    observer.observe(anchor);
-    observer.observe(popup);
-    window.addEventListener('resize', position);
-    document.addEventListener('scroll', scroll, true);
-    window.visualViewport?.addEventListener('resize', position);
-    window.visualViewport?.addEventListener('scroll', position);
+    const cleanup = observeFloatingPosition(anchor, popup, position);
     return () => {
-      observer.disconnect();
-      window.removeEventListener('resize', position);
-      document.removeEventListener('scroll', scroll, true);
-      window.visualViewport?.removeEventListener('resize', position);
-      window.visualViewport?.removeEventListener('scroll', position);
+      cleanup();
       popup.hidePopover();
     };
   }, [anchorParent, anchorRef, expanded, fitContent, menu]);

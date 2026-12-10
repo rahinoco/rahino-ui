@@ -62,11 +62,11 @@ function formatPercentage(value: number, locale: string) {
 }
 
 function LinearProgressTrack({ className, ...props }: ComponentPropsWithoutRef<'div'>) {
-  return <div {...props} className={clsx('rds-progress__track', className)} />;
+  return <div {...props} className={clsx('rds-linear-track__rail', 'rds-progress__track', className)} />;
 }
 
 export function LinearStepProgress({ state }: { state: 'completed' | 'active' | 'upcoming' }) {
-  return <LinearProgressTrack className="rds-progress rds-progress--linear" data-step-state={state} aria-hidden="true" />;
+  return <LinearProgressTrack className="rds-linear-track rds-progress rds-progress--linear" data-step-state={state} aria-hidden="true" />;
 }
 
 export function LinearProgress({
@@ -78,13 +78,13 @@ export function LinearProgress({
   const percentage = clampValue(value, 100);
 
   return (
-    <div className={clsx('rds-progress', 'rds-progress--linear', className)} data-size={size} data-status={status} dir={dir}>
+    <div className={clsx('rds-linear-track', 'rds-progress', 'rds-progress--linear', className)} data-size={size} data-status={status} dir={dir}>
       {showStatusIcon && <ProgressState status={status === 'neutral' ? 'unidentified' : status} size={size} variant={statusIconVariant} />}
       <div className="rds-progress__body">
         {showPercentage && <bdi className="rds-progress__label" aria-hidden="true">{formatPercentage(percentage, locale)}</bdi>}
         <LinearProgressTrack role="progressbar" aria-label={label} aria-describedby={description}
           aria-valuemin={0} aria-valuemax={100} aria-valuenow={percentage}>
-          <div className="rds-progress__fill" style={{ inlineSize: `${percentage}%` }} />
+          <div className="rds-linear-track__fill rds-progress__fill" style={{ inlineSize: `${percentage}%` }} />
         </LinearProgressTrack>
         {supportingText && <span className="rds-progress__description" id={descriptionId}>{supportingText}</span>}
       </div>

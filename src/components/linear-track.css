@@ -1,0 +1,16 @@
+.rds-linear-track {
+  --rds-linear-track-thickness: var(--rds-space-85);
+  --rds-linear-track-radius: var(--rds-radius-4);
+  --rds-linear-track-surface: var(--rds-color-surface-sunken);
+  --rds-linear-track-ink: var(--rds-color-ink-primary);
+}
+
+.rds-linear-track[data-size='sm'] { --rds-linear-track-thickness: var(--rds-space-75); }
+.rds-linear-track[data-size='lg'] { --rds-linear-track-thickness: var(--rds-space-100); }
+
+.rds-linear-track__rail {
+  border-radius: var(--rds-linear-track-radius);
+  background-color: var(--rds-linear-track-surface);
+}
+
+.rds-linear-track__fill { background-color: var(--rds-linear-track-ink); }

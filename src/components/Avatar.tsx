@@ -5,11 +5,14 @@ import { cn } from '@/lib/cn';
 import { toPersianDigits } from '@/utils/persianDigits';
 
 export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+export type AvatarFallbackTone = 'neutral' | 'brand' | 'teal' | 'blue' | 'purple' | 'amber';
 
 export interface AvatarProps {
   name: string;
   src?: string;
   size?: AvatarSize;
+  /** Color treatment shown while a photo is missing, loading, or unavailable. */
+  fallbackTone?: AvatarFallbackTone;
   /** Hides the avatar from assistive technology when adjacent text identifies the person. */
   decorative?: boolean;
   /** Localized accessible name for an unnamed person. */
@@ -49,7 +52,7 @@ function AvatarPhoto({ src }: { src: string }) {
   );
 }
 
-export function Avatar({ name, src, size = 'md', decorative, unknownLabel = 'کاربر', className }: AvatarProps) {
+export function Avatar({ name, src, size = 'md', fallbackTone = 'neutral', decorative, unknownLabel = 'کاربر', className }: AvatarProps) {
   const letter = nameLetter(name);
   const lang = textLanguage(letter);
   const uppercase = letter?.toUpperCase();
@@ -60,6 +63,7 @@ export function Avatar({ name, src, size = 'md', decorative, unknownLabel = 'ک�
     <span
       className={cn('rds-avatar', className)}
       data-size={size}
+      data-fallback-tone={fallbackTone}
       role={decorative ? undefined : 'img'}
       aria-hidden={decorative || undefined}
       aria-label={decorative ? undefined : name.trim() || unknownLabel}
@@ -97,7 +101,7 @@ export function AvatarLabel({ name, secondaryText, size = 'md', unknownLabel = '
   );
 }
 
-export interface AvatarGroupMember extends Pick<AvatarProps, 'name' | 'src'> {
+export interface AvatarGroupMember extends Pick<AvatarProps, 'name' | 'src' | 'fallbackTone'> {
   id: string;
 }
 
@@ -123,9 +127,9 @@ export function AvatarGroup({ members, size = 'md', maxVisible = 3, locale = 'fa
 
   return (
     <ul className={cn('rds-avatar-group', className)} data-size={size} role="list" aria-label={label}>
-      {visible.map(({ id, name, src }, index) => (
+      {visible.map(({ id, name, src, fallbackTone }, index) => (
         <li key={id} className="rds-avatar-group__item" style={{ zIndex: visible.length - index }}>
-          <Avatar name={name} src={src} size={size} unknownLabel={persian ? 'کاربر' : 'User'} />
+          <Avatar name={name} src={src} size={size} fallbackTone={fallbackTone} unknownLabel={persian ? 'کاربر' : 'User'} />
         </li>
       ))}
       {remaining > 0 && (

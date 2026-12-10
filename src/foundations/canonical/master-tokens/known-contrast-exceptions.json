@@ -5,7 +5,8 @@
     "Enabled primary label",
     "Status text on soft background",
     "Status text on solid fill",
-    "Brand text on soft background"
+    "Brand text on soft background",
+    "Identity text on fill"
   ],
   "exceptions": [
     {

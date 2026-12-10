@@ -1,9 +1,17 @@
-import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type ElementType, type KeyboardEvent } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type ElementType, type KeyboardEvent, type ReactNode } from 'react';
+
+import Badge, { type BadgeProps } from './Badge';
 
 export interface SegmentedControlOption {
   value: string;
   label: string;
   icon?: ElementType;
+  /** Hide the visual label while keeping it available to assistive technology. Requires an icon. */
+  iconOnly?: boolean;
+  /** Inline, non-interactive badge content. The default appearance follows selection. */
+  badge?: BadgeProps & { icon?: never; placement?: never };
+  /** Content of the associated panel when the control is in tabs mode. */
+  panel?: ReactNode;
   disabled?: boolean;
 }
 
@@ -16,11 +24,14 @@ export interface SegmentedControlProps {
   value?: string;
   defaultValue?: string;
   onChange?: (value: string) => void;
-  tone?: 'neutral' | 'brand';
+  appearance?: 'contained' | 'ghost';
+  mode?: 'selector' | 'tabs';
+  /** Color treatment of the selected option, independent of the track appearance. */
+  tone?: 'neutral' | 'brand' | 'inverse';
   size?: 'sm' | 'md' | 'lg';
   fullWidth?: boolean;
   disabled?: boolean;
-  /** Use manual activation when a view/filter update involves a network request. */
+  /** Use manual activation when changing the view or tab may take time. */
   keyboardActivation?: 'automatic' | 'manual';
   dir?: 'rtl' | 'ltr';
   textScript?: 'fa' | 'latin';
@@ -28,10 +39,10 @@ export interface SegmentedControlProps {
   className?: string;
 }
 
-/** Review candidate for local views and mutually exclusive filters. Not a form field or tabs. */
+/** Review candidate for local views, mutually exclusive filters and tabbed content. */
 export function SegmentedControl({
   label, 'aria-label': ariaLabel, 'aria-describedby': describedBy, options,
-  value, defaultValue, onChange, tone = 'neutral', size = 'md', fullWidth = false,
+  value, defaultValue, onChange, appearance = 'contained', mode = 'selector', tone = 'neutral', size = 'md', fullWidth = false,
   disabled = false, keyboardActivation = 'automatic', dir, textScript, id, className,
 }: SegmentedControlProps) {
   const generatedId = useId();
@@ -48,9 +59,11 @@ export function SegmentedControl({
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const buttons = useRef(new Map<string, HTMLButtonElement>());
-  const [plate, setPlate] = useState<{ x: number; y: number; width: number; height: number }>();
+  const [plate, setPlate] = useState<{ insetInlineStart: number; top: number; width: number; height: number }>();
   const [animate, setAnimate] = useState(false);
-  const withIcons = options.length > 0 && options.every(option => option.icon);
+  const isTabs = mode === 'tabs';
+  const tabPrefix = `${generatedId}-tab`;
+  const panelPrefix = `${generatedId}-panel`;
 
   useLayoutEffect(() => {
     const track = trackRef.current;
@@ -58,7 +71,10 @@ export function SegmentedControl({
     const measure = () => {
       const button = buttons.current.get(selected.value);
       if (!button) return;
-      const next = { x: button.offsetLeft, y: button.offsetTop, width: button.offsetWidth, height: button.offsetHeight };
+      const { offsetLeft, offsetTop, offsetWidth, offsetHeight } = button;
+      const rtl = getComputedStyle(track).direction === 'rtl';
+      const insetInlineStart = rtl ? track.clientWidth - offsetLeft - offsetWidth : offsetLeft;
+      const next = { insetInlineStart, top: offsetTop, width: offsetWidth, height: offsetHeight };
       setPlate(previous => previous && Object.keys(next).every(key => previous[key as keyof typeof next] === next[key as keyof typeof next]) ? previous : next);
     };
     measure();
@@ -123,29 +139,44 @@ export function SegmentedControl({
 
   if (!options.length) return null;
   return <div className={['rds-segmented', className].filter(Boolean).join(' ')} id={id} dir={dir}
-    data-rds-script={textScript} data-tone={tone} data-size={size} data-full-width={fullWidth || undefined} data-disabled={disabled || undefined}>
+    data-rds-script={textScript} data-appearance-variant={appearance} data-mode={mode} data-tone={tone}
+    data-size={size} data-full-width={fullWidth || undefined} data-disabled={disabled || undefined}>
     {label && <span className="rds-segmented__label" id={labelId}>{label}</span>}
     <div className="rds-segmented__viewport" ref={viewportRef}>
-      <div className="rds-segmented__track" ref={trackRef} role="group" aria-labelledby={label ? labelId : undefined}
+      <div className="rds-segmented__track" ref={trackRef} role={isTabs ? 'tablist' : 'group'} aria-labelledby={label ? labelId : undefined}
         aria-label={label ? undefined : ariaLabel} aria-describedby={describedBy} aria-disabled={disabled || undefined}
         onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocusedValue(undefined); }}>
         {plate && <span aria-hidden="true" className="rds-segmented__plate" data-animate={animate || undefined}
           data-disabled={disabled || selected?.disabled || undefined}
-          style={{ transform: `translateX(${plate.x}px)`, top: plate.y, width: plate.width, height: plate.height } as CSSProperties} />}
-        {options.map(option => {
+          style={plate} />}
+        {options.map((option, index) => {
           const Icon = option.icon;
+          const isSelected = selected?.value === option.value;
+          const isDisabled = disabled || option.disabled;
+          const badge = option.badge;
           return <button key={option.value} ref={node => { if (node) buttons.current.set(option.value, node); else buttons.current.delete(option.value); }}
-            type="button" className="rds-segmented__item" aria-pressed={selected?.value === option.value}
-            disabled={disabled || option.disabled} tabIndex={tabValue === option.value ? 0 : -1}
+            id={isTabs ? `${tabPrefix}-${index}` : undefined} type="button" className="rds-segmented__item"
+            role={isTabs ? 'tab' : undefined} aria-controls={isTabs ? `${panelPrefix}-${index}` : undefined}
+            aria-selected={isTabs ? isSelected : undefined} aria-pressed={isTabs ? undefined : isSelected}
+            data-selected={isSelected || undefined} disabled={isDisabled} tabIndex={tabValue === option.value ? 0 : -1}
             onFocus={() => setFocusedValue(option.value)} onKeyDown={event => onKeyDown(event, option.value)}
             onClick={event => {
               const animateScroll = event.detail > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
               select(option.value, animateScroll ? 'smooth' : 'instant');
             }}>
-            <span className="rds-segmented__content">{withIcons && Icon && <Icon aria-hidden="true" focusable="false" />}<span>{option.label}</span></span>
+            <span className="rds-segmented__content">
+              {Icon && <Icon aria-hidden="true" focusable="false" />}
+              <span className={Icon && option.iconOnly ? 'sr-only' : undefined}>{option.label}</span>
+              {badge && <Badge {...badge} size={badge.size ?? 'xs'}
+                appearance={badge.appearance ?? (isSelected && !isDisabled && tone !== 'inverse' ? 'solid' : 'subtle')} />}
+            </span>
           </button>;
         })}
       </div>
     </div>
+    {isTabs && options.map((option, index) => <div key={option.value} id={`${panelPrefix}-${index}`} className="rds-segmented__panel"
+      role="tabpanel" aria-labelledby={`${tabPrefix}-${index}`} hidden={option.value !== selected?.value} tabIndex={0}>
+      {option.panel}
+    </div>)}
   </div>;
 }

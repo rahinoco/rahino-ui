@@ -9757,6 +9757,151 @@
       }
     },
     {
+      "path": "rds.color.identity.on-fill",
+      "css": "--rds-color-identity-on-fill",
+      "designName": "rds/color/identity/on-fill",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.12941176470588237,
+            0.11372549019607843,
+            0.12549019607843137
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "rds.color.identity.teal.bg",
+      "css": "--rds-color-identity-teal-bg",
+      "designName": "rds/color/identity/teal/bg",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4549019607843137,
+            0.8,
+            0.7058823529411765
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1568627450980392,
+            0.4588235294117647,
+            0.4117647058823529
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "rds.color.identity.blue.bg",
+      "css": "--rds-color-identity-blue-bg",
+      "designName": "rds/color/identity/blue/bg",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5215686274509804,
+            0.7176470588235294,
+            0.9294117647058824
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2196078431372549,
+            0.43137254901960786,
+            0.6666666666666666
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "rds.color.identity.purple.bg",
+      "css": "--rds-color-identity-purple-bg",
+      "designName": "rds/color/identity/purple/bg",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7215686274509804,
+            0.6313725490196078,
+            0.9019607843137255
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.396078431372549,
+            0.30196078431372547,
+            0.5686274509803921
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "rds.color.identity.amber.bg",
+      "css": "--rds-color-identity-amber-bg",
+      "designName": "rds/color/identity/amber/bg",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8980392156862745,
+            0.7098039215686275,
+            0.403921568627451
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5725490196078431,
+            0.3803921568627451,
+            0.09803921568627451
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
       "path": "rds.veil.100.color",
       "css": "--rds-veil-100-color",
       "designName": "rds/veil/100/color",

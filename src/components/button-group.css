@@ -4,23 +4,34 @@
   overflow-wrap: anywhere;
 }
 
-.rds-button-group:is([data-pattern='actions'], [data-pattern='wrap']) {
+.rds-button-group[data-pattern='wrap'],
+.rds-button-group__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   gap: var(--rds-button-group-gap);
 }
 
-.rds-button-group[data-pattern='actions'] {
+.rds-button-group[data-pattern='actions']:not([data-stack-breakpoint]),
+.rds-button-group__actions {
   inline-size: max-content;
   max-inline-size: 100%;
 }
 
+.rds-button-group:is([data-stack-breakpoint], [data-pattern='responsive']) {
+  box-sizing: border-box;
+  inline-size: 100%;
+}
+
 /* A pair takes its intrinsic width on one line and fills each line when split. */
-.rds-button-group[data-pattern='actions'] > .rds-button {
+.rds-button-group__actions > .rds-button {
   flex: 1 0 max-content;
   min-inline-size: 0;
   max-inline-size: 100%;
+}
+
+.rds-button-group__actions > .rds-button[data-icon-only='true'] {
+  flex: none;
 }
 
 .rds-button-group[data-pattern='wrap'] > .rds-button {
@@ -48,14 +59,6 @@
   min-inline-size: 0;
 }
 
-.rds-button-group__overflow:not([hidden]) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: start;
-  gap: var(--rds-button-group-gap);
-  margin-block-start: var(--rds-button-group-gap);
-}
-
 .rds-button-group__measure {
   position: absolute;
   inset: 0;
@@ -65,4 +68,74 @@
 
 .rds-button-group__measure > .rds-button-group__row {
   inline-size: max-content;
+}
+
+.rds-button-group[data-stacked][data-pattern='wrap'],
+.rds-button-group[data-stacked] > :is(.rds-button-group__actions, .rds-button-group__row) {
+  flex-flow: column nowrap;
+  align-items: stretch;
+  inline-size: 100%;
+}
+
+:is(.rds-button-group[data-stacked][data-pattern='wrap'],
+  .rds-button-group[data-stacked] > :is(.rds-button-group__actions, .rds-button-group__row)) > .rds-button:not([data-icon-only='true']) {
+  flex: none;
+  inline-size: 100%;
+  /* The group's available width takes precedence over Button's inline loading minimum. */
+  min-inline-size: 100% !important;
+  max-inline-size: 100%;
+}
+
+:is(.rds-button-group[data-stacked][data-pattern='wrap'],
+  .rds-button-group[data-stacked] > .rds-button-group__actions) > .rds-button[data-icon-only='true'] {
+  flex: none;
+  align-self: flex-start;
+}
+
+.rds-button-group__layout {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--rds-button-group-gap);
+}
+
+.rds-button-group__layout[data-positioned] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.rds-button-group__layout > [data-button-group-item] {
+  grid-column: 1;
+  min-inline-size: 0;
+  justify-self: start;
+}
+
+.rds-button-group__layout > [data-hidden] {
+  display: none;
+}
+
+.rds-button-group__layout[data-positioned] > [data-button-group-item] > .rds-button:not([data-icon-only='true']) {
+  inline-size: 100%;
+}
+
+.rds-button-group__layout > [data-button-group-item] > .rds-button:not([data-icon-only='true'])[data-loading='true'] {
+  /* Let the assigned row width constrain the loading-width snapshot. */
+  min-inline-size: 0 !important;
+}
+
+/* Measure live controls at max-content without remounting controls, duplicating IDs or losing focus. */
+.rds-button-group__layout[data-measuring] > [data-button-group-item] {
+  position: absolute;
+  display: block;
+  inset-inline-start: 0;
+  grid-row: auto !important;
+  inline-size: max-content !important;
+  margin-inline-start: 0 !important;
+}
+
+.rds-button-group__layout[data-measuring] > [data-button-group-item] > .rds-button:not([data-icon-only='true']) {
+  inline-size: max-content !important;
+  max-inline-size: none;
 }

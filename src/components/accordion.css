@@ -13,24 +13,61 @@
 
 .rds-accordion__item {
   min-inline-size: 0;
+  color: var(--rds-color-ink-primary);
+}
+
+.rds-accordion__item[data-variant='solid'] {
   border-radius: var(--rds-radius-8);
   background: var(--rds-accordion-surface);
-  color: var(--rds-color-ink-primary);
 }
 
 .rds-accordion__heading {
   margin: 0;
 }
 
-/* Allocate the available space to the label. Button owns the control appearance. */
-.rds-accordion__trigger > .rds-button__face > .rds-button__label {
-  flex: 1;
-  min-inline-size: 0;
+.rds-accordion__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--rds-space-icon-gap);
+  inline-size: 100%;
+  min-block-size: var(--rds-size-touch-min);
+  padding: var(--rds-space-75) var(--rds-accordion-padding-inline);
+  border: 0;
+  border-radius: var(--rds-radius-8);
+  background: none;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--rds-accordion-duration) var(--rds-accordion-easing);
+}
+
+.rds-accordion__trigger:disabled {
+  color: var(--rds-color-ink-disabled);
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rds-accordion__trigger:enabled:hover {
+    background: var(--rds-color-interaction-neutral-hover);
+  }
+}
+
+.rds-accordion__trigger:enabled:active {
+  background: var(--rds-color-interaction-neutral-pressed);
+}
+
+.rds-accordion__trigger:focus-visible {
+  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
+  outline-offset: calc(-1 * var(--rds-focus-ring-width));
+}
+
+.rds-accordion__trigger > .rds-chevron {
+  flex: none;
 }
 
 .rds-accordion__label {
-  display: block;
-  text-align: start;
+  flex: 1;
+  min-inline-size: 0;
   overflow-wrap: anywhere;
 }
 
@@ -77,7 +114,17 @@
 }
 
 @media (forced-colors: active) {
-  .rds-accordion__item {
-    border: var(--rds-border-width-default) solid CanvasText;
+  .rds-accordion__trigger:enabled:is(:hover, :active) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .rds-accordion__trigger:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .rds-accordion__trigger:enabled:is(:hover, :active):focus-visible {
+    outline-color: HighlightText;
   }
 }

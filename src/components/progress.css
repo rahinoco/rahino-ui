@@ -53,18 +53,12 @@
 }
 
 .rds-progress--linear {
-  --rds-progress-thickness: var(--rds-space-85);
+  --rds-progress-track: var(--rds-linear-track-surface);
+  --rds-progress-fill: var(--rds-linear-track-ink);
+  --rds-progress-thickness: var(--rds-linear-track-thickness);
   display: flex;
   align-items: center;
   gap: var(--rds-space-100);
-}
-
-.rds-progress--linear[data-size='sm'] {
-  --rds-progress-thickness: var(--rds-space-75);
-}
-
-.rds-progress--linear[data-size='lg'] {
-  --rds-progress-thickness: var(--rds-space-100);
 }
 
 .rds-progress-state {
@@ -132,7 +126,6 @@
 .rds-progress__track,
 .rds-progress__fill {
   block-size: var(--rds-progress-thickness);
-  border-radius: var(--rds-radius-4);
 }
 
 .rds-progress__track {
@@ -149,6 +142,7 @@
 }
 
 .rds-progress__fill {
+  border-radius: var(--rds-linear-track-radius);
   background: var(--rds-progress-fill);
   transition: inline-size var(--rds-progress-duration) var(--rds-motion-easing-standard),
     background-color var(--rds-progress-duration) var(--rds-motion-easing-standard);

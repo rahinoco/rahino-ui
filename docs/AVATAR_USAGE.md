@@ -12,16 +12,17 @@ Status is proposed for design review. The frontend showcase is available at `/co
 
 | Size | Diameter | Initial | Name | Secondary | Name gap | Group overlap |
 | --- | ---: | --- | --- | --- | ---: | ---: |
-| `xs` | 24 px | `caption-sm` | `label-sm` | `caption-sm` | 6 px | 6 px |
-| `sm` | 32 px | `caption-sm` | `label-sm` | `caption-sm` | 8 px | 6 px |
-| `md` (default) | 40 px | `label-sm` | `label-md` | `caption-sm` | 8 px | 8 px |
-| `lg` | 48 px | `title-sm` | `title-sm` | `caption-md` | 12 px | 8 px |
-| `xl` | 56 px | `title-md` | `title-md` | `caption-md` | 12 px | 12 px |
-| `2xl` | 64 px | `heading-section` | `title-md` | `caption-md` | 12 px | 12 px |
+| `xs` | 24 px | 12 px | 12 px | 12 px | 6 px | 6 px |
+| `sm` | 32 px | 12 px | 12 px | 12 px | 8 px | 6 px |
+| `md` (default) | 40 px | 12 px | 14 px | 12 px | 8 px | 8 px |
+| `lg` | 48 px | 14 px | 14 px | 12 px | 12 px | 8 px |
+| `xl` | 56 px | 18 px | 18 px | 12 px | 12 px | 12 px |
+| `2xl` | 64 px | 20 px | 18 px | 12 px | 12 px | 12 px |
 
-- `Avatar` crops a photo to a circle and displays the first Unicode letter of the name during loading, on failure, or when the source is omitted. Latin initials use a single uppercase letter when available. Non-letter prefixes are skipped. Names without a letter use the person icon. The fallback uses `surface.sunken` and `ink.primary` in both themes.
-- `AvatarLabel` places the avatar at inline start and centers it vertically against the text block. Names and secondary text wrap independently. The lines use their role line heights with zero extra space between them. Names use `ink.primary` and secondary text uses `ink.secondary`.
-- `AvatarGroup` shows members in supplied order. The first is at inline start and paints above later members. A 2 px `surface.base` ring separates touching faces. The count sits 4 px beyond the last visible member and widens as needed. Its type is at least `label-sm` in size. The layout mirrors with inherited direction and wraps when needed.
+- `Avatar` crops a photo to a circle and displays the first Unicode letter of the name during loading, on failure, or when the source is omitted. Latin initials use a single uppercase letter when available. Non-letter prefixes are skipped. Names without a letter use the person icon. The default `neutral` fallback uses `surface.sunken` and `ink.primary`. Set `fallbackTone="brand"` for subtle emphasis with `brand.bg.default` and `brand.fg`. The same option is available on labeled avatars and individual group members.
+- The `teal`, `blue`, `purple`, and `amber` fallback tones use the `rds.color.identity` fills and matching ink. Choose a consistent tone for a person when that identity appears in several places.
+- `AvatarLabel` places the avatar at inline start and centers it vertically against the text block. Names and secondary text wrap independently and keep their role line heights on wrapped lines. Browsers that support CSS text-box trimming remove the extra leading between the name and secondary text. Names use `ink.primary` and secondary text uses `ink.secondary`.
+- `AvatarGroup` shows members in supplied order. The first is at inline start and paints above later members. A 2 px `surface.base` ring separates touching faces. The count sits 4 px beyond the last visible member and widens as needed. Its font size follows the initial size. The layout mirrors with inherited direction and wraps when needed.
 
 ## Use cases and accessibility
 

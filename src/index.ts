@@ -39,22 +39,31 @@ export {
 
 export { default as AppearanceControls } from '@/components/AppearanceControls';
 export { default as AuthShell, type AuthShellProps } from '@/components/AuthShell';
-export { default as Badge, type BadgeProps } from '@/components/Badge';
+export {
+  default as Badge, BADGE_PLACEMENTS,
+  type BadgeProps, type BadgeAppearance, type BadgeColor, type BadgeShape, type BadgeSize,
+  type BadgePlacement, type BadgeOverlap, type BadgeOffset,
+} from '@/components/Badge';
 export { Breadcrumb, type BreadcrumbLink, type BreadcrumbGroup, type BreadcrumbProps } from '@/components/Breadcrumb';
 export {
   Chart, type ChartColorSlot, type ChartCurve, type ChartDomain, type ChartLabels,
   type ChartLegend, type ChartPoint, type ChartProps, type ChartSeries,
 } from '@/components/Chart';
 export { default as Button, type ButtonProps } from '@/components/Button';
-export { Accordion, AccordionItem, type AccordionMode, type AccordionProps, type AccordionItemProps } from '@/components/Accordion';
+export { Accordion, AccordionItem, type AccordionMode, type AccordionVariant, type AccordionProps, type AccordionItemProps } from '@/components/Accordion';
 export type { ButtonAppearance, ButtonIntent, ButtonSize, ButtonRadius } from '@/components/Button';
-export { ButtonGroup, type ButtonGroupProps, type ButtonGroupCommand } from '@/components/ButtonGroup';
+export { ButtonGroup, type ButtonGroupProps, type ButtonGroupCommand, type ButtonGroupLayout, type ButtonGroupRows, type ResponsiveButtonGroupProps } from '@/components/ButtonGroup';
 export { default as IconButton, type IconButtonProps } from '@/components/IconButton';
 export { default as ToggleButton, type ToggleButtonProps } from '@/components/ToggleButton';
 export { Tooltip, TooltipPopup, TOOLTIP_PLACEMENTS, type TooltipPlacement, type TooltipProps } from '@/components/Tooltip';
 export {
+  ActionMenu, type ActionMenuProps, type ActionMenuTriggerProps, type ActionMenuEntry,
+  type ActionMenuAction, type ActionMenuGroup, type ActionMenuSubmenu,
+} from '@/components/ActionMenu';
+export { ACTION_MENU_PLACEMENTS, type ActionMenuPlacement, type ActionMenuAlignment } from '@/components/actionMenuPosition';
+export {
   Avatar, AvatarLabel, AvatarGroup,
-  type AvatarSize, type AvatarProps, type AvatarLabelProps, type AvatarGroupMember, type AvatarGroupProps,
+  type AvatarSize, type AvatarFallbackTone, type AvatarProps, type AvatarLabelProps, type AvatarGroupMember, type AvatarGroupProps,
 } from '@/components/Avatar';
 export {
   FloatingActionBar,
@@ -127,6 +136,10 @@ export {
   type ProgressSize, type ProgressStatus,
 } from '@/components/Progress';
 export { ProgressState, type ProgressStateProps, type ProgressStateStatus, type ProgressStateVariant } from '@/components/ProgressState';
+export {
+  Slider, type SliderAppearance, type SliderColor, type SliderOrientation, type SliderProps,
+  type SliderRangeValue, type SliderSelection, type SliderSize, type SliderTick,
+} from '@/components/Slider';
 export {
   ProgressStepper, type ProgressStepperCurrentStatus, type ProgressStepperProps, type ProgressStepperStep,
   type ProgressStepperStatusDisplay, type ProgressStepperStatusPlacement, type ProgressStepperVariant,

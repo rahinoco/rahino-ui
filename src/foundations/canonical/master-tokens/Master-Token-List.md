@@ -2,7 +2,7 @@
 
 **Canonical foundation. Values and outputs are generated from this collection.**
 
-185 shared and theme-dependent typed tokens, 16 semantic text styles, 225 raw references, and 14 supporting definitions.
+190 shared and theme-dependent typed tokens, 16 semantic text styles, 225 raw references, and 14 supporting definitions.
 
 ## How to read this list
 
@@ -55,6 +55,11 @@ Current resolved colors appear below. See the [color-value changes](../output/co
 | [`rds.color.edge.control`](../Color.ts#L100) | #7A8493<br>`ref.color.gray-cool.450` | #7A8493<br>`ref.color.gray-cool.450` | 1px boundary for enabled inputs, selects, or secondary controls only when their filled treatment needs a clearer affordance. |
 | [`rds.color.edge.subtle`](../Color.ts#L98) | rgb(15 23 42 / 0.12)<br>`ref.color.gray-cool.925-alpha-12` | rgb(255 255 255 / 0.1)<br>`ref.color.white-alpha-10` | Optional 1px separators in dense tables or between adjacent panels when spacing and surface contrast are insufficient. |
 | [`rds.color.focus.ring`](../Color.ts#L82) | #99507A<br>`ref.color.plum.575` | #A9638B<br>`ref.color.plum.500` | Visible keyboard focus ring, generally via :focus-visible and focus geometry tokens (width) defined elsewhere. |
+| [`rds.color.identity.amber.bg`](../master-tokens/generated/reference.ts#L2) | #E5B567<br>`ref.color.amber.225` | #926119<br>`ref.color.amber.550` | Decorative amber fill for an identity marker such as a monogram. |
+| [`rds.color.identity.blue.bg`](../master-tokens/generated/reference.ts#L2) | #85B7ED<br>`ref.color.blue.300` | #386EAA<br>`ref.color.blue.575` | Decorative blue fill for an identity marker such as a monogram. |
+| [`rds.color.identity.on-fill`](../master-tokens/generated/reference.ts#L2) | #211D20<br>`ref.color.gray-warm.875` | #FFFFFF<br>`ref.color.white` | Text and icons on identity color fills. |
+| [`rds.color.identity.purple.bg`](../master-tokens/generated/reference.ts#L2) | #B8A1E6<br>`ref.color.purple.300` | #654D91<br>`ref.color.purple.625` | Decorative purple fill for an identity marker such as a monogram. |
+| [`rds.color.identity.teal.bg`](../master-tokens/generated/reference.ts#L2) | #74CCB4<br>`ref.color.teal.250` | #287569<br>`ref.color.teal.550` | Decorative teal fill for an identity marker such as a monogram. |
 | [`rds.color.ink.disabled`](../Color.ts#L44) | #AAA3A7<br>`ref.color.gray-warm.325` | #625F69<br>`ref.color.gray.600` | Text/labels of genuinely disabled, noninteractive controls. |
 | [`rds.color.ink.inverse`](../Color.ts#L48) | #EEEEF0<br>`ref.color.gray.50` | #211D20<br>`ref.color.gray-warm.875` | Text/icons only on intentionally inverse neutral-solid controls. |
 | [`rds.color.ink.on-brand`](../Color.ts#L46) | #FFFFFF<br>`ref.color.white` | #FFFFFF<br>`ref.color.white` | Text and icons on enabled solid primary fills across default, hover and pressed states. |
@@ -357,7 +362,7 @@ Detailed rules stay in their foundation documents:
 
 ## Open decisions
 
-0 open items. Full evidence and 46 resolved decisions are retained in [decisions.json](decisions.json).
+0 open items. Full evidence and 47 resolved decisions are retained in [decisions.json](decisions.json).
 
 | ID | Issue | Needed next |
 | --- | --- | --- |
