@@ -10,6 +10,7 @@ import { Pill, PillLabel } from '@/components/Pill';
 import { DataEmptyState, DataErrorState, DataLoadingState } from '@/components/DataState';
 import { DURATION, EASING, SPACING } from '@/foundations/metrics';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { useScrollbarHover } from '@/hooks/useScrollbarHover';
 import { toPersianDigits } from '@/utils/persianDigits';
 import { DataTableControls, minimumColumnWidth } from './DataTableControls';
 import { columnInsertion, columnLabel, movedColumnOrder, type Insertion } from './DataTableColumnSettings';
@@ -129,6 +130,7 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
   const tableId = useId();
   const frame = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
+  useScrollbarHover(content);
   const header = useRef<HTMLDivElement>(null);
   const editButton = useRef<HTMLButtonElement>(null);
   const pendingPillFocus = useRef<{ id: string; visible: boolean } | null>(null);
@@ -314,7 +316,7 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
     {reducedMotion ? hiddenColumnTray : <AnimatePresence initial={false}>
       {hiddenColumnTray && <TableReveal key="hidden-columns">{hiddenColumnTray}</TableReveal>}
     </AnimatePresence>}
-    <motion.div ref={content} role="table" aria-label={ariaLabel} aria-busy={loading || undefined} className="rds-table__content" layoutScroll={animateSort}
+    <motion.div ref={content} role="table" aria-label={ariaLabel} aria-busy={loading || undefined} className="rds-table__content rds-scroll" layoutScroll={animateSort}
       tabIndex={filled || sized || tier === 0 ? 0 : undefined}>
       <div role="presentation" className="rds-table__tracks">
         {showHeader && <div role="rowgroup" className="rds-table__headgroup"><div ref={header} role="row" className="rds-table__header rds-table__grid" onKeyDown={exitEditing}>

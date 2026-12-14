@@ -11,6 +11,7 @@ Status: implemented review candidate, 2026-11-04. Human state approval is pendin
 | Searchable single/multiple | Long lists and known item names | Filter existing options in the field; arbitrary text never becomes a value. |
 | Non-searchable single/multiple | Short, browsable lists | Pointer/touch, arrow navigation, Enter/Space, and prefix typeahead. |
 | Filter | Search results and filter toolbars for dates, types, statuses, or owners | Width follows the text. Shows the category when empty, the first selected option when applied, and a `+N` count for additional selections. A separate clear button removes the current category's selections. |
+| Filter group | Related filters in one search or toolbar surface | Ghost triggers reserve room for their option summaries. Short vertical dividers sit between neighbors on the same row. One clear button resets the group. |
 | `sm` | Dense filters and toolbar controls | 32px minimum field height. |
 | `md` (default) | Standard forms | 40px minimum field height. |
 | `lg` | Spacious or touch-first forms | 48px minimum field height. |
@@ -39,7 +40,20 @@ The trigger uses `surface.sunken` and the selected state uses `interaction.surfa
 
 Selection colors and hover feedback use `motion.duration.feedback` and `motion.easing.standard`. Menu entry fades using `motion.duration.overlay` and `motion.easing.enter`. With reduced motion, the colors update immediately and the menu opens without a fade.
 
-Review in the live filter example under `/components/select#filters` and in Storybook. Check empty, one and several selections, clearing, long labels, disabled, read-only, loading, empty menus, focus and pressed states, RTL/LTR, all theme and contrast contexts, forced colors, reduced motion and touch. Human state approval is pending.
+### Filter group
+
+```tsx
+<SelectFilterGroup aria-label="فیلترهای نتایج جستجو">
+  <Select variant="filter" label="تاریخ" options={dates} />
+  <Select variant="filter" label="وضعیت" options={statuses} multiple />
+</SelectFilterGroup>
+```
+
+Give the group an accessible name via `aria-label` or `aria-labelledby` and render the filter Selects as direct children in reading order. The shared surface uses `surface.subtle` and `radius.12`. Each trigger uses `radius.8` on all corners and sizes from the category label and option summaries, including the additional-selection count. Filters wrap when space runs out. Text and icons communicate the selected, disabled, and invalid states.
+
+The group has one clear IconButton. It clears editable selections, using each Select's existing `onChange` and updating uncontrolled values directly. Disabled and read-only values remain selected. Focus returns to a cleared filter. The button keeps its space and is disabled when there is nothing to clear. Set `clearLabel` on the group to localize its accessible name and `controlSize` to match the child controls.
+
+Review the standalone filters under `/components/select#filters` and the group under `/components/select#grouped-filters`. Check empty, one and several selections, clearing, long labels, disabled, read-only, loading, empty menus, focus and pressed states, RTL/LTR, all theme and contrast contexts, forced colors, reduced motion and touch. Human state approval is pending.
 
 ## Animated chevrons
 

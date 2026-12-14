@@ -6,18 +6,30 @@
   gap: var(--rds-space-100);
   min-inline-size: 0;
   padding: var(--rds-space-100) var(--rds-space-200);
+}
+
+.rds-toast:where(:not(.rds-toast-layer > *)),
+.rds-toast-layer {
   border-radius: var(--rds-radius-12);
-  background-color: var(--rds-color-surface-raised);
+  background-color: var(--rds-toast-surface, var(--rds-color-surface-raised));
   color: var(--rds-color-ink-primary);
   box-shadow: var(--rds-shadow-md);
+  -webkit-backdrop-filter: var(--rds-toast-blur, none);
+  backdrop-filter: var(--rds-toast-blur, none);
 }
 
 @supports (backdrop-filter: blur(0)) or (-webkit-backdrop-filter: blur(0)) {
-  @media not ((prefers-reduced-transparency: reduce) or (prefers-contrast: more) or (forced-colors: active)) {
-    .rds-toast:where(:not([data-rds-contrast='more'] *, [data-contrast='more'] *, [data-reduce-transparency='on'] *)) {
-      background-color: var(--rds-veil-400-color);
-      -webkit-backdrop-filter: blur(var(--rds-veil-400-blur));
-      backdrop-filter: blur(var(--rds-veil-400-blur));
+  /* The exposed edges of collapsed layers use the opaque raised surface. */
+  :is(.rds-toast:where(:not(.rds-toast-layer > *)), .rds-toast-layer:where(:not([data-behind]:not([data-expanded])))):where(:not([data-rds-contrast='more'] *, [data-contrast='more'] *, [data-reduce-transparency='on'] *)) {
+    --rds-toast-surface: var(--rds-veil-400-color);
+    --rds-toast-blur: blur(var(--rds-veil-400-blur));
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+    .rds-toast,
+    .rds-toast-layer {
+      --rds-toast-surface: var(--rds-color-surface-raised);
+      --rds-toast-blur: none;
     }
   }
 }
@@ -169,7 +181,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .rds-toast {
+  .rds-toast:where(:not(.rds-toast-layer > *)) {
     transition-property: opacity, translate, display;
     transition-duration: var(--rds-motion-duration-overlay);
     transition-timing-function: var(--rds-motion-easing-enter);
@@ -184,7 +196,7 @@
   }
 
   @starting-style {
-    .rds-toast[data-open='true'] {
+    .rds-toast[data-open='true']:where(:not(.rds-toast-layer > *)) {
       opacity: 0;
       translate: 0 var(--rds-motion-translation-dialog-max);
     }
@@ -192,5 +204,120 @@
 
   .rds-toast:where([data-reduce-motion='on'] *) {
     transition: none;
+  }
+}
+
+.rds-toast-viewport {
+  --rds-toast-gap: var(--rds-space-200);
+  --rds-toast-stack-duration: 500ms;
+  --rds-toast-content-duration: 250ms;
+  --rds-toast-height-duration: var(--rds-motion-duration-feedback);
+  --rds-toast-stack-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  isolation: isolate;
+  block-size: 0;
+  pointer-events: none;
+}
+
+/* A continuous hit area covers the gaps while the stack is open. */
+.rds-toast-viewport[data-expanded]::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: var(--rds-toast-stack-height);
+  pointer-events: auto;
+}
+
+.rds-toast-layer {
+  --rds-toast-layer-scale: max(0, calc(var(--rds-motion-scale-rest) - var(--rds-toast-index) * 0.1));
+  --rds-toast-layer-offset: calc(-1 * var(--rds-toast-index) * var(--rds-toast-gap));
+  --rds-toast-slide-x: 0%;
+  --rds-toast-slide-y: 0%;
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  box-sizing: border-box;
+  block-size: var(--rds-toast-front-height, var(--rds-toast-height, auto));
+  /* Scaling from the top edge keeps the 12px peek independent of the card height. */
+  transform-origin: center top;
+  transform: translate(
+    calc(var(--rds-toast-swipe-x, 0px) + var(--rds-toast-slide-x)),
+    calc(var(--rds-toast-layer-offset) + var(--rds-toast-swipe-y, 0px) + var(--rds-toast-slide-y))
+  ) scale(var(--rds-toast-layer-scale));
+  transition-property: transform, opacity, block-size;
+  transition-duration: var(--rds-toast-stack-duration), var(--rds-toast-stack-duration), var(--rds-toast-height-duration);
+  transition-timing-function: var(--rds-toast-stack-easing);
+  pointer-events: auto;
+  touch-action: pan-y pinch-zoom;
+  touch-action: pan-down pinch-zoom;
+}
+
+.rds-toast-layer[data-expanded] {
+  --rds-toast-layer-scale: var(--rds-motion-scale-rest);
+  --rds-toast-layer-offset: calc(-1 * (var(--rds-toast-offset) + var(--rds-toast-index) * var(--rds-toast-gap)));
+  block-size: var(--rds-toast-height, auto);
+}
+
+.rds-toast-layer > .rds-toast {
+  box-sizing: border-box;
+  border-radius: inherit;
+}
+
+.rds-toast-layer > .rds-toast > * {
+  transition: opacity var(--rds-toast-content-duration) var(--rds-toast-stack-easing);
+}
+
+.rds-toast-layer[data-behind]:not([data-expanded]) > .rds-toast {
+  pointer-events: none;
+}
+
+.rds-toast-layer[data-behind]:not([data-expanded]) > .rds-toast > * {
+  opacity: 0;
+}
+
+.rds-toast-layer[data-swiping]:not([data-exiting], [data-limited]) {
+  transition-duration: var(--rds-motion-duration-none), var(--rds-toast-stack-duration), var(--rds-toast-height-duration);
+  user-select: none;
+}
+
+.rds-toast-layer[data-exiting]:not([data-limited]) {
+  --rds-toast-slide-y: 150%;
+}
+
+.rds-toast-layer[data-exiting][data-swipe-exit='left'] {
+  --rds-toast-slide-x: -150%;
+  --rds-toast-slide-y: 0%;
+}
+
+.rds-toast-layer[data-exiting][data-swipe-exit='right'] {
+  --rds-toast-slide-x: 150%;
+  --rds-toast-slide-y: 0%;
+}
+
+.rds-toast-layer[data-limited],
+.rds-toast-layer[data-exiting] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@starting-style {
+  .rds-toast-layer:not([data-limited], [data-exiting]) {
+    --rds-toast-slide-y: 150%;
+    opacity: 0;
+  }
+}
+
+.rds-toast-viewport:where([data-reduce-motion='on'] *) {
+  --rds-toast-stack-duration: var(--rds-motion-duration-none);
+  --rds-toast-content-duration: var(--rds-motion-duration-none);
+  --rds-toast-height-duration: var(--rds-motion-duration-none);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rds-toast-viewport {
+    --rds-toast-stack-duration: var(--rds-motion-duration-none);
+    --rds-toast-content-duration: var(--rds-motion-duration-none);
+    --rds-toast-height-duration: var(--rds-motion-duration-none);
   }
 }

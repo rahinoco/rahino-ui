@@ -1,3 +1,24 @@
+.rds-badge-stack {
+  --rds-badge-stack-overlap: var(--rds-space-85);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  isolation: isolate;
+  vertical-align: middle;
+}
+
+.rds-badge-stack:has(> .rds-badge:is([data-size='xs'], [data-size='sm'])) {
+  --rds-badge-stack-overlap: var(--rds-space-75);
+}
+
+.rds-badge-stack:has(> .rds-badge[data-content='dot']) {
+  --rds-badge-stack-overlap: var(--rds-space-50);
+}
+
+.rds-badge-stack > .rds-badge:where(:not([data-placement])) + .rds-badge:where(:not([data-placement])) {
+  margin-block-start: calc(-1 * var(--rds-badge-stack-overlap));
+}
+
 .rds-badge {
   --rds-badge-subtle-bg: var(--rds-color-surface-subtle);
   --rds-badge-subtle-fg: var(--rds-color-ink-primary);
@@ -5,16 +26,16 @@
   --rds-badge-solid-fg: var(--rds-color-ink-inverse);
   --rds-badge-bg: var(--rds-badge-subtle-bg);
   --rds-badge-fg: var(--rds-badge-subtle-fg);
-  --rds-badge-min: var(--rds-space-500);
-  --rds-badge-dot: var(--rds-space-200);
-  --rds-badge-dot-mark: var(--rds-space-85);
-  --rds-badge-icon: var(--rds-icon-size-md);
-  --rds-badge-padding: var(--rds-space-100);
-  --rds-badge-counter-padding: var(--rds-space-200);
-  --rds-badge-radius: var(--rds-radius-8);
-  --rds-badge-font-size: var(--rds-type-label-sm-font-size);
-  --rds-badge-font-weight: var(--rds-type-label-sm-font-weight);
-  --rds-badge-line-height: var(--rds-type-label-sm-line-height);
+  --rds-badge-min: var(--rds-space-400);
+  --rds-badge-dot: var(--rds-space-100);
+  --rds-badge-dot-mark: var(--rds-space-75);
+  --rds-badge-icon: var(--rds-icon-size-sm);
+  --rds-badge-padding: var(--rds-space-85);
+  --rds-badge-counter-padding: var(--rds-space-100);
+  --rds-badge-radius: var(--rds-radius-4);
+  --rds-badge-font-size: var(--rds-type-caption-sm-font-size);
+  --rds-badge-font-weight: var(--rds-type-caption-sm-font-weight);
+  --rds-badge-line-height: var(--rds-type-caption-sm-line-height);
 
   box-sizing: border-box;
   display: inline-flex;
@@ -76,37 +97,36 @@
   --rds-badge-fg: var(--rds-badge-solid-fg);
 }
 
-.rds-badge:is([data-size='xs'], [data-size='sm']) {
-  --rds-badge-min: var(--rds-space-400);
-  --rds-badge-dot: var(--rds-space-100);
-  --rds-badge-dot-mark: var(--rds-space-75);
-  --rds-badge-icon: var(--rds-icon-size-sm);
-  --rds-badge-padding: var(--rds-space-85);
-  --rds-badge-counter-padding: var(--rds-space-100);
-  --rds-badge-radius: var(--rds-radius-4);
-  --rds-badge-font-size: var(--rds-type-caption-sm-font-size);
-  --rds-badge-font-weight: var(--rds-type-caption-sm-font-weight);
-  --rds-badge-line-height: var(--rds-type-caption-sm-line-height);
-}
-
-.rds-badge[data-size='xs'] {
+.rds-badge[data-size='sm'] {
   --rds-badge-min: var(--rds-space-350);
   --rds-badge-dot: var(--rds-space-85);
-  --rds-badge-dot-mark: var(--rds-space-50);
   --rds-badge-padding: var(--rds-space-75);
   --rds-badge-counter-padding: var(--rds-space-85);
 }
 
+.rds-badge[data-size='xs'] {
+  --rds-badge-min: var(--rds-space-300);
+  --rds-badge-dot: var(--rds-space-75);
+  --rds-badge-dot-mark: var(--rds-space-50);
+  --rds-badge-padding: var(--rds-space-75);
+  --rds-badge-counter-padding: var(--rds-space-75);
+}
+
+.rds-badge[data-size='xs']:is([data-content='text'], [data-content='icon-text']) {
+  padding-block: var(--rds-space-25);
+}
+
 .rds-badge[data-size='lg'] {
-  --rds-badge-min: var(--rds-space-600);
-  --rds-badge-dot: var(--rds-space-300);
-  --rds-badge-dot-mark: var(--rds-space-100);
-  --rds-badge-icon: var(--rds-icon-size-lg);
-  --rds-badge-padding: var(--rds-space-200);
-  --rds-badge-counter-padding: var(--rds-space-300);
-  --rds-badge-font-size: var(--rds-type-label-md-font-size);
-  --rds-badge-font-weight: var(--rds-type-label-md-font-weight);
-  --rds-badge-line-height: var(--rds-type-label-md-line-height);
+  --rds-badge-min: var(--rds-space-500);
+  --rds-badge-dot: var(--rds-space-200);
+  --rds-badge-dot-mark: var(--rds-space-85);
+  --rds-badge-icon: var(--rds-icon-size-md);
+  --rds-badge-padding: var(--rds-space-100);
+  --rds-badge-counter-padding: var(--rds-space-200);
+  --rds-badge-radius: var(--rds-radius-8);
+  --rds-badge-font-size: var(--rds-type-label-sm-font-size);
+  --rds-badge-font-weight: var(--rds-type-label-sm-font-weight);
+  --rds-badge-line-height: var(--rds-type-label-sm-line-height);
 }
 
 /* Full rounding is the foundation's pill shape rule. */
@@ -137,8 +157,15 @@
 .rds-badge[data-content='counter']:not([data-square]) { padding-inline: var(--rds-badge-counter-padding); }
 
 .rds-badge__count {
+  font-weight: var(--rds-font-weight-emphasis);
   /* Trim the space below the numerals before flex centers the line. */
   text-box-trim: trim-end;
+  text-box-edge: text;
+}
+
+.rds-badge[data-size='xs'] .rds-badge__count,
+.rds-badge:is([data-size='xs'], [data-size='sm']) .rds-badge__text {
+  text-box-trim: trim-both;
   text-box-edge: text;
 }
 
@@ -162,7 +189,6 @@
 }
 
 .rds-badge[data-placement]:dir(rtl) { --rds-badge-inline-sign: -1; }
-.rds-badge[data-overlap='none'] { --rds-badge-overlap: 0%; }
 .rds-badge[data-overlap='full'] { --rds-badge-overlap: 100%; }
 
 .rds-badge[data-placement$='-start'] {

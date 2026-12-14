@@ -24,9 +24,11 @@ Earlier visual revision, 2026-11-04: removed the selected underline in both tone
 
 Use `appearance="ghost"` with `tone="inverse"` or `tone="brand"` when the selected option needs emphasis on a transparent track.
 
+Brand Ghost defaults to primary-colored badges. The selected badge uses white text on a solid brand fill, and the unselected badge uses the subtle brand palette. Set a badge color to use a specific status or neutral treatment.
+
 Use 2–5 related options. Use RadioGroup or Select for saved form values, Button for actions, and Checkbox or a multi-select for multiple simultaneous filters. Announce loading, errors, and async results outside the control.
 
-Each group can mix text, icon, icon and text, text and badge, icon and badge, or all three. By default Badge uses `xs` sizing, `subtle` appearance for unselected and disabled options, and `solid` for the enabled selection in neutral or brand. Inverse defaults to `subtle` so a neutral badge is distinguishable from the inverse plate. The configured Badge color remains the same. Pass `badge.appearance` to keep a fixed treatment. Keep inline badge contents non-interactive.
+Each group can mix text, icon, icon and text, text and badge, icon and badge, or all three. Badge defaults to `xs`. Neutral and brand use `subtle` for unselected badges and `solid` for the selection. Inverse uses `solid` for unselected badges and `subtle` on the sliding selection, so neutral badges are dark at rest and light when selected in light mode, with the reverse in dark mode. Disabled badges default to `subtle`. The configured Badge color is preserved. Pass `badge.appearance` to keep a fixed treatment. Keep inline badge contents non-interactive.
 
 ## Visual recipe
 
@@ -38,7 +40,7 @@ Each group can mix text, icon, icon and text, text and badge, icon and badge, or
 | Segment | Native `rds.radius.8`, no border or shadow |
 | Neutral selection plate | Contained uses `rds.color.surface.base`; Ghost uses `rds.color.surface.sunken`. Both use `rds.color.ink.primary`. |
 | Brand selection plate | Ghost uses `rds.color.interaction.surface.selected`. Both appearances use `rds.color.brand.fg`. |
-| Inverse selection plate | `rds.color.surface.inverse` and foreground `rds.color.ink.inverse`. Fill and ink move to the new selection together. |
+| Inverse selection plate | `rds.color.surface.inverse` and foreground `rds.color.ink.inverse`. The sliding plate clips the inverse text, icons and badge paint to its bounds. |
 | Selection cue | Selected surface plate, with `aria-pressed` for selectors and `aria-selected` for tabs |
 | Unselected text | `rds.color.ink.secondary` |
 | Hover / press | Unselected options and selected neutral use `interaction.neutral.hover/pressed`. Unselected pressed text uses `ink.primary`. Selected inverse uses `action.neutral.bg.hover/pressed`, and selected ghost brand uses `brand.bg.hover/pressed`. |

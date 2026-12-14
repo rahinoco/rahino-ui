@@ -1,6 +1,14 @@
 /* Select recipe. Colors resolve through existing foundation references. */
-.rds-select {
+:is(.rds-select, .rds-select-filter-group) {
   --rds-select-height: var(--rds-space-600);
+}
+:is(.rds-select, .rds-select-filter-group)[data-control-size='sm'] {
+  --rds-select-height: var(--rds-space-500);
+}
+:is(.rds-select, .rds-select-filter-group)[data-control-size='lg'] {
+  --rds-select-height: var(--rds-space-700);
+}
+.rds-select {
   --rds-select-padding-inline: var(--rds-size-control-md-padding-inline);
   --rds-select-padding-block: var(--rds-space-75);
   --rds-select-radius: var(--rds-radius-12);
@@ -10,12 +18,10 @@
   font-family: var(--rds-font-family-content, var(--rds-font-family-fa)); font-synthesis: none;
 }
 .rds-select[data-control-size='sm'] {
-  --rds-select-height: var(--rds-space-500);
   --rds-select-padding-inline: var(--rds-size-control-sm-padding-inline);
   --rds-select-padding-block: var(--rds-space-25);
 }
 .rds-select[data-control-size='lg'] {
-  --rds-select-height: var(--rds-space-700);
   --rds-select-padding-inline: var(--rds-size-control-lg-padding-inline);
   --rds-select-padding-block: var(--rds-space-100);
 }
@@ -60,6 +66,57 @@
   max-inline-size: 100%;
   justify-self: start;
   vertical-align: middle;
+}
+.rds-select-filter-group {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--rds-space-100);
+  box-sizing: border-box;
+  inline-size: fit-content;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: var(--rds-space-75);
+  border-radius: var(--rds-radius-12);
+  background: var(--rds-color-surface-subtle);
+}
+.rds-select-filter-group__items {
+  --rds-select-filter-divider-direction: ltr;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--rds-space-100);
+  min-inline-size: 0;
+  /* The first filter on a wrapped row has its divider just outside this edge. */
+  overflow-x: clip;
+}
+.rds-select-filter-group__items:dir(rtl) {
+  --rds-select-filter-divider-direction: rtl;
+}
+.rds-select-filter-group > .rds-button.rds-select-filter-group__clear {
+  --rds-button-height: var(--rds-select-height);
+  --rds-button-face-focus-offset: calc(-1 * var(--rds-focus-ring-width));
+  flex: none;
+}
+.rds-select-filter-group__clear svg {
+  inline-size: var(--rds-icon-size-sm);
+  block-size: var(--rds-icon-size-sm);
+  stroke-width: var(--rds-icon-stroke-width);
+}
+.rds-select-filter-group__items > .rds-select[data-variant='filter'] > .rds-select__filter {
+  --rds-select-filter-background: none;
+  position: relative;
+}
+.rds-select-filter-group__items > .rds-select[data-variant='filter'] + .rds-select[data-variant='filter'] > .rds-select__filter::before {
+  content: '';
+  position: absolute;
+  direction: var(--rds-select-filter-divider-direction);
+  inset-inline-end: calc(100% + var(--rds-space-75));
+  inset-block: 0;
+  margin-block: auto;
+  inline-size: var(--rds-border-width-default);
+  block-size: var(--rds-space-300);
+  background: var(--rds-color-edge-subtle);
+  pointer-events: none;
 }
 .rds-select__filter {
   --rds-select-filter-target: var(--rds-select-height);
@@ -141,6 +198,14 @@
   --rds-button-fill: var(--rds-select-filter-pressed);
 }
 .rds-select__filter-summary { display: flex; align-items: baseline; min-inline-size: 0; gap: var(--rds-space-50); }
+.rds-select__filter-content { display: grid; min-inline-size: 0; }
+.rds-select__filter-content > .rds-select__filter-summary { grid-area: 1 / 1; }
+/* Size the cell from the option labels instead of the current selection. */
+.rds-select__filter-content > .rds-select__filter-summary:not([aria-hidden]) { contain: inline-size; }
+.rds-select__filter-content > .rds-select__filter-summary[aria-hidden] { visibility: hidden; }
+/* Numbers in the content font can have different widths, even with the same digit count. */
+.rds-select__filter-samples { display: grid; min-inline-size: 0; }
+.rds-select__filter-samples > * { grid-area: 1 / 1; }
 .rds-select__filter-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rds-select__filter-count, .rds-select__filter svg { flex: none; }
 .rds-select__filter svg { inline-size: var(--rds-icon-size-sm); block-size: var(--rds-icon-size-sm); stroke-width: var(--rds-icon-stroke-width); }
@@ -152,6 +217,9 @@
 .rds-select__filter[data-readonly] .rds-select__filter-trigger:not(:disabled) { cursor: default; }
 @media (pointer: coarse) {
   .rds-select__filter { --rds-select-filter-target: max(var(--rds-select-height), var(--rds-size-touch-min)); }
+  .rds-select-filter-group > .rds-button.rds-select-filter-group__clear {
+    --rds-button-height: max(var(--rds-select-height), var(--rds-size-touch-min));
+  }
 }
 .rds-select__field[data-open] .rds-select__control::placeholder { color: var(--rds-color-ink-primary); }
 .rds-select__icon { position: absolute; inset-inline-end: var(--rds-select-padding-inline); inset-block: 0; display: flex; align-items: center; pointer-events: none; color: var(--rds-color-ink-secondary); }
@@ -237,6 +305,9 @@
   .rds-select__filter-trigger, .rds-select__filter-trigger::before { transition: none; }
 }
 @media (forced-colors: active) {
+  .rds-select-filter-group {
+    background: Canvas;
+  }
   .rds-select__filter, .rds-select__filter[data-selected], .rds-select__filter[data-invalid], .rds-select__filter[data-readonly], .rds-select__filter[data-disabled] {
     --rds-select-filter-background: ButtonFace;
     --rds-select-filter-hover: ButtonFace;
@@ -244,7 +315,7 @@
     forced-color-adjust: none;
     --rds-select-filter-fg: ButtonText;
   }
-  .rds-select__filter[data-selected]:not([data-disabled], [data-readonly], [data-invalid]) {
+  .rds-select__filter[data-selected]:not([data-disabled], [data-readonly], [data-invalid]):where(:not(.rds-select-filter-group__items > .rds-select > *)) {
     --rds-select-filter-background: Highlight;
     --rds-select-filter-hover: Highlight;
     --rds-select-filter-pressed: Highlight;

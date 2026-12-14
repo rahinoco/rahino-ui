@@ -243,13 +243,14 @@ export function Sidebar({
                     ) : (
                       <>
                         {destination}
-                        {!collapsed && <IconButton className="rds-sidebar__submenu-toggle" appearance="ghost" size="sm"
-                          aria-label={item.submenuLabel} aria-expanded={expanded} aria-controls={groupId}
-                          aria-current={isCurrentLocation ? 'location' : undefined}
-                          onClick={() => toggleGroup(item.id)}
-                          {...compactLabels.forLabel(item.submenuLabel)}>
-                          <VerticalAnimatedChevron expanded={expanded} size="sm" />
-                        </IconButton>}
+                        <div className="rds-sidebar__submenu-toggle" inert={collapsed}>
+                          <IconButton appearance="ghost" size="sm"
+                            aria-label={item.submenuLabel} aria-expanded={expanded} aria-controls={groupId}
+                            aria-current={!collapsed && isCurrentLocation ? 'location' : undefined}
+                            onClick={() => toggleGroup(item.id)}>
+                            <VerticalAnimatedChevron expanded={expanded} size="sm" />
+                          </IconButton>
+                        </div>
                       </>
                     )}
                   </div>

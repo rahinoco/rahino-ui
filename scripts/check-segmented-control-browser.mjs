@@ -101,6 +101,41 @@ try {
 
   const appearances = ['contained', 'ghost'];
   const tones = ['neutral', 'brand', 'inverse'];
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    await page.emulateMedia({ reducedMotion });
+    for (const theme of ['light', 'dark']) for (const dir of ['ltr', 'rtl']) for (const appearance of appearances) for (const tone of tones) {
+      await configure(page, { theme, dir, appearance, tone });
+      const motion = await page.locator('#subject').evaluate(async subject => {
+        const plate = subject.querySelector('.rds-segmented__plate');
+        const overlay = plate.querySelector('.rds-segmented__inverse-content');
+        const track = plate.parentElement;
+        const selected = track.querySelector('button[aria-pressed="true"]');
+        const next = [...track.querySelectorAll('button:not(:disabled)')].find(button => button !== selected);
+        const from = plate.getBoundingClientRect().x;
+        next.click();
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const isSlide = animation => ['inset-inline-start', 'left', 'right'].includes(animation.transitionProperty);
+        const slide = plate.getAnimations().find(isSlide);
+        const mirror = overlay?.getAnimations().find(isSlide);
+        for (const animation of [slide, mirror].filter(Boolean)) {
+          animation.pause();
+          animation.currentTime = animation.effect.getComputedTiming().endTime / 2;
+        }
+        const to = next.getBoundingClientRect().x;
+        const during = plate.getBoundingClientRect().x;
+        const aligned = !overlay || Math.abs(overlay.getBoundingClientRect().x - track.getBoundingClientRect().x) < 1;
+        for (const animation of [slide, mirror].filter(Boolean)) animation.finish();
+        return { slides: Boolean(slide), mirrors: Boolean(mirror), between: during > Math.min(from, to) + 1 && during < Math.max(from, to) - 1,
+          aligned, reachesTarget: Math.abs(plate.getBoundingClientRect().x - to) < 1 };
+      });
+      assert.deepEqual(motion, {
+        slides: reducedMotion === 'no-preference', mirrors: reducedMotion === 'no-preference' && tone === 'inverse',
+        between: reducedMotion === 'no-preference', aligned: true, reachesTarget: true,
+      }, JSON.stringify({ reducedMotion, theme, dir, appearance, tone }));
+    }
+  }
+  await items.nth(0).evaluate(button => button.click());
+  await configure(page, {});
   for (const theme of ['light', 'dark']) for (const contrast of ['standard', 'more']) for (const dir of ['rtl', 'ltr']) for (const appearance of appearances) for (const tone of tones) for (const size of ['sm', 'md', 'lg']) for (const icons of [false, true]) {
     await configure(page, { theme, contrast, dir, appearance, tone, size, icons, disabled: false, selectedDisabled: false, manual: true });
     assert((await page.locator('main').evaluate(el => getComputedStyle(el).colorScheme)).includes(theme), 'Theme actually resolves on the fixture');
@@ -119,7 +154,9 @@ try {
       const actual = await target.evaluate(el => {
         const style = getComputedStyle(el), track = el.closest('.rds-segmented__track');
         const plate = track.querySelector('.rds-segmented__plate');
-        return { radius: style.borderRadius, trackHeight: track.getBoundingClientRect().height, plateHeight: plate.getBoundingClientRect().height, border: style.borderWidth, shadow: style.boxShadow, color: style.color, overlay: style.backgroundColor, selected: el.getAttribute('aria-pressed') === 'true', plate: getComputedStyle(plate).backgroundColor, track: getComputedStyle(el.closest('.rds-segmented__viewport')).backgroundColor, canvas: getComputedStyle(el.closest('main')).backgroundColor, focus: style.outlineColor, focusWidth: style.outlineWidth, focusOffset: style.outlineOffset, icons: el.querySelectorAll('svg').length, disabled: el.disabled, plateDisabled: plate.hasAttribute('data-disabled') };
+        const selected = el.getAttribute('aria-pressed') === 'true';
+        const mirror = selected && plate.querySelector('.rds-segmented__inverse-content > [data-selected]');
+        return { radius: style.borderRadius, trackHeight: track.getBoundingClientRect().height, plateHeight: plate.getBoundingClientRect().height, border: style.borderWidth, shadow: style.boxShadow, color: mirror ? getComputedStyle(mirror).color : style.color, overlay: mirror ? getComputedStyle(plate, '::before').backgroundColor : style.backgroundColor, selected, plate: getComputedStyle(plate).backgroundColor, track: getComputedStyle(el.closest('.rds-segmented__viewport')).backgroundColor, canvas: getComputedStyle(el.closest('main')).backgroundColor, focus: style.outlineColor, focusWidth: style.outlineWidth, focusOffset: style.outlineOffset, icons: el.querySelectorAll('svg').length, disabled: el.disabled, plateDisabled: plate.hasAttribute('data-disabled') };
       });
       assert.equal(actual.radius, '8px'); assert.equal(actual.border, '0px'); assert.equal(actual.shadow, 'none'); assert.equal(actual.icons, icons ? 1 : 0);
       assert.equal(actual.trackHeight, { sm: 32, md: 40, lg: 48 }[size]);

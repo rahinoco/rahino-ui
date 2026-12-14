@@ -1,5 +1,5 @@
 import { X } from 'lucide-react';
-import { useEffect, useRef, type ReactElement } from 'react';
+import { useLayoutEffect, useRef, type ReactElement } from 'react';
 
 import Button from './Button';
 import IconButton from './IconButton';
@@ -37,7 +37,12 @@ const countdownTones = {
   negative: 'red',
 } satisfies Record<ToastVariant, ToastCountdownTone>;
 
-export function Toast({
+export function Toast(props: ToastProps) {
+  return <ToastBody {...props} />;
+}
+
+/** Shared by the standalone toast and the viewport's measured layers. */
+export function ToastBody({
   message,
   description,
   variant = 'neutral',
@@ -47,19 +52,33 @@ export function Toast({
   action,
   onDismiss,
   dismissLabel = 'بستن اعلان',
-}: ToastProps) {
+  paused,
+  onMeasure,
+}: ToastProps & { paused?: boolean; onMeasure?: (height: number) => void }) {
   const status = statuses[variant];
   const linkAction = action && 'href' in action ? action : undefined;
   const timed = Number.isFinite(durationMs) && durationMs > 0;
   const toastRef = useRef<HTMLDivElement>(null);
   const countdownRef = useRef<HTMLSpanElement>(null);
   const dismissRef = useRef(onDismiss);
+  const animationRef = useRef<Animation | null>(null);
+  const inViewport = paused !== undefined;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     dismissRef.current = onDismiss;
   }, [onDismiss]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const toast = toastRef.current;
+    if (!toast || !onMeasure) return;
+
+    onMeasure(parseFloat(getComputedStyle(toast).blockSize));
+    const observer = new ResizeObserver(([entry]) => onMeasure(entry.borderBoxSize[0].blockSize));
+    observer.observe(toast, { box: 'border-box' });
+    return () => observer.disconnect();
+  }, [onMeasure]);
+
+  useLayoutEffect(() => {
     const toast = toastRef.current;
     const countdown = countdownRef.current;
     if (!toast || !countdown || !open) return;
@@ -69,6 +88,7 @@ export function Toast({
       [{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }],
       { duration: durationMs, fill: 'both' },
     );
+    animationRef.current = animation;
     animation.onfinish = () => dismissRef.current();
 
     function syncPlayback(event?: MouseEvent | FocusEvent) {
@@ -88,15 +108,25 @@ export function Toast({
       }
     }
 
-    syncPlayback();
     const interactionEvents = ['mouseenter', 'mouseleave', 'focusin', 'focusout'] as const;
-    for (const event of interactionEvents) toast.addEventListener(event, syncPlayback);
+    if (!inViewport) {
+      syncPlayback();
+      for (const event of interactionEvents) toast.addEventListener(event, syncPlayback);
+    }
     return () => {
+      animationRef.current = null;
       animation.onfinish = null;
       animation.cancel();
       for (const event of interactionEvents) toast.removeEventListener(event, syncPlayback);
     };
-  }, [open, durationMs, message, variant]);
+  }, [open, durationMs, message, variant, inViewport]);
+
+  useLayoutEffect(() => {
+    const animation = animationRef.current;
+    if (!inViewport || !animation || animation.playState === 'finished') return;
+    if (paused) animation.pause();
+    else if (animation.playState === 'paused') animation.play();
+  }, [paused, inViewport, open, durationMs, message, variant]);
 
   return (
     <div
@@ -132,7 +162,7 @@ export function Toast({
             </IconButton>
           </Tooltip>
         )}
-        <IconButton appearance="ghost" size="sm" aria-label={dismissLabel} onClick={onDismiss}>
+        <IconButton className="rds-toast__dismiss" appearance="ghost" size="sm" aria-label={dismissLabel} onClick={onDismiss}>
           <X />
         </IconButton>
       </div>

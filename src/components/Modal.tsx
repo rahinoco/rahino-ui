@@ -166,25 +166,25 @@ function OpenModal({
         <div className="rds-dialog__content">
           {(title || subtitle || Icon || headerExtra || !hideClose) && (
             <div className="rds-dialog__header">
-              <div className="rds-dialog__heading">
-                {Icon && <span className="rds-dialog__icon" aria-hidden="true"><Icon /></span>}
-                <div className="rds-dialog__copy">
+              {(title || Icon || !hideClose) && (
+                <div className="rds-dialog__heading">
+                  {Icon && <span className="rds-dialog__icon" aria-hidden="true"><Icon /></span>}
                   {title && <h2 id={titleId} ref={titleRef} tabIndex={-1} className="rds-type-title-md">{title}</h2>}
-                  {subtitle && <div id={descriptionId} className="rds-dialog__description rds-type-body-md">{subtitle}</div>}
+                  {!hideClose && (
+                    <IconButton
+                      ref={closeRef}
+                      appearance="ghost"
+                      size="md"
+                      aria-label={closeLabel}
+                      disabled={!closeOnEscape && !onDismissBlocked}
+                      onClick={() => requestDismiss(closeOnEscape)}
+                    >
+                      <X />
+                    </IconButton>
+                  )}
                 </div>
-                {!hideClose && (
-                  <IconButton
-                    ref={closeRef}
-                    appearance="ghost"
-                    size="md"
-                    aria-label={closeLabel}
-                    disabled={!closeOnEscape && !onDismissBlocked}
-                    onClick={() => requestDismiss(closeOnEscape)}
-                  >
-                    <X />
-                  </IconButton>
-                )}
-              </div>
+              )}
+              {subtitle && <div id={descriptionId} className="rds-dialog__description rds-type-body-md">{subtitle}</div>}
               {headerExtra}
             </div>
           )}

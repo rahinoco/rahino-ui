@@ -1,0 +1,97 @@
+@property --rds-scroll-thumb-inset-x {
+  syntax: '<length> | none';
+  inherits: true;
+  initial-value: none;
+}
+
+@property --rds-scroll-thumb-inset-y {
+  syntax: '<length> | none';
+  inherits: true;
+  initial-value: none;
+}
+
+.rds-scroll {
+  --rds-scroll-thumb: var(--rds-color-edge-subtle);
+  --rds-scroll-thumb-focus: var(--rds-color-edge-control);
+  --rds-scroll-thumb-inset: var(--rds-space-85);
+  --rds-scroll-thumb-inset-hover: var(--rds-space-75);
+  --rds-scroll-thumb-inset-inside: var(--rds-space-50);
+  --rds-scroll-track-inset: var(--rds-space-75);
+  --rds-scroll-thumb-min: var(--rds-size-touch-min);
+  overflow: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+
+.rds-scroll[data-scroll-axis='x'] {
+  overflow-y: hidden;
+  scrollbar-gutter: auto;
+}
+
+.rds-scroll[data-scroll-axis='y'] { overflow-x: hidden; }
+.rds-scroll-thin { scrollbar-width: thin; }
+
+/* Inherit the platform's timing, geometry and contrast for touch and accessibility preferences. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) and (prefers-contrast: no-preference) {
+  @supports selector(::-webkit-scrollbar-thumb) {
+    .rds-scroll::-webkit-scrollbar,
+    .rds-scroll::-webkit-scrollbar-track,
+    .rds-scroll::-webkit-scrollbar-corner { background: transparent; }
+
+    .rds-scroll::-webkit-scrollbar-track:vertical { margin-block: var(--rds-scroll-track-inset); }
+    .rds-scroll::-webkit-scrollbar-track:horizontal { margin-inline: var(--rds-scroll-track-inset); }
+
+    .rds-scroll::-webkit-scrollbar-button { display: none; }
+
+    .rds-scroll::-webkit-scrollbar-thumb {
+      --rds-scroll-thumb-current-inset: var(--rds-scroll-thumb-inset);
+      background: var(--rds-scroll-thumb) padding-box;
+      border: var(--rds-scroll-thumb-current-inset) solid transparent;
+      border-radius: 9999px;
+    }
+
+    /* Restore the painted width on the content-facing side of the gutter. */
+    .rds-scroll::-webkit-scrollbar-thumb:vertical {
+      min-height: var(--rds-scroll-thumb-min);
+      border-inline-start-width: var(--rds-scroll-thumb-inset-inside);
+    }
+    .rds-scroll::-webkit-scrollbar-thumb:horizontal {
+      min-width: var(--rds-scroll-thumb-min);
+      border-block-start-width: var(--rds-scroll-thumb-inset-inside);
+    }
+
+    .rds-scroll:focus-visible::-webkit-scrollbar-thumb { background-color: var(--rds-scroll-thumb-focus); }
+    .rds-scroll:not([data-scroll-thumb-motion])::-webkit-scrollbar-thumb:hover,
+    .rds-scroll:not([data-scroll-thumb-motion])::-webkit-scrollbar-thumb:active {
+      --rds-scroll-thumb-current-inset: var(--rds-scroll-thumb-inset-hover);
+    }
+
+    .rds-scroll[data-scroll-thumb-motion] {
+      --rds-scroll-thumb-inset-x: var(--rds-scroll-thumb-inset);
+      --rds-scroll-thumb-inset-y: var(--rds-scroll-thumb-inset);
+    }
+
+    .rds-scroll[data-scroll-thumb='x'] { --rds-scroll-thumb-inset-x: var(--rds-scroll-thumb-inset-hover); }
+    .rds-scroll[data-scroll-thumb='y'] { --rds-scroll-thumb-inset-y: var(--rds-scroll-thumb-inset-hover); }
+
+    .rds-scroll[data-scroll-thumb-motion]::-webkit-scrollbar-thumb:horizontal { --rds-scroll-thumb-current-inset: var(--rds-scroll-thumb-inset-x); }
+    .rds-scroll[data-scroll-thumb-motion]::-webkit-scrollbar-thumb:vertical { --rds-scroll-thumb-current-inset: var(--rds-scroll-thumb-inset-y); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .rds-scroll[data-scroll-thumb-motion] {
+        transition-property: --rds-scroll-thumb-inset-x, --rds-scroll-thumb-inset-y;
+        transition-duration: var(--rds-motion-duration-feedback);
+        transition-timing-function: var(--rds-motion-easing-standard);
+      }
+    }
+  }
+
+  @supports not selector(::-webkit-scrollbar-thumb) {
+    .rds-scroll { scrollbar-color: var(--rds-scroll-thumb) transparent; }
+    .rds-scroll:focus-visible { scrollbar-color: var(--rds-scroll-thumb-focus) transparent; }
+
+    /* scrollbar-color inherits; keep the recipe off unstyled nested scrollports. */
+    :where(.rds-scroll > *) { scrollbar-color: auto; }
+  }
+}

@@ -9,7 +9,7 @@ export type BadgeColor = 'neutral' | 'primary' | 'info' | 'success' | 'warning' 
 export type BadgeAppearance = 'solid' | 'subtle';
 export type BadgeShape = 'circle' | 'pill' | 'rounded';
 export type BadgeSize = 'xs' | 'sm' | 'md' | 'lg';
-export type BadgeOverlap = 'none' | 'half' | 'full';
+export type BadgeOverlap = 'half' | 'full';
 type SpacingStep = `${keyof typeof SPACING}`;
 export type BadgeOffset = SpacingStep | `-${Exclude<SpacingStep, '0'>}`;
 
@@ -54,6 +54,13 @@ export type BadgeProps = Omit<ComponentPropsWithoutRef<'span'>, 'color' | 'conte
   /** Signed spacing tokens. Positive values move toward inline-end and block-end. */
   offset?: { inline?: BadgeOffset; block?: BadgeOffset };
 };
+
+export type BadgeStackProps = ComponentPropsWithoutRef<'span'>;
+
+/** Vertically overlaps two or three inline badges in render order. */
+export function BadgeStack({ className, ...props }: BadgeStackProps) {
+  return <span {...props} className={clsx('rds-badge-stack', className)} />;
+}
 
 function spacingOffset(offset: BadgeOffset) {
   return offset.startsWith('-')
@@ -117,7 +124,7 @@ export default function Badge({
           {countLabel && <span className="sr-only">{countLabel}</span>}
           <bdi className="rds-badge__count" dir="ltr" aria-hidden={Boolean(countLabel || labelledBy) || undefined}>{countText}</bdi>
         </>
-      ) : children}
+      ) : children != null && <span className="rds-badge__text">{children}</span>}
     </span>
   );
 }

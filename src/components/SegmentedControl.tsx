@@ -39,6 +39,22 @@ export interface SegmentedControlProps {
   className?: string;
 }
 
+function SegmentContent({ option, badgeAppearance, brandBadge, decorative }: {
+  option: SegmentedControlOption;
+  badgeAppearance: BadgeProps['appearance'];
+  brandBadge?: boolean;
+  decorative?: boolean;
+}) {
+  const { icon: Icon, iconOnly, label, badge } = option;
+  return <span className="rds-segmented__content">
+    {Icon && <Icon aria-hidden="true" focusable="false" />}
+    <span className={Icon && iconOnly ? 'sr-only' : undefined}>{label}</span>
+    {badge && <Badge {...badge} id={decorative ? undefined : badge.id} size={badge.size ?? 'xs'}
+      color={badge.color ?? (brandBadge && !badge.variant ? 'primary' : undefined)}
+      appearance={badge.appearance ?? badgeAppearance} />}
+  </span>;
+}
+
 /** Review candidate for local views, mutually exclusive filters and tabbed content. */
 export function SegmentedControl({
   label, 'aria-label': ariaLabel, 'aria-describedby': describedBy, options,
@@ -59,23 +75,28 @@ export function SegmentedControl({
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const buttons = useRef(new Map<string, HTMLButtonElement>());
-  const [plate, setPlate] = useState<{ insetInlineStart: number; top: number; width: number; height: number }>();
+  const [geometry, setGeometry] = useState<{
+    insetInlineStart: number; top: number; width: number; height: number; trackWidth: number; trackHeight: number;
+  }>();
   const [animate, setAnimate] = useState(false);
   const isTabs = mode === 'tabs';
+  const inverse = tone === 'inverse';
+  const brandBadge = appearance === 'ghost' && tone === 'brand';
   const tabPrefix = `${generatedId}-tab`;
   const panelPrefix = `${generatedId}-panel`;
 
   useLayoutEffect(() => {
     const track = trackRef.current;
-    if (!track || !selected) { setPlate(undefined); return; }
+    if (!track || !selected) { setGeometry(undefined); return; }
     const measure = () => {
       const button = buttons.current.get(selected.value);
       if (!button) return;
       const { offsetLeft, offsetTop, offsetWidth, offsetHeight } = button;
       const rtl = getComputedStyle(track).direction === 'rtl';
-      const insetInlineStart = rtl ? track.clientWidth - offsetLeft - offsetWidth : offsetLeft;
-      const next = { insetInlineStart, top: offsetTop, width: offsetWidth, height: offsetHeight };
-      setPlate(previous => previous && Object.keys(next).every(key => previous[key as keyof typeof next] === next[key as keyof typeof next]) ? previous : next);
+      const { clientWidth: trackWidth, clientHeight: trackHeight } = track;
+      const insetInlineStart = rtl ? trackWidth - offsetLeft - offsetWidth : offsetLeft;
+      const next = { insetInlineStart, top: offsetTop, width: offsetWidth, height: offsetHeight, trackWidth, trackHeight };
+      setGeometry(previous => previous && Object.keys(next).every(key => previous[key as keyof typeof next] === next[key as keyof typeof next]) ? previous : next);
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -85,10 +106,10 @@ export function SegmentedControl({
   }, [selected?.value, options, size, fullWidth, dir, textScript]);
 
   useLayoutEffect(() => {
-    if (!plate) return;
+    if (!geometry) return;
     const frame = requestAnimationFrame(() => setAnimate(true));
     return () => cancelAnimationFrame(frame);
-  }, [Boolean(plate)]);
+  }, [Boolean(geometry)]);
 
   const revealOption = (value: string, behavior: ScrollBehavior = 'instant') => {
     const viewport = viewportRef.current;
@@ -138,6 +159,7 @@ export function SegmentedControl({
   };
 
   if (!options.length) return null;
+  const { trackWidth, trackHeight, ...plate } = geometry ?? {};
   return <div className={['rds-segmented', className].filter(Boolean).join(' ')} id={id} dir={dir}
     data-rds-script={textScript} data-appearance-variant={appearance} data-mode={mode} data-tone={tone}
     data-size={size} data-full-width={fullWidth || undefined} data-disabled={disabled || undefined}>
@@ -146,14 +168,21 @@ export function SegmentedControl({
       <div className="rds-segmented__track" ref={trackRef} role={isTabs ? 'tablist' : 'group'} aria-labelledby={label ? labelId : undefined}
         aria-label={label ? undefined : ariaLabel} aria-describedby={describedBy} aria-disabled={disabled || undefined}
         onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocusedValue(undefined); }}>
-        {plate && <span aria-hidden="true" className="rds-segmented__plate" data-animate={animate || undefined}
+        {geometry && <span aria-hidden="true" inert className="rds-segmented__plate" data-animate={animate || undefined}
           data-disabled={disabled || selected?.disabled || undefined}
-          style={plate} />}
+          style={plate}>
+          {inverse && <span className="rds-segmented__inverse-content" style={{
+            insetInlineStart: -geometry.insetInlineStart, top: -geometry.top, width: trackWidth, height: trackHeight,
+          }}>
+            {options.map(option => <span key={option.value} className="rds-segmented__item"
+              data-selected={option.value === selected?.value || undefined} data-disabled={disabled || option.disabled || undefined}>
+              <SegmentContent option={option} badgeAppearance="subtle" decorative />
+            </span>)}
+          </span>}
+        </span>}
         {options.map((option, index) => {
-          const Icon = option.icon;
           const isSelected = selected?.value === option.value;
           const isDisabled = disabled || option.disabled;
-          const badge = option.badge;
           return <button key={option.value} ref={node => { if (node) buttons.current.set(option.value, node); else buttons.current.delete(option.value); }}
             id={isTabs ? `${tabPrefix}-${index}` : undefined} type="button" className="rds-segmented__item"
             role={isTabs ? 'tab' : undefined} aria-controls={isTabs ? `${panelPrefix}-${index}` : undefined}
@@ -164,12 +193,8 @@ export function SegmentedControl({
               const animateScroll = event.detail > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
               select(option.value, animateScroll ? 'smooth' : 'instant');
             }}>
-            <span className="rds-segmented__content">
-              {Icon && <Icon aria-hidden="true" focusable="false" />}
-              <span className={Icon && option.iconOnly ? 'sr-only' : undefined}>{option.label}</span>
-              {badge && <Badge {...badge} size={badge.size ?? 'xs'}
-                appearance={badge.appearance ?? (isSelected && !isDisabled && tone !== 'inverse' ? 'solid' : 'subtle')} />}
-            </span>
+            <SegmentContent option={option} brandBadge={brandBadge}
+              badgeAppearance={!isDisabled && (inverse || isSelected) ? 'solid' : 'subtle'} />
           </button>;
         })}
       </div>

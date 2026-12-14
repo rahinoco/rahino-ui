@@ -31,29 +31,12 @@
 .rds-table__content {
   --rds-table-column-tier: 0;
   --rds-table-grid-columns: var(--rds-table-grid-md);
-  --rds-table-scrollbar-thumb: var(--rds-color-ink-tertiary);
-  --rds-table-scrollbar-track: var(--rds-color-surface-sunken);
   min-inline-size: 0;
-  overflow: auto hidden;
   container-type: inline-size;
-  scrollbar-width: thin;
-  scrollbar-color: var(--rds-table-scrollbar-thumb) var(--rds-table-scrollbar-track);
 }
-/* Reserve space below the rows even when the browser defaults to overlay scrollbars. */
-@supports selector(::-webkit-scrollbar) {
-  .rds-table__content { scrollbar-width: auto; scrollbar-color: auto; }
-  .rds-table__content::-webkit-scrollbar {
-    display: block;
-    width: var(--rds-space-100);
-    height: var(--rds-space-100);
-  }
-  .rds-table__content::-webkit-scrollbar-track,
-  .rds-table__content::-webkit-scrollbar-thumb {
-    display: block;
-    border-radius: var(--rds-radius-8);
-  }
-  .rds-table__content::-webkit-scrollbar-track { background: var(--rds-table-scrollbar-track); }
-  .rds-table__content::-webkit-scrollbar-thumb { background: var(--rds-table-scrollbar-thumb); }
+.rds-table:not([data-filled]) > .rds-table__content {
+  overflow-y: hidden;
+  scrollbar-gutter: auto;
 }
 .rds-table__tracks {
   display: grid;
@@ -79,11 +62,9 @@
   transition: background-color var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard), box-shadow var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard);
 }
 .rds-table[data-filled] { min-block-size: 0; }
-.rds-table[data-filled] .rds-table__content {
+.rds-table[data-filled] > .rds-table__content {
   flex: 1;
   min-block-size: 0;
-  overflow-y: auto;
-  scrollbar-gutter: stable;
 }
 .rds-table__grid { row-gap: var(--rds-space-200); align-items: center; }
 .rds-table__header { min-block-size: var(--rds-size-control-md-min-height); margin-block-end: var(--rds-space-100); padding-inline: var(--rds-table-padding-inline); color: var(--rds-color-ink-secondary); }
@@ -377,7 +358,6 @@
 @media (prefers-reduced-motion: reduce) { .rds-table__row-pair { transition: none; } }
 @media (forced-colors: active) {
   .rds-table { --rds-table-column-drop-color: Highlight; }
-  .rds-table__content { --rds-table-scrollbar-thumb: CanvasText; --rds-table-scrollbar-track: Canvas; }
   .rds-table__header-pill .rds-pill__label:focus-visible { outline-color: Highlight; }
   .rds-table[data-hover-tone='brand'] { --rds-table-row-bg-hover: var(--rds-color-brand-bg-hover); }
   .rds-table__row-backdrop::before { box-sizing: border-box; border: var(--rds-border-width-default) solid CanvasText; }

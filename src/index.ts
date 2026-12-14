@@ -4,6 +4,7 @@ export {
 } from '@/components/Sidebar';
 export { FIELD } from '@/tokens/fieldTokens';
 export { useMediaQuery } from '@/hooks/useMediaQuery';
+export { useScrollbarHover } from '@/hooks/useScrollbarHover';
 export {
   formatMoney,
   formatMoneyCompact,
@@ -40,9 +41,9 @@ export {
 export { default as AppearanceControls } from '@/components/AppearanceControls';
 export { default as AuthShell, type AuthShellProps } from '@/components/AuthShell';
 export {
-  default as Badge, BADGE_PLACEMENTS,
+  default as Badge, BadgeStack, BADGE_PLACEMENTS,
   type BadgeProps, type BadgeAppearance, type BadgeColor, type BadgeShape, type BadgeSize,
-  type BadgePlacement, type BadgeOverlap, type BadgeOffset,
+  type BadgePlacement, type BadgeOverlap, type BadgeOffset, type BadgeStackProps,
 } from '@/components/Badge';
 export { Breadcrumb, type BreadcrumbLink, type BreadcrumbGroup, type BreadcrumbProps } from '@/components/Breadcrumb';
 export {
@@ -102,6 +103,7 @@ export {
 } from '@/components/FormField';
 export { InlineNotice, type InlineNoticeProps } from '@/components/InlineNotice';
 export { Toast, type ToastCountdownTone, type ToastProps, type ToastVariant } from '@/components/Toast';
+export { ToastViewport, type ToastEntry, type ToastViewportProps } from '@/components/ToastViewport';
 export { default as Input, type InputProps } from '@/components/Input';
 export { default as NumberInput, type NumberInputProps } from '@/components/NumberInput';
 export { default as OtpInput, type OtpInputProps } from '@/components/OtpInput';
@@ -165,7 +167,14 @@ export { default as RadioGroup, RadioPills, type RadioGroupProps, type RadioOpti
 export { Radio, type RadioProps, type RadioVariant } from '@/components/Radio';
 export { default as SectionHeader, type SectionHeaderProps } from '@/components/SectionHeader';
 export { HorizontalAnimatedChevron, VerticalAnimatedChevron, type AnimatedChevronProps } from '@/components/AnimatedChevron';
-export { default as Select, type SelectOption, type SelectProps } from '@/components/Select';
+export {
+  default as Select, SelectFilterGroup, type SelectFilterGroupProps, type SelectOption, type SelectProps,
+} from '@/components/Select';
+export { FileUpload, FileUploadModal, type FileUploadLabels, type FileUploadProps, type FileUploadModalProps, type FileUploadVariant } from '@/components/FileUpload';
+export {
+  useFileUpload, type UseFileUploadOptions, type FileUploadController, type FileUploadEntry,
+  type FileUploadHandler, type FileUploadMode, type FileUploadRejection, type FileUploadStatus,
+} from '@/components/useFileUpload';
 export { default as Search, type SearchOption, type SearchProps } from '@/components/Search';
 export { SegmentedPills, type PillOption, type SegmentedPillsProps } from '@/components/SegmentedPills';
 export { default as StatCard } from '@/components/StatCard';

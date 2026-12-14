@@ -13,6 +13,20 @@ The toast calls `onDismiss` after five seconds by default. Set `durationMs` to c
 
 The toast fills its layout container. Size that container to set the toast width.
 
+For concurrent notifications, render one `ToastViewport` at the bottom edge of the existing toast container. Supply the active notifications in insertion order with a unique, stable `id` per notification. Remove an entry in `onDismiss` or when dismissing it programmatically. Keep the viewport mounted so removed entries can finish their exit. The viewport displays the newest three by default. Older notifications keep counting down and can move into view when a visible one closes. Hover and keyboard focus expand the stack and pause every countdown. When both leave the stack, the countdowns resume from their remaining time. Swipe a toast sideways or downward to dismiss it.
+
+```tsx
+import { ToastViewport } from '@rahinoco/rahino-ui';
+
+<ToastViewport
+  aria-label="Notifications"
+  toasts={notifications.map(notification => ({
+    ...notification,
+    onDismiss: () => setNotifications(current => current.filter(item => item.id !== notification.id)),
+  }))}
+/>
+```
+
 The countdown defaults to plum for neutral, blue for informative, green for positive, and red for negative. Set `countdownTone` to `red`, `green`, `blue`, `amber`, or `plum` when you need a specific tint. The tint follows the theme and uses the same 18% alpha in both appearances. The message and status icon communicate status independently of the tint.
 
 Set `description` when the main message needs a short explanation or next step. It appears beneath the message in the smaller caption size and shares its announcement. Every status variant supports it.

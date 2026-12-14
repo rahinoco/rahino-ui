@@ -96,6 +96,10 @@
   padding: 0;
 }
 
+.rds-sidebar__nav > .rds-sidebar__list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .rds-sidebar__nav > .rds-sidebar__list > li { position: relative; }
 
 .rds-sidebar__nav > .rds-sidebar__list > li:has(
@@ -176,22 +180,21 @@
   margin-inline-start: var(--rds-sidebar-label-gap);
 }
 
-/* Top-level rows keep a single paint surface under their icon in every state. */
-.rds-sidebar__row:not(.rds-sidebar__child)::before {
+/* The feedback surface is independent of the row's hit area. */
+.rds-sidebar__row::before {
   content: '';
-  grid-area: 1 / 1;
-  place-self: center;
   z-index: -1;
-  inline-size: var(--rds-sidebar-icon-tile-size);
-  block-size: var(--rds-sidebar-icon-tile-size);
   border-radius: inherit;
   pointer-events: none;
-}
-
-.rds-sidebar__row:not(.rds-sidebar__child)::before,
-.rds-sidebar__child {
   background-color: var(--rds-sidebar-fill);
   transition: background-color var(--rds-sidebar-fill-duration) var(--rds-motion-easing-standard);
+}
+
+.rds-sidebar__row:not(.rds-sidebar__child)::before {
+  grid-area: 1 / 1;
+  place-self: center;
+  inline-size: var(--rds-sidebar-icon-tile-size);
+  block-size: var(--rds-sidebar-icon-tile-size);
 }
 
 .rds-sidebar__icon {
@@ -223,9 +226,7 @@
 
 .rds-sidebar__group--overview {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  row-gap: var(--rds-space-50);
 }
 
 .rds-sidebar__group--overview > .rds-sidebar__row {
@@ -234,8 +235,12 @@
 }
 
 .rds-sidebar__submenu-toggle {
-  flex: none;
-  margin-inline: auto;
+  /* Let the control reveal in the space beside the hub link without adding a row. */
+  display: flex;
+  justify-content: end;
+  min-inline-size: 0;
+  overflow: clip;
+  overflow-clip-margin: calc(var(--rds-focus-ring-width) + var(--rds-space-50));
 }
 
 .rds-sidebar__group > .rds-sidebar__icon {
@@ -262,13 +267,22 @@
 }
 
 .rds-sidebar__child {
-  min-block-size: var(--rds-space-600);
+  min-block-size: var(--rds-sidebar-icon-tile-size);
   /* Move the dot from the icon column's center to the start of the parent label. */
   padding-inline-start: calc((var(--rds-sidebar-row-height) / 2 + var(--rds-sidebar-label-gap)) * var(--rds-sidebar-expansion));
   color: var(--rds-sidebar-supporting-label);
 }
 
 .rds-sidebar__child::before {
+  position: absolute;
+  inset: 0;
+  margin-inline: auto;
+  inline-size: calc(var(--rds-sidebar-icon-tile-size) +
+    (100% - var(--rds-sidebar-icon-tile-size)) * var(--rds-sidebar-expansion));
+  max-inline-size: 100%;
+}
+
+.rds-sidebar__child::after {
   content: '';
   grid-area: 1 / 1;
   justify-self: center;
@@ -286,7 +300,7 @@
   font-weight: var(--rds-font-weight-semibold);
 }
 
-.rds-sidebar__child[aria-current='page']::before {
+.rds-sidebar__child[aria-current='page']::after {
   background: currentColor;
 }
 
@@ -340,11 +354,11 @@
   white-space: nowrap;
 }
 
-:is(.rds-sidebar__label, .rds-sidebar__chevron, .rds-sidebar__action .rds-button__label) {
+:is(.rds-sidebar__label, .rds-sidebar__chevron, .rds-sidebar__submenu-toggle, .rds-sidebar__action .rds-button__label) {
   transition: opacity var(--rds-sidebar-label-motion);
 }
 
-.rds-sidebar[data-collapsed='true'] :is(.rds-sidebar__label, .rds-sidebar__chevron, .rds-sidebar__action .rds-button__label) {
+.rds-sidebar[data-collapsed='true'] :is(.rds-sidebar__label, .rds-sidebar__chevron, .rds-sidebar__submenu-toggle, .rds-sidebar__action .rds-button__label) {
   opacity: 0;
 }
 
@@ -406,5 +420,5 @@
   .rds-sidebar__row[data-selected]::before,
   .rds-sidebar__row[data-selected] > .rds-sidebar__icon,
   .rds-sidebar__child[aria-current='page'],
-  .rds-sidebar__child::before { forced-color-adjust: none; }
+  .rds-sidebar__child::after { forced-color-adjust: none; }
 }

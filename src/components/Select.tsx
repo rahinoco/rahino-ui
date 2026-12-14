@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import { LoaderCircle, X } from 'lucide-react';
-import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { toPersianDigits } from '../utils/persianDigits';
 import { VerticalAnimatedChevron } from './AnimatedChevron';
 import IconButton from './IconButton';
@@ -12,6 +12,43 @@ export interface SelectOption {
   label: string;
   disabled?: boolean;
 }
+
+export type SelectFilterGroupProps = {
+  /** Render filter Selects as direct children, in reading order. */
+  children: ReactNode;
+  className?: string;
+  dir?: 'rtl' | 'ltr';
+  controlSize?: SelectBaseProps['controlSize'];
+  clearLabel?: string;
+} & (
+  | { 'aria-label': string; 'aria-labelledby'?: string }
+  | { 'aria-label'?: string; 'aria-labelledby': string }
+);
+
+type ClearFilter = (restoreFocus: boolean) => void;
+const RegisterFilterClear = createContext<((clear: ClearFilter) => () => void) | null>(null);
+
+export function SelectFilterGroup({
+  children, className, dir, controlSize = 'md', clearLabel = 'پاک کردن همه فیلترها', ...label
+}: SelectFilterGroupProps) {
+  const [clearFilters, setClearFilters] = useState<ClearFilter[]>([]);
+  const registerClear = useCallback((clear: ClearFilter) => {
+    setClearFilters(filters => [...filters, clear]);
+    return () => setClearFilters(filters => filters.filter(filter => filter !== clear));
+  }, []);
+
+  return <div {...label} className={clsx('rds-select-filter-group', className)} dir={dir} data-control-size={controlSize} role="group">
+    <div className="rds-select-filter-group__items">
+      <RegisterFilterClear value={registerClear}>{children}</RegisterFilterClear>
+    </div>
+    <IconButton appearance="ghost" size={controlSize} className="rds-select-filter-group__clear"
+      aria-label={clearLabel} disabled={clearFilters.length === 0}
+      onClick={() => clearFilters.forEach((clear, index) => clear(index === 0))}>
+      <X aria-hidden="true" />
+    </IconButton>
+  </div>;
+}
+
 interface SelectBaseProps {
   options?: readonly SelectOption[];
   placeholder?: string;
@@ -59,6 +96,18 @@ export type SelectProps = SelectBaseProps & ({
 
 const normalize = (text: string) => text.normalize('NFKC').replace(/ي/g, 'ی').replace(/ك/g, 'ک').toLocaleLowerCase().trim();
 
+function FilterSummary({ label, extra, separator, measure = false }: {
+  label: string;
+  extra: string;
+  separator: string;
+  measure?: boolean;
+}) {
+  return <span className="rds-select__filter-summary" aria-hidden={measure || undefined}>
+    <span className="rds-select__filter-label" dir="auto">{label}{extra && separator.trimEnd()}</span>
+    {extra ? <bdi dir="ltr" className="rds-select__filter-count">{extra}</bdi> : null}
+  </span>;
+}
+
 /** Review candidate. State approval is separate from implementation and checks. */
 export default function Select(props: SelectProps) {
   const { options: suppliedOptions = [], label, helperText, error, className, controlClassName,
@@ -66,6 +115,8 @@ export default function Select(props: SelectProps) {
     loadingText = 'در حال دریافت گزینه‌ها…', emptyText = 'گزینه‌ای پیدا نشد', required, controlSize = 'md',
     dir, textScript, name, form, 'aria-label': ariaLabel, 'aria-describedby': describedBy } = props;
   const filter = props.variant === 'filter';
+  const registerClear = useContext(RegisterFilterClear);
+  const grouped = filter && registerClear !== null;
   const searchable = !filter && (props.searchable ?? true);
   const autoId = useId();
   const id = props.id ?? autoId;
@@ -84,7 +135,8 @@ export default function Select(props: SelectProps) {
   const latin = textScript === 'latin';
   const separator = filter && latin ? ', ' : '، ';
   const summary = selected.map(option => option.label).join(separator);
-  const extra = filter && selected.length > 1 ? `+${latin ? selected.length - 1 : toPersianDigits(selected.length - 1)}` : '';
+  const formatExtra = (count: number) => count > 0 ? `+${latin ? count : toPersianDigits(count)}` : '';
+  const extra = filter ? formatExtra(selected.length - 1) : '';
   const firstLabel = selected[0]?.label;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -98,6 +150,8 @@ export default function Select(props: SelectProps) {
   const typeAhead = useRef({ value: '', time: 0 });
   const composing = useRef(false);
   const blocked = disabled || readOnly;
+  const canClear = filter && selected.length > 0 && !blocked;
+  const countedOptions = grouped && multiple ? options.slice(0, -1) : [];
   const expanded = open && !blocked;
   const filtered = loading ? [] : options.filter(option => !searchable || !query || normalize(option.label).includes(normalize(query)));
   const enabled = filtered.filter(option => !option.disabled);
@@ -128,9 +182,9 @@ export default function Select(props: SelectProps) {
     }
     trigger.current?.focus({ preventScroll: true });
   };
-  const clear = () => {
+  const clear = (restoreFocus: boolean) => {
     if (blocked) return;
-    trigger.current?.focus({ preventScroll: true });
+    if (restoreFocus) trigger.current?.focus({ preventScroll: true });
     close();
     if (props.multiple) {
       if (props.value === undefined) setLocalValue([]);
@@ -140,6 +194,12 @@ export default function Select(props: SelectProps) {
       props.onChange?.('');
     }
   };
+
+  const clearRef = useRef(clear);
+  useLayoutEffect(() => { clearRef.current = clear; });
+  useLayoutEffect(() => {
+    if (canClear && registerClear) return registerClear(restoreFocus => clearRef.current(restoreFocus));
+  }, [canClear, registerClear]);
 
   useEffect(() => { if (blocked) close(); }, [blocked]);
   useEffect(() => {
@@ -245,14 +305,25 @@ export default function Select(props: SelectProps) {
       <button {...controlProps} ref={filterButton} type="button" className={clsx('rds-select__filter-trigger', controlClassName)}
         aria-label={firstLabel ? `${ariaLabel ?? props.label}: ${firstLabel}${extra ? separator + extra : ''}` : ariaLabel ?? props.label}
         aria-describedby={filterDescription}>
-        <span className="rds-select__filter-summary">
-          <span className="rds-select__filter-label" dir="auto">{firstLabel ?? props.label}{extra && separator.trimEnd()}</span>
-          {extra ? <bdi dir="ltr" className="rds-select__filter-count">{extra}</bdi> : null}
-        </span>
+        {grouped ? <span className="rds-select__filter-content">
+          <FilterSummary label={firstLabel ?? props.label} extra={extra} separator={separator} />
+          <FilterSummary label={props.label} extra="" separator={separator} measure />
+          {options.map(option => <FilterSummary key={option.value} label={option.label} extra="" separator={separator} measure />)}
+          {countedOptions.length > 0 ? <span className="rds-select__filter-summary" aria-hidden="true">
+            <span className="rds-select__filter-samples">
+              {countedOptions.map(option => <span key={option.value} className="rds-select__filter-label" dir="auto">
+                {option.label}{separator.trimEnd()}
+              </span>)}
+            </span>
+            <span className="rds-select__filter-samples rds-select__filter-count">
+              {countedOptions.map((option, index) => <bdi key={option.value} dir="ltr">{formatExtra(index + 1)}</bdi>)}
+            </span>
+          </span> : null}
+        </span> : <FilterSummary label={firstLabel ?? props.label} extra={extra} separator={separator} />}
         {icon}
       </button>
-      {selected.length > 0 && !blocked ? <IconButton appearance="ghost" size="sm" attached="start" className="rds-select__filter-clear"
-        aria-label={props.clearLabel ?? (latin ? `Clear ${props.label} filter` : `پاک کردن فیلتر ${props.label}`)} onClick={clear}>
+      {canClear && !grouped ? <IconButton appearance="ghost" size="sm" attached="start" className="rds-select__filter-clear"
+        aria-label={props.clearLabel ?? (latin ? `Clear ${props.label} filter` : `پاک کردن فیلتر ${props.label}`)} onClick={() => clear(true)}>
         <X aria-hidden="true" />
       </IconButton> : null}
       {extra ? <span id={`${id}-selection`} hidden>{summary}</span> : null}

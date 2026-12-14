@@ -2492,12 +2492,6 @@ html { font-size: 100%; }
 
 .rds-focus:focus-visible { outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring); outline-offset: var(--rds-focus-offset); }
 
-.rds-scroll { scrollbar-width: auto; scrollbar-color: var(--rds-color-ink-tertiary) transparent; }
-
-.rds-scroll:hover { scrollbar-color: var(--rds-color-ink-secondary) transparent; }
-
-.rds-scroll-thin { scrollbar-width: thin; }
-
 .rds-presentation, .rds-presentation-strong { background-color: var(--rds-color-surface-canvas); }
 
 @media (prefers-reduced-motion: reduce) { .rds-motion { animation: none; transition: none; } }
