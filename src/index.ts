@@ -75,7 +75,10 @@ export {
 } from '@/components/FloatingActionBar';
 export { Pill, PillLabel, PillGroup, type PillProps, type PillGroupProps, type PillGroupOption, type PillSize } from '@/components/Pill';
 export { SegmentedControl, type SegmentedControlProps, type SegmentedControlOption } from '@/components/SegmentedControl';
-export { default as Card, type CardProps } from '@/components/Card';
+export {
+  default as Card, CARD_SPOTLIGHT_INTENSITIES, CARD_SPOTLIGHT_RADII,
+  type CardProps, type CardSpotlightColor, type CardSpotlightPosition,
+} from '@/components/Card';
 export { default as Checkbox, type CheckboxProps, type CheckboxType } from '@/components/Checkbox';
 export { Toggle, type ToggleProps, type ToggleSize, type ToggleVariant } from '@/components/Toggle';
 export { default as ConfirmationModal, type ConfirmationModalProps } from '@/components/ConfirmationModal';
