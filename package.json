@@ -52,7 +52,8 @@
     "tokens:check-generated": "node scripts/generate-foundations.ts --check-generated",
     "test:color-resolver": "node scripts/check-color-resolver.mjs",
     "test:color-resolver:browser": "node scripts/check-color-resolver-browser.cjs",
-    "test:select": "node scripts/check-select-browser.mjs"
+    "test:select": "node scripts/check-select-browser.mjs",
+    "test:calendar": "node scripts/calendar-behavior.mjs && node scripts/check-calendar-browser.mjs"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -69,6 +70,7 @@
     "framer-motion": "^12.38.0",
     "lucide-react": "^0.563.0",
     "persian-date-kit": "^1.2.0",
+    "react-day-picker": "^9.14.0",
     "tailwind-merge": "^3.4.0"
   },
   "devDependencies": {

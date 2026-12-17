@@ -87,6 +87,15 @@ export {
   type DataErrorStateProps,
   type DataLoadingStateProps,
 } from '@/components/DataState';
+export {
+  Calendar,
+  CalendarDayButton,
+  type CalendarCaptionLayout,
+  type CalendarDateRange,
+  type CalendarMatcher,
+  type CalendarProps,
+  type CalendarSystem,
+} from '@/components/Calendar';
 export { default as DatePicker, type DatePickerChangePayload, type DatePickerProps } from '@/components/DatePicker';
 export { default as DateTimePicker, type DateTimePickerProps } from '@/components/DateTimePicker';
 export { DefinitionRow, SpecRow, type DefinitionRowProps, type SpecRowProps } from '@/components/DefinitionRow';
