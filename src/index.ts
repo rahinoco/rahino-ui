@@ -48,7 +48,7 @@ export {
 export { Breadcrumb, type BreadcrumbLink, type BreadcrumbGroup, type BreadcrumbProps } from '@/components/Breadcrumb';
 export {
   Chart, type ChartColorSlot, type ChartCurve, type ChartDomain, type ChartLabels,
-  type ChartLegend, type ChartPoint, type ChartProps, type ChartSeries,
+  type ChartLegend, type ChartPalette, type ChartPoint, type ChartProps, type ChartSeries,
 } from '@/components/Chart';
 export { default as Button, type ButtonProps } from '@/components/Button';
 export { Accordion, AccordionItem, type AccordionMode, type AccordionVariant, type AccordionProps, type AccordionItemProps } from '@/components/Accordion';

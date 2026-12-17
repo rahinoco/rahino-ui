@@ -1,0 +1,175 @@
+/* Bklit compatibility names resolved inside each native RDS chart. */
+.rds-charts-v2 {
+  --chart-1: var(--rds-color-data-categorical-01);
+  --chart-2: var(--rds-color-data-categorical-02);
+  --chart-3: var(--rds-color-data-categorical-03);
+  --chart-4: var(--rds-color-data-categorical-04);
+  --chart-5: var(--rds-color-data-categorical-05);
+  --chart-scale-01: var(--rds-color-data-sequential-01);
+  --chart-scale-02: var(--rds-color-data-sequential-02);
+  --chart-scale-03: var(--rds-color-data-sequential-03);
+  --chart-scale-04: var(--rds-color-data-sequential-04);
+  --chart-scale-05: var(--rds-color-data-sequential-05);
+  --chart-positive: var(--rds-color-data-positive);
+  --chart-negative: var(--rds-color-data-negative);
+  --chart-background: var(--rds-color-surface-base);
+  --chart-foreground: var(--rds-color-ink-primary);
+  --chart-foreground-muted: var(--rds-color-ink-secondary);
+  --chart-line-primary: var(--chart-1);
+  --chart-line-secondary: var(--chart-2);
+  --chart-grid: var(--rds-color-data-gridline);
+  --chart-crosshair: var(--rds-color-edge-control);
+  --chart-brush-border: var(--chart-grid);
+  --chart-tooltip-background: var(--rds-color-surface-raised);
+  --chart-tooltip-foreground: var(--rds-color-ink-primary);
+  --chart-tooltip-muted: var(--rds-color-ink-secondary);
+  --chart-marker-background: var(--rds-color-surface-base);
+  --chart-marker-border: var(--rds-color-edge-control);
+  --chart-marker-foreground: var(--rds-color-ink-primary);
+  --chart-label: var(--rds-color-ink-secondary);
+  --chart-indicator-color: var(--rds-color-ink-primary);
+  --chart-indicator-secondary-color: var(--rds-color-surface-base);
+  --chart-marker-badge-background: var(--rds-color-surface-inverse);
+  --chart-marker-badge-foreground: var(--rds-color-ink-inverse);
+  --chart-segment-background: var(--rds-color-surface-subtle);
+  --chart-segment-line: var(--chart-grid);
+  --chart-scale-pattern-color: var(--rds-color-data-on-fill);
+  color: var(--chart-foreground);
+  font-family: var(--rds-font-family-content);
+  min-inline-size: 0;
+}
+
+.rds-charts-v2 .text-chart-label {
+  color: var(--chart-label);
+  font-size: var(--rds-type-caption-sm-font-size);
+  line-height: var(--rds-type-caption-sm-line-height);
+}
+.rds-charts-v2 .text-chart-tooltip-foreground { color: var(--chart-tooltip-foreground); }
+.rds-charts-v2 .text-chart-tooltip-muted { color: var(--chart-tooltip-muted); }
+.rds-charts-v2 .bg-chart-tooltip-background { background-color: var(--chart-tooltip-background); }
+
+.rds-charts-v2__tooltip {
+  position: relative;
+  min-inline-size: max-content;
+  border-radius: var(--rds-radius-12);
+  background: var(--chart-tooltip-background);
+  color: var(--chart-tooltip-foreground);
+  box-shadow: var(--rds-shadow-md);
+  font-size: var(--rds-type-body-sm-font-size);
+  line-height: var(--rds-type-body-sm-line-height);
+}
+.rds-charts-v2__tooltip-inner { overflow: hidden; border-radius: inherit; }
+.rds-charts-v2__tooltip-header {
+  padding: var(--rds-space-100) var(--rds-space-300);
+  background: var(--rds-color-surface-subtle);
+  text-align: start;
+  font-weight: var(--rds-font-weight-medium);
+}
+.rds-charts-v2__tooltip-body { padding: var(--rds-space-200) var(--rds-space-300); }
+.rds-charts-v2__tooltip-rows { display: grid; gap: var(--rds-space-100); }
+.rds-charts-v2__tooltip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rds-space-400);
+}
+.rds-charts-v2__tooltip-label { display: flex; align-items: center; gap: var(--rds-space-100); min-inline-size: 0; }
+.rds-charts-v2__tooltip-dot {
+  flex: none;
+  inline-size: var(--rds-space-100);
+  block-size: var(--rds-space-100);
+  border-radius: 50%;
+}
+.rds-charts-v2__tooltip-value {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--rds-font-weight-medium);
+}
+.rds-charts-v2__tooltip-extra { margin-block-start: var(--rds-space-100); }
+
+.rds-charts-v2__date-pill {
+  overflow: hidden;
+  border-radius: 100vmax;
+  padding: var(--rds-space-75) var(--rds-space-300);
+  background: var(--rds-color-surface-inverse);
+  color: var(--rds-color-ink-inverse);
+  box-shadow: var(--rds-shadow-md);
+}
+.rds-charts-v2__date-label {
+  white-space: nowrap;
+  font-size: var(--rds-type-body-sm-font-size);
+  font-weight: var(--rds-font-weight-medium);
+}
+.rds-charts-v2__center-value {
+  color: var(--chart-foreground);
+  font-size: clamp(var(--rds-type-body-sm-font-size), 22cqw, var(--rds-type-heading-section-font-size));
+  font-weight: var(--rds-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.rds-charts-v2__center-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(var(--rds-type-caption-sm-font-size), 9cqw, var(--rds-type-caption-md-font-size));
+  color: var(--chart-label);
+}
+
+.rds-chart-card {
+  min-inline-size: 0;
+  background-color: var(--rds-color-surface-base);
+  color: var(--rds-color-ink-primary);
+}
+.rds-chart-card figure { display: grid; gap: var(--rds-space-200); }
+.rds-chart-card figcaption {
+  font-size: var(--rds-type-heading-section-font-size);
+  line-height: var(--rds-type-heading-section-line-height);
+  font-weight: var(--rds-type-heading-section-font-weight);
+}
+.rds-chart-card summary { cursor: pointer; color: var(--rds-color-ink-secondary); }
+.rds-chart-card summary:focus-visible {
+  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
+  outline-offset: var(--rds-focus-offset);
+  border-radius: var(--rds-radius-4);
+}
+.rds-chart-card__data { overflow-x: auto; margin-block-start: var(--rds-space-100); }
+.rds-chart-card table { inline-size: 100%; font-size: var(--rds-type-body-sm-font-size); }
+.rds-chart-card thead { background-color: var(--rds-color-surface-subtle); }
+.rds-chart-card :is(th, td) { padding: var(--rds-space-75) var(--rds-space-100); text-align: start; }
+
+.rds-charts-v2__date-pill--veil {
+  position: relative;
+  background: var(--rds-veil-300-color);
+  color: var(--chart-tooltip-foreground);
+}
+:is([data-rds-contrast="more"], [data-reduce-transparency="on"]) .rds-charts-v2__date-pill--veil {
+  background: var(--chart-tooltip-background);
+  backdrop-filter: none !important;
+}
+@media (forced-colors: active), (prefers-reduced-transparency: reduce) {
+  .rds-charts-v2__date-pill--veil {
+    background: var(--chart-tooltip-background);
+    backdrop-filter: none !important;
+  }
+}
+.rds-charts-v2__stat-icon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--rds-space-700);
+  block-size: var(--rds-space-700);
+  margin-block-end: var(--rds-space-100);
+  border-radius: 50%;
+  background: var(--rds-color-surface-subtle);
+}
+
+.rds-charts-v2 svg text,
+.rds-chart-card {
+  font-family: var(--rds-font-family-content, var(--rds-font-family-fa));
+  font-variant-numeric: tabular-nums;
+}
+.rds-charts-v2 .rds-charts-v2__svg-label {
+  font-size: var(--rds-type-caption-sm-font-size);
+}
+.rds-charts-v2 number-flow-react {
+  font-family: inherit;
+  font-variant-numeric: inherit;
+}

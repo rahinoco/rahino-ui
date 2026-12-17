@@ -610,6 +610,44 @@
       }
     },
     {
+      "path": "rds.motion.duration.reveal",
+      "css": "--rds-motion-duration-reveal",
+      "designName": "rds/motion/duration/reveal",
+      "light": {
+        "type": "duration",
+        "value": {
+          "value": 200,
+          "unit": "ms"
+        }
+      },
+      "dark": {
+        "type": "duration",
+        "value": {
+          "value": 200,
+          "unit": "ms"
+        }
+      }
+    },
+    {
+      "path": "rds.motion.duration.conceal",
+      "css": "--rds-motion-duration-conceal",
+      "designName": "rds/motion/duration/conceal",
+      "light": {
+        "type": "duration",
+        "value": {
+          "value": 250,
+          "unit": "ms"
+        }
+      },
+      "dark": {
+        "type": "duration",
+        "value": {
+          "value": 250,
+          "unit": "ms"
+        }
+      }
+    },
+    {
       "path": "rds.motion.easing.standard",
       "css": "--rds-motion-easing-standard",
       "designName": "rds/motion/easing/standard",
@@ -1433,6 +1471,25 @@
       }
     },
     {
+      "path": "rds.size.data-spotlight-max",
+      "css": "--rds-size-data-spotlight-max",
+      "designName": "rds/size/data-spotlight-max",
+      "light": {
+        "type": "dimension",
+        "value": {
+          "value": 150,
+          "unit": "px"
+        }
+      },
+      "dark": {
+        "type": "dimension",
+        "value": {
+          "value": 150,
+          "unit": "px"
+        }
+      }
+    },
+    {
       "path": "rds.icon.size.sm",
       "css": "--rds-icon-size-sm",
       "designName": "rds/icon/size/sm",
@@ -1540,17 +1597,43 @@
       "designName": "rds/opacity/data-area-fade/start",
       "light": {
         "type": "number",
-        "value": 0.14
+        "value": 0.3
       },
       "dark": {
         "type": "number",
-        "value": 0.14
+        "value": 0.3
       }
     },
     {
       "path": "rds.opacity.data-area-fade.end",
       "css": "--rds-opacity-data-area-fade-end",
       "designName": "rds/opacity/data-area-fade/end",
+      "light": {
+        "type": "number",
+        "value": 0
+      },
+      "dark": {
+        "type": "number",
+        "value": 0
+      }
+    },
+    {
+      "path": "rds.opacity.data-spotlight.soft",
+      "css": "--rds-opacity-data-spotlight-soft",
+      "designName": "rds/opacity/data-spotlight/soft",
+      "light": {
+        "type": "number",
+        "value": 0.65
+      },
+      "dark": {
+        "type": "number",
+        "value": 0.65
+      }
+    },
+    {
+      "path": "rds.opacity.data-spotlight.edge",
+      "css": "--rds-opacity-data-spotlight-edge",
+      "designName": "rds/opacity/data-spotlight/edge",
       "light": {
         "type": "number",
         "value": 0
@@ -2093,6 +2176,25 @@
       }
     },
     {
+      "path": "ref.motion.duration.200",
+      "css": "--ref-motion-duration-200",
+      "designName": "ref/motion/duration/200",
+      "light": {
+        "type": "duration",
+        "value": {
+          "value": 200,
+          "unit": "ms"
+        }
+      },
+      "dark": {
+        "type": "duration",
+        "value": {
+          "value": 200,
+          "unit": "ms"
+        }
+      }
+    },
+    {
       "path": "ref.motion.duration.240",
       "css": "--ref-motion-duration-240",
       "designName": "ref/motion/duration/240",
@@ -2107,6 +2209,25 @@
         "type": "duration",
         "value": {
           "value": 240,
+          "unit": "ms"
+        }
+      }
+    },
+    {
+      "path": "ref.motion.duration.250",
+      "css": "--ref-motion-duration-250",
+      "designName": "ref/motion/duration/250",
+      "light": {
+        "type": "duration",
+        "value": {
+          "value": 250,
+          "unit": "ms"
+        }
+      },
+      "dark": {
+        "type": "duration",
+        "value": {
+          "value": 250,
           "unit": "ms"
         }
       }
@@ -3302,6 +3423,35 @@
       }
     },
     {
+      "path": "ref.color.gray.425",
+      "css": "--ref-color-gray-425",
+      "designName": "ref/color/gray/425",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5568627450980392,
+            0.5411764705882353,
+            0.5843137254901961
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5568627450980392,
+            0.5411764705882353,
+            0.5843137254901961
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
       "path": "ref.color.gray.600",
       "css": "--ref-color-gray-600",
       "designName": "ref/color/gray/600",
@@ -3441,6 +3591,35 @@
             0.1568627450980392,
             0.1450980392156863,
             0.16862745098039217
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "ref.color.gray.940",
+      "css": "--ref-color-gray-940",
+      "designName": "ref/color/gray/940",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.13333333333333333,
+            0.13333333333333333,
+            0.13333333333333333
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.13333333333333333,
+            0.13333333333333333,
+            0.13333333333333333
           ],
           "alpha": 1
         }
@@ -3882,6 +4061,35 @@
       }
     },
     {
+      "path": "ref.color.plum.275",
+      "css": "--ref-color-plum-275",
+      "designName": "ref/color/plum/275",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8549019607843137,
+            0.6274509803921569,
+            0.7490196078431373
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8549019607843137,
+            0.6274509803921569,
+            0.7490196078431373
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
       "path": "ref.color.plum.300",
       "css": "--ref-color-plum-300",
       "designName": "ref/color/plum/300",
@@ -3992,6 +4200,35 @@
             0.8627450980392157,
             0.7803921568627451,
             0.8313725490196079
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "ref.color.plum.390",
+      "css": "--ref-color-plum-390",
+      "designName": "ref/color/plum/390",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8,
+            0.403921568627451,
+            0.6352941176470588
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8,
+            0.403921568627451,
+            0.6352941176470588
           ],
           "alpha": 1
         }
@@ -6782,6 +7019,180 @@
       }
     },
     {
+      "path": "ref.color.indigo.275",
+      "css": "--ref-color-indigo-275",
+      "designName": "ref/color/indigo/275",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6431372549019608,
+            0.6784313725490196,
+            0.9647058823529412
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6431372549019608,
+            0.6784313725490196,
+            0.9647058823529412
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "ref.color.indigo.625",
+      "css": "--ref-color-indigo-625",
+      "designName": "ref/color/indigo/625",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3176470588235294,
+            0.3333333333333333,
+            0.6470588235294118
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3176470588235294,
+            0.3333333333333333,
+            0.6470588235294118
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "ref.color.coral.275",
+      "css": "--ref-color-coral-275",
+      "designName": "ref/color/coral/275",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9647058823529412,
+            0.611764705882353,
+            0.5215686274509804
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9647058823529412,
+            0.611764705882353,
+            0.5215686274509804
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "ref.color.coral.625",
+      "css": "--ref-color-coral-625",
+      "designName": "ref/color/coral/625",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6549019607843137,
+            0.2784313725490196,
+            0.20784313725490197
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6549019607843137,
+            0.2784313725490196,
+            0.20784313725490197
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "ref.color.raspberry.350",
+      "css": "--ref-color-raspberry-350",
+      "designName": "ref/color/raspberry/350",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9254901960784314,
+            0.4745098039215686,
+            0.6901960784313725
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9254901960784314,
+            0.4745098039215686,
+            0.6901960784313725
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "ref.color.raspberry.625",
+      "css": "--ref-color-raspberry-625",
+      "designName": "ref/color/raspberry/625",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6392156862745098,
+            0.1843137254901961,
+            0.41568627450980394
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6392156862745098,
+            0.1843137254901961,
+            0.41568627450980394
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
       "path": "ref.shadow.offset.0",
       "css": "--ref-shadow-offset-0",
       "designName": "ref/shadow/offset/0",
@@ -7086,6 +7497,25 @@
       }
     },
     {
+      "path": "ref.size.150",
+      "css": "--ref-size-150",
+      "designName": "ref/size/150",
+      "light": {
+        "type": "dimension",
+        "value": {
+          "value": 150,
+          "unit": "px"
+        }
+      },
+      "dark": {
+        "type": "dimension",
+        "value": {
+          "value": 150,
+          "unit": "px"
+        }
+      }
+    },
+    {
       "path": "ref.size.width.8-rem",
       "css": "--ref-size-width-8-rem",
       "designName": "ref/size/width/8-rem",
@@ -7150,16 +7580,120 @@
       }
     },
     {
+      "path": "ref.opacity.0",
+      "css": "--ref-opacity-0",
+      "designName": "ref/opacity/0",
+      "light": {
+        "type": "number",
+        "value": 0
+      },
+      "dark": {
+        "type": "number",
+        "value": 0
+      }
+    },
+    {
+      "path": "ref.opacity.4",
+      "css": "--ref-opacity-4",
+      "designName": "ref/opacity/4",
+      "light": {
+        "type": "number",
+        "value": 0.04
+      },
+      "dark": {
+        "type": "number",
+        "value": 0.04
+      }
+    },
+    {
+      "path": "ref.opacity.6",
+      "css": "--ref-opacity-6",
+      "designName": "ref/opacity/6",
+      "light": {
+        "type": "number",
+        "value": 0.06
+      },
+      "dark": {
+        "type": "number",
+        "value": 0.06
+      }
+    },
+    {
+      "path": "ref.opacity.12",
+      "css": "--ref-opacity-12",
+      "designName": "ref/opacity/12",
+      "light": {
+        "type": "number",
+        "value": 0.12
+      },
+      "dark": {
+        "type": "number",
+        "value": 0.12
+      }
+    },
+    {
+      "path": "ref.opacity.18",
+      "css": "--ref-opacity-18",
+      "designName": "ref/opacity/18",
+      "light": {
+        "type": "number",
+        "value": 0.18
+      },
+      "dark": {
+        "type": "number",
+        "value": 0.18
+      }
+    },
+    {
+      "path": "ref.opacity.20",
+      "css": "--ref-opacity-20",
+      "designName": "ref/opacity/20",
+      "light": {
+        "type": "number",
+        "value": 0.2
+      },
+      "dark": {
+        "type": "number",
+        "value": 0.2
+      }
+    },
+    {
+      "path": "ref.opacity.28",
+      "css": "--ref-opacity-28",
+      "designName": "ref/opacity/28",
+      "light": {
+        "type": "number",
+        "value": 0.28
+      },
+      "dark": {
+        "type": "number",
+        "value": 0.28
+      }
+    },
+    {
+      "path": "ref.opacity.65",
+      "css": "--ref-opacity-65",
+      "designName": "ref/opacity/65",
+      "light": {
+        "type": "number",
+        "value": 0.65
+      },
+      "dark": {
+        "type": "number",
+        "value": 0.65
+      }
+    },
+    {
       "path": "ref.opacity.data-area-fade.start",
       "css": "--ref-opacity-data-area-fade-start",
       "designName": "ref/opacity/data-area-fade/start",
       "light": {
         "type": "number",
-        "value": 0.14
+        "value": 0.3
       },
       "dark": {
         "type": "number",
-        "value": 0.14
+        "value": 0.3
       }
     },
     {
@@ -9061,6 +9595,35 @@
       }
     },
     {
+      "path": "rds.color.data.gridline",
+      "css": "--rds-color-data-gridline",
+      "designName": "rds/color/data/gridline",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.12941176470588237,
+            0.11372549019607843,
+            0.12549019607843137
+          ],
+          "alpha": 0.04
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 0.04
+        }
+      }
+    },
+    {
       "path": "rds.color.data.on-fill",
       "css": "--rds-color-data-on-fill",
       "designName": "rds/color/data/on-fill",
@@ -9098,9 +9661,9 @@
         "value": {
           "colorSpace": "srgb",
           "components": [
-            0.38823529411764707,
-            0.07058823529411765,
-            0.26666666666666666
+            0.8,
+            0.403921568627451,
+            0.6352941176470588
           ],
           "alpha": 1
         }
@@ -9127,9 +9690,9 @@
         "value": {
           "colorSpace": "srgb",
           "components": [
-            0.1568627450980392,
-            0.4588235294117647,
-            0.4117647058823529
+            0.4549019607843137,
+            0.10196078431372549,
+            0.3215686274509804
           ],
           "alpha": 1
         }
@@ -9140,8 +9703,8 @@
           "colorSpace": "srgb",
           "components": [
             0.4549019607843137,
-            0.8,
-            0.7058823529411765
+            0.10196078431372549,
+            0.3215686274509804
           ],
           "alpha": 1
         }
@@ -9156,9 +9719,9 @@
         "value": {
           "colorSpace": "srgb",
           "components": [
-            0.2196078431372549,
-            0.43137254901960786,
-            0.6666666666666666
+            0.8549019607843137,
+            0.6274509803921569,
+            0.7490196078431373
           ],
           "alpha": 1
         }
@@ -9168,9 +9731,9 @@
         "value": {
           "colorSpace": "srgb",
           "components": [
-            0.5215686274509804,
-            0.7176470588235294,
-            0.9294117647058824
+            0.9058823529411765,
+            0.7137254901960784,
+            0.8156862745098039
           ],
           "alpha": 1
         }
@@ -9185,9 +9748,9 @@
         "value": {
           "colorSpace": "srgb",
           "components": [
-            0.5725490196078431,
-            0.3803921568627451,
-            0.09803921568627451
+            0.5568627450980392,
+            0.5411764705882353,
+            0.5843137254901961
           ],
           "alpha": 1
         }
@@ -9197,9 +9760,9 @@
         "value": {
           "colorSpace": "srgb",
           "components": [
-            0.8980392156862745,
-            0.7098039215686275,
-            0.403921568627451
+            0.6666666666666666,
+            0.6509803921568628,
+            0.6901960784313725
           ],
           "alpha": 1
         }
@@ -9214,9 +9777,9 @@
         "value": {
           "colorSpace": "srgb",
           "components": [
-            0.396078431372549,
-            0.30196078431372547,
-            0.5686274509803921
+            0.13333333333333333,
+            0.13333333333333333,
+            0.13333333333333333
           ],
           "alpha": 1
         }
@@ -9226,9 +9789,9 @@
         "value": {
           "colorSpace": "srgb",
           "components": [
-            0.7215686274509804,
-            0.6313725490196078,
-            0.9019607843137255
+            1,
+            1,
+            1
           ],
           "alpha": 1
         }
@@ -9606,6 +10169,441 @@
             0.8823529411764706,
             0.5607843137254902,
             0.7411764705882353
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "rds.color.data.monochrome.01",
+      "css": "--rds-color-data-monochrome-01",
+      "designName": "rds/color/data/monochrome/01",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6431372549019608,
+            0.47058823529411764,
+            0.5686274509803921
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6431372549019608,
+            0.47058823529411764,
+            0.5686274509803921
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "rds.color.data.monochrome.02",
+      "css": "--rds-color-data-monochrome-02",
+      "designName": "rds/color/data/monochrome/02",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6078431372549019,
+            0.34509803921568627,
+            0.47058823529411764
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7058823529411765,
+            0.5450980392156862,
+            0.6509803921568628
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "rds.color.data.monochrome.03",
+      "css": "--rds-color-data-monochrome-03",
+      "designName": "rds/color/data/monochrome/03",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5098039215686274,
+            0.26666666666666666,
+            0.396078431372549
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8823529411764706,
+            0.5607843137254902,
+            0.7411764705882353
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "rds.color.data.monochrome.04",
+      "css": "--rds-color-data-monochrome-04",
+      "designName": "rds/color/data/monochrome/04",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4549019607843137,
+            0.10196078431372549,
+            0.3215686274509804
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9058823529411765,
+            0.7137254901960784,
+            0.8156862745098039
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "rds.color.data.monochrome.05",
+      "css": "--rds-color-data-monochrome-05",
+      "designName": "rds/color/data/monochrome/05",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2901960784313726,
+            0.050980392156862744,
+            0.2
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9411764705882353,
+            0.8980392156862745,
+            0.9215686274509803
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "rds.color.data.brand.01",
+      "css": "--rds-color-data-brand-01",
+      "designName": "rds/color/data/brand/01",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.38823529411764707,
+            0.07058823529411765,
+            0.26666666666666666
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8823529411764706,
+            0.5607843137254902,
+            0.7411764705882353
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "rds.color.data.brand.02",
+      "css": "--rds-color-data-brand-02",
+      "designName": "rds/color/data/brand/02",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3176470588235294,
+            0.3333333333333333,
+            0.6470588235294118
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6431372549019608,
+            0.6784313725490196,
+            0.9647058823529412
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "rds.color.data.brand.03",
+      "css": "--rds-color-data-brand-03",
+      "designName": "rds/color/data/brand/03",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.396078431372549,
+            0.30196078431372547,
+            0.5686274509803921
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7215686274509804,
+            0.6313725490196078,
+            0.9019607843137255
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "rds.color.data.brand.04",
+      "css": "--rds-color-data-brand-04",
+      "designName": "rds/color/data/brand/04",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6549019607843137,
+            0.2784313725490196,
+            0.20784313725490197
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9647058823529412,
+            0.611764705882353,
+            0.5215686274509804
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "rds.color.data.brand.05",
+      "css": "--rds-color-data-brand-05",
+      "designName": "rds/color/data/brand/05",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2196078431372549,
+            0.43137254901960786,
+            0.6666666666666666
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5215686274509804,
+            0.7176470588235294,
+            0.9294117647058824
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "rds.color.data.brand.06",
+      "css": "--rds-color-data-brand-06",
+      "designName": "rds/color/data/brand/06",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6392156862745098,
+            0.1843137254901961,
+            0.41568627450980394
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9254901960784314,
+            0.4745098039215686,
+            0.6901960784313725
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "rds.color.data.brand.07",
+      "css": "--rds-color-data-brand-07",
+      "designName": "rds/color/data/brand/07",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5725490196078431,
+            0.3803921568627451,
+            0.09803921568627451
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8980392156862745,
+            0.7098039215686275,
+            0.403921568627451
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "rds.color.data.brand.08",
+      "css": "--rds-color-data-brand-08",
+      "designName": "rds/color/data/brand/08",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5882352941176471,
+            0.40784313725490196,
+            0.5137254901960784
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6549019607843137,
+            0.5137254901960784,
+            0.6078431372549019
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "rds.color.data.positive",
+      "css": "--rds-color-data-positive",
+      "designName": "rds/color/data/positive",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.20392156862745098,
+            0.5215686274509804,
+            0.33725490196078434
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.20392156862745098,
+            0.5215686274509804,
+            0.33725490196078434
+          ],
+          "alpha": 1
+        }
+      }
+    },
+    {
+      "path": "rds.color.data.negative",
+      "css": "--rds-color-data-negative",
+      "designName": "rds/color/data/negative",
+      "light": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7254901960784313,
+            0.2980392156862745,
+            0.3411764705882353
+          ],
+          "alpha": 1
+        }
+      },
+      "dark": {
+        "type": "color",
+        "value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7254901960784313,
+            0.2980392156862745,
+            0.3411764705882353
           ],
           "alpha": 1
         }
@@ -10268,6 +11266,45 @@
             "unit": "px"
           }
         }
+      }
+    },
+    {
+      "path": "rds.opacity.data-spotlight.center",
+      "css": "--rds-opacity-data-spotlight-center",
+      "designName": "rds/opacity/data-spotlight/center",
+      "light": {
+        "type": "number",
+        "value": 0.2
+      },
+      "dark": {
+        "type": "number",
+        "value": 0.28
+      }
+    },
+    {
+      "path": "rds.opacity.data-spotlight.inner",
+      "css": "--rds-opacity-data-spotlight-inner",
+      "designName": "rds/opacity/data-spotlight/inner",
+      "light": {
+        "type": "number",
+        "value": 0.12
+      },
+      "dark": {
+        "type": "number",
+        "value": 0.18
+      }
+    },
+    {
+      "path": "rds.opacity.data-spotlight.outer",
+      "css": "--rds-opacity-data-spotlight-outer",
+      "designName": "rds/opacity/data-spotlight/outer",
+      "light": {
+        "type": "number",
+        "value": 0.04
+      },
+      "dark": {
+        "type": "number",
+        "value": 0.06
       }
     }
   ]

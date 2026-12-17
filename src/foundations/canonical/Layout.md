@@ -26,6 +26,7 @@ Change the layout structure as space changes. Keep the current task clear and pr
 | `rds.layout.grid.wide.columns` | — | 12 |
 | `rds.layout.grid.wide.gutter` | `rds.space.400` → `ref.space.24` | 24px |
 | `rds.layout.grid.wide.margin` | `rds.space.500` → `ref.space.32` | 32px |
+| `rds.size.data-spotlight-max` | `ref.size.150` | 150px |
 | `rds.size.touch.min` | `ref.size.40` | 40px |
 <!-- rds:generated:layoutBindings:end -->
 

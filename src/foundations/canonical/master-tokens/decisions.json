@@ -1138,6 +1138,78 @@
         "scope": "Add teal, blue, purple and amber identity fills with matching ink in light and dark appearances.",
         "componentStatesApproved": false
       }
+    },
+    {
+      "id": "data-area-and-gridline-2026-12-16",
+      "status": "resolved",
+      "title": "More vivid data areas and softer gridlines",
+      "currentEvidence": "The user requested stronger area fills and less visible background gridlines, then directed the changes to the foundations.",
+      "resolution": {
+        "approval": "data-area-and-gridline-2026-12-16",
+        "approvedOn": "2026-12-16",
+        "scope": "Raise the area gradient start from 14% to 30% and add a semantic gridline color using existing 4% neutral references.",
+        "componentStatesApproved": false
+      }
+    },
+    {
+      "id": "data-monochrome-palette-2026-12-16",
+      "status": "resolved",
+      "title": "Monochrome brand palette for area charts",
+      "currentEvidence": "The user requested a set of brand shades for area charts with overlapping fills.",
+      "resolution": {
+        "approval": "data-monochrome-palette-2026-12-16",
+        "approvedOn": "2026-12-16",
+        "scope": "Publish five theme-mapped plum shades for area series using existing reference colors.",
+        "componentStatesApproved": false
+      }
+    },
+    {
+      "id": "data-brand-palette-2026-12-16",
+      "status": "resolved",
+      "title": "Brand-adjacent data palette",
+      "currentEvidence": "The user requested more separation between area series, authorized new reference colors, and requested a choice of palettes.",
+      "resolution": {
+        "approval": "data-brand-palette-2026-12-16",
+        "approvedOn": "2026-12-16",
+        "scope": "Add an eight-slot brand-adjacent palette with explicit indigo, coral, and raspberry references. Offer it alongside the monochrome and original categorical palettes.",
+        "componentStatesApproved": false
+      }
+    },
+    {
+      "id": "data-monochrome-tone-spacing-2026-12-16",
+      "status": "resolved",
+      "title": "Wider tone spacing for monochrome data colors",
+      "currentEvidence": "The user requested greater separation between the shades in the monochrome chart palette.",
+      "resolution": {
+        "approval": "data-monochrome-tone-spacing-2026-12-16",
+        "approvedOn": "2026-12-16",
+        "scope": "Map existing monochrome slots to more widely spaced plum tones in both appearances.",
+        "componentStatesApproved": false
+      }
+    },
+    {
+      "id": "data-spotlight-2026-12-16",
+      "status": "resolved",
+      "title": "Opt-in data spotlight",
+      "currentEvidence": "The user requested an optional line chart spotlight and specified opacity stops, a responsive radius, and motion timing.",
+      "resolution": {
+        "approval": "data-spotlight-2026-12-16",
+        "approvedOn": "2026-12-16",
+        "scope": "Add spotlight opacity and maximum radius roles, and decorative reveal and conceal durations. The light theme uses softer opacity stops.",
+        "componentStatesApproved": false
+      }
+    },
+    {
+      "id": "chart-palette-update",
+      "status": "resolved",
+      "title": "RDS chart palette update",
+      "currentEvidence": "The user supplied the approved light and dark colors and series order.",
+      "resolution": {
+        "approval": "chart-palette-update",
+        "approvedOn": "2026-12-16",
+        "scope": "Update categorical slots 01–05 and add positive and negative chart roles.",
+        "componentStatesApproved": false
+      }
     }
   ]
 }

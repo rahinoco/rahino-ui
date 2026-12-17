@@ -18,12 +18,14 @@ Animation should provide feedback, clarify state changes, or preserve continuity
 <!-- rds:generated:duration:start -->
 | Token | Reference | Duration | Usage |
 | --- | --- | --- | --- |
+| `rds.motion.duration.conceal` | `ref.motion.duration.250` | 250ms | Duration for concealing a decorative emphasis layer. |
 | `rds.motion.duration.dissolve` | `ref.motion.duration.150` | 150ms | Immediate state updates and navigation transitions when motion improves orientation |
 | `rds.motion.duration.feedback` | `ref.motion.duration.150` | 150ms | Hover, pressed, color changes, toggles, and subtle elevation transitions |
 | `rds.motion.duration.none` | `ref.motion.duration.0` | 0ms | No animated transition; the lower endpoint of the documented reduced-motion range (0–80ms) |
 | `rds.motion.duration.overlay` | `ref.motion.duration.240` | 240ms | Entry timing for popovers, menus, and dialogs. |
 | `rds.motion.duration.presentation` | `ref.motion.duration.480` | 480ms | Optional nonessential expressive motion, primarily in landing pages and presentation experiences. |
 | `rds.motion.duration.reduced` | `ref.motion.duration.80` | 0–80ms | Upper bound for useful opacity feedback under reduced motion |
+| `rds.motion.duration.reveal` | `ref.motion.duration.200` | 200ms | Duration for revealing a decorative emphasis layer. |
 <!-- rds:generated:duration:end -->
 
 Exits should generally take **75–85% of entry duration**. Adjust durations only when interaction scale or spatial distance justifies it.

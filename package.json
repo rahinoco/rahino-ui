@@ -31,6 +31,10 @@
     "./color-resolver": {
       "types": "./src/foundations/canonical/master-tokens/generated/color-resolver.d.mts",
       "import": "./src/foundations/canonical/master-tokens/generated/color-resolver.mjs"
+    },
+    "./charts-v2": {
+      "types": "./src/components/charts-v2/index.ts",
+      "import": "./src/components/charts-v2/index.ts"
     }
   },
   "files": [
@@ -55,9 +59,13 @@
     "react-dom": "^19.0.0"
   },
   "dependencies": {
+    "@number-flow/react": "^0.6.2",
     "@tanstack/match-sorter-utils": "8.19.4",
     "@tanstack/react-table": "8.21.3",
     "clsx": "^2.1.1",
+    "d3-array": "^3.2.5",
+    "d3-scale": "^4.0.3",
+    "d3-shape": "^3.2.1",
     "framer-motion": "^12.38.0",
     "lucide-react": "^0.563.0",
     "persian-date-kit": "^1.2.0",
@@ -65,6 +73,9 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.18",
+    "@types/d3-array": "^3.2.2",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-shape": "^3.2.0",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",

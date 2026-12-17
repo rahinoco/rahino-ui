@@ -219,16 +219,16 @@ export const CONTRAST_REFERENCE: Record<AppearanceName, Record<ReferenceInk, Rec
 };
 
 export const DATA_CATEGORICAL_TOKENS = {
-  /** @token rds.color.data.categorical.01 @lightAlias ref.color.plum.775 @darkAlias ref.color.plum.350 */
-  "01": pair("#631244", "#E18FBD"),
-  /** @token rds.color.data.categorical.02 @lightAlias ref.color.teal.550 @darkAlias ref.color.teal.250 */
-  "02": pair("#287569", "#74CCB4"),
-  /** @token rds.color.data.categorical.03 @lightAlias ref.color.blue.575 @darkAlias ref.color.blue.300 */
-  "03": pair("#386EAA", "#85B7ED"),
-  /** @token rds.color.data.categorical.04 @lightAlias ref.color.amber.550 @darkAlias ref.color.amber.225 */
-  "04": pair("#926119", "#E5B567"),
-  /** @token rds.color.data.categorical.05 @lightAlias ref.color.purple.625 @darkAlias ref.color.purple.300 */
-  "05": pair("#654D91", "#B8A1E6"),
+  /** @token rds.color.data.categorical.01 @lightAlias ref.color.plum.390 @darkAlias ref.color.plum.350 */
+  "01": pair("#CC67A2", "#E18FBD"),
+  /** @token rds.color.data.categorical.02 @alias ref.color.plum.725 */
+  "02": pair("#741A52", "#741A52"),
+  /** @token rds.color.data.categorical.03 @lightAlias ref.color.plum.275 @darkAlias ref.color.plum.200 */
+  "03": pair("#DAA0BF", "#E7B6D0"),
+  /** @token rds.color.data.categorical.04 @lightAlias ref.color.gray.425 @darkAlias ref.color.gray.325 */
+  "04": pair("#8E8A95", "#AAA6B0"),
+  /** @token rds.color.data.categorical.05 @lightAlias ref.color.gray.940 @darkAlias ref.color.white */
+  "05": pair("#222222", "#FFFFFF"),
   /** @token rds.color.data.categorical.06 @lightAlias ref.color.red.600 @darkAlias ref.color.red.300 */
   "06": pair("#9B4D48", "#E9968D"),
   /** @token rds.color.data.categorical.07 @lightAlias ref.color.gray-cool.550 @darkAlias ref.color.gray-cool.250 */

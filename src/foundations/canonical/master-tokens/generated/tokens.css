@@ -35,6 +35,8 @@
   --rds-motion-duration-overlay: var(--ref-motion-duration-240);
   --rds-motion-duration-reduced: var(--ref-motion-duration-80);
   --rds-motion-duration-presentation: var(--ref-motion-duration-480);
+  --rds-motion-duration-reveal: var(--ref-motion-duration-200);
+  --rds-motion-duration-conceal: var(--ref-motion-duration-250);
   --rds-motion-easing-standard: var(--ref-motion-easing-curve-01);
   --rds-motion-easing-enter: var(--ref-motion-easing-curve-02);
   --rds-motion-easing-exit: var(--ref-motion-easing-curve-03);
@@ -82,6 +84,7 @@
   --rds-layout-field-width-narrow: var(--ref-size-width-8-rem);
   --rds-layout-field-width-standard: var(--ref-size-width-16-rem);
   --rds-size-touch-min: var(--ref-size-40);
+  --rds-size-data-spotlight-max: var(--ref-size-150);
   --rds-icon-size-sm: var(--ref-size-16);
   --rds-icon-size-md: var(--ref-size-20);
   --rds-icon-size-lg: var(--ref-size-24);
@@ -90,6 +93,8 @@
   --rds-icon-stroke-width: var(--ref-number-2-25);
   --rds-opacity-data-area-fade-start: var(--ref-opacity-data-area-fade-start);
   --rds-opacity-data-area-fade-end: var(--ref-opacity-data-area-fade-end);
+  --rds-opacity-data-spotlight-soft: var(--ref-opacity-65);
+  --rds-opacity-data-spotlight-edge: var(--ref-opacity-0);
   --ref-space-0: 0px;
   --ref-space-1: 1px;
   --ref-space-2: 2px;
@@ -118,7 +123,9 @@
   --ref-motion-duration-0: 0ms;
   --ref-motion-duration-80: 80ms;
   --ref-motion-duration-150: 150ms;
+  --ref-motion-duration-200: 200ms;
   --ref-motion-duration-240: 240ms;
+  --ref-motion-duration-250: 250ms;
   --ref-motion-duration-480: 480ms;
   --ref-motion-easing-curve-01: cubic-bezier(0, 0, 0.58, 1);
   --ref-motion-easing-curve-02: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -173,11 +180,13 @@
   --ref-color-gray-225: #C0BDC6;
   --ref-color-gray-275: #B5B2BC;
   --ref-color-gray-325: #AAA6B0;
+  --ref-color-gray-425: #8E8A95;
   --ref-color-gray-600: #625F69;
   --ref-color-gray-850: #333135;
   --ref-color-gray-900: #2D2C30;
   --ref-color-gray-925: #262429;
   --ref-color-gray-935: #28252B;
+  --ref-color-gray-940: #222222;
   --ref-color-gray-950: #1A181B;
   --ref-color-gray-965: #0E0D0F;
   --ref-color-gray-975: #030203;
@@ -193,10 +202,12 @@
   --ref-color-plum-100: #E8D9E1;
   --ref-color-plum-200: #E7B6D0;
   --ref-color-plum-250: #D9A7C3;
+  --ref-color-plum-275: #DAA0BF;
   --ref-color-plum-300: #C7A4B6;
   --ref-color-plum-325: #C89CB6;
   --ref-color-plum-350: #E18FBD;
   --ref-color-plum-375: #DCC7D4;
+  --ref-color-plum-390: #CC67A2;
   --ref-color-plum-400: #B48BA6;
   --ref-color-plum-425: #A7839B;
   --ref-color-plum-450: #A47891;
@@ -293,6 +304,12 @@
   --ref-color-black-alpha-26: rgb(0 0 0 / 0.26);
   --ref-color-black-alpha-4: rgb(0 0 0 / 0.04);
   --ref-color-black-alpha-25: rgb(0 0 0 / 0.25);
+  --ref-color-indigo-275: #A4ADF6;
+  --ref-color-indigo-625: #5155A5;
+  --ref-color-coral-275: #F69C85;
+  --ref-color-coral-625: #A74735;
+  --ref-color-raspberry-350: #EC79B0;
+  --ref-color-raspberry-625: #A32F6A;
   --ref-shadow-offset-0: 0px;
   --ref-shadow-offset-2: 2px;
   --ref-shadow-offset-3: 3px;
@@ -309,11 +326,20 @@
   --ref-size-24: 24px;
   --ref-size-32: 32px;
   --ref-size-40: 40px;
+  --ref-size-150: 150px;
   --ref-size-width-8-rem: 8rem;
   --ref-size-width-16-rem: 16rem;
   --ref-number-24: 24;
   --ref-number-2-25: 2.25;
-  --ref-opacity-data-area-fade-start: 0.14;
+  --ref-opacity-0: 0;
+  --ref-opacity-4: 0.04;
+  --ref-opacity-6: 0.06;
+  --ref-opacity-12: 0.12;
+  --ref-opacity-18: 0.18;
+  --ref-opacity-20: 0.2;
+  --ref-opacity-28: 0.28;
+  --ref-opacity-65: 0.65;
+  --ref-opacity-data-area-fade-start: 0.3;
   --ref-opacity-data-area-fade-end: 0;
   --rds-color-brand-bg: var(--rds-color-brand-bg-default);
   --rds-color-interaction-selected-surface: var(--rds-color-interaction-surface-selected);
@@ -435,12 +461,13 @@
   --rds-color-status-info-fg: var(--ref-color-blue-600);
   --rds-color-status-info-fill: var(--ref-color-blue-550);
   --rds-color-status-info-on-fill: var(--ref-color-white);
+  --rds-color-data-gridline: var(--ref-color-gray-warm-875-alpha-4);
   --rds-color-data-on-fill: var(--ref-color-white);
-  --rds-color-data-categorical-01: var(--ref-color-plum-775);
-  --rds-color-data-categorical-02: var(--ref-color-teal-550);
-  --rds-color-data-categorical-03: var(--ref-color-blue-575);
-  --rds-color-data-categorical-04: var(--ref-color-amber-550);
-  --rds-color-data-categorical-05: var(--ref-color-purple-625);
+  --rds-color-data-categorical-01: var(--ref-color-plum-390);
+  --rds-color-data-categorical-02: var(--ref-color-plum-725);
+  --rds-color-data-categorical-03: var(--ref-color-plum-275);
+  --rds-color-data-categorical-04: var(--ref-color-gray-425);
+  --rds-color-data-categorical-05: var(--ref-color-gray-940);
   --rds-color-data-categorical-06: var(--ref-color-red-600);
   --rds-color-data-categorical-07: var(--ref-color-gray-cool-550);
   --rds-color-data-categorical-08: var(--ref-color-olive-550);
@@ -454,6 +481,21 @@
   --rds-color-data-diverging-03: var(--ref-color-gray-warm-200);
   --rds-color-data-diverging-04: var(--ref-color-plum-550);
   --rds-color-data-diverging-05: var(--ref-color-plum-775);
+  --rds-color-data-monochrome-01: var(--ref-color-plum-450);
+  --rds-color-data-monochrome-02: var(--ref-color-plum-550);
+  --rds-color-data-monochrome-03: var(--ref-color-plum-625);
+  --rds-color-data-monochrome-04: var(--ref-color-plum-725);
+  --rds-color-data-monochrome-05: var(--ref-color-plum-850);
+  --rds-color-data-brand-01: var(--ref-color-plum-775);
+  --rds-color-data-brand-02: var(--ref-color-indigo-625);
+  --rds-color-data-brand-03: var(--ref-color-purple-625);
+  --rds-color-data-brand-04: var(--ref-color-coral-625);
+  --rds-color-data-brand-05: var(--ref-color-blue-575);
+  --rds-color-data-brand-06: var(--ref-color-raspberry-625);
+  --rds-color-data-brand-07: var(--ref-color-amber-550);
+  --rds-color-data-brand-08: var(--ref-color-plum-525);
+  --rds-color-data-positive: var(--ref-color-green-500);
+  --rds-color-data-negative: var(--ref-color-red-550);
   --rds-color-overlay-error: var(--ref-color-red-575-alpha-18);
   --rds-color-overlay-success: var(--ref-color-green-600-alpha-18);
   --rds-color-overlay-info: var(--ref-color-blue-575-alpha-18);
@@ -473,6 +515,9 @@
   --rds-shadow-sm: var(--ref-shadow-offset-0) var(--ref-shadow-offset-3) var(--ref-shadow-blur-6) var(--ref-shadow-spread-0) var(--ref-color-black-alpha-4);
   --rds-shadow-md: var(--ref-shadow-offset-0) var(--ref-shadow-offset-6) var(--ref-shadow-blur-10) var(--ref-shadow-spread-0) var(--ref-color-black-alpha-6);
   --rds-shadow-lg: var(--ref-shadow-offset-0) var(--ref-shadow-offset-8) var(--ref-shadow-blur-20) var(--ref-shadow-spread-0) var(--ref-color-black-alpha-10);
+  --rds-opacity-data-spotlight-center: var(--ref-opacity-20);
+  --rds-opacity-data-spotlight-inner: var(--ref-opacity-12);
+  --rds-opacity-data-spotlight-outer: var(--ref-opacity-4);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -543,12 +588,13 @@
   --rds-color-status-info-fg: var(--ref-color-blue-275);
   --rds-color-status-info-fill: var(--ref-color-blue-500);
   --rds-color-status-info-on-fill: var(--ref-color-white);
+  --rds-color-data-gridline: var(--ref-color-white-alpha-4);
   --rds-color-data-on-fill: var(--ref-color-gray-warm-875);
   --rds-color-data-categorical-01: var(--ref-color-plum-350);
-  --rds-color-data-categorical-02: var(--ref-color-teal-250);
-  --rds-color-data-categorical-03: var(--ref-color-blue-300);
-  --rds-color-data-categorical-04: var(--ref-color-amber-225);
-  --rds-color-data-categorical-05: var(--ref-color-purple-300);
+  --rds-color-data-categorical-02: var(--ref-color-plum-725);
+  --rds-color-data-categorical-03: var(--ref-color-plum-200);
+  --rds-color-data-categorical-04: var(--ref-color-gray-325);
+  --rds-color-data-categorical-05: var(--ref-color-white);
   --rds-color-data-categorical-06: var(--ref-color-red-300);
   --rds-color-data-categorical-07: var(--ref-color-gray-cool-250);
   --rds-color-data-categorical-08: var(--ref-color-olive-200);
@@ -562,6 +608,21 @@
   --rds-color-data-diverging-03: var(--ref-color-gray-warm-650);
   --rds-color-data-diverging-04: var(--ref-color-plum-450);
   --rds-color-data-diverging-05: var(--ref-color-plum-350);
+  --rds-color-data-monochrome-01: var(--ref-color-plum-450);
+  --rds-color-data-monochrome-02: var(--ref-color-plum-400);
+  --rds-color-data-monochrome-03: var(--ref-color-plum-350);
+  --rds-color-data-monochrome-04: var(--ref-color-plum-200);
+  --rds-color-data-monochrome-05: var(--ref-color-plum-50);
+  --rds-color-data-brand-01: var(--ref-color-plum-350);
+  --rds-color-data-brand-02: var(--ref-color-indigo-275);
+  --rds-color-data-brand-03: var(--ref-color-purple-300);
+  --rds-color-data-brand-04: var(--ref-color-coral-275);
+  --rds-color-data-brand-05: var(--ref-color-blue-300);
+  --rds-color-data-brand-06: var(--ref-color-raspberry-350);
+  --rds-color-data-brand-07: var(--ref-color-amber-225);
+  --rds-color-data-brand-08: var(--ref-color-plum-425);
+  --rds-color-data-positive: var(--ref-color-green-500);
+  --rds-color-data-negative: var(--ref-color-red-550);
   --rds-color-overlay-error: var(--ref-color-red-275-alpha-18);
   --rds-color-overlay-success: var(--ref-color-green-200-alpha-18);
   --rds-color-overlay-info: var(--ref-color-blue-275-alpha-18);
@@ -581,6 +642,9 @@
   --rds-shadow-sm: var(--ref-shadow-offset-0) var(--ref-shadow-offset-2) var(--ref-shadow-blur-6) var(--ref-shadow-spread-0) var(--ref-color-black-alpha-14);
   --rds-shadow-md: var(--ref-shadow-offset-0) var(--ref-shadow-offset-8) var(--ref-shadow-blur-20) var(--ref-shadow-spread-0) var(--ref-color-black-alpha-20);
   --rds-shadow-lg: var(--ref-shadow-offset-0) var(--ref-shadow-offset-16) var(--ref-shadow-blur-36) var(--ref-shadow-spread-0) var(--ref-color-black-alpha-26);
+  --rds-opacity-data-spotlight-center: var(--ref-opacity-28);
+  --rds-opacity-data-spotlight-inner: var(--ref-opacity-18);
+  --rds-opacity-data-spotlight-outer: var(--ref-opacity-6);
 }
 }
 
@@ -651,12 +715,13 @@
   --rds-color-status-info-fg: var(--ref-color-blue-275);
   --rds-color-status-info-fill: var(--ref-color-blue-500);
   --rds-color-status-info-on-fill: var(--ref-color-white);
+  --rds-color-data-gridline: var(--ref-color-white-alpha-4);
   --rds-color-data-on-fill: var(--ref-color-gray-warm-875);
   --rds-color-data-categorical-01: var(--ref-color-plum-350);
-  --rds-color-data-categorical-02: var(--ref-color-teal-250);
-  --rds-color-data-categorical-03: var(--ref-color-blue-300);
-  --rds-color-data-categorical-04: var(--ref-color-amber-225);
-  --rds-color-data-categorical-05: var(--ref-color-purple-300);
+  --rds-color-data-categorical-02: var(--ref-color-plum-725);
+  --rds-color-data-categorical-03: var(--ref-color-plum-200);
+  --rds-color-data-categorical-04: var(--ref-color-gray-325);
+  --rds-color-data-categorical-05: var(--ref-color-white);
   --rds-color-data-categorical-06: var(--ref-color-red-300);
   --rds-color-data-categorical-07: var(--ref-color-gray-cool-250);
   --rds-color-data-categorical-08: var(--ref-color-olive-200);
@@ -670,6 +735,21 @@
   --rds-color-data-diverging-03: var(--ref-color-gray-warm-650);
   --rds-color-data-diverging-04: var(--ref-color-plum-450);
   --rds-color-data-diverging-05: var(--ref-color-plum-350);
+  --rds-color-data-monochrome-01: var(--ref-color-plum-450);
+  --rds-color-data-monochrome-02: var(--ref-color-plum-400);
+  --rds-color-data-monochrome-03: var(--ref-color-plum-350);
+  --rds-color-data-monochrome-04: var(--ref-color-plum-200);
+  --rds-color-data-monochrome-05: var(--ref-color-plum-50);
+  --rds-color-data-brand-01: var(--ref-color-plum-350);
+  --rds-color-data-brand-02: var(--ref-color-indigo-275);
+  --rds-color-data-brand-03: var(--ref-color-purple-300);
+  --rds-color-data-brand-04: var(--ref-color-coral-275);
+  --rds-color-data-brand-05: var(--ref-color-blue-300);
+  --rds-color-data-brand-06: var(--ref-color-raspberry-350);
+  --rds-color-data-brand-07: var(--ref-color-amber-225);
+  --rds-color-data-brand-08: var(--ref-color-plum-425);
+  --rds-color-data-positive: var(--ref-color-green-500);
+  --rds-color-data-negative: var(--ref-color-red-550);
   --rds-color-overlay-error: var(--ref-color-red-275-alpha-18);
   --rds-color-overlay-success: var(--ref-color-green-200-alpha-18);
   --rds-color-overlay-info: var(--ref-color-blue-275-alpha-18);
@@ -689,6 +769,9 @@
   --rds-shadow-sm: var(--ref-shadow-offset-0) var(--ref-shadow-offset-2) var(--ref-shadow-blur-6) var(--ref-shadow-spread-0) var(--ref-color-black-alpha-14);
   --rds-shadow-md: var(--ref-shadow-offset-0) var(--ref-shadow-offset-8) var(--ref-shadow-blur-20) var(--ref-shadow-spread-0) var(--ref-color-black-alpha-20);
   --rds-shadow-lg: var(--ref-shadow-offset-0) var(--ref-shadow-offset-16) var(--ref-shadow-blur-36) var(--ref-shadow-spread-0) var(--ref-color-black-alpha-26);
+  --rds-opacity-data-spotlight-center: var(--ref-opacity-28);
+  --rds-opacity-data-spotlight-inner: var(--ref-opacity-18);
+  --rds-opacity-data-spotlight-outer: var(--ref-opacity-6);
 }
 
 @media (prefers-contrast: more) {
@@ -812,6 +895,7 @@
   --rds-color-status-info-fg: CanvasText !important;
   --rds-color-status-info-fill: CanvasText !important;
   --rds-color-status-info-on-fill: Canvas !important;
+  --rds-color-data-gridline: CanvasText !important;
   --rds-color-data-on-fill: Canvas !important;
   --rds-color-data-categorical-01: CanvasText !important;
   --rds-color-data-categorical-02: CanvasText !important;
@@ -831,6 +915,21 @@
   --rds-color-data-diverging-03: CanvasText !important;
   --rds-color-data-diverging-04: CanvasText !important;
   --rds-color-data-diverging-05: CanvasText !important;
+  --rds-color-data-monochrome-01: CanvasText !important;
+  --rds-color-data-monochrome-02: CanvasText !important;
+  --rds-color-data-monochrome-03: CanvasText !important;
+  --rds-color-data-monochrome-04: CanvasText !important;
+  --rds-color-data-monochrome-05: CanvasText !important;
+  --rds-color-data-brand-01: CanvasText !important;
+  --rds-color-data-brand-02: CanvasText !important;
+  --rds-color-data-brand-03: CanvasText !important;
+  --rds-color-data-brand-04: CanvasText !important;
+  --rds-color-data-brand-05: CanvasText !important;
+  --rds-color-data-brand-06: CanvasText !important;
+  --rds-color-data-brand-07: CanvasText !important;
+  --rds-color-data-brand-08: CanvasText !important;
+  --rds-color-data-positive: CanvasText !important;
+  --rds-color-data-negative: CanvasText !important;
   --rds-color-overlay-error: transparent !important;
   --rds-color-overlay-success: transparent !important;
   --rds-color-overlay-info: transparent !important;

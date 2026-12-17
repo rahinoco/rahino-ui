@@ -1354,6 +1354,64 @@
               }
             }
           }
+        },
+        "reveal": {
+          "$type": "duration",
+          "$value": "{ref.motion.duration.200}",
+          "$description": "Duration for revealing a decorative emphasis layer.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "semantic",
+              "adoptionApproval": "data-spotlight-2026-12-16",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.motion.duration.200"
+                ],
+                "line": 2
+              },
+              "reviewIssues": [],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.motion.duration.200"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
+        "conceal": {
+          "$type": "duration",
+          "$value": "{ref.motion.duration.250}",
+          "$description": "Duration for concealing a decorative emphasis layer.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "semantic",
+              "adoptionApproval": "data-spotlight-2026-12-16",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.motion.duration.250"
+                ],
+                "line": 2
+              },
+              "reviewIssues": [],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.motion.duration.250"
+                ],
+                "line": 1
+              }
+            }
+          }
         }
       },
       "easing": {
@@ -3434,6 +3492,35 @@
             }
           }
         }
+      },
+      "data-spotlight-max": {
+        "$type": "dimension",
+        "$value": "{ref.size.150}",
+        "$description": "Maximum radius of a data spotlight.",
+        "$extensions": {
+          "rahino": {
+            "status": "adopted",
+            "layer": "semantic",
+            "adoptionApproval": "data-spotlight-2026-12-16",
+            "source": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.size.150"
+              ],
+              "line": 2
+            },
+            "reviewIssues": [],
+            "capturedSource": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.size.150"
+              ],
+              "line": 1
+            }
+          }
+        }
       }
     },
     "icon": {
@@ -3740,6 +3827,66 @@
                 "exportPath": [
                   "REFERENCE",
                   "ref.opacity.data-area-fade.end"
+                ],
+                "line": 1
+              }
+            }
+          }
+        }
+      },
+      "data-spotlight": {
+        "soft": {
+          "$type": "number",
+          "$value": "{ref.opacity.65}",
+          "$description": "Opacity of a soft data spotlight layer.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "semantic",
+              "adoptionApproval": "data-spotlight-2026-12-16",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.opacity.65"
+                ],
+                "line": 2
+              },
+              "reviewIssues": [],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.opacity.65"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
+        "edge": {
+          "$type": "number",
+          "$value": "{ref.opacity.0}",
+          "$description": "Transparent outer edge of a data spotlight.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "semantic",
+              "adoptionApproval": "data-spotlight-2026-12-16",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.opacity.0"
+                ],
+                "line": 2
+              },
+              "reviewIssues": [],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.opacity.0"
                 ],
                 "line": 1
               }
@@ -5116,6 +5263,45 @@
             }
           }
         },
+        "200": {
+          "$type": "duration",
+          "$value": {
+            "value": 200,
+            "unit": "ms"
+          },
+          "$description": "Duration for revealing a decorative emphasis layer.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "data-spotlight-2026-12-16",
+              "adoptionApproval": "data-spotlight-2026-12-16",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.motion.duration.200"
+                ],
+                "line": 59
+              },
+              "reviewIssues": [],
+              "localTokenConsumers": [
+                {
+                  "set": "shared",
+                  "publicPath": "rds.motion.duration.reveal"
+                }
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.motion.duration.200"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
         "240": {
           "$type": "duration",
           "$value": {
@@ -5134,7 +5320,7 @@
                   "REFERENCE",
                   "ref.motion.duration.240"
                 ],
-                "line": 59
+                "line": 61
               },
               "sourceDocuments": [
                 "Motion.md"
@@ -5173,6 +5359,45 @@
             }
           }
         },
+        "250": {
+          "$type": "duration",
+          "$value": {
+            "value": 250,
+            "unit": "ms"
+          },
+          "$description": "Duration for concealing a decorative emphasis layer.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "data-spotlight-2026-12-16",
+              "adoptionApproval": "data-spotlight-2026-12-16",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.motion.duration.250"
+                ],
+                "line": 63
+              },
+              "reviewIssues": [],
+              "localTokenConsumers": [
+                {
+                  "set": "shared",
+                  "publicPath": "rds.motion.duration.conceal"
+                }
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.motion.duration.250"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
         "480": {
           "$type": "duration",
           "$value": {
@@ -5191,7 +5416,7 @@
                   "REFERENCE",
                   "ref.motion.duration.480"
                 ],
-                "line": 61
+                "line": 65
               },
               "sourceDocuments": [
                 "Motion.md"
@@ -5252,7 +5477,7 @@
                   "REFERENCE",
                   "ref.motion.easing.curve-01"
                 ],
-                "line": 63
+                "line": 67
               },
               "sourceDocuments": [
                 "Motion.md"
@@ -5311,7 +5536,7 @@
                   "REFERENCE",
                   "ref.motion.easing.curve-02"
                 ],
-                "line": 65
+                "line": 69
               },
               "sourceDocuments": [
                 "Motion.md"
@@ -5370,7 +5595,7 @@
                   "REFERENCE",
                   "ref.motion.easing.curve-03"
                 ],
-                "line": 67
+                "line": 71
               },
               "sourceDocuments": [
                 "Motion.md"
@@ -5429,7 +5654,7 @@
                   "REFERENCE",
                   "ref.motion.easing.linear"
                 ],
-                "line": 69
+                "line": 73
               },
               "sourceDocuments": [
                 "Motion.md"
@@ -5488,7 +5713,7 @@
                   "REFERENCE",
                   "ref.motion.distance.2"
                 ],
-                "line": 71
+                "line": 75
               },
               "sourceDocuments": [
                 "Motion.md"
@@ -5545,7 +5770,7 @@
                   "REFERENCE",
                   "ref.motion.distance.4"
                 ],
-                "line": 73
+                "line": 77
               },
               "sourceDocuments": [
                 "Motion.md"
@@ -5602,7 +5827,7 @@
                   "REFERENCE",
                   "ref.motion.distance.8"
                 ],
-                "line": 75
+                "line": 79
               },
               "sourceDocuments": [
                 "Motion.md"
@@ -5658,7 +5883,7 @@
                   "REFERENCE",
                   "ref.motion.scale.1"
                 ],
-                "line": 77
+                "line": 81
               },
               "sourceDocuments": [
                 "Motion.md"
@@ -5712,7 +5937,7 @@
                   "REFERENCE",
                   "ref.motion.scale.0-923"
                 ],
-                "line": 79
+                "line": 83
               },
               "sourceDocuments": [
                 "Motion.md"
@@ -5751,7 +5976,7 @@
                   "REFERENCE",
                   "ref.motion.scale.0-98"
                 ],
-                "line": 81
+                "line": 85
               },
               "sourceDocuments": [
                 "Motion.md"
@@ -5812,7 +6037,7 @@
                   "REFERENCE",
                   "ref.font.family.iranyekanx"
                 ],
-                "line": 83
+                "line": 87
               },
               "sourceDocuments": [
                 "Typography.md"
@@ -5869,7 +6094,7 @@
                   "REFERENCE",
                   "ref.font.family.roboto-condensed"
                 ],
-                "line": 85
+                "line": 89
               },
               "sourceDocuments": [
                 "Typography.md"
@@ -5928,7 +6153,7 @@
                   "REFERENCE",
                   "ref.font.family.system-monospace"
                 ],
-                "line": 87
+                "line": 91
               },
               "sourceDocuments": [
                 "Typography.md"
@@ -5984,7 +6209,7 @@
                   "REFERENCE",
                   "ref.font.weight.400"
                 ],
-                "line": 89
+                "line": 93
               },
               "sourceDocuments": [
                 "Typography.md"
@@ -6038,7 +6263,7 @@
                   "REFERENCE",
                   "ref.font.weight.500"
                 ],
-                "line": 91
+                "line": 95
               },
               "sourceDocuments": [
                 "Typography.md"
@@ -6092,7 +6317,7 @@
                   "REFERENCE",
                   "ref.font.weight.600"
                 ],
-                "line": 93
+                "line": 97
               },
               "sourceDocuments": [
                 "Typography.md"
@@ -6146,7 +6371,7 @@
                   "REFERENCE",
                   "ref.font.weight.700"
                 ],
-                "line": 95
+                "line": 99
               },
               "sourceDocuments": [
                 "Typography.md"
@@ -6202,7 +6427,7 @@
                   "REFERENCE",
                   "ref.font.line-height.1-8"
                 ],
-                "line": 97
+                "line": 101
               },
               "sourceDocuments": [
                 "Typography.md"
@@ -6256,7 +6481,7 @@
                   "REFERENCE",
                   "ref.font.line-height.1-95"
                 ],
-                "line": 99
+                "line": 103
               },
               "sourceDocuments": [
                 "Typography.md"
@@ -6310,7 +6535,7 @@
                   "REFERENCE",
                   "ref.font.line-height.1-7"
                 ],
-                "line": 101
+                "line": 105
               },
               "sourceDocuments": [
                 "Typography.md"
@@ -6364,7 +6589,7 @@
                   "REFERENCE",
                   "ref.font.line-height.1-6"
                 ],
-                "line": 103
+                "line": 107
               },
               "sourceDocuments": [
                 "Typography.md"
@@ -6439,7 +6664,7 @@
                   "REFERENCE",
                   "ref.font.size.rem-0-75"
                 ],
-                "line": 105
+                "line": 109
               },
               "sourceDocuments": [
                 "Typography.md"
@@ -6500,7 +6725,7 @@
                   "REFERENCE",
                   "ref.font.size.rem-0-875"
                 ],
-                "line": 107
+                "line": 111
               },
               "sourceDocuments": [
                 "Typography.md"
@@ -6637,7 +6862,7 @@
                   "REFERENCE",
                   "ref.font.size.rem-1"
                 ],
-                "line": 109
+                "line": 113
               },
               "sourceDocuments": [
                 "Typography.md"
@@ -6774,7 +6999,7 @@
                   "REFERENCE",
                   "ref.font.size.rem-1-125"
                 ],
-                "line": 111
+                "line": 115
               },
               "sourceDocuments": [
                 "Typography.md"
@@ -6835,7 +7060,7 @@
                   "REFERENCE",
                   "ref.font.size.rem-1-25"
                 ],
-                "line": 113
+                "line": 117
               },
               "sourceDocuments": [
                 "Typography.md"
@@ -6896,7 +7121,7 @@
                   "REFERENCE",
                   "ref.font.size.rem-1-5"
                 ],
-                "line": 115
+                "line": 119
               },
               "sourceDocuments": [
                 "Typography.md"
@@ -6960,7 +7185,7 @@
                 "REFERENCE",
                 "ref.blur.16"
               ],
-              "line": 117
+              "line": 121
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -7023,7 +7248,7 @@
                 "REFERENCE",
                 "ref.blur.24"
               ],
-              "line": 119
+              "line": 123
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -7095,7 +7320,7 @@
                 "REFERENCE",
                 "ref.blur.36"
               ],
-              "line": 121
+              "line": 125
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -7154,7 +7379,7 @@
                 "REFERENCE",
                 "ref.blur.48"
               ],
-              "line": 123
+              "line": 127
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -7213,7 +7438,7 @@
                 "REFERENCE",
                 "ref.blur.64"
               ],
-              "line": 125
+              "line": 129
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -7280,7 +7505,7 @@
                   "REFERENCE",
                   "ref.color.gray-warm.25"
                 ],
-                "line": 127
+                "line": 131
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -7343,7 +7568,7 @@
                   "REFERENCE",
                   "ref.color.gray-warm.75"
                 ],
-                "line": 129
+                "line": 133
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -7406,7 +7631,7 @@
                   "REFERENCE",
                   "ref.color.gray-warm.100"
                 ],
-                "line": 131
+                "line": 135
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -7469,7 +7694,7 @@
                   "REFERENCE",
                   "ref.color.gray-warm.140"
                 ],
-                "line": 133
+                "line": 137
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -7514,7 +7739,7 @@
                   "REFERENCE",
                   "ref.color.gray-warm.200"
                 ],
-                "line": 135
+                "line": 139
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -7577,7 +7802,7 @@
                   "REFERENCE",
                   "ref.color.gray-warm.325"
                 ],
-                "line": 137
+                "line": 141
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -7640,7 +7865,7 @@
                   "REFERENCE",
                   "ref.color.gray-warm.575"
                 ],
-                "line": 139
+                "line": 143
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -7703,7 +7928,7 @@
                   "REFERENCE",
                   "ref.color.gray-warm.600"
                 ],
-                "line": 141
+                "line": 145
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -7768,7 +7993,7 @@
                   "REFERENCE",
                   "ref.color.gray-warm.625"
                 ],
-                "line": 143
+                "line": 147
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -7831,7 +8056,7 @@
                   "REFERENCE",
                   "ref.color.gray-warm.650"
                 ],
-                "line": 145
+                "line": 149
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -7894,7 +8119,7 @@
                   "REFERENCE",
                   "ref.color.gray-warm.875"
                 ],
-                "line": 147
+                "line": 151
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -8045,7 +8270,7 @@
                   "REFERENCE",
                   "ref.color.gray-warm.950-alpha-52"
                 ],
-                "line": 149
+                "line": 153
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -8126,7 +8351,7 @@
                   "REFERENCE",
                   "ref.color.gray-warm.875-alpha-4"
                 ],
-                "line": 151
+                "line": 155
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -8190,7 +8415,7 @@
                   "REFERENCE",
                   "ref.color.gray-warm.875-alpha-8"
                 ],
-                "line": 153
+                "line": 157
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -8254,7 +8479,7 @@
                   "REFERENCE",
                   "ref.color.gray-warm.900-alpha-56"
                 ],
-                "line": 155
+                "line": 159
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -8321,7 +8546,7 @@
                   "REFERENCE",
                   "ref.color.gray-warm.850-alpha-52"
                 ],
-                "line": 157
+                "line": 161
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -8389,7 +8614,7 @@
                 "REFERENCE",
                 "ref.color.white"
               ],
-              "line": 159
+              "line": 163
             },
             "sourceDocuments": [],
             "sourceAnnotations": {},
@@ -8735,7 +8960,7 @@
                   "REFERENCE",
                   "ref.color.gray.50"
                 ],
-                "line": 161
+                "line": 165
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -8851,7 +9076,7 @@
                   "REFERENCE",
                   "ref.color.gray.225"
                 ],
-                "line": 163
+                "line": 167
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -8914,7 +9139,7 @@
                   "REFERENCE",
                   "ref.color.gray.275"
                 ],
-                "line": 165
+                "line": 169
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -8979,7 +9204,7 @@
                   "REFERENCE",
                   "ref.color.gray.325"
                 ],
-                "line": 167
+                "line": 171
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -9019,6 +9244,43 @@
             }
           }
         },
+        "425": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5568627450980392,
+              0.5411764705882353,
+              0.5843137254901961
+            ],
+            "alpha": 1
+          },
+          "$description": "Raw color #8E8A95; alpha is part of the color value.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "chart-palette-update",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.gray.425"
+                ],
+                "line": 173
+              },
+              "reviewIssues": [],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.gray.425"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
         "600": {
           "$type": "color",
           "$value": {
@@ -9042,7 +9304,7 @@
                   "REFERENCE",
                   "ref.color.gray.600"
                 ],
-                "line": 169
+                "line": 175
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -9105,7 +9367,7 @@
                   "REFERENCE",
                   "ref.color.gray.850"
                 ],
-                "line": 171
+                "line": 177
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -9168,7 +9430,7 @@
                   "REFERENCE",
                   "ref.color.gray.900"
                 ],
-                "line": 173
+                "line": 179
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -9231,7 +9493,7 @@
                   "REFERENCE",
                   "ref.color.gray.925"
                 ],
-                "line": 175
+                "line": 181
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -9294,7 +9556,7 @@
                   "REFERENCE",
                   "ref.color.gray.935"
                 ],
-                "line": 177
+                "line": 183
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -9316,6 +9578,43 @@
                 "exportPath": [
                   "REFERENCE",
                   "ref.color.gray.935"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
+        "940": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.13333333333333333,
+              0.13333333333333333,
+              0.13333333333333333
+            ],
+            "alpha": 1
+          },
+          "$description": "Raw color #222222; alpha is part of the color value.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "chart-palette-update",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.gray.940"
+                ],
+                "line": 185
+              },
+              "reviewIssues": [],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.gray.940"
                 ],
                 "line": 1
               }
@@ -9345,7 +9644,7 @@
                   "REFERENCE",
                   "ref.color.gray.950"
                 ],
-                "line": 179
+                "line": 187
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -9428,7 +9727,7 @@
                   "REFERENCE",
                   "ref.color.gray.965"
                 ],
-                "line": 181
+                "line": 189
               },
               "reviewIssues": [],
               "localTokenConsumers": [
@@ -9471,7 +9770,7 @@
                   "REFERENCE",
                   "ref.color.gray.975"
                 ],
-                "line": 183
+                "line": 191
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -9554,7 +9853,7 @@
                   "REFERENCE",
                   "ref.color.gray.50-alpha-4"
                 ],
-                "line": 185
+                "line": 193
               },
               "reviewIssues": [],
               "localTokenConsumers": [],
@@ -9591,7 +9890,7 @@
                   "REFERENCE",
                   "ref.color.gray.50-alpha-8"
                 ],
-                "line": 187
+                "line": 195
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -9654,7 +9953,7 @@
                   "REFERENCE",
                   "ref.color.gray.50-alpha-12"
                 ],
-                "line": 189
+                "line": 197
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -9717,7 +10016,7 @@
                   "REFERENCE",
                   "ref.color.gray.825-alpha-4"
                 ],
-                "line": 191
+                "line": 199
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -9784,7 +10083,7 @@
                   "REFERENCE",
                   "ref.color.gray.875-alpha-18"
                 ],
-                "line": 193
+                "line": 201
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -9851,7 +10150,7 @@
                   "REFERENCE",
                   "ref.color.gray.925-alpha-76"
                 ],
-                "line": 195
+                "line": 203
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -9918,7 +10217,7 @@
                   "REFERENCE",
                   "ref.color.gray.925-alpha-92"
                 ],
-                "line": 197
+                "line": 205
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -9987,7 +10286,7 @@
                   "REFERENCE",
                   "ref.color.plum.25"
                 ],
-                "line": 199
+                "line": 207
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10029,7 +10328,7 @@
                   "REFERENCE",
                   "ref.color.plum.50"
                 ],
-                "line": 201
+                "line": 209
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10092,7 +10391,7 @@
                   "REFERENCE",
                   "ref.color.plum.100"
                 ],
-                "line": 203
+                "line": 211
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10155,7 +10454,7 @@
                   "REFERENCE",
                   "ref.color.plum.200"
                 ],
-                "line": 205
+                "line": 213
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10218,7 +10517,7 @@
                   "REFERENCE",
                   "ref.color.plum.250"
                 ],
-                "line": 207
+                "line": 215
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10258,6 +10557,43 @@
             }
           }
         },
+        "275": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8549019607843137,
+              0.6274509803921569,
+              0.7490196078431373
+            ],
+            "alpha": 1
+          },
+          "$description": "Raw color #DAA0BF; alpha is part of the color value.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "chart-palette-update",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.plum.275"
+                ],
+                "line": 217
+              },
+              "reviewIssues": [],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.plum.275"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
         "300": {
           "$type": "color",
           "$value": {
@@ -10281,7 +10617,7 @@
                   "REFERENCE",
                   "ref.color.plum.300"
                 ],
-                "line": 209
+                "line": 219
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10344,7 +10680,7 @@
                   "REFERENCE",
                   "ref.color.plum.325"
                 ],
-                "line": 211
+                "line": 221
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10407,7 +10743,7 @@
                   "REFERENCE",
                   "ref.color.plum.350"
                 ],
-                "line": 213
+                "line": 223
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10487,7 +10823,7 @@
                   "REFERENCE",
                   "ref.color.plum.375"
                 ],
-                "line": 215
+                "line": 225
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10527,6 +10863,43 @@
             }
           }
         },
+        "390": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8,
+              0.403921568627451,
+              0.6352941176470588
+            ],
+            "alpha": 1
+          },
+          "$description": "Raw color #CC67A2; alpha is part of the color value.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "chart-palette-update",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.plum.390"
+                ],
+                "line": 227
+              },
+              "reviewIssues": [],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.plum.390"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
         "400": {
           "$type": "color",
           "$value": {
@@ -10550,7 +10923,7 @@
                   "REFERENCE",
                   "ref.color.plum.400"
                 ],
-                "line": 217
+                "line": 229
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10613,7 +10986,7 @@
                   "REFERENCE",
                   "ref.color.plum.425"
                 ],
-                "line": 219
+                "line": 231
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10676,7 +11049,7 @@
                   "REFERENCE",
                   "ref.color.plum.450"
                 ],
-                "line": 221
+                "line": 233
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10739,7 +11112,7 @@
                   "REFERENCE",
                   "ref.color.plum.500"
                 ],
-                "line": 223
+                "line": 235
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10800,7 +11173,7 @@
                   "REFERENCE",
                   "ref.color.plum.525"
                 ],
-                "line": 225
+                "line": 237
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10863,7 +11236,7 @@
                   "REFERENCE",
                   "ref.color.plum.550"
                 ],
-                "line": 227
+                "line": 239
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10926,7 +11299,7 @@
                   "REFERENCE",
                   "ref.color.plum.575"
                 ],
-                "line": 229
+                "line": 241
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -10987,7 +11360,7 @@
                   "REFERENCE",
                   "ref.color.plum.600"
                 ],
-                "line": 231
+                "line": 243
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11050,7 +11423,7 @@
                   "REFERENCE",
                   "ref.color.plum.625"
                 ],
-                "line": 233
+                "line": 245
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11113,7 +11486,7 @@
                   "REFERENCE",
                   "ref.color.plum.700"
                 ],
-                "line": 235
+                "line": 247
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11176,7 +11549,7 @@
                   "REFERENCE",
                   "ref.color.plum.725"
                 ],
-                "line": 237
+                "line": 249
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11239,7 +11612,7 @@
                   "REFERENCE",
                   "ref.color.plum.750"
                 ],
-                "line": 239
+                "line": 251
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11302,7 +11675,7 @@
                   "REFERENCE",
                   "ref.color.plum.775"
                 ],
-                "line": 241
+                "line": 253
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11484,7 +11857,7 @@
                   "REFERENCE",
                   "ref.color.plum.850"
                 ],
-                "line": 243
+                "line": 255
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11547,7 +11920,7 @@
                   "REFERENCE",
                   "ref.color.plum.875"
                 ],
-                "line": 245
+                "line": 257
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11610,7 +11983,7 @@
                   "REFERENCE",
                   "ref.color.plum.900"
                 ],
-                "line": 247
+                "line": 259
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11673,7 +12046,7 @@
                   "REFERENCE",
                   "ref.color.plum.925"
                 ],
-                "line": 249
+                "line": 261
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11736,7 +12109,7 @@
                   "REFERENCE",
                   "ref.color.plum.950"
                 ],
-                "line": 251
+                "line": 263
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11799,7 +12172,7 @@
                   "REFERENCE",
                   "ref.color.plum.625-alpha-18"
                 ],
-                "line": 253
+                "line": 265
               },
               "reviewIssues": [],
               "localTokenConsumers": [
@@ -11842,7 +12215,7 @@
                   "REFERENCE",
                   "ref.color.plum.350-alpha-18"
                 ],
-                "line": 255
+                "line": 267
               },
               "reviewIssues": [],
               "localTokenConsumers": [
@@ -11887,7 +12260,7 @@
                   "REFERENCE",
                   "ref.color.gray-cool.250"
                 ],
-                "line": 257
+                "line": 269
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -11950,7 +12323,7 @@
                   "REFERENCE",
                   "ref.color.gray-cool.450"
                 ],
-                "line": 259
+                "line": 271
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12030,7 +12403,7 @@
                   "REFERENCE",
                   "ref.color.gray-cool.550"
                 ],
-                "line": 261
+                "line": 273
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12093,7 +12466,7 @@
                   "REFERENCE",
                   "ref.color.gray-cool.925-alpha-12"
                 ],
-                "line": 263
+                "line": 275
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12158,7 +12531,7 @@
                   "REFERENCE",
                   "ref.color.green.50"
                 ],
-                "line": 265
+                "line": 277
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12223,7 +12596,7 @@
                   "REFERENCE",
                   "ref.color.green.175"
                 ],
-                "line": 267
+                "line": 279
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12288,7 +12661,7 @@
                   "REFERENCE",
                   "ref.color.green.200"
                 ],
-                "line": 269
+                "line": 281
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12353,7 +12726,7 @@
                   "REFERENCE",
                   "ref.color.green.450"
                 ],
-                "line": 271
+                "line": 283
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12418,7 +12791,7 @@
                   "REFERENCE",
                   "ref.color.green.500"
                 ],
-                "line": 273
+                "line": 285
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12483,7 +12856,7 @@
                   "REFERENCE",
                   "ref.color.green.525"
                 ],
-                "line": 275
+                "line": 287
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12548,7 +12921,7 @@
                   "REFERENCE",
                   "ref.color.green.600"
                 ],
-                "line": 277
+                "line": 289
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12613,7 +12986,7 @@
                   "REFERENCE",
                   "ref.color.green.775"
                 ],
-                "line": 279
+                "line": 291
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12678,7 +13051,7 @@
                   "REFERENCE",
                   "ref.color.green.600-alpha-18"
                 ],
-                "line": 281
+                "line": 293
               },
               "reviewIssues": [],
               "localTokenConsumers": [
@@ -12721,7 +13094,7 @@
                   "REFERENCE",
                   "ref.color.green.200-alpha-18"
                 ],
-                "line": 283
+                "line": 295
               },
               "reviewIssues": [],
               "localTokenConsumers": [
@@ -12766,7 +13139,7 @@
                   "REFERENCE",
                   "ref.color.amber.50"
                 ],
-                "line": 285
+                "line": 297
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12831,7 +13204,7 @@
                   "REFERENCE",
                   "ref.color.amber.175"
                 ],
-                "line": 287
+                "line": 299
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12896,7 +13269,7 @@
                   "REFERENCE",
                   "ref.color.amber.200"
                 ],
-                "line": 289
+                "line": 301
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -12961,7 +13334,7 @@
                   "REFERENCE",
                   "ref.color.amber.225"
                 ],
-                "line": 291
+                "line": 303
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13024,7 +13397,7 @@
                   "REFERENCE",
                   "ref.color.amber.400"
                 ],
-                "line": 293
+                "line": 305
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13089,7 +13462,7 @@
                   "REFERENCE",
                   "ref.color.amber.475"
                 ],
-                "line": 295
+                "line": 307
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13154,7 +13527,7 @@
                   "REFERENCE",
                   "ref.color.amber.500"
                 ],
-                "line": 297
+                "line": 309
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13219,7 +13592,7 @@
                   "REFERENCE",
                   "ref.color.amber.550"
                 ],
-                "line": 299
+                "line": 311
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13282,7 +13655,7 @@
                   "REFERENCE",
                   "ref.color.amber.575"
                 ],
-                "line": 301
+                "line": 313
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13347,7 +13720,7 @@
                   "REFERENCE",
                   "ref.color.amber.775"
                 ],
-                "line": 303
+                "line": 315
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13412,7 +13785,7 @@
                   "REFERENCE",
                   "ref.color.amber.925"
                 ],
-                "line": 305
+                "line": 317
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13477,7 +13850,7 @@
                   "REFERENCE",
                   "ref.color.amber.575-alpha-18"
                 ],
-                "line": 307
+                "line": 319
               },
               "reviewIssues": [],
               "localTokenConsumers": [
@@ -13520,7 +13893,7 @@
                   "REFERENCE",
                   "ref.color.amber.175-alpha-18"
                 ],
-                "line": 309
+                "line": 321
               },
               "reviewIssues": [],
               "localTokenConsumers": [
@@ -13565,7 +13938,7 @@
                   "REFERENCE",
                   "ref.color.red.50"
                 ],
-                "line": 311
+                "line": 323
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13630,7 +14003,7 @@
                   "REFERENCE",
                   "ref.color.red.225"
                 ],
-                "line": 313
+                "line": 325
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13695,7 +14068,7 @@
                   "REFERENCE",
                   "ref.color.red.275"
                 ],
-                "line": 315
+                "line": 327
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13760,7 +14133,7 @@
                   "REFERENCE",
                   "ref.color.red.300"
                 ],
-                "line": 317
+                "line": 329
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13823,7 +14196,7 @@
                   "REFERENCE",
                   "ref.color.red.525"
                 ],
-                "line": 319
+                "line": 331
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13888,7 +14261,7 @@
                   "REFERENCE",
                   "ref.color.red.550"
                 ],
-                "line": 321
+                "line": 333
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -13953,7 +14326,7 @@
                   "REFERENCE",
                   "ref.color.red.575"
                 ],
-                "line": 323
+                "line": 335
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14018,7 +14391,7 @@
                   "REFERENCE",
                   "ref.color.red.600"
                 ],
-                "line": 325
+                "line": 337
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14081,7 +14454,7 @@
                   "REFERENCE",
                   "ref.color.red.625"
                 ],
-                "line": 327
+                "line": 339
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14146,7 +14519,7 @@
                   "REFERENCE",
                   "ref.color.red.750"
                 ],
-                "line": 329
+                "line": 341
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14193,7 +14566,7 @@
                   "REFERENCE",
                   "ref.color.red.800"
                 ],
-                "line": 331
+                "line": 343
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14258,7 +14631,7 @@
                   "REFERENCE",
                   "ref.color.red.575-alpha-18"
                 ],
-                "line": 333
+                "line": 345
               },
               "reviewIssues": [],
               "localTokenConsumers": [
@@ -14301,7 +14674,7 @@
                   "REFERENCE",
                   "ref.color.red.275-alpha-18"
                 ],
-                "line": 335
+                "line": 347
               },
               "reviewIssues": [],
               "localTokenConsumers": [
@@ -14346,7 +14719,7 @@
                   "REFERENCE",
                   "ref.color.blue.50"
                 ],
-                "line": 337
+                "line": 349
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14411,7 +14784,7 @@
                   "REFERENCE",
                   "ref.color.blue.200"
                 ],
-                "line": 339
+                "line": 351
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14476,7 +14849,7 @@
                   "REFERENCE",
                   "ref.color.blue.275"
                 ],
-                "line": 341
+                "line": 353
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14541,7 +14914,7 @@
                   "REFERENCE",
                   "ref.color.blue.300"
                 ],
-                "line": 343
+                "line": 355
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14604,7 +14977,7 @@
                   "REFERENCE",
                   "ref.color.blue.475"
                 ],
-                "line": 345
+                "line": 357
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14669,7 +15042,7 @@
                   "REFERENCE",
                   "ref.color.blue.500"
                 ],
-                "line": 347
+                "line": 359
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14734,7 +15107,7 @@
                   "REFERENCE",
                   "ref.color.blue.550"
                 ],
-                "line": 349
+                "line": 361
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14799,7 +15172,7 @@
                   "REFERENCE",
                   "ref.color.blue.575"
                 ],
-                "line": 351
+                "line": 363
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14862,7 +15235,7 @@
                   "REFERENCE",
                   "ref.color.blue.600"
                 ],
-                "line": 353
+                "line": 365
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14927,7 +15300,7 @@
                   "REFERENCE",
                   "ref.color.blue.775"
                 ],
-                "line": 355
+                "line": 367
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -14992,7 +15365,7 @@
                   "REFERENCE",
                   "ref.color.blue.575-alpha-18"
                 ],
-                "line": 357
+                "line": 369
               },
               "reviewIssues": [],
               "localTokenConsumers": [
@@ -15035,7 +15408,7 @@
                   "REFERENCE",
                   "ref.color.blue.275-alpha-18"
                 ],
-                "line": 359
+                "line": 371
               },
               "reviewIssues": [],
               "localTokenConsumers": [
@@ -15080,7 +15453,7 @@
                   "REFERENCE",
                   "ref.color.teal.200"
                 ],
-                "line": 361
+                "line": 373
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -15143,7 +15516,7 @@
                   "REFERENCE",
                   "ref.color.teal.250"
                 ],
-                "line": 363
+                "line": 375
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -15206,7 +15579,7 @@
                   "REFERENCE",
                   "ref.color.teal.400"
                 ],
-                "line": 365
+                "line": 377
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -15269,7 +15642,7 @@
                   "REFERENCE",
                   "ref.color.teal.425"
                 ],
-                "line": 367
+                "line": 379
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -15332,7 +15705,7 @@
                   "REFERENCE",
                   "ref.color.teal.550"
                 ],
-                "line": 369
+                "line": 381
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -15395,7 +15768,7 @@
                   "REFERENCE",
                   "ref.color.teal.575"
                 ],
-                "line": 371
+                "line": 383
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -15460,7 +15833,7 @@
                   "REFERENCE",
                   "ref.color.purple.300"
                 ],
-                "line": 373
+                "line": 385
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -15523,7 +15896,7 @@
                   "REFERENCE",
                   "ref.color.purple.625"
                 ],
-                "line": 375
+                "line": 387
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -15588,7 +15961,7 @@
                   "REFERENCE",
                   "ref.color.olive.200"
                 ],
-                "line": 377
+                "line": 389
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -15651,7 +16024,7 @@
                   "REFERENCE",
                   "ref.color.olive.550"
                 ],
-                "line": 379
+                "line": 391
               },
               "sourceDocuments": [],
               "sourceAnnotations": {},
@@ -15715,7 +16088,7 @@
                 "REFERENCE",
                 "ref.color.white-alpha-4"
               ],
-              "line": 381
+              "line": 393
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15782,7 +16155,7 @@
                 "REFERENCE",
                 "ref.color.white-alpha-18"
               ],
-              "line": 383
+              "line": 395
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15849,7 +16222,7 @@
                 "REFERENCE",
                 "ref.color.white-alpha-52"
               ],
-              "line": 385
+              "line": 397
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15916,7 +16289,7 @@
                 "REFERENCE",
                 "ref.color.white-alpha-72"
               ],
-              "line": 387
+              "line": 399
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -15983,7 +16356,7 @@
                 "REFERENCE",
                 "ref.color.white-alpha-92"
               ],
-              "line": 389
+              "line": 401
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -16050,7 +16423,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-6"
               ],
-              "line": 391
+              "line": 403
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -16125,7 +16498,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-10"
               ],
-              "line": 393
+              "line": 405
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -16200,7 +16573,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-14"
               ],
-              "line": 395
+              "line": 407
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -16298,7 +16671,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-72"
               ],
-              "line": 397
+              "line": 409
             },
             "sourceDocuments": [],
             "sourceAnnotations": {},
@@ -16361,7 +16734,7 @@
                 "REFERENCE",
                 "ref.color.white-alpha-10"
               ],
-              "line": 399
+              "line": 411
             },
             "sourceDocuments": [],
             "sourceAnnotations": {},
@@ -16424,7 +16797,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-20"
               ],
-              "line": 401
+              "line": 413
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -16499,7 +16872,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-26"
               ],
-              "line": 403
+              "line": 415
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -16574,7 +16947,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-4"
               ],
-              "line": 405
+              "line": 417
             },
             "sourceDocuments": [
               "Veil & Shadow.md"
@@ -16638,7 +17011,7 @@
                 "REFERENCE",
                 "ref.color.black-alpha-25"
               ],
-              "line": 407
+              "line": 419
             },
             "reviewIssues": [],
             "localTokenConsumers": [
@@ -16658,6 +17031,276 @@
                 "ref.color.black-alpha-25"
               ],
               "line": 280
+            }
+          }
+        }
+      },
+      "indigo": {
+        "275": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6431372549019608,
+              0.6784313725490196,
+              0.9647058823529412
+            ],
+            "alpha": 1
+          },
+          "$description": "Raw color #A4ADF6.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "data-brand-palette-2026-12-16",
+              "adoptionApproval": "data-brand-palette-2026-12-16",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.indigo.275"
+                ],
+                "line": 421
+              },
+              "reviewIssues": [],
+              "localTokenConsumers": [
+                {
+                  "set": "dark",
+                  "publicPath": "rds.color.data.brand.02"
+                }
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.indigo.275"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
+        "625": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3176470588235294,
+              0.3333333333333333,
+              0.6470588235294118
+            ],
+            "alpha": 1
+          },
+          "$description": "Raw color #5155A5.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "data-brand-palette-2026-12-16",
+              "adoptionApproval": "data-brand-palette-2026-12-16",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.indigo.625"
+                ],
+                "line": 423
+              },
+              "reviewIssues": [],
+              "localTokenConsumers": [
+                {
+                  "set": "light",
+                  "publicPath": "rds.color.data.brand.02"
+                }
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.indigo.625"
+                ],
+                "line": 1
+              }
+            }
+          }
+        }
+      },
+      "coral": {
+        "275": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9647058823529412,
+              0.611764705882353,
+              0.5215686274509804
+            ],
+            "alpha": 1
+          },
+          "$description": "Raw color #F69C85.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "data-brand-palette-2026-12-16",
+              "adoptionApproval": "data-brand-palette-2026-12-16",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.coral.275"
+                ],
+                "line": 425
+              },
+              "reviewIssues": [],
+              "localTokenConsumers": [
+                {
+                  "set": "dark",
+                  "publicPath": "rds.color.data.brand.04"
+                }
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.coral.275"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
+        "625": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6549019607843137,
+              0.2784313725490196,
+              0.20784313725490197
+            ],
+            "alpha": 1
+          },
+          "$description": "Raw color #A74735.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "data-brand-palette-2026-12-16",
+              "adoptionApproval": "data-brand-palette-2026-12-16",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.coral.625"
+                ],
+                "line": 427
+              },
+              "reviewIssues": [],
+              "localTokenConsumers": [
+                {
+                  "set": "light",
+                  "publicPath": "rds.color.data.brand.04"
+                }
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.coral.625"
+                ],
+                "line": 1
+              }
+            }
+          }
+        }
+      },
+      "raspberry": {
+        "350": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9254901960784314,
+              0.4745098039215686,
+              0.6901960784313725
+            ],
+            "alpha": 1
+          },
+          "$description": "Raw color #EC79B0.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "data-brand-palette-2026-12-16",
+              "adoptionApproval": "data-brand-palette-2026-12-16",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.raspberry.350"
+                ],
+                "line": 429
+              },
+              "reviewIssues": [],
+              "localTokenConsumers": [
+                {
+                  "set": "dark",
+                  "publicPath": "rds.color.data.brand.06"
+                }
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.raspberry.350"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
+        "625": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6392156862745098,
+              0.1843137254901961,
+              0.41568627450980394
+            ],
+            "alpha": 1
+          },
+          "$description": "Raw color #A32F6A.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "reference",
+              "approval": "data-brand-palette-2026-12-16",
+              "adoptionApproval": "data-brand-palette-2026-12-16",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.raspberry.625"
+                ],
+                "line": 431
+              },
+              "reviewIssues": [],
+              "localTokenConsumers": [
+                {
+                  "set": "light",
+                  "publicPath": "rds.color.data.brand.06"
+                }
+              ],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.raspberry.625"
+                ],
+                "line": 1
+              }
             }
           }
         }
@@ -16683,7 +17326,7 @@
                   "REFERENCE",
                   "ref.shadow.offset.0"
                 ],
-                "line": 409
+                "line": 433
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -16867,7 +17510,7 @@
                   "REFERENCE",
                   "ref.shadow.offset.2"
                 ],
-                "line": 411
+                "line": 435
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -16959,7 +17602,7 @@
                   "REFERENCE",
                   "ref.shadow.offset.3"
                 ],
-                "line": 413
+                "line": 437
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -17016,7 +17659,7 @@
                   "REFERENCE",
                   "ref.shadow.offset.6"
                 ],
-                "line": 415
+                "line": 439
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -17073,7 +17716,7 @@
                   "REFERENCE",
                   "ref.shadow.offset.8"
                 ],
-                "line": 417
+                "line": 441
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -17165,7 +17808,7 @@
                   "REFERENCE",
                   "ref.shadow.offset.16"
                 ],
-                "line": 419
+                "line": 443
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -17259,7 +17902,7 @@
                   "REFERENCE",
                   "ref.shadow.blur.6"
                 ],
-                "line": 421
+                "line": 445
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -17351,7 +17994,7 @@
                   "REFERENCE",
                   "ref.shadow.blur.10"
                 ],
-                "line": 423
+                "line": 447
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -17408,7 +18051,7 @@
                   "REFERENCE",
                   "ref.shadow.blur.20"
                 ],
-                "line": 425
+                "line": 449
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -17500,7 +18143,7 @@
                   "REFERENCE",
                   "ref.shadow.blur.36"
                 ],
-                "line": 427
+                "line": 451
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -17594,7 +18237,7 @@
                   "REFERENCE",
                   "ref.shadow.spread.0"
                 ],
-                "line": 429
+                "line": 453
               },
               "sourceDocuments": [
                 "Veil & Shadow.md"
@@ -17781,7 +18424,7 @@
                 "REFERENCE",
                 "ref.size.16"
               ],
-              "line": 431
+              "line": 455
             },
             "sourceDocuments": [
               "Icons.md"
@@ -17821,7 +18464,7 @@
                 "REFERENCE",
                 "ref.size.20"
               ],
-              "line": 433
+              "line": 457
             },
             "sourceDocuments": [
               "Icons.md"
@@ -17861,7 +18504,7 @@
                 "REFERENCE",
                 "ref.size.24"
               ],
-              "line": 435
+              "line": 459
             },
             "sourceDocuments": [
               "Icons.md"
@@ -17901,7 +18544,7 @@
                 "REFERENCE",
                 "ref.size.32"
               ],
-              "line": 437
+              "line": 461
             },
             "sourceDocuments": [
               "Icons.md"
@@ -17941,7 +18584,7 @@
                 "REFERENCE",
                 "ref.size.40"
               ],
-              "line": 439
+              "line": 463
             },
             "sourceDocuments": [
               "Layout.md"
@@ -17960,6 +18603,45 @@
               "exportPath": [
                 "REFERENCE",
                 "ref.size.40"
+              ],
+              "line": 1
+            }
+          }
+        }
+      },
+      "150": {
+        "$type": "dimension",
+        "$value": {
+          "value": 150,
+          "unit": "px"
+        },
+        "$description": "Maximum radius of a data spotlight.",
+        "$extensions": {
+          "rahino": {
+            "status": "adopted",
+            "layer": "reference",
+            "approval": "data-spotlight-2026-12-16",
+            "adoptionApproval": "data-spotlight-2026-12-16",
+            "source": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.size.150"
+              ],
+              "line": 465
+            },
+            "reviewIssues": [],
+            "localTokenConsumers": [
+              {
+                "set": "shared",
+                "publicPath": "rds.size.data-spotlight-max"
+              }
+            ],
+            "capturedSource": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.size.150"
               ],
               "line": 1
             }
@@ -17985,7 +18667,7 @@
                   "REFERENCE",
                   "ref.size.width.8-rem"
                 ],
-                "line": 441
+                "line": 467
               },
               "sourceDocuments": [
                 "Layout.md"
@@ -18027,7 +18709,7 @@
                   "REFERENCE",
                   "ref.size.width.16-rem"
                 ],
-                "line": 443
+                "line": 469
               },
               "sourceDocuments": [
                 "Layout.md"
@@ -18069,7 +18751,7 @@
                 "REFERENCE",
                 "ref.number.24"
               ],
-              "line": 445
+              "line": 471
             },
             "sourceDocuments": [
               "Icons.md"
@@ -18106,7 +18788,7 @@
                 "REFERENCE",
                 "ref.number.2-25"
               ],
-              "line": 447
+              "line": 473
             },
             "sourceDocuments": [
               "Icons.md"
@@ -18130,10 +18812,298 @@
       }
     },
     "opacity": {
+      "0": {
+        "$type": "number",
+        "$value": 0,
+        "$description": "Transparent outer edge of a data spotlight.",
+        "$extensions": {
+          "rahino": {
+            "status": "adopted",
+            "layer": "reference",
+            "approval": "data-spotlight-2026-12-16",
+            "adoptionApproval": "data-spotlight-2026-12-16",
+            "source": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.opacity.0"
+              ],
+              "line": 475
+            },
+            "reviewIssues": [],
+            "localTokenConsumers": [
+              {
+                "set": "shared",
+                "publicPath": "rds.opacity.data-spotlight.edge"
+              }
+            ],
+            "capturedSource": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.opacity.0"
+              ],
+              "line": 1
+            }
+          }
+        }
+      },
+      "4": {
+        "$type": "number",
+        "$value": 0.04,
+        "$description": "Opacity at the outer stop of a data spotlight.",
+        "$extensions": {
+          "rahino": {
+            "status": "adopted",
+            "layer": "reference",
+            "approval": "data-spotlight-2026-12-16",
+            "adoptionApproval": "data-spotlight-2026-12-16",
+            "source": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.opacity.4"
+              ],
+              "line": 477
+            },
+            "reviewIssues": [],
+            "localTokenConsumers": [
+              {
+                "set": "light",
+                "publicPath": "rds.opacity.data-spotlight.outer"
+              }
+            ],
+            "capturedSource": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.opacity.4"
+              ],
+              "line": 1
+            }
+          }
+        }
+      },
+      "6": {
+        "$type": "number",
+        "$value": 0.06,
+        "$description": "Opacity at the outer stop of a data spotlight.",
+        "$extensions": {
+          "rahino": {
+            "status": "adopted",
+            "layer": "reference",
+            "approval": "data-spotlight-2026-12-16",
+            "adoptionApproval": "data-spotlight-2026-12-16",
+            "source": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.opacity.6"
+              ],
+              "line": 479
+            },
+            "reviewIssues": [],
+            "localTokenConsumers": [
+              {
+                "set": "dark",
+                "publicPath": "rds.opacity.data-spotlight.outer"
+              }
+            ],
+            "capturedSource": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.opacity.6"
+              ],
+              "line": 1
+            }
+          }
+        }
+      },
+      "12": {
+        "$type": "number",
+        "$value": 0.12,
+        "$description": "Opacity at the inner stop of a data spotlight.",
+        "$extensions": {
+          "rahino": {
+            "status": "adopted",
+            "layer": "reference",
+            "approval": "data-spotlight-2026-12-16",
+            "adoptionApproval": "data-spotlight-2026-12-16",
+            "source": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.opacity.12"
+              ],
+              "line": 481
+            },
+            "reviewIssues": [],
+            "localTokenConsumers": [
+              {
+                "set": "light",
+                "publicPath": "rds.opacity.data-spotlight.inner"
+              }
+            ],
+            "capturedSource": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.opacity.12"
+              ],
+              "line": 1
+            }
+          }
+        }
+      },
+      "18": {
+        "$type": "number",
+        "$value": 0.18,
+        "$description": "Opacity at the inner stop of a data spotlight.",
+        "$extensions": {
+          "rahino": {
+            "status": "adopted",
+            "layer": "reference",
+            "approval": "data-spotlight-2026-12-16",
+            "adoptionApproval": "data-spotlight-2026-12-16",
+            "source": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.opacity.18"
+              ],
+              "line": 483
+            },
+            "reviewIssues": [],
+            "localTokenConsumers": [
+              {
+                "set": "dark",
+                "publicPath": "rds.opacity.data-spotlight.inner"
+              }
+            ],
+            "capturedSource": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.opacity.18"
+              ],
+              "line": 1
+            }
+          }
+        }
+      },
+      "20": {
+        "$type": "number",
+        "$value": 0.2,
+        "$description": "Opacity at the center stop of a data spotlight.",
+        "$extensions": {
+          "rahino": {
+            "status": "adopted",
+            "layer": "reference",
+            "approval": "data-spotlight-2026-12-16",
+            "adoptionApproval": "data-spotlight-2026-12-16",
+            "source": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.opacity.20"
+              ],
+              "line": 485
+            },
+            "reviewIssues": [],
+            "localTokenConsumers": [
+              {
+                "set": "light",
+                "publicPath": "rds.opacity.data-spotlight.center"
+              }
+            ],
+            "capturedSource": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.opacity.20"
+              ],
+              "line": 1
+            }
+          }
+        }
+      },
+      "28": {
+        "$type": "number",
+        "$value": 0.28,
+        "$description": "Opacity at the center stop of a data spotlight.",
+        "$extensions": {
+          "rahino": {
+            "status": "adopted",
+            "layer": "reference",
+            "approval": "data-spotlight-2026-12-16",
+            "adoptionApproval": "data-spotlight-2026-12-16",
+            "source": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.opacity.28"
+              ],
+              "line": 487
+            },
+            "reviewIssues": [],
+            "localTokenConsumers": [
+              {
+                "set": "dark",
+                "publicPath": "rds.opacity.data-spotlight.center"
+              }
+            ],
+            "capturedSource": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.opacity.28"
+              ],
+              "line": 1
+            }
+          }
+        }
+      },
+      "65": {
+        "$type": "number",
+        "$value": 0.65,
+        "$description": "Opacity of a soft data spotlight layer.",
+        "$extensions": {
+          "rahino": {
+            "status": "adopted",
+            "layer": "reference",
+            "approval": "data-spotlight-2026-12-16",
+            "adoptionApproval": "data-spotlight-2026-12-16",
+            "source": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.opacity.65"
+              ],
+              "line": 489
+            },
+            "reviewIssues": [],
+            "localTokenConsumers": [
+              {
+                "set": "shared",
+                "publicPath": "rds.opacity.data-spotlight.soft"
+              }
+            ],
+            "capturedSource": {
+              "file": "master-tokens/generated/reference.ts",
+              "exportPath": [
+                "REFERENCE",
+                "ref.opacity.65"
+              ],
+              "line": 1
+            }
+          }
+        }
+      },
       "data-area-fade": {
         "start": {
           "$type": "number",
-          "$value": 0.14,
+          "$value": 0.3,
           "$description": "Tint at the upper stop of the data area gradient.",
           "$extensions": {
             "rahino": {
@@ -18146,7 +19116,7 @@
                   "REFERENCE",
                   "ref.opacity.data-area-fade.start"
                 ],
-                "line": 449
+                "line": 491
               },
               "sourceAnnotations": {
                 "token": "ref.opacity.data-area-fade.start"
@@ -18163,7 +19133,8 @@
                   "ref.opacity.data-area-fade.start"
                 ],
                 "line": 1
-              }
+              },
+              "amendmentApproval": "data-area-and-gridline-2026-12-16"
             }
           }
         },
@@ -18182,7 +19153,7 @@
                   "REFERENCE",
                   "ref.opacity.data-area-fade.end"
                 ],
-                "line": 451
+                "line": 493
               },
               "sourceAnnotations": {
                 "token": "ref.opacity.data-area-fade.end"

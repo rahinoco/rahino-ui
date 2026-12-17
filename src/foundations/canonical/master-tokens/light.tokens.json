@@ -2540,6 +2540,35 @@
         }
       },
       "data": {
+        "gridline": {
+          "$type": "color",
+          "$value": "{ref.color.gray-warm.875-alpha-4}",
+          "$description": "Low-emphasis background guides in data plots.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "semantic",
+              "adoptionApproval": "data-area-and-gridline-2026-12-16",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.gray-warm.875-alpha-4"
+                ],
+                "line": 2
+              },
+              "reviewIssues": [],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.gray-warm.875-alpha-4"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
         "on-fill": {
           "$type": "color",
           "$value": "{ref.color.white}",
@@ -2580,7 +2609,7 @@
         "categorical": {
           "01": {
             "$type": "color",
-            "$value": "{ref.color.plum.775}",
+            "$value": "{ref.color.plum.390}",
             "$description": "categorical chart slot 01; retain the existing series order and family usage constraints.",
             "$extensions": {
               "rahino": {
@@ -2629,7 +2658,7 @@
           },
           "02": {
             "$type": "color",
-            "$value": "{ref.color.teal.550}",
+            "$value": "{ref.color.plum.725}",
             "$description": "categorical chart slot 02; retain the existing series order and family usage constraints.",
             "$extensions": {
               "rahino": {
@@ -2678,7 +2707,7 @@
           },
           "03": {
             "$type": "color",
-            "$value": "{ref.color.blue.575}",
+            "$value": "{ref.color.plum.275}",
             "$description": "categorical chart slot 03; retain the existing series order and family usage constraints.",
             "$extensions": {
               "rahino": {
@@ -2727,7 +2756,7 @@
           },
           "04": {
             "$type": "color",
-            "$value": "{ref.color.amber.550}",
+            "$value": "{ref.color.gray.425}",
             "$description": "categorical chart slot 04; retain the existing series order and family usage constraints.",
             "$extensions": {
               "rahino": {
@@ -2776,7 +2805,7 @@
           },
           "05": {
             "$type": "color",
-            "$value": "{ref.color.purple.625}",
+            "$value": "{ref.color.gray.940}",
             "$description": "categorical chart slot 05; retain the existing series order and family usage constraints.",
             "$extensions": {
               "rahino": {
@@ -3461,6 +3490,451 @@
                   ],
                   "line": 594
                 }
+              }
+            }
+          }
+        },
+        "monochrome": {
+          "01": {
+            "$type": "color",
+            "$value": "{ref.color.plum.450}",
+            "$description": "Brand shade for distinguishing overlapping area series alongside line patterns.",
+            "$extensions": {
+              "rahino": {
+                "status": "adopted",
+                "layer": "semantic",
+                "adoptionApproval": "data-monochrome-palette-2026-12-16",
+                "source": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.plum.450"
+                  ],
+                  "line": 2
+                },
+                "reviewIssues": [],
+                "capturedSource": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.plum.525"
+                  ],
+                  "line": 1
+                },
+                "amendmentApproval": "data-monochrome-tone-spacing-2026-12-16"
+              }
+            }
+          },
+          "02": {
+            "$type": "color",
+            "$value": "{ref.color.plum.550}",
+            "$description": "Brand shade for distinguishing overlapping area series alongside line patterns.",
+            "$extensions": {
+              "rahino": {
+                "status": "adopted",
+                "layer": "semantic",
+                "adoptionApproval": "data-monochrome-palette-2026-12-16",
+                "source": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.plum.550"
+                  ],
+                  "line": 2
+                },
+                "reviewIssues": [],
+                "capturedSource": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.plum.600"
+                  ],
+                  "line": 1
+                },
+                "amendmentApproval": "data-monochrome-tone-spacing-2026-12-16"
+              }
+            }
+          },
+          "03": {
+            "$type": "color",
+            "$value": "{ref.color.plum.625}",
+            "$description": "Brand shade for distinguishing overlapping area series alongside line patterns.",
+            "$extensions": {
+              "rahino": {
+                "status": "adopted",
+                "layer": "semantic",
+                "adoptionApproval": "data-monochrome-palette-2026-12-16",
+                "source": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.plum.625"
+                  ],
+                  "line": 2
+                },
+                "reviewIssues": [],
+                "capturedSource": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.plum.625"
+                  ],
+                  "line": 1
+                }
+              }
+            }
+          },
+          "04": {
+            "$type": "color",
+            "$value": "{ref.color.plum.725}",
+            "$description": "Brand shade for distinguishing overlapping area series alongside line patterns.",
+            "$extensions": {
+              "rahino": {
+                "status": "adopted",
+                "layer": "semantic",
+                "adoptionApproval": "data-monochrome-palette-2026-12-16",
+                "source": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.plum.725"
+                  ],
+                  "line": 2
+                },
+                "reviewIssues": [],
+                "capturedSource": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.plum.700"
+                  ],
+                  "line": 1
+                },
+                "amendmentApproval": "data-monochrome-tone-spacing-2026-12-16"
+              }
+            }
+          },
+          "05": {
+            "$type": "color",
+            "$value": "{ref.color.plum.850}",
+            "$description": "Brand shade for distinguishing overlapping area series alongside line patterns.",
+            "$extensions": {
+              "rahino": {
+                "status": "adopted",
+                "layer": "semantic",
+                "adoptionApproval": "data-monochrome-palette-2026-12-16",
+                "source": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.plum.850"
+                  ],
+                  "line": 2
+                },
+                "reviewIssues": [],
+                "capturedSource": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.plum.775"
+                  ],
+                  "line": 1
+                },
+                "amendmentApproval": "data-monochrome-tone-spacing-2026-12-16"
+              }
+            }
+          }
+        },
+        "brand": {
+          "01": {
+            "$type": "color",
+            "$value": "{ref.color.plum.775}",
+            "$description": "Brand-adjacent color for a distinct data series.",
+            "$extensions": {
+              "rahino": {
+                "status": "adopted",
+                "layer": "semantic",
+                "adoptionApproval": "data-brand-palette-2026-12-16",
+                "source": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.plum.775"
+                  ],
+                  "line": 2
+                },
+                "reviewIssues": [],
+                "capturedSource": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.plum.775"
+                  ],
+                  "line": 1
+                }
+              }
+            }
+          },
+          "02": {
+            "$type": "color",
+            "$value": "{ref.color.indigo.625}",
+            "$description": "Brand-adjacent color for a distinct data series.",
+            "$extensions": {
+              "rahino": {
+                "status": "adopted",
+                "layer": "semantic",
+                "adoptionApproval": "data-brand-palette-2026-12-16",
+                "source": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.indigo.625"
+                  ],
+                  "line": 2
+                },
+                "reviewIssues": [],
+                "capturedSource": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.indigo.625"
+                  ],
+                  "line": 1
+                }
+              }
+            }
+          },
+          "03": {
+            "$type": "color",
+            "$value": "{ref.color.purple.625}",
+            "$description": "Brand-adjacent color for a distinct data series.",
+            "$extensions": {
+              "rahino": {
+                "status": "adopted",
+                "layer": "semantic",
+                "adoptionApproval": "data-brand-palette-2026-12-16",
+                "source": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.purple.625"
+                  ],
+                  "line": 2
+                },
+                "reviewIssues": [],
+                "capturedSource": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.purple.625"
+                  ],
+                  "line": 1
+                }
+              }
+            }
+          },
+          "04": {
+            "$type": "color",
+            "$value": "{ref.color.coral.625}",
+            "$description": "Brand-adjacent color for a distinct data series.",
+            "$extensions": {
+              "rahino": {
+                "status": "adopted",
+                "layer": "semantic",
+                "adoptionApproval": "data-brand-palette-2026-12-16",
+                "source": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.coral.625"
+                  ],
+                  "line": 2
+                },
+                "reviewIssues": [],
+                "capturedSource": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.coral.625"
+                  ],
+                  "line": 1
+                }
+              }
+            }
+          },
+          "05": {
+            "$type": "color",
+            "$value": "{ref.color.blue.575}",
+            "$description": "Brand-adjacent color for a distinct data series.",
+            "$extensions": {
+              "rahino": {
+                "status": "adopted",
+                "layer": "semantic",
+                "adoptionApproval": "data-brand-palette-2026-12-16",
+                "source": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.blue.575"
+                  ],
+                  "line": 2
+                },
+                "reviewIssues": [],
+                "capturedSource": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.blue.575"
+                  ],
+                  "line": 1
+                }
+              }
+            }
+          },
+          "06": {
+            "$type": "color",
+            "$value": "{ref.color.raspberry.625}",
+            "$description": "Brand-adjacent color for a distinct data series.",
+            "$extensions": {
+              "rahino": {
+                "status": "adopted",
+                "layer": "semantic",
+                "adoptionApproval": "data-brand-palette-2026-12-16",
+                "source": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.raspberry.625"
+                  ],
+                  "line": 2
+                },
+                "reviewIssues": [],
+                "capturedSource": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.raspberry.625"
+                  ],
+                  "line": 1
+                }
+              }
+            }
+          },
+          "07": {
+            "$type": "color",
+            "$value": "{ref.color.amber.550}",
+            "$description": "Brand-adjacent color for a distinct data series.",
+            "$extensions": {
+              "rahino": {
+                "status": "adopted",
+                "layer": "semantic",
+                "adoptionApproval": "data-brand-palette-2026-12-16",
+                "source": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.amber.550"
+                  ],
+                  "line": 2
+                },
+                "reviewIssues": [],
+                "capturedSource": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.amber.550"
+                  ],
+                  "line": 1
+                }
+              }
+            }
+          },
+          "08": {
+            "$type": "color",
+            "$value": "{ref.color.plum.525}",
+            "$description": "Brand-adjacent color for a distinct data series.",
+            "$extensions": {
+              "rahino": {
+                "status": "adopted",
+                "layer": "semantic",
+                "adoptionApproval": "data-brand-palette-2026-12-16",
+                "source": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.plum.525"
+                  ],
+                  "line": 2
+                },
+                "reviewIssues": [],
+                "capturedSource": {
+                  "file": "master-tokens/generated/reference.ts",
+                  "exportPath": [
+                    "REFERENCE",
+                    "ref.color.plum.525"
+                  ],
+                  "line": 1
+                }
+              }
+            }
+          }
+        },
+        "positive": {
+          "$type": "color",
+          "$value": "{ref.color.green.500}",
+          "$description": "Chart marks representing positive values or change.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "shared",
+              "approval": "chart-palette-update",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.green.500"
+                ],
+                "line": 2
+              },
+              "reviewIssues": [],
+              "adoptionApproval": "chart-palette-update",
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.green.500"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
+        "negative": {
+          "$type": "color",
+          "$value": "{ref.color.red.550}",
+          "$description": "Chart marks representing negative values or change.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "shared",
+              "approval": "chart-palette-update",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.red.550"
+                ],
+                "line": 2
+              },
+              "reviewIssues": [],
+              "adoptionApproval": "chart-palette-update",
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.color.red.550"
+                ],
+                "line": 1
               }
             }
           }
@@ -4236,6 +4710,97 @@
             },
             "amendmentApproval": "light-shadow-update-2026-11-02",
             "usageApproval": "light-sm-and-modal-only-lg-2026-11-02"
+          }
+        }
+      }
+    },
+    "opacity": {
+      "data-spotlight": {
+        "center": {
+          "$type": "number",
+          "$value": "{ref.opacity.20}",
+          "$description": "Opacity at the center stop of a data spotlight.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "semantic",
+              "adoptionApproval": "data-spotlight-2026-12-16",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.opacity.20"
+                ],
+                "line": 2
+              },
+              "reviewIssues": [],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.opacity.20"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
+        "inner": {
+          "$type": "number",
+          "$value": "{ref.opacity.12}",
+          "$description": "Opacity at the inner stop of a data spotlight.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "semantic",
+              "adoptionApproval": "data-spotlight-2026-12-16",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.opacity.12"
+                ],
+                "line": 2
+              },
+              "reviewIssues": [],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.opacity.12"
+                ],
+                "line": 1
+              }
+            }
+          }
+        },
+        "outer": {
+          "$type": "number",
+          "$value": "{ref.opacity.4}",
+          "$description": "Opacity at the outer stop of a data spotlight.",
+          "$extensions": {
+            "rahino": {
+              "status": "adopted",
+              "layer": "semantic",
+              "adoptionApproval": "data-spotlight-2026-12-16",
+              "source": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.opacity.4"
+                ],
+                "line": 2
+              },
+              "reviewIssues": [],
+              "capturedSource": {
+                "file": "master-tokens/generated/reference.ts",
+                "exportPath": [
+                  "REFERENCE",
+                  "ref.opacity.4"
+                ],
+                "line": 1
+              }
+            }
           }
         }
       }
