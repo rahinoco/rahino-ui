@@ -32,10 +32,13 @@ export default defineConfig({
   },
   build: {
     lib: {
-      entry: path.resolve(root, 'src/index.ts'),
+      entry: {
+        index: path.resolve(root, 'src/index.ts'),
+        'charts-v2': path.resolve(root, 'src/components/charts-v2/index.ts'),
+      },
       name: 'RahinoUI',
       formats: ['es'],
-      fileName: () => 'index.js',
+      fileName: (_format, entryName) => `${entryName}.js`,
     },
     rollupOptions: {
       external: ['react', 'react-dom', 'react/jsx-runtime'],

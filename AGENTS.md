@@ -22,3 +22,9 @@ These rules apply to component redesign work across this workspace.
 - In Persian RTL action groups, place the primary action on the right and Cancel on the left; keep DOM and keyboard order consistent with the visual order.
 - Destructive actions use a risk-based policy: confirm irreversible or high-impact actions, and offer a working Undo for routine reversible removal. An Undo label must correspond to actual restoration behavior.
 - Shadow `lg` is exclusively for modal surfaces. Never use it on cards, card hover, buttons or other non-modal surfaces. Card hover may use `sm` when elevation is needed; floating non-modal surfaces use `md`.
+
+## Versioning and releases
+
+Read and follow [VERSIONING.md](./VERSIONING.md)
+before any versioning, release or dependency upgrade decision.
+Never modify package versions without explicit authorization.

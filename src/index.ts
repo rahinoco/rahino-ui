@@ -48,7 +48,7 @@ export {
 export { Breadcrumb, type BreadcrumbLink, type BreadcrumbGroup, type BreadcrumbProps } from '@/components/Breadcrumb';
 export {
   Chart, type ChartColorSlot, type ChartCurve, type ChartDomain, type ChartLabels,
-  type ChartLegend, type ChartPoint, type ChartProps, type ChartSeries,
+  type ChartLegend, type ChartPalette, type ChartPoint, type ChartProps, type ChartSeries,
 } from '@/components/Chart';
 export { default as Button, type ButtonProps } from '@/components/Button';
 export { Accordion, AccordionItem, type AccordionMode, type AccordionVariant, type AccordionProps, type AccordionItemProps } from '@/components/Accordion';
@@ -75,7 +75,10 @@ export {
 } from '@/components/FloatingActionBar';
 export { Pill, PillLabel, PillGroup, type PillProps, type PillGroupProps, type PillGroupOption, type PillSize } from '@/components/Pill';
 export { SegmentedControl, type SegmentedControlProps, type SegmentedControlOption } from '@/components/SegmentedControl';
-export { default as Card, type CardProps } from '@/components/Card';
+export {
+  default as Card, CARD_SPOTLIGHT_INTENSITIES, CARD_SPOTLIGHT_RADII,
+  type CardProps, type CardSpotlightColor, type CardSpotlightPosition,
+} from '@/components/Card';
 export { default as Checkbox, type CheckboxProps, type CheckboxType } from '@/components/Checkbox';
 export { Toggle, type ToggleProps, type ToggleSize, type ToggleVariant } from '@/components/Toggle';
 export { default as ConfirmationModal, type ConfirmationModalProps } from '@/components/ConfirmationModal';

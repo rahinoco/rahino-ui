@@ -1,0 +1,58 @@
+@layer components {
+  :where(.rds-card--spotlight) {
+    position: relative;
+    isolation: isolate;
+  }
+}
+
+.rds-card__spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: var(--recipe-card-spotlight-idle-opacity, 0);
+}
+
+.rds-card__spotlight[data-active] {
+  opacity: 1;
+}
+
+.rds-card__spotlight-position {
+  position: absolute;
+  inset: 0;
+  transform: var(--recipe-card-spotlight-fixed);
+}
+
+.rds-card__spotlight-light {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--recipe-card-spotlight-diameter);
+  height: var(--recipe-card-spotlight-diameter);
+  transform: translate(-50%, -50%);
+  opacity: var(--recipe-card-spotlight-strength);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rds-card__spotlight {
+    transition: opacity calc(var(--rds-motion-duration-conceal) * var(--recipe-card-spotlight-time-factor)) var(--rds-motion-easing-exit);
+  }
+
+  .rds-card__spotlight[data-active] {
+    transition: opacity calc(var(--rds-motion-duration-reveal) * var(--recipe-card-spotlight-time-factor)) var(--rds-motion-easing-enter);
+  }
+
+  .rds-card__spotlight-position {
+    transition: transform calc(var(--rds-motion-duration-feedback) * var(--recipe-card-spotlight-time-factor)) var(--rds-motion-easing-standard);
+  }
+
+  .rds-card__spotlight[data-cursor] .rds-card__spotlight-position {
+    transform: var(--recipe-card-spotlight-pointer, var(--recipe-card-spotlight-fixed));
+  }
+}
+
+@media (forced-colors: active) {
+  .rds-card__spotlight { display: none; }
+}

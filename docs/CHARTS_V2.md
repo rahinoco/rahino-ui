@@ -1,0 +1,41 @@
+# RDS Charts v2
+
+Import chart parts from `@rahinoco/rahino-ui/charts-v2` and load `@rahinoco/rahino-ui/styles.css` through the same Tailwind build as other RDS components. The package root continues to expose the existing `Chart` API.
+
+## Sources and layout
+
+- `src/components/charts-v2/components/` holds the official Line, Area, Bar, and Pie chart roots. Donut is a Pie configuration.
+- `primitives/` holds their editable registry dependencies, including marks, scales, axes, patterns, gradients, interaction, and animation. Place marks and axes directly under the root so Bklit can discover their configuration.
+- `blocks/ChartCard.tsx` composes the RDS Card and empty state with a chart and semantic data table. Keep product metrics, labels, and example data in recipes.
+- The frontend guide at `/components/chart#charts-v2` renders recipes from `src/site/components/chart-recipes/`. These adapt Bklit's [Hatched backdrop and Gradient glow](https://bklit.com/recipes), [grouped bars](https://bklit.com/docs/components/bar-chart), and [donut with an animated center](https://bklit.com/docs/components/pie-chart).
+
+## Use cases
+
+- Use Line for the shape of an ordered trend, including visible breaks in a series with missing measurements.
+- Use Area for change in volume over time when the filled baseline carries meaning.
+- Use grouped Bar to compare metrics across the same categories. Check the zero baseline when values are signed.
+- Use Pie or Donut for a small number of positive parts of one total. Donut leaves room for the total or active segment value.
+- Use ChartCard for dashboard charts that need a named figure, a localized empty state, and a compact data disclosure. The existing Table APIs do not expose scoped row headers for this display, so the disclosure uses native table markup.
+
+## Tokens and data
+
+`charts.css` translates Bklit variables to RDS plot, ink, gridline, control-edge, and floating-surface roles inside each chart, including its tooltip portals. `palettes.ts` exposes categorical, sequential, diverging, brand and semantic roles. Use categorical for nominal groups, sequential for ordered magnitude, diverging around a meaningful midpoint, brand for branded series, and semantic for signed chart values and warning or informational status. Bklit maps its five numbered slots to categorical 01–05 and its signed colors to `rds.color.data.positive` and `rds.color.data.negative`. Categorical 06–08 are retained for existing callers. Keep series colors stable across data refreshes. The tooltip uses RDS floating elevation, type, spacing and radius. Entrance uses RDS presentation duration and standard easing, while Bklit retains the original geometry, stagger and spring interactions.
+
+Time series take ordered dates. Pass localized `XAxis labels`, `ChartTooltip dateLabels`, tooltip content, and numeric formatters as needed. Use `PieCenter locale` for the center readout. RTL localizes text and UI flow. The chart guide keeps chronological x scales increasing left to right. Represent missing values as `null`, use `connectNulls={false}` when gaps are meaningful, and preserve explicit zeros. Cartesian charts support signed data. Pie angles and totals use finite positive weights. Show the empty state when a dataset has no plottable values and expose source data through the card table. Localize the table caption, units, and missing-value text alongside the plot.
+
+Dedicated chart density and layout roles, and prescribed stroke widths and effect strengths for specialized marks, still need design review before broader adoption. Bklit chart geometry and SVG effects remain local to the implementation.
+
+## Registry workflow
+
+1. Install the upstream project skills with `npx skills add bklit/bklit-ui`. See the [official skills guide](https://bklit.com/docs/skills).
+2. The official `@bklit` namespace is configured in `components.json`. Read the [installation guide](https://bklit.com/docs/installation) and review the item and its transitive dependencies in a temporary directory. Inspect schema paths, dependency changes, CSS variables, and license notices before applying them.
+3. Keep the approved source files in the chart directories. Use RDS's existing `cn` and Framer Motion imports. Retain the checked-in license notices and record raw payload SHA-256 digests in `registry-source.json`. Apply color aliases through RDS instead of importing the registry's global light/dark defaults.
+4. Typecheck and build both repos, run the library foundation and color resolver tests, and review the live guide in Chromium. Exercise light and dark, responsive sizes, Persian RTL and English LTR, reduced motion, data updates, keyboard access to the data table, and pointer interactions. Include a multi-instance render to catch SVG ID and tooltip portal collisions.
+
+## Progress charts
+
+Use `RingChart` with `Ring`, `RingGrid`, `RingLabels`, and `RingCenter` for several metrics with independent goals. Set each datum’s color once and provide a positive `maxValue`. Use `Gauge` for one value on a 0–100 scale. The showcase includes a partial ring with localized labels and a gauge that switches between solid and notched arcs. Their controls exercise refreshed, zero, and empty data alongside the existing theme, language, and motion settings. Both use the shared ChartCard data disclosure. [Bklit Ring](https://bklit.com/docs/components/ring-chart) · [Bklit Gauge](https://bklit.com/docs/components/gauge-chart)
+
+## Radar and Scatter
+
+Use `RadarChart` with `RadarGrid`, `RadarAxis`, `RadarLabels`, and one `RadarArea` per series. Set `showFill={false}` for outlines. Use marker callbacks for point readouts and the controlled hover index to highlight a series from a legend. Use `ScatterChart` with `Scatter` and the shared axes and tooltip. An offset ring uses the mark stroke width, while dense samples can use deterministic jitter and nearest-point hover. The showcase includes controls for size, metric count, series count, and point density. [Bklit Radar](https://bklit.com/docs/components/radar-chart) · [Bklit Scatter](https://bklit.com/docs/components/scatter-chart)

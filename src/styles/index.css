@@ -353,3 +353,5 @@ td {
 
 /* Floating date-picker contents use the opaque raised surface, matching their popup container. */
 .qipper-pdp-popover, .rahino-pdp-popover { --dvx-pdp-bg: var(--rds-color-surface-raised); }
+
+@source "../components/charts-v2";

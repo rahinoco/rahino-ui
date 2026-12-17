@@ -2,7 +2,7 @@
 
 **Canonical foundation. Values and outputs are generated from this collection.**
 
-190 shared and theme-dependent typed tokens, 16 semantic text styles, 225 raw references, and 14 supporting definitions.
+214 shared and theme-dependent typed tokens, 16 semantic text styles, 246 raw references, and 14 supporting definitions.
 
 ## How to read this list
 
@@ -112,11 +112,19 @@ Chart slots start at 01; existing array index 0 maps to slot 01. Series order is
 
 | Token | Light value / reference | Dark value / reference | Use / review |
 | --- | --- | --- | --- |
-| [`rds.color.data.categorical.01`](../Color.ts#L222) | #631244<br>`ref.color.plum.775` | #E18FBD<br>`ref.color.plum.350` | categorical chart slot 01; retain the existing series order and family usage constraints. |
-| [`rds.color.data.categorical.02`](../Color.ts#L224) | #287569<br>`ref.color.teal.550` | #74CCB4<br>`ref.color.teal.250` | categorical chart slot 02; retain the existing series order and family usage constraints. |
-| [`rds.color.data.categorical.03`](../Color.ts#L226) | #386EAA<br>`ref.color.blue.575` | #85B7ED<br>`ref.color.blue.300` | categorical chart slot 03; retain the existing series order and family usage constraints. |
-| [`rds.color.data.categorical.04`](../Color.ts#L228) | #926119<br>`ref.color.amber.550` | #E5B567<br>`ref.color.amber.225` | categorical chart slot 04; retain the existing series order and family usage constraints. |
-| [`rds.color.data.categorical.05`](../Color.ts#L230) | #654D91<br>`ref.color.purple.625` | #B8A1E6<br>`ref.color.purple.300` | categorical chart slot 05; retain the existing series order and family usage constraints. |
+| [`rds.color.data.brand.01`](../master-tokens/generated/reference.ts#L2) | #631244<br>`ref.color.plum.775` | #E18FBD<br>`ref.color.plum.350` | Brand-adjacent color for a distinct data series. |
+| [`rds.color.data.brand.02`](../master-tokens/generated/reference.ts#L2) | #5155A5<br>`ref.color.indigo.625` | #A4ADF6<br>`ref.color.indigo.275` | Brand-adjacent color for a distinct data series. |
+| [`rds.color.data.brand.03`](../master-tokens/generated/reference.ts#L2) | #654D91<br>`ref.color.purple.625` | #B8A1E6<br>`ref.color.purple.300` | Brand-adjacent color for a distinct data series. |
+| [`rds.color.data.brand.04`](../master-tokens/generated/reference.ts#L2) | #A74735<br>`ref.color.coral.625` | #F69C85<br>`ref.color.coral.275` | Brand-adjacent color for a distinct data series. |
+| [`rds.color.data.brand.05`](../master-tokens/generated/reference.ts#L2) | #386EAA<br>`ref.color.blue.575` | #85B7ED<br>`ref.color.blue.300` | Brand-adjacent color for a distinct data series. |
+| [`rds.color.data.brand.06`](../master-tokens/generated/reference.ts#L2) | #A32F6A<br>`ref.color.raspberry.625` | #EC79B0<br>`ref.color.raspberry.350` | Brand-adjacent color for a distinct data series. |
+| [`rds.color.data.brand.07`](../master-tokens/generated/reference.ts#L2) | #926119<br>`ref.color.amber.550` | #E5B567<br>`ref.color.amber.225` | Brand-adjacent color for a distinct data series. |
+| [`rds.color.data.brand.08`](../master-tokens/generated/reference.ts#L2) | #966883<br>`ref.color.plum.525` | #A7839B<br>`ref.color.plum.425` | Brand-adjacent color for a distinct data series. |
+| [`rds.color.data.categorical.01`](../Color.ts#L222) | #CC67A2<br>`ref.color.plum.390` | #E18FBD<br>`ref.color.plum.350` | categorical chart slot 01; retain the existing series order and family usage constraints. |
+| [`rds.color.data.categorical.02`](../Color.ts#L224) | #741A52<br>`ref.color.plum.725` | #741A52<br>`ref.color.plum.725` | categorical chart slot 02; retain the existing series order and family usage constraints. |
+| [`rds.color.data.categorical.03`](../Color.ts#L226) | #DAA0BF<br>`ref.color.plum.275` | #E7B6D0<br>`ref.color.plum.200` | categorical chart slot 03; retain the existing series order and family usage constraints. |
+| [`rds.color.data.categorical.04`](../Color.ts#L228) | #8E8A95<br>`ref.color.gray.425` | #AAA6B0<br>`ref.color.gray.325` | categorical chart slot 04; retain the existing series order and family usage constraints. |
+| [`rds.color.data.categorical.05`](../Color.ts#L230) | #222222<br>`ref.color.gray.940` | #FFFFFF<br>`ref.color.white` | categorical chart slot 05; retain the existing series order and family usage constraints. |
 | [`rds.color.data.categorical.06`](../Color.ts#L232) | #9B4D48<br>`ref.color.red.600` | #E9968D<br>`ref.color.red.300` | categorical chart slot 06; retain the existing series order and family usage constraints. |
 | [`rds.color.data.categorical.07`](../Color.ts#L234) | #526C7B<br>`ref.color.gray-cool.550` | #A4BECD<br>`ref.color.gray-cool.250` | categorical chart slot 07; retain the existing series order and family usage constraints. |
 | [`rds.color.data.categorical.08`](../Color.ts#L236) | #637437<br>`ref.color.olive.550` | #BFCB7A<br>`ref.color.olive.200` | categorical chart slot 08; retain the existing series order and family usage constraints. |
@@ -125,7 +133,15 @@ Chart slots start at 01; existing array index 0 maps to slot 01. Series order is
 | [`rds.color.data.diverging.03`](../Color.ts#L262) | #CAC2C7<br>`ref.color.gray-warm.200` | #5E585F<br>`ref.color.gray-warm.650` | diverging chart slot 03; retain the existing series order and family usage constraints. |
 | [`rds.color.data.diverging.04`](../Color.ts#L264) | #9B5878<br>`ref.color.plum.550` | #A47891<br>`ref.color.plum.450` | diverging chart slot 04; retain the existing series order and family usage constraints. |
 | [`rds.color.data.diverging.05`](../Color.ts#L266) | #631244<br>`ref.color.plum.775` | #E18FBD<br>`ref.color.plum.350` | diverging chart slot 05; retain the existing series order and family usage constraints. |
+| [`rds.color.data.gridline`](../master-tokens/generated/reference.ts#L2) | rgb(33 29 32 / 0.04)<br>`ref.color.gray-warm.875-alpha-4` | rgb(255 255 255 / 0.04)<br>`ref.color.white-alpha-4` | Low-emphasis background guides in data plots. |
+| [`rds.color.data.monochrome.01`](../master-tokens/generated/reference.ts#L2) | #A47891<br>`ref.color.plum.450` | #A47891<br>`ref.color.plum.450` | Brand shade for distinguishing overlapping area series alongside line patterns. |
+| [`rds.color.data.monochrome.02`](../master-tokens/generated/reference.ts#L2) | #9B5878<br>`ref.color.plum.550` | #B48BA6<br>`ref.color.plum.400` | Brand shade for distinguishing overlapping area series alongside line patterns. |
+| [`rds.color.data.monochrome.03`](../master-tokens/generated/reference.ts#L2) | #824465<br>`ref.color.plum.625` | #E18FBD<br>`ref.color.plum.350` | Brand shade for distinguishing overlapping area series alongside line patterns. |
+| [`rds.color.data.monochrome.04`](../master-tokens/generated/reference.ts#L2) | #741A52<br>`ref.color.plum.725` | #E7B6D0<br>`ref.color.plum.200` | Brand shade for distinguishing overlapping area series alongside line patterns. |
+| [`rds.color.data.monochrome.05`](../master-tokens/generated/reference.ts#L2) | #4A0D33<br>`ref.color.plum.850` | #F0E5EB<br>`ref.color.plum.50` | Brand shade for distinguishing overlapping area series alongside line patterns. |
+| [`rds.color.data.negative`](../master-tokens/generated/reference.ts#L2) | #B94C57<br>`ref.color.red.550` | #B94C57<br>`ref.color.red.550` | Chart marks representing negative values or change. |
 | [`rds.color.data.on-fill`](../Color.ts#L272) | #FFFFFF<br>`ref.color.white` | #211D20<br>`ref.color.gray-warm.875` | Foreground for text/icons inside solid categorical chart marks only, after contrast validation against the selected series color. |
+| [`rds.color.data.positive`](../master-tokens/generated/reference.ts#L2) | #348556<br>`ref.color.green.500` | #348556<br>`ref.color.green.500` | Chart marks representing positive values or change. |
 | [`rds.color.data.sequential.01`](../Color.ts#L243) | #966883<br>`ref.color.plum.525` | #A7839B<br>`ref.color.plum.425` | sequential chart slot 01; retain the existing series order and family usage constraints. |
 | [`rds.color.data.sequential.02`](../Color.ts#L245) | #8C5776<br>`ref.color.plum.600` | #B48BA6<br>`ref.color.plum.400` | sequential chart slot 02; retain the existing series order and family usage constraints. |
 | [`rds.color.data.sequential.03`](../Color.ts#L247) | #824465<br>`ref.color.plum.625` | #C89CB6<br>`ref.color.plum.325` | sequential chart slot 03; retain the existing series order and family usage constraints. |
@@ -211,12 +227,14 @@ Five overrides per theme have approved semantic targets. Native forced colors us
 
 | Token | Reference | Value (both themes) | Use / review |
 | --- | --- | --- | --- |
+| [`rds.motion.duration.conceal`](../master-tokens/generated/reference.ts#L2) | `ref.motion.duration.250` | 250ms | Duration for concealing a decorative emphasis layer. |
 | [`rds.motion.duration.dissolve`](../Motion.ts#L11) | `ref.motion.duration.150` | 150ms | Immediate state updates and navigation transitions when motion improves orientation |
 | [`rds.motion.duration.feedback`](../Motion.ts#L13) | `ref.motion.duration.150` | 150ms | Hover, pressed, color changes, toggles, and subtle elevation transitions |
 | [`rds.motion.duration.none`](../Motion.ts#L9) | `ref.motion.duration.0` | 0ms | No animated transition; the lower endpoint of the documented reduced-motion range (0–80ms) |
 | [`rds.motion.duration.overlay`](../Motion.ts#L15) | `ref.motion.duration.240` | 240ms | Entry timing for popovers, menus, and dialogs. |
 | [`rds.motion.duration.presentation`](../Motion.ts#L19) | `ref.motion.duration.480` | 480ms | Optional nonessential expressive motion, primarily in landing pages and presentation experiences. |
 | [`rds.motion.duration.reduced`](../Motion.ts#L17) | `ref.motion.duration.80` | 80ms | Upper bound for useful opacity feedback under reduced motion |
+| [`rds.motion.duration.reveal`](../master-tokens/generated/reference.ts#L2) | `ref.motion.duration.200` | 200ms | Duration for revealing a decorative emphasis layer. |
 | [`rds.motion.easing.enter`](../Motion.ts#L26) | `ref.motion.easing.curve-02` | cubic-bezier(0.2, 0.8, 0.2, 1) | Elements entering a view or overlay becoming visible. |
 | [`rds.motion.easing.exit`](../Motion.ts#L28) | `ref.motion.easing.curve-03` | cubic-bezier(0.3, 0, 0.56, 1) | Elements leaving a view or overlay being dismissed. |
 | [`rds.motion.easing.linear`](../Motion.ts#L30) | `ref.motion.easing.linear` | cubic-bezier(0, 0, 1, 1) | Constant-rate animation when constant progression is intended. |
@@ -233,7 +251,15 @@ Five overrides per theme have approved semantic targets. Native forced colors us
 | Token | Reference | Value (both themes) | Use / review |
 | --- | --- | --- | --- |
 | [`rds.opacity.data-area-fade.end`](../master-tokens/generated/reference.ts#L2) | `ref.opacity.data-area-fade.end` | 0 | Transparent lower stop of the data area gradient. |
-| [`rds.opacity.data-area-fade.start`](../master-tokens/generated/reference.ts#L2) | `ref.opacity.data-area-fade.start` | 0.14 | Tint at the upper stop of the data area gradient. |
+| [`rds.opacity.data-area-fade.start`](../master-tokens/generated/reference.ts#L2) | `ref.opacity.data-area-fade.start` | 0.3 | Tint at the upper stop of the data area gradient. |
+| [`rds.opacity.data-spotlight.edge`](../master-tokens/generated/reference.ts#L2) | `ref.opacity.0` | 0 | Transparent outer edge of a data spotlight. |
+| [`rds.opacity.data-spotlight.soft`](../master-tokens/generated/reference.ts#L2) | `ref.opacity.65` | 0.65 | Opacity of a soft data spotlight layer. |
+
+| Token | Light value / reference | Dark value / reference | Use / review |
+| --- | --- | --- | --- |
+| [`rds.opacity.data-spotlight.center`](../master-tokens/generated/reference.ts#L2) | 0.2<br>`ref.opacity.20` | 0.28<br>`ref.opacity.28` | Opacity at the center stop of a data spotlight. |
+| [`rds.opacity.data-spotlight.inner`](../master-tokens/generated/reference.ts#L2) | 0.12<br>`ref.opacity.12` | 0.18<br>`ref.opacity.18` | Opacity at the inner stop of a data spotlight. |
+| [`rds.opacity.data-spotlight.outer`](../master-tokens/generated/reference.ts#L2) | 0.04<br>`ref.opacity.4` | 0.06<br>`ref.opacity.6` | Opacity at the outer stop of a data spotlight. |
 
 ### Corner radius
 
@@ -258,6 +284,7 @@ Five overrides per theme have approved semantic targets. Native forced colors us
 
 | Token | Reference | Value (both themes) | Use / review |
 | --- | --- | --- | --- |
+| [`rds.size.data-spotlight-max`](../master-tokens/generated/reference.ts#L2) | `ref.size.150` | 150px | Maximum radius of a data spotlight. |
 | [`rds.size.touch.min`](../layout.ts#L54) | `ref.size.40` | 40px | Minimum 40px interactive touch target on coarse pointers |
 
 ### Spacing
@@ -362,7 +389,7 @@ Detailed rules stay in their foundation documents:
 
 ## Open decisions
 
-0 open items. Full evidence and 47 resolved decisions are retained in [decisions.json](decisions.json).
+0 open items. Full evidence and 53 resolved decisions are retained in [decisions.json](decisions.json).
 
 | ID | Issue | Needed next |
 | --- | --- | --- |
@@ -383,213 +410,233 @@ These are the reusable values behind the catalog. Color names use hue families a
 
 | Reference | Type | Value |
 | --- | --- | --- |
-| [`ref.blur.16`](../master-tokens/generated/reference.ts#L117) | dimension | 16px |
-| [`ref.blur.24`](../master-tokens/generated/reference.ts#L119) | dimension | 24px |
-| [`ref.blur.36`](../master-tokens/generated/reference.ts#L121) | dimension | 36px |
-| [`ref.blur.48`](../master-tokens/generated/reference.ts#L123) | dimension | 48px |
-| [`ref.blur.64`](../master-tokens/generated/reference.ts#L125) | dimension | 64px |
+| [`ref.blur.16`](../master-tokens/generated/reference.ts#L121) | dimension | 16px |
+| [`ref.blur.24`](../master-tokens/generated/reference.ts#L123) | dimension | 24px |
+| [`ref.blur.36`](../master-tokens/generated/reference.ts#L125) | dimension | 36px |
+| [`ref.blur.48`](../master-tokens/generated/reference.ts#L127) | dimension | 48px |
+| [`ref.blur.64`](../master-tokens/generated/reference.ts#L129) | dimension | 64px |
 
 ### color
 
 | Reference | Type | Value |
 | --- | --- | --- |
-| [`ref.color.amber.50`](../master-tokens/generated/reference.ts#L285) | color | #FEF3DF |
-| [`ref.color.amber.175`](../master-tokens/generated/reference.ts#L287) | color | #F0C86F |
-| [`ref.color.amber.175-alpha-18`](../master-tokens/generated/reference.ts#L309) | color | rgb(240 200 111 / 0.18) |
-| [`ref.color.amber.200`](../master-tokens/generated/reference.ts#L289) | color | #E8C98C |
-| [`ref.color.amber.225`](../master-tokens/generated/reference.ts#L291) | color | #E5B567 |
-| [`ref.color.amber.400`](../master-tokens/generated/reference.ts#L293) | color | #BE882E |
-| [`ref.color.amber.475`](../master-tokens/generated/reference.ts#L295) | color | #9B7937 |
-| [`ref.color.amber.500`](../master-tokens/generated/reference.ts#L297) | color | #9E6A19 |
-| [`ref.color.amber.550`](../master-tokens/generated/reference.ts#L299) | color | #926119 |
-| [`ref.color.amber.575`](../master-tokens/generated/reference.ts#L301) | color | #8A5A12 |
-| [`ref.color.amber.575-alpha-18`](../master-tokens/generated/reference.ts#L307) | color | rgb(138 90 18 / 0.18) |
-| [`ref.color.amber.775`](../master-tokens/generated/reference.ts#L303) | color | #40341D |
-| [`ref.color.amber.925`](../master-tokens/generated/reference.ts#L305) | color | #1B1407 |
-| [`ref.color.black-alpha-4`](../master-tokens/generated/reference.ts#L405) | color | rgb(0 0 0 / 0.04) |
-| [`ref.color.black-alpha-6`](../master-tokens/generated/reference.ts#L391) | color | rgb(0 0 0 / 0.06) |
-| [`ref.color.black-alpha-10`](../master-tokens/generated/reference.ts#L393) | color | rgb(0 0 0 / 0.1) |
-| [`ref.color.black-alpha-14`](../master-tokens/generated/reference.ts#L395) | color | rgb(0 0 0 / 0.14) |
-| [`ref.color.black-alpha-20`](../master-tokens/generated/reference.ts#L401) | color | rgb(0 0 0 / 0.2) |
-| [`ref.color.black-alpha-25`](../master-tokens/generated/reference.ts#L407) | color | rgb(0 0 0 / 0.25) |
-| [`ref.color.black-alpha-26`](../master-tokens/generated/reference.ts#L403) | color | rgb(0 0 0 / 0.26) |
-| [`ref.color.black-alpha-72`](../master-tokens/generated/reference.ts#L397) | color | rgb(0 0 0 / 0.72) |
-| [`ref.color.blue.50`](../master-tokens/generated/reference.ts#L337) | color | #E2ECF8 |
-| [`ref.color.blue.200`](../master-tokens/generated/reference.ts#L339) | color | #B6CCE6 |
-| [`ref.color.blue.275`](../master-tokens/generated/reference.ts#L341) | color | #86B9EE |
-| [`ref.color.blue.275-alpha-18`](../master-tokens/generated/reference.ts#L359) | color | rgb(134 185 238 / 0.18) |
-| [`ref.color.blue.300`](../master-tokens/generated/reference.ts#L343) | color | #85B7ED |
-| [`ref.color.blue.475`](../master-tokens/generated/reference.ts#L345) | color | #5A83AE |
-| [`ref.color.blue.500`](../master-tokens/generated/reference.ts#L347) | color | #4479B5 |
-| [`ref.color.blue.550`](../master-tokens/generated/reference.ts#L349) | color | #416FA8 |
-| [`ref.color.blue.575`](../master-tokens/generated/reference.ts#L351) | color | #386EAA |
-| [`ref.color.blue.575-alpha-18`](../master-tokens/generated/reference.ts#L357) | color | rgb(56 110 170 / 0.18) |
-| [`ref.color.blue.600`](../master-tokens/generated/reference.ts#L353) | color | #345E91 |
-| [`ref.color.blue.775`](../master-tokens/generated/reference.ts#L355) | color | #23354B |
-| [`ref.color.gray-cool.250`](../master-tokens/generated/reference.ts#L257) | color | #A4BECD |
-| [`ref.color.gray-cool.450`](../master-tokens/generated/reference.ts#L259) | color | #7A8493 |
-| [`ref.color.gray-cool.550`](../master-tokens/generated/reference.ts#L261) | color | #526C7B |
-| [`ref.color.gray-cool.925-alpha-12`](../master-tokens/generated/reference.ts#L263) | color | rgb(15 23 42 / 0.12) |
-| [`ref.color.gray-warm.25`](../master-tokens/generated/reference.ts#L127) | color | #FBF9FA |
-| [`ref.color.gray-warm.75`](../master-tokens/generated/reference.ts#L129) | color | #F3F1F2 |
-| [`ref.color.gray-warm.100`](../master-tokens/generated/reference.ts#L131) | color | #E8E3E5 |
-| [`ref.color.gray-warm.140`](../master-tokens/generated/reference.ts#L133) | color | #E3DFE1 |
-| [`ref.color.gray-warm.200`](../master-tokens/generated/reference.ts#L135) | color | #CAC2C7 |
-| [`ref.color.gray-warm.325`](../master-tokens/generated/reference.ts#L137) | color | #AAA3A7 |
-| [`ref.color.gray-warm.575`](../master-tokens/generated/reference.ts#L139) | color | #6D656B |
-| [`ref.color.gray-warm.600`](../master-tokens/generated/reference.ts#L141) | color | #625B60 |
-| [`ref.color.gray-warm.625`](../master-tokens/generated/reference.ts#L143) | color | #5F585D |
-| [`ref.color.gray-warm.650`](../master-tokens/generated/reference.ts#L145) | color | #5E585F |
-| [`ref.color.gray-warm.850-alpha-52`](../master-tokens/generated/reference.ts#L157) | color | rgb(43 37 41 / 0.52) |
-| [`ref.color.gray-warm.875`](../master-tokens/generated/reference.ts#L147) | color | #211D20 |
-| [`ref.color.gray-warm.875-alpha-4`](../master-tokens/generated/reference.ts#L151) | color | rgb(33 29 32 / 0.04) |
-| [`ref.color.gray-warm.875-alpha-8`](../master-tokens/generated/reference.ts#L153) | color | rgb(33 29 32 / 0.08) |
-| [`ref.color.gray-warm.900-alpha-56`](../master-tokens/generated/reference.ts#L155) | color | rgb(26 25 24 / 0.56) |
-| [`ref.color.gray-warm.950-alpha-52`](../master-tokens/generated/reference.ts#L149) | color | rgb(20 12 17 / 0.52) |
-| [`ref.color.gray.50`](../master-tokens/generated/reference.ts#L161) | color | #EEEEF0 |
-| [`ref.color.gray.50-alpha-4`](../master-tokens/generated/reference.ts#L185) | color | rgb(238 238 240 / 0.04) |
-| [`ref.color.gray.50-alpha-8`](../master-tokens/generated/reference.ts#L187) | color | rgb(238 238 240 / 0.08) |
-| [`ref.color.gray.50-alpha-12`](../master-tokens/generated/reference.ts#L189) | color | rgb(238 238 240 / 0.12) |
-| [`ref.color.gray.225`](../master-tokens/generated/reference.ts#L163) | color | #C0BDC6 |
-| [`ref.color.gray.275`](../master-tokens/generated/reference.ts#L165) | color | #B5B2BC |
-| [`ref.color.gray.325`](../master-tokens/generated/reference.ts#L167) | color | #AAA6B0 |
-| [`ref.color.gray.600`](../master-tokens/generated/reference.ts#L169) | color | #625F69 |
-| [`ref.color.gray.825-alpha-4`](../master-tokens/generated/reference.ts#L191) | color | rgb(43 43 43 / 0.04) |
-| [`ref.color.gray.850`](../master-tokens/generated/reference.ts#L171) | color | #333135 |
-| [`ref.color.gray.875-alpha-18`](../master-tokens/generated/reference.ts#L193) | color | rgb(37 37 37 / 0.18) |
-| [`ref.color.gray.900`](../master-tokens/generated/reference.ts#L173) | color | #2D2C30 |
-| [`ref.color.gray.925`](../master-tokens/generated/reference.ts#L175) | color | #262429 |
-| [`ref.color.gray.925-alpha-76`](../master-tokens/generated/reference.ts#L195) | color | rgb(26 25 27 / 0.76) |
-| [`ref.color.gray.925-alpha-92`](../master-tokens/generated/reference.ts#L197) | color | rgb(26 25 27 / 0.92) |
-| [`ref.color.gray.935`](../master-tokens/generated/reference.ts#L177) | color | #28252B |
-| [`ref.color.gray.950`](../master-tokens/generated/reference.ts#L179) | color | #1A181B |
-| [`ref.color.gray.965`](../master-tokens/generated/reference.ts#L181) | color | #0E0D0F |
-| [`ref.color.gray.975`](../master-tokens/generated/reference.ts#L183) | color | #030203 |
-| [`ref.color.green.50`](../master-tokens/generated/reference.ts#L265) | color | #DAFBE8 |
-| [`ref.color.green.175`](../master-tokens/generated/reference.ts#L267) | color | #ADD7BC |
-| [`ref.color.green.200`](../master-tokens/generated/reference.ts#L269) | color | #87DCA4 |
-| [`ref.color.green.200-alpha-18`](../master-tokens/generated/reference.ts#L283) | color | rgb(135 220 164 / 0.18) |
-| [`ref.color.green.450`](../master-tokens/generated/reference.ts#L271) | color | #4F9166 |
-| [`ref.color.green.500`](../master-tokens/generated/reference.ts#L273) | color | #348556 |
-| [`ref.color.green.525`](../master-tokens/generated/reference.ts#L275) | color | #2F7D50 |
-| [`ref.color.green.600`](../master-tokens/generated/reference.ts#L277) | color | #216E43 |
-| [`ref.color.green.600-alpha-18`](../master-tokens/generated/reference.ts#L281) | color | rgb(33 110 67 / 0.18) |
-| [`ref.color.green.775`](../master-tokens/generated/reference.ts#L279) | color | #203B2A |
-| [`ref.color.olive.200`](../master-tokens/generated/reference.ts#L377) | color | #BFCB7A |
-| [`ref.color.olive.550`](../master-tokens/generated/reference.ts#L379) | color | #637437 |
-| [`ref.color.plum.25`](../master-tokens/generated/reference.ts#L199) | color | #FFF5FC |
-| [`ref.color.plum.50`](../master-tokens/generated/reference.ts#L201) | color | #F0E5EB |
-| [`ref.color.plum.100`](../master-tokens/generated/reference.ts#L203) | color | #E8D9E1 |
-| [`ref.color.plum.200`](../master-tokens/generated/reference.ts#L205) | color | #E7B6D0 |
-| [`ref.color.plum.250`](../master-tokens/generated/reference.ts#L207) | color | #D9A7C3 |
-| [`ref.color.plum.300`](../master-tokens/generated/reference.ts#L209) | color | #C7A4B6 |
-| [`ref.color.plum.325`](../master-tokens/generated/reference.ts#L211) | color | #C89CB6 |
-| [`ref.color.plum.350`](../master-tokens/generated/reference.ts#L213) | color | #E18FBD |
-| [`ref.color.plum.350-alpha-18`](../master-tokens/generated/reference.ts#L255) | color | rgb(225 143 189 / 0.18) |
-| [`ref.color.plum.375`](../master-tokens/generated/reference.ts#L215) | color | #DCC7D4 |
-| [`ref.color.plum.400`](../master-tokens/generated/reference.ts#L217) | color | #B48BA6 |
-| [`ref.color.plum.425`](../master-tokens/generated/reference.ts#L219) | color | #A7839B |
-| [`ref.color.plum.450`](../master-tokens/generated/reference.ts#L221) | color | #A47891 |
-| [`ref.color.plum.500`](../master-tokens/generated/reference.ts#L223) | color | #A9638B |
-| [`ref.color.plum.525`](../master-tokens/generated/reference.ts#L225) | color | #966883 |
-| [`ref.color.plum.550`](../master-tokens/generated/reference.ts#L227) | color | #9B5878 |
-| [`ref.color.plum.575`](../master-tokens/generated/reference.ts#L229) | color | #99507A |
-| [`ref.color.plum.600`](../master-tokens/generated/reference.ts#L231) | color | #8C5776 |
-| [`ref.color.plum.625`](../master-tokens/generated/reference.ts#L233) | color | #824465 |
-| [`ref.color.plum.625-alpha-18`](../master-tokens/generated/reference.ts#L253) | color | rgb(130 68 101 / 0.18) |
-| [`ref.color.plum.700`](../master-tokens/generated/reference.ts#L235) | color | #752C55 |
-| [`ref.color.plum.725`](../master-tokens/generated/reference.ts#L237) | color | #741A52 |
-| [`ref.color.plum.750`](../master-tokens/generated/reference.ts#L239) | color | #4A3742 |
-| [`ref.color.plum.775`](../master-tokens/generated/reference.ts#L241) | color | #631244 |
-| [`ref.color.plum.850`](../master-tokens/generated/reference.ts#L243) | color | #4A0D33 |
-| [`ref.color.plum.875`](../master-tokens/generated/reference.ts#L245) | color | #321A29 |
-| [`ref.color.plum.900`](../master-tokens/generated/reference.ts#L247) | color | #400C2C |
-| [`ref.color.plum.925`](../master-tokens/generated/reference.ts#L249) | color | #291823 |
-| [`ref.color.plum.950`](../master-tokens/generated/reference.ts#L251) | color | #1E0515 |
-| [`ref.color.purple.300`](../master-tokens/generated/reference.ts#L373) | color | #B8A1E6 |
-| [`ref.color.purple.625`](../master-tokens/generated/reference.ts#L375) | color | #654D91 |
-| [`ref.color.red.50`](../master-tokens/generated/reference.ts#L311) | color | #FCE9EB |
-| [`ref.color.red.225`](../master-tokens/generated/reference.ts#L313) | color | #EDB3B8 |
-| [`ref.color.red.275`](../master-tokens/generated/reference.ts#L315) | color | #F4979F |
-| [`ref.color.red.275-alpha-18`](../master-tokens/generated/reference.ts#L335) | color | rgb(244 151 159 / 0.18) |
-| [`ref.color.red.300`](../master-tokens/generated/reference.ts#L317) | color | #E9968D |
-| [`ref.color.red.525`](../master-tokens/generated/reference.ts#L319) | color | #AA5963 |
-| [`ref.color.red.550`](../master-tokens/generated/reference.ts#L321) | color | #B94C57 |
-| [`ref.color.red.575`](../master-tokens/generated/reference.ts#L323) | color | #B54650 |
-| [`ref.color.red.575-alpha-18`](../master-tokens/generated/reference.ts#L333) | color | rgb(181 70 80 / 0.18) |
-| [`ref.color.red.600`](../master-tokens/generated/reference.ts#L325) | color | #9B4D48 |
-| [`ref.color.red.625`](../master-tokens/generated/reference.ts#L327) | color | #A33A43 |
-| [`ref.color.red.750`](../master-tokens/generated/reference.ts#L329) | color | #562A2F |
-| [`ref.color.red.800`](../master-tokens/generated/reference.ts#L331) | color | #42262B |
-| [`ref.color.teal.200`](../master-tokens/generated/reference.ts#L361) | color | #8AD3BF |
-| [`ref.color.teal.250`](../master-tokens/generated/reference.ts#L363) | color | #74CCB4 |
-| [`ref.color.teal.400`](../master-tokens/generated/reference.ts#L365) | color | #64988D |
-| [`ref.color.teal.425`](../master-tokens/generated/reference.ts#L367) | color | #58968A |
-| [`ref.color.teal.550`](../master-tokens/generated/reference.ts#L369) | color | #287569 |
-| [`ref.color.teal.575`](../master-tokens/generated/reference.ts#L371) | color | #246F67 |
-| [`ref.color.white`](../master-tokens/generated/reference.ts#L159) | color | #FFFFFF |
-| [`ref.color.white-alpha-4`](../master-tokens/generated/reference.ts#L381) | color | rgb(255 255 255 / 0.04) |
-| [`ref.color.white-alpha-10`](../master-tokens/generated/reference.ts#L399) | color | rgb(255 255 255 / 0.1) |
-| [`ref.color.white-alpha-18`](../master-tokens/generated/reference.ts#L383) | color | rgb(255 255 255 / 0.18) |
-| [`ref.color.white-alpha-52`](../master-tokens/generated/reference.ts#L385) | color | rgb(255 255 255 / 0.52) |
-| [`ref.color.white-alpha-72`](../master-tokens/generated/reference.ts#L387) | color | rgb(255 255 255 / 0.72) |
-| [`ref.color.white-alpha-92`](../master-tokens/generated/reference.ts#L389) | color | rgb(255 255 255 / 0.92) |
+| [`ref.color.amber.50`](../master-tokens/generated/reference.ts#L297) | color | #FEF3DF |
+| [`ref.color.amber.175`](../master-tokens/generated/reference.ts#L299) | color | #F0C86F |
+| [`ref.color.amber.175-alpha-18`](../master-tokens/generated/reference.ts#L321) | color | rgb(240 200 111 / 0.18) |
+| [`ref.color.amber.200`](../master-tokens/generated/reference.ts#L301) | color | #E8C98C |
+| [`ref.color.amber.225`](../master-tokens/generated/reference.ts#L303) | color | #E5B567 |
+| [`ref.color.amber.400`](../master-tokens/generated/reference.ts#L305) | color | #BE882E |
+| [`ref.color.amber.475`](../master-tokens/generated/reference.ts#L307) | color | #9B7937 |
+| [`ref.color.amber.500`](../master-tokens/generated/reference.ts#L309) | color | #9E6A19 |
+| [`ref.color.amber.550`](../master-tokens/generated/reference.ts#L311) | color | #926119 |
+| [`ref.color.amber.575`](../master-tokens/generated/reference.ts#L313) | color | #8A5A12 |
+| [`ref.color.amber.575-alpha-18`](../master-tokens/generated/reference.ts#L319) | color | rgb(138 90 18 / 0.18) |
+| [`ref.color.amber.775`](../master-tokens/generated/reference.ts#L315) | color | #40341D |
+| [`ref.color.amber.925`](../master-tokens/generated/reference.ts#L317) | color | #1B1407 |
+| [`ref.color.black-alpha-4`](../master-tokens/generated/reference.ts#L417) | color | rgb(0 0 0 / 0.04) |
+| [`ref.color.black-alpha-6`](../master-tokens/generated/reference.ts#L403) | color | rgb(0 0 0 / 0.06) |
+| [`ref.color.black-alpha-10`](../master-tokens/generated/reference.ts#L405) | color | rgb(0 0 0 / 0.1) |
+| [`ref.color.black-alpha-14`](../master-tokens/generated/reference.ts#L407) | color | rgb(0 0 0 / 0.14) |
+| [`ref.color.black-alpha-20`](../master-tokens/generated/reference.ts#L413) | color | rgb(0 0 0 / 0.2) |
+| [`ref.color.black-alpha-25`](../master-tokens/generated/reference.ts#L419) | color | rgb(0 0 0 / 0.25) |
+| [`ref.color.black-alpha-26`](../master-tokens/generated/reference.ts#L415) | color | rgb(0 0 0 / 0.26) |
+| [`ref.color.black-alpha-72`](../master-tokens/generated/reference.ts#L409) | color | rgb(0 0 0 / 0.72) |
+| [`ref.color.blue.50`](../master-tokens/generated/reference.ts#L349) | color | #E2ECF8 |
+| [`ref.color.blue.200`](../master-tokens/generated/reference.ts#L351) | color | #B6CCE6 |
+| [`ref.color.blue.275`](../master-tokens/generated/reference.ts#L353) | color | #86B9EE |
+| [`ref.color.blue.275-alpha-18`](../master-tokens/generated/reference.ts#L371) | color | rgb(134 185 238 / 0.18) |
+| [`ref.color.blue.300`](../master-tokens/generated/reference.ts#L355) | color | #85B7ED |
+| [`ref.color.blue.475`](../master-tokens/generated/reference.ts#L357) | color | #5A83AE |
+| [`ref.color.blue.500`](../master-tokens/generated/reference.ts#L359) | color | #4479B5 |
+| [`ref.color.blue.550`](../master-tokens/generated/reference.ts#L361) | color | #416FA8 |
+| [`ref.color.blue.575`](../master-tokens/generated/reference.ts#L363) | color | #386EAA |
+| [`ref.color.blue.575-alpha-18`](../master-tokens/generated/reference.ts#L369) | color | rgb(56 110 170 / 0.18) |
+| [`ref.color.blue.600`](../master-tokens/generated/reference.ts#L365) | color | #345E91 |
+| [`ref.color.blue.775`](../master-tokens/generated/reference.ts#L367) | color | #23354B |
+| [`ref.color.coral.275`](../master-tokens/generated/reference.ts#L425) | color | #F69C85 |
+| [`ref.color.coral.625`](../master-tokens/generated/reference.ts#L427) | color | #A74735 |
+| [`ref.color.gray-cool.250`](../master-tokens/generated/reference.ts#L269) | color | #A4BECD |
+| [`ref.color.gray-cool.450`](../master-tokens/generated/reference.ts#L271) | color | #7A8493 |
+| [`ref.color.gray-cool.550`](../master-tokens/generated/reference.ts#L273) | color | #526C7B |
+| [`ref.color.gray-cool.925-alpha-12`](../master-tokens/generated/reference.ts#L275) | color | rgb(15 23 42 / 0.12) |
+| [`ref.color.gray-warm.25`](../master-tokens/generated/reference.ts#L131) | color | #FBF9FA |
+| [`ref.color.gray-warm.75`](../master-tokens/generated/reference.ts#L133) | color | #F3F1F2 |
+| [`ref.color.gray-warm.100`](../master-tokens/generated/reference.ts#L135) | color | #E8E3E5 |
+| [`ref.color.gray-warm.140`](../master-tokens/generated/reference.ts#L137) | color | #E3DFE1 |
+| [`ref.color.gray-warm.200`](../master-tokens/generated/reference.ts#L139) | color | #CAC2C7 |
+| [`ref.color.gray-warm.325`](../master-tokens/generated/reference.ts#L141) | color | #AAA3A7 |
+| [`ref.color.gray-warm.575`](../master-tokens/generated/reference.ts#L143) | color | #6D656B |
+| [`ref.color.gray-warm.600`](../master-tokens/generated/reference.ts#L145) | color | #625B60 |
+| [`ref.color.gray-warm.625`](../master-tokens/generated/reference.ts#L147) | color | #5F585D |
+| [`ref.color.gray-warm.650`](../master-tokens/generated/reference.ts#L149) | color | #5E585F |
+| [`ref.color.gray-warm.850-alpha-52`](../master-tokens/generated/reference.ts#L161) | color | rgb(43 37 41 / 0.52) |
+| [`ref.color.gray-warm.875`](../master-tokens/generated/reference.ts#L151) | color | #211D20 |
+| [`ref.color.gray-warm.875-alpha-4`](../master-tokens/generated/reference.ts#L155) | color | rgb(33 29 32 / 0.04) |
+| [`ref.color.gray-warm.875-alpha-8`](../master-tokens/generated/reference.ts#L157) | color | rgb(33 29 32 / 0.08) |
+| [`ref.color.gray-warm.900-alpha-56`](../master-tokens/generated/reference.ts#L159) | color | rgb(26 25 24 / 0.56) |
+| [`ref.color.gray-warm.950-alpha-52`](../master-tokens/generated/reference.ts#L153) | color | rgb(20 12 17 / 0.52) |
+| [`ref.color.gray.50`](../master-tokens/generated/reference.ts#L165) | color | #EEEEF0 |
+| [`ref.color.gray.50-alpha-4`](../master-tokens/generated/reference.ts#L193) | color | rgb(238 238 240 / 0.04) |
+| [`ref.color.gray.50-alpha-8`](../master-tokens/generated/reference.ts#L195) | color | rgb(238 238 240 / 0.08) |
+| [`ref.color.gray.50-alpha-12`](../master-tokens/generated/reference.ts#L197) | color | rgb(238 238 240 / 0.12) |
+| [`ref.color.gray.225`](../master-tokens/generated/reference.ts#L167) | color | #C0BDC6 |
+| [`ref.color.gray.275`](../master-tokens/generated/reference.ts#L169) | color | #B5B2BC |
+| [`ref.color.gray.325`](../master-tokens/generated/reference.ts#L171) | color | #AAA6B0 |
+| [`ref.color.gray.425`](../master-tokens/generated/reference.ts#L173) | color | #8E8A95 |
+| [`ref.color.gray.600`](../master-tokens/generated/reference.ts#L175) | color | #625F69 |
+| [`ref.color.gray.825-alpha-4`](../master-tokens/generated/reference.ts#L199) | color | rgb(43 43 43 / 0.04) |
+| [`ref.color.gray.850`](../master-tokens/generated/reference.ts#L177) | color | #333135 |
+| [`ref.color.gray.875-alpha-18`](../master-tokens/generated/reference.ts#L201) | color | rgb(37 37 37 / 0.18) |
+| [`ref.color.gray.900`](../master-tokens/generated/reference.ts#L179) | color | #2D2C30 |
+| [`ref.color.gray.925`](../master-tokens/generated/reference.ts#L181) | color | #262429 |
+| [`ref.color.gray.925-alpha-76`](../master-tokens/generated/reference.ts#L203) | color | rgb(26 25 27 / 0.76) |
+| [`ref.color.gray.925-alpha-92`](../master-tokens/generated/reference.ts#L205) | color | rgb(26 25 27 / 0.92) |
+| [`ref.color.gray.935`](../master-tokens/generated/reference.ts#L183) | color | #28252B |
+| [`ref.color.gray.940`](../master-tokens/generated/reference.ts#L185) | color | #222222 |
+| [`ref.color.gray.950`](../master-tokens/generated/reference.ts#L187) | color | #1A181B |
+| [`ref.color.gray.965`](../master-tokens/generated/reference.ts#L189) | color | #0E0D0F |
+| [`ref.color.gray.975`](../master-tokens/generated/reference.ts#L191) | color | #030203 |
+| [`ref.color.green.50`](../master-tokens/generated/reference.ts#L277) | color | #DAFBE8 |
+| [`ref.color.green.175`](../master-tokens/generated/reference.ts#L279) | color | #ADD7BC |
+| [`ref.color.green.200`](../master-tokens/generated/reference.ts#L281) | color | #87DCA4 |
+| [`ref.color.green.200-alpha-18`](../master-tokens/generated/reference.ts#L295) | color | rgb(135 220 164 / 0.18) |
+| [`ref.color.green.450`](../master-tokens/generated/reference.ts#L283) | color | #4F9166 |
+| [`ref.color.green.500`](../master-tokens/generated/reference.ts#L285) | color | #348556 |
+| [`ref.color.green.525`](../master-tokens/generated/reference.ts#L287) | color | #2F7D50 |
+| [`ref.color.green.600`](../master-tokens/generated/reference.ts#L289) | color | #216E43 |
+| [`ref.color.green.600-alpha-18`](../master-tokens/generated/reference.ts#L293) | color | rgb(33 110 67 / 0.18) |
+| [`ref.color.green.775`](../master-tokens/generated/reference.ts#L291) | color | #203B2A |
+| [`ref.color.indigo.275`](../master-tokens/generated/reference.ts#L421) | color | #A4ADF6 |
+| [`ref.color.indigo.625`](../master-tokens/generated/reference.ts#L423) | color | #5155A5 |
+| [`ref.color.olive.200`](../master-tokens/generated/reference.ts#L389) | color | #BFCB7A |
+| [`ref.color.olive.550`](../master-tokens/generated/reference.ts#L391) | color | #637437 |
+| [`ref.color.plum.25`](../master-tokens/generated/reference.ts#L207) | color | #FFF5FC |
+| [`ref.color.plum.50`](../master-tokens/generated/reference.ts#L209) | color | #F0E5EB |
+| [`ref.color.plum.100`](../master-tokens/generated/reference.ts#L211) | color | #E8D9E1 |
+| [`ref.color.plum.200`](../master-tokens/generated/reference.ts#L213) | color | #E7B6D0 |
+| [`ref.color.plum.250`](../master-tokens/generated/reference.ts#L215) | color | #D9A7C3 |
+| [`ref.color.plum.275`](../master-tokens/generated/reference.ts#L217) | color | #DAA0BF |
+| [`ref.color.plum.300`](../master-tokens/generated/reference.ts#L219) | color | #C7A4B6 |
+| [`ref.color.plum.325`](../master-tokens/generated/reference.ts#L221) | color | #C89CB6 |
+| [`ref.color.plum.350`](../master-tokens/generated/reference.ts#L223) | color | #E18FBD |
+| [`ref.color.plum.350-alpha-18`](../master-tokens/generated/reference.ts#L267) | color | rgb(225 143 189 / 0.18) |
+| [`ref.color.plum.375`](../master-tokens/generated/reference.ts#L225) | color | #DCC7D4 |
+| [`ref.color.plum.390`](../master-tokens/generated/reference.ts#L227) | color | #CC67A2 |
+| [`ref.color.plum.400`](../master-tokens/generated/reference.ts#L229) | color | #B48BA6 |
+| [`ref.color.plum.425`](../master-tokens/generated/reference.ts#L231) | color | #A7839B |
+| [`ref.color.plum.450`](../master-tokens/generated/reference.ts#L233) | color | #A47891 |
+| [`ref.color.plum.500`](../master-tokens/generated/reference.ts#L235) | color | #A9638B |
+| [`ref.color.plum.525`](../master-tokens/generated/reference.ts#L237) | color | #966883 |
+| [`ref.color.plum.550`](../master-tokens/generated/reference.ts#L239) | color | #9B5878 |
+| [`ref.color.plum.575`](../master-tokens/generated/reference.ts#L241) | color | #99507A |
+| [`ref.color.plum.600`](../master-tokens/generated/reference.ts#L243) | color | #8C5776 |
+| [`ref.color.plum.625`](../master-tokens/generated/reference.ts#L245) | color | #824465 |
+| [`ref.color.plum.625-alpha-18`](../master-tokens/generated/reference.ts#L265) | color | rgb(130 68 101 / 0.18) |
+| [`ref.color.plum.700`](../master-tokens/generated/reference.ts#L247) | color | #752C55 |
+| [`ref.color.plum.725`](../master-tokens/generated/reference.ts#L249) | color | #741A52 |
+| [`ref.color.plum.750`](../master-tokens/generated/reference.ts#L251) | color | #4A3742 |
+| [`ref.color.plum.775`](../master-tokens/generated/reference.ts#L253) | color | #631244 |
+| [`ref.color.plum.850`](../master-tokens/generated/reference.ts#L255) | color | #4A0D33 |
+| [`ref.color.plum.875`](../master-tokens/generated/reference.ts#L257) | color | #321A29 |
+| [`ref.color.plum.900`](../master-tokens/generated/reference.ts#L259) | color | #400C2C |
+| [`ref.color.plum.925`](../master-tokens/generated/reference.ts#L261) | color | #291823 |
+| [`ref.color.plum.950`](../master-tokens/generated/reference.ts#L263) | color | #1E0515 |
+| [`ref.color.purple.300`](../master-tokens/generated/reference.ts#L385) | color | #B8A1E6 |
+| [`ref.color.purple.625`](../master-tokens/generated/reference.ts#L387) | color | #654D91 |
+| [`ref.color.raspberry.350`](../master-tokens/generated/reference.ts#L429) | color | #EC79B0 |
+| [`ref.color.raspberry.625`](../master-tokens/generated/reference.ts#L431) | color | #A32F6A |
+| [`ref.color.red.50`](../master-tokens/generated/reference.ts#L323) | color | #FCE9EB |
+| [`ref.color.red.225`](../master-tokens/generated/reference.ts#L325) | color | #EDB3B8 |
+| [`ref.color.red.275`](../master-tokens/generated/reference.ts#L327) | color | #F4979F |
+| [`ref.color.red.275-alpha-18`](../master-tokens/generated/reference.ts#L347) | color | rgb(244 151 159 / 0.18) |
+| [`ref.color.red.300`](../master-tokens/generated/reference.ts#L329) | color | #E9968D |
+| [`ref.color.red.525`](../master-tokens/generated/reference.ts#L331) | color | #AA5963 |
+| [`ref.color.red.550`](../master-tokens/generated/reference.ts#L333) | color | #B94C57 |
+| [`ref.color.red.575`](../master-tokens/generated/reference.ts#L335) | color | #B54650 |
+| [`ref.color.red.575-alpha-18`](../master-tokens/generated/reference.ts#L345) | color | rgb(181 70 80 / 0.18) |
+| [`ref.color.red.600`](../master-tokens/generated/reference.ts#L337) | color | #9B4D48 |
+| [`ref.color.red.625`](../master-tokens/generated/reference.ts#L339) | color | #A33A43 |
+| [`ref.color.red.750`](../master-tokens/generated/reference.ts#L341) | color | #562A2F |
+| [`ref.color.red.800`](../master-tokens/generated/reference.ts#L343) | color | #42262B |
+| [`ref.color.teal.200`](../master-tokens/generated/reference.ts#L373) | color | #8AD3BF |
+| [`ref.color.teal.250`](../master-tokens/generated/reference.ts#L375) | color | #74CCB4 |
+| [`ref.color.teal.400`](../master-tokens/generated/reference.ts#L377) | color | #64988D |
+| [`ref.color.teal.425`](../master-tokens/generated/reference.ts#L379) | color | #58968A |
+| [`ref.color.teal.550`](../master-tokens/generated/reference.ts#L381) | color | #287569 |
+| [`ref.color.teal.575`](../master-tokens/generated/reference.ts#L383) | color | #246F67 |
+| [`ref.color.white`](../master-tokens/generated/reference.ts#L163) | color | #FFFFFF |
+| [`ref.color.white-alpha-4`](../master-tokens/generated/reference.ts#L393) | color | rgb(255 255 255 / 0.04) |
+| [`ref.color.white-alpha-10`](../master-tokens/generated/reference.ts#L411) | color | rgb(255 255 255 / 0.1) |
+| [`ref.color.white-alpha-18`](../master-tokens/generated/reference.ts#L395) | color | rgb(255 255 255 / 0.18) |
+| [`ref.color.white-alpha-52`](../master-tokens/generated/reference.ts#L397) | color | rgb(255 255 255 / 0.52) |
+| [`ref.color.white-alpha-72`](../master-tokens/generated/reference.ts#L399) | color | rgb(255 255 255 / 0.72) |
+| [`ref.color.white-alpha-92`](../master-tokens/generated/reference.ts#L401) | color | rgb(255 255 255 / 0.92) |
 
 ### font
 
 | Reference | Type | Value |
 | --- | --- | --- |
-| [`ref.font.family.iranyekanx`](../master-tokens/generated/reference.ts#L83) | fontFamily | IRANYekanX, sans-serif |
-| [`ref.font.family.roboto-condensed`](../master-tokens/generated/reference.ts#L85) | fontFamily | Roboto Condensed, sans-serif |
-| [`ref.font.family.system-monospace`](../master-tokens/generated/reference.ts#L87) | fontFamily | ui-monospace, SFMono-Regular, Consolas, monospace |
-| [`ref.font.line-height.1-6`](../master-tokens/generated/reference.ts#L103) | number | 1.6 |
-| [`ref.font.line-height.1-7`](../master-tokens/generated/reference.ts#L101) | number | 1.7 |
-| [`ref.font.line-height.1-8`](../master-tokens/generated/reference.ts#L97) | number | 1.8 |
-| [`ref.font.line-height.1-95`](../master-tokens/generated/reference.ts#L99) | number | 1.95 |
-| [`ref.font.size.rem-0-75`](../master-tokens/generated/reference.ts#L105) | dimension | 0.75rem |
-| [`ref.font.size.rem-0-875`](../master-tokens/generated/reference.ts#L107) | dimension | 0.875rem |
-| [`ref.font.size.rem-1`](../master-tokens/generated/reference.ts#L109) | dimension | 1rem |
-| [`ref.font.size.rem-1-5`](../master-tokens/generated/reference.ts#L115) | dimension | 1.5rem |
-| [`ref.font.size.rem-1-25`](../master-tokens/generated/reference.ts#L113) | dimension | 1.25rem |
-| [`ref.font.size.rem-1-125`](../master-tokens/generated/reference.ts#L111) | dimension | 1.125rem |
-| [`ref.font.weight.400`](../master-tokens/generated/reference.ts#L89) | fontWeight | 400 |
-| [`ref.font.weight.500`](../master-tokens/generated/reference.ts#L91) | fontWeight | 500 |
-| [`ref.font.weight.600`](../master-tokens/generated/reference.ts#L93) | fontWeight | 600 |
-| [`ref.font.weight.700`](../master-tokens/generated/reference.ts#L95) | fontWeight | 700 |
+| [`ref.font.family.iranyekanx`](../master-tokens/generated/reference.ts#L87) | fontFamily | IRANYekanX, sans-serif |
+| [`ref.font.family.roboto-condensed`](../master-tokens/generated/reference.ts#L89) | fontFamily | Roboto Condensed, sans-serif |
+| [`ref.font.family.system-monospace`](../master-tokens/generated/reference.ts#L91) | fontFamily | ui-monospace, SFMono-Regular, Consolas, monospace |
+| [`ref.font.line-height.1-6`](../master-tokens/generated/reference.ts#L107) | number | 1.6 |
+| [`ref.font.line-height.1-7`](../master-tokens/generated/reference.ts#L105) | number | 1.7 |
+| [`ref.font.line-height.1-8`](../master-tokens/generated/reference.ts#L101) | number | 1.8 |
+| [`ref.font.line-height.1-95`](../master-tokens/generated/reference.ts#L103) | number | 1.95 |
+| [`ref.font.size.rem-0-75`](../master-tokens/generated/reference.ts#L109) | dimension | 0.75rem |
+| [`ref.font.size.rem-0-875`](../master-tokens/generated/reference.ts#L111) | dimension | 0.875rem |
+| [`ref.font.size.rem-1`](../master-tokens/generated/reference.ts#L113) | dimension | 1rem |
+| [`ref.font.size.rem-1-5`](../master-tokens/generated/reference.ts#L119) | dimension | 1.5rem |
+| [`ref.font.size.rem-1-25`](../master-tokens/generated/reference.ts#L117) | dimension | 1.25rem |
+| [`ref.font.size.rem-1-125`](../master-tokens/generated/reference.ts#L115) | dimension | 1.125rem |
+| [`ref.font.weight.400`](../master-tokens/generated/reference.ts#L93) | fontWeight | 400 |
+| [`ref.font.weight.500`](../master-tokens/generated/reference.ts#L95) | fontWeight | 500 |
+| [`ref.font.weight.600`](../master-tokens/generated/reference.ts#L97) | fontWeight | 600 |
+| [`ref.font.weight.700`](../master-tokens/generated/reference.ts#L99) | fontWeight | 700 |
 
 ### motion
 
 | Reference | Type | Value |
 | --- | --- | --- |
-| [`ref.motion.distance.2`](../master-tokens/generated/reference.ts#L71) | dimension | 2px |
-| [`ref.motion.distance.4`](../master-tokens/generated/reference.ts#L73) | dimension | 4px |
-| [`ref.motion.distance.8`](../master-tokens/generated/reference.ts#L75) | dimension | 8px |
+| [`ref.motion.distance.2`](../master-tokens/generated/reference.ts#L75) | dimension | 2px |
+| [`ref.motion.distance.4`](../master-tokens/generated/reference.ts#L77) | dimension | 4px |
+| [`ref.motion.distance.8`](../master-tokens/generated/reference.ts#L79) | dimension | 8px |
 | [`ref.motion.duration.0`](../master-tokens/generated/reference.ts#L53) | duration | 0ms |
 | [`ref.motion.duration.80`](../master-tokens/generated/reference.ts#L55) | duration | 80ms |
 | [`ref.motion.duration.150`](../master-tokens/generated/reference.ts#L57) | duration | 150ms |
-| [`ref.motion.duration.240`](../master-tokens/generated/reference.ts#L59) | duration | 240ms |
-| [`ref.motion.duration.480`](../master-tokens/generated/reference.ts#L61) | duration | 480ms |
-| [`ref.motion.easing.curve-01`](../master-tokens/generated/reference.ts#L63) | cubicBezier | cubic-bezier(0, 0, 0.58, 1) |
-| [`ref.motion.easing.curve-02`](../master-tokens/generated/reference.ts#L65) | cubicBezier | cubic-bezier(0.2, 0.8, 0.2, 1) |
-| [`ref.motion.easing.curve-03`](../master-tokens/generated/reference.ts#L67) | cubicBezier | cubic-bezier(0.3, 0, 0.56, 1) |
-| [`ref.motion.easing.linear`](../master-tokens/generated/reference.ts#L69) | cubicBezier | cubic-bezier(0, 0, 1, 1) |
-| [`ref.motion.scale.0-98`](../master-tokens/generated/reference.ts#L81) | number | 0.98 |
-| [`ref.motion.scale.0-923`](../master-tokens/generated/reference.ts#L79) | number | 0.923 |
-| [`ref.motion.scale.1`](../master-tokens/generated/reference.ts#L77) | number | 1 |
+| [`ref.motion.duration.200`](../master-tokens/generated/reference.ts#L59) | duration | 200ms |
+| [`ref.motion.duration.240`](../master-tokens/generated/reference.ts#L61) | duration | 240ms |
+| [`ref.motion.duration.250`](../master-tokens/generated/reference.ts#L63) | duration | 250ms |
+| [`ref.motion.duration.480`](../master-tokens/generated/reference.ts#L65) | duration | 480ms |
+| [`ref.motion.easing.curve-01`](../master-tokens/generated/reference.ts#L67) | cubicBezier | cubic-bezier(0, 0, 0.58, 1) |
+| [`ref.motion.easing.curve-02`](../master-tokens/generated/reference.ts#L69) | cubicBezier | cubic-bezier(0.2, 0.8, 0.2, 1) |
+| [`ref.motion.easing.curve-03`](../master-tokens/generated/reference.ts#L71) | cubicBezier | cubic-bezier(0.3, 0, 0.56, 1) |
+| [`ref.motion.easing.linear`](../master-tokens/generated/reference.ts#L73) | cubicBezier | cubic-bezier(0, 0, 1, 1) |
+| [`ref.motion.scale.0-98`](../master-tokens/generated/reference.ts#L85) | number | 0.98 |
+| [`ref.motion.scale.0-923`](../master-tokens/generated/reference.ts#L83) | number | 0.923 |
+| [`ref.motion.scale.1`](../master-tokens/generated/reference.ts#L81) | number | 1 |
 
 ### number
 
 | Reference | Type | Value |
 | --- | --- | --- |
-| [`ref.number.2-25`](../master-tokens/generated/reference.ts#L447) | number | 2.25 |
-| [`ref.number.24`](../master-tokens/generated/reference.ts#L445) | number | 24 |
+| [`ref.number.2-25`](../master-tokens/generated/reference.ts#L473) | number | 2.25 |
+| [`ref.number.24`](../master-tokens/generated/reference.ts#L471) | number | 24 |
 
 ### opacity
 
 | Reference | Type | Value |
 | --- | --- | --- |
-| [`ref.opacity.data-area-fade.end`](../master-tokens/generated/reference.ts#L451) | number | 0 |
-| [`ref.opacity.data-area-fade.start`](../master-tokens/generated/reference.ts#L449) | number | 0.14 |
+| [`ref.opacity.0`](../master-tokens/generated/reference.ts#L475) | number | 0 |
+| [`ref.opacity.4`](../master-tokens/generated/reference.ts#L477) | number | 0.04 |
+| [`ref.opacity.6`](../master-tokens/generated/reference.ts#L479) | number | 0.06 |
+| [`ref.opacity.12`](../master-tokens/generated/reference.ts#L481) | number | 0.12 |
+| [`ref.opacity.18`](../master-tokens/generated/reference.ts#L483) | number | 0.18 |
+| [`ref.opacity.20`](../master-tokens/generated/reference.ts#L485) | number | 0.2 |
+| [`ref.opacity.28`](../master-tokens/generated/reference.ts#L487) | number | 0.28 |
+| [`ref.opacity.65`](../master-tokens/generated/reference.ts#L489) | number | 0.65 |
+| [`ref.opacity.data-area-fade.end`](../master-tokens/generated/reference.ts#L493) | number | 0 |
+| [`ref.opacity.data-area-fade.start`](../master-tokens/generated/reference.ts#L491) | number | 0.3 |
 
 ### radius
 
@@ -606,29 +653,30 @@ These are the reusable values behind the catalog. Color names use hue families a
 
 | Reference | Type | Value |
 | --- | --- | --- |
-| [`ref.shadow.blur.6`](../master-tokens/generated/reference.ts#L421) | dimension | 6px |
-| [`ref.shadow.blur.10`](../master-tokens/generated/reference.ts#L423) | dimension | 10px |
-| [`ref.shadow.blur.20`](../master-tokens/generated/reference.ts#L425) | dimension | 20px |
-| [`ref.shadow.blur.36`](../master-tokens/generated/reference.ts#L427) | dimension | 36px |
-| [`ref.shadow.offset.0`](../master-tokens/generated/reference.ts#L409) | dimension | 0px |
-| [`ref.shadow.offset.2`](../master-tokens/generated/reference.ts#L411) | dimension | 2px |
-| [`ref.shadow.offset.3`](../master-tokens/generated/reference.ts#L413) | dimension | 3px |
-| [`ref.shadow.offset.6`](../master-tokens/generated/reference.ts#L415) | dimension | 6px |
-| [`ref.shadow.offset.8`](../master-tokens/generated/reference.ts#L417) | dimension | 8px |
-| [`ref.shadow.offset.16`](../master-tokens/generated/reference.ts#L419) | dimension | 16px |
-| [`ref.shadow.spread.0`](../master-tokens/generated/reference.ts#L429) | dimension | 0px |
+| [`ref.shadow.blur.6`](../master-tokens/generated/reference.ts#L445) | dimension | 6px |
+| [`ref.shadow.blur.10`](../master-tokens/generated/reference.ts#L447) | dimension | 10px |
+| [`ref.shadow.blur.20`](../master-tokens/generated/reference.ts#L449) | dimension | 20px |
+| [`ref.shadow.blur.36`](../master-tokens/generated/reference.ts#L451) | dimension | 36px |
+| [`ref.shadow.offset.0`](../master-tokens/generated/reference.ts#L433) | dimension | 0px |
+| [`ref.shadow.offset.2`](../master-tokens/generated/reference.ts#L435) | dimension | 2px |
+| [`ref.shadow.offset.3`](../master-tokens/generated/reference.ts#L437) | dimension | 3px |
+| [`ref.shadow.offset.6`](../master-tokens/generated/reference.ts#L439) | dimension | 6px |
+| [`ref.shadow.offset.8`](../master-tokens/generated/reference.ts#L441) | dimension | 8px |
+| [`ref.shadow.offset.16`](../master-tokens/generated/reference.ts#L443) | dimension | 16px |
+| [`ref.shadow.spread.0`](../master-tokens/generated/reference.ts#L453) | dimension | 0px |
 
 ### size
 
 | Reference | Type | Value |
 | --- | --- | --- |
-| [`ref.size.16`](../master-tokens/generated/reference.ts#L431) | dimension | 16px |
-| [`ref.size.20`](../master-tokens/generated/reference.ts#L433) | dimension | 20px |
-| [`ref.size.24`](../master-tokens/generated/reference.ts#L435) | dimension | 24px |
-| [`ref.size.32`](../master-tokens/generated/reference.ts#L437) | dimension | 32px |
-| [`ref.size.40`](../master-tokens/generated/reference.ts#L439) | dimension | 40px |
-| [`ref.size.width.8-rem`](../master-tokens/generated/reference.ts#L441) | dimension | 8rem |
-| [`ref.size.width.16-rem`](../master-tokens/generated/reference.ts#L443) | dimension | 16rem |
+| [`ref.size.16`](../master-tokens/generated/reference.ts#L455) | dimension | 16px |
+| [`ref.size.20`](../master-tokens/generated/reference.ts#L457) | dimension | 20px |
+| [`ref.size.24`](../master-tokens/generated/reference.ts#L459) | dimension | 24px |
+| [`ref.size.32`](../master-tokens/generated/reference.ts#L461) | dimension | 32px |
+| [`ref.size.40`](../master-tokens/generated/reference.ts#L463) | dimension | 40px |
+| [`ref.size.150`](../master-tokens/generated/reference.ts#L465) | dimension | 150px |
+| [`ref.size.width.8-rem`](../master-tokens/generated/reference.ts#L467) | dimension | 8rem |
+| [`ref.size.width.16-rem`](../master-tokens/generated/reference.ts#L469) | dimension | 16rem |
 
 ### space
 

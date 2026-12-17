@@ -56,8 +56,12 @@ export const REFERENCE = {
   "ref.motion.duration.80": "80ms",
   /** @token ref.motion.duration.150 */
   "ref.motion.duration.150": "150ms",
+  /** @token ref.motion.duration.200 */
+  "ref.motion.duration.200": "200ms",
   /** @token ref.motion.duration.240 */
   "ref.motion.duration.240": "240ms",
+  /** @token ref.motion.duration.250 */
+  "ref.motion.duration.250": "250ms",
   /** @token ref.motion.duration.480 */
   "ref.motion.duration.480": "480ms",
   /** @token ref.motion.easing.curve-01 */
@@ -166,6 +170,8 @@ export const REFERENCE = {
   "ref.color.gray.275": "#B5B2BC",
   /** @token ref.color.gray.325 */
   "ref.color.gray.325": "#AAA6B0",
+  /** @token ref.color.gray.425 */
+  "ref.color.gray.425": "#8E8A95",
   /** @token ref.color.gray.600 */
   "ref.color.gray.600": "#625F69",
   /** @token ref.color.gray.850 */
@@ -176,6 +182,8 @@ export const REFERENCE = {
   "ref.color.gray.925": "#262429",
   /** @token ref.color.gray.935 */
   "ref.color.gray.935": "#28252B",
+  /** @token ref.color.gray.940 */
+  "ref.color.gray.940": "#222222",
   /** @token ref.color.gray.950 */
   "ref.color.gray.950": "#1A181B",
   /** @token ref.color.gray.965 */
@@ -206,6 +214,8 @@ export const REFERENCE = {
   "ref.color.plum.200": "#E7B6D0",
   /** @token ref.color.plum.250 */
   "ref.color.plum.250": "#D9A7C3",
+  /** @token ref.color.plum.275 */
+  "ref.color.plum.275": "#DAA0BF",
   /** @token ref.color.plum.300 */
   "ref.color.plum.300": "#C7A4B6",
   /** @token ref.color.plum.325 */
@@ -214,6 +224,8 @@ export const REFERENCE = {
   "ref.color.plum.350": "#E18FBD",
   /** @token ref.color.plum.375 */
   "ref.color.plum.375": "#DCC7D4",
+  /** @token ref.color.plum.390 */
+  "ref.color.plum.390": "#CC67A2",
   /** @token ref.color.plum.400 */
   "ref.color.plum.400": "#B48BA6",
   /** @token ref.color.plum.425 */
@@ -406,6 +418,18 @@ export const REFERENCE = {
   "ref.color.black-alpha-4": "rgb(0 0 0 / 0.04)",
   /** @token ref.color.black-alpha-25 */
   "ref.color.black-alpha-25": "rgb(0 0 0 / 0.25)",
+  /** @token ref.color.indigo.275 */
+  "ref.color.indigo.275": "#A4ADF6",
+  /** @token ref.color.indigo.625 */
+  "ref.color.indigo.625": "#5155A5",
+  /** @token ref.color.coral.275 */
+  "ref.color.coral.275": "#F69C85",
+  /** @token ref.color.coral.625 */
+  "ref.color.coral.625": "#A74735",
+  /** @token ref.color.raspberry.350 */
+  "ref.color.raspberry.350": "#EC79B0",
+  /** @token ref.color.raspberry.625 */
+  "ref.color.raspberry.625": "#A32F6A",
   /** @token ref.shadow.offset.0 */
   "ref.shadow.offset.0": "0px",
   /** @token ref.shadow.offset.2 */
@@ -438,6 +462,8 @@ export const REFERENCE = {
   "ref.size.32": "32px",
   /** @token ref.size.40 */
   "ref.size.40": "40px",
+  /** @token ref.size.150 */
+  "ref.size.150": "150px",
   /** @token ref.size.width.8-rem */
   "ref.size.width.8-rem": "8rem",
   /** @token ref.size.width.16-rem */
@@ -446,8 +472,24 @@ export const REFERENCE = {
   "ref.number.24": 24,
   /** @token ref.number.2-25 */
   "ref.number.2-25": 2.25,
+  /** @token ref.opacity.0 */
+  "ref.opacity.0": 0,
+  /** @token ref.opacity.4 */
+  "ref.opacity.4": 0.04,
+  /** @token ref.opacity.6 */
+  "ref.opacity.6": 0.06,
+  /** @token ref.opacity.12 */
+  "ref.opacity.12": 0.12,
+  /** @token ref.opacity.18 */
+  "ref.opacity.18": 0.18,
+  /** @token ref.opacity.20 */
+  "ref.opacity.20": 0.2,
+  /** @token ref.opacity.28 */
+  "ref.opacity.28": 0.28,
+  /** @token ref.opacity.65 */
+  "ref.opacity.65": 0.65,
   /** @token ref.opacity.data-area-fade.start */
-  "ref.opacity.data-area-fade.start": 0.14,
+  "ref.opacity.data-area-fade.start": 0.3,
   /** @token ref.opacity.data-area-fade.end */
   "ref.opacity.data-area-fade.end": 0,
 } as const;
