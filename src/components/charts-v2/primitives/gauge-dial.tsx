@@ -225,6 +225,8 @@ export function GaugeRuler({
         const major = j % every === 0;
         const rad = ((startAngle + (j / intervals) * sweep) * Math.PI) / 180;
         const len = size * (major ? majorLength : minorLength);
+        // Round line caps would still draw dots on a labels-only dial.
+        if (len <= 0) return null;
         const cos = Math.cos(rad);
         const sin = Math.sin(rad);
         return (

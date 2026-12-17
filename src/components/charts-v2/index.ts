@@ -45,3 +45,4 @@ export { Scatter, type ScatterProps } from './primitives/scatter';
 export * from './primitives/gantt';
 export { ComposedChart, type ComposedChartProps } from './components/composed-chart';
 export { SeriesBar, type SeriesBarProps } from './primitives/series-bar';
+export { curveLinear, curveNatural, curveStepAfter } from 'd3-shape';

@@ -43,3 +43,7 @@ Use `RadarChart` with `RadarGrid`, `RadarAxis`, `RadarLabels`, and one `RadarAre
 ## Bar recipes
 
 The [Bklit Bar examples](https://bklit.com/charts/bar-chart) use the existing BarChart and Bar exports. See BarExamples.tsx in the frontend guide for rounded bars, 90 daily bars with a responsive axis, automatic in-bar labels, grouped device series and floating temperature ranges. Pass showValue with a localized valueLabelFormatter. For ranges, use baseKey for the low and dataKey for the high, resolve the tooltip color from the high series, and expose both endpoints in the table. The updated orders sample includes an explicit zero. Labels that cannot fit remain available in the tooltip and table.
+
+## Line, Area and Pie controls
+
+ChartExamples shares compact, standard and expanded sizes. Compose Line with curveLinear, curveNatural or curveStepAfter, showMarkers and strokeDasharray for comparisons. The orders gap is intentional. Area uses stacked with stackOffset="expand" for percentages while retaining source values in tooltips and tables. Pie uses innerRadius and padAngle, with optional value labels positioned from usePie arcs and legend selection through hoveredIndex. Donut centers show the total or active segment.

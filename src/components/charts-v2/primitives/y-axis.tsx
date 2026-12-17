@@ -8,6 +8,7 @@ import {
 } from "framer-motion";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { SPACING } from "../../../foundations/metrics";
 import {
   useChartPortalContainer,
   useChartStable,
@@ -146,7 +147,7 @@ const YAxisInner = memo(function YAxisInner({
   formatValue,
   container,
 }: YAxisProps & { container: HTMLDivElement }) {
-  const { margin, referenceAreas } = useChartStable();
+  const { margin, referenceAreas, innerHeight } = useChartStable();
   const yScale = useYScale(yAxisId);
   // Tick values come from the settled (target) domain so a y-domain tween
   // swaps one label set for the next once, instead of churning through every
@@ -165,10 +166,16 @@ const YAxisInner = memo(function YAxisInner({
     setDrift(settledSpan < prevSettledSpan ? -1 : 1);
   }
 
-  const tickValues = useMemo(
-    () => settledYScale.ticks(resolveYAxisTickCount(numTicks)),
-    [settledYScale, numTicks]
-  );
+  const tickValues = useMemo(() => {
+    const values = settledYScale.ticks(resolveYAxisTickCount(numTicks));
+    if (values.length < 2 || innerHeight <= 0) return values;
+    // Thin the actual D3 ticks, keeping zero anchored on signed axes.
+    const spacing = Math.abs(settledYScale(values[1]) - settledYScale(values[0]));
+    const stride = Math.ceil(parseFloat(SPACING[350]) / spacing);
+    if (stride <= 1 || !Number.isFinite(stride)) return values;
+    const anchor = Math.max(0, values.indexOf(0));
+    return values.filter((_, index) => (index - anchor) % stride === 0);
+  }, [settledYScale, numTicks, innerHeight]);
 
   const ticks = useMemo(() => {
     return tickValues.map((value) => {

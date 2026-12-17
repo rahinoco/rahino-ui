@@ -53,7 +53,8 @@
     "test:color-resolver": "node scripts/check-color-resolver.mjs",
     "test:color-resolver:browser": "node scripts/check-color-resolver-browser.cjs",
     "test:select": "node scripts/check-select-browser.mjs",
-    "test:calendar": "node scripts/calendar-behavior.mjs && node scripts/check-calendar-browser.mjs"
+    "test:calendar": "node scripts/calendar-behavior.mjs && node scripts/check-calendar-browser.mjs",
+    "test:date-time": "node scripts/check-date-time-browser.mjs"
   },
   "peerDependencies": {
     "react": "^19.0.0",

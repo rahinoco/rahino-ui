@@ -3,7 +3,8 @@ import { forwardRef, type InputHTMLAttributes, type MouseEventHandler, type Reac
 import { twMerge } from 'tailwind-merge';
 import { credentialDirection } from '../lib/credentialDirection';
 import IconButton, { type IconButtonProps } from './IconButton';
-import { hasInputText, InputLabel, InputSupportingText } from './InputText';
+import { hasInputText } from './InputText';
+import { InputFrame, inputDescription } from './InputFrame';
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id' | 'dir'> {
   label?: ReactNode;
@@ -30,6 +31,13 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   dir?: 'ltr' | 'rtl' | 'auto';
 }
 
+/** Native text control shared by single and segmented Input surfaces. */
+export const InputControl = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
+  function InputControl({ className, ...props }, ref) {
+    return <input {...props} ref={ref} className={twMerge(clsx('rds-input__control', className))} />;
+  },
+);
+
 /** Filled text input. State approval is tracked separately from implementation. */
 const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   { label, helperText, error, icon, iconPosition = 'start', iconAction, endAdornment, className, inputClassName, required,
@@ -39,32 +47,30 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   const autoId = useId();
   const id = idProp ?? autoId;
   const hasError = hasInputText(error);
-  const hasHelper = !hasError && hasInputText(helperText);
   const invalid = hasError || ariaInvalid === true || ariaInvalid === 'true';
-  const description = [describedBy, hasHelper && `${id}-hint`, hasError && `${id}-error`].filter(Boolean).join(' ') || undefined;
+  const description = inputDescription(id, helperText, error, describedBy);
   const iconSlot = icon ? iconAction ? <span className={`rds-input__${iconPosition}`}>
     <IconButton appearance="ghost" size={iconAction.size} aria-label={iconAction.label} onClick={iconAction.onClick}
       disabled={disabled || iconAction.disabled}>{icon}</IconButton>
   </span> : <span className="rds-input__icon" data-position={iconPosition} aria-hidden="true">{icon}</span> : null;
 
-  return <div className={twMerge(clsx('rds-input', className))} data-control-size={controlSize}>
-    <InputLabel id={id} label={label} required={required} hidden={dense} activateOnClick={false} />
-    <div className="rds-input__field" dir={dir === 'auto' ? undefined : dir}
-      onClick={event => {
+  return <InputFrame id={id} label={label} helperText={helperText} error={error} required={required}
+    dense={dense} controlSize={controlSize} className={twMerge(clsx(className))} disabled={disabled}
+    readOnly={readOnly} invalid={invalid} fieldProps={{
+      dir: dir === 'auto' ? undefined : dir,
+      onClick: event => {
         if (!(event.target instanceof Element) || event.target.closest('button, a, input, select, textarea, [role="button"]')) return;
         event.currentTarget.querySelector('input')?.focus();
-      }}
-      data-invalid={invalid || undefined} data-disabled={disabled || undefined} data-readonly={readOnly || undefined}>
+      },
+    }}>
       {iconPosition === 'start' ? iconSlot : null}
-      <input {...props} id={id} ref={ref} dir={dir ?? credentialDirection(props.type, props.autoComplete)} required={required} disabled={disabled} readOnly={readOnly}
+      <InputControl {...props} id={id} ref={ref} dir={dir ?? credentialDirection(props.type, props.autoComplete)} required={required} disabled={disabled} readOnly={readOnly}
         aria-describedby={description} aria-invalid={hasError ? true : ariaInvalid}
         data-text-script={textScript} data-mono={mono || undefined}
-        className={twMerge(clsx('rds-input__control', inputClassName))} />
+        className={inputClassName} />
       {iconPosition === 'end' ? iconSlot : null}
       {endAdornment ? <span className="rds-input__end">{endAdornment}</span> : null}
-    </div>
-    <InputSupportingText id={id} helperText={helperText} error={error} />
-  </div>;
+  </InputFrame>;
 });
 
 Input.displayName = 'Input';
