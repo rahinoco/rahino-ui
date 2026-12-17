@@ -39,3 +39,7 @@ Use `RingChart` with `Ring`, `RingGrid`, `RingLabels`, and `RingCenter` for seve
 ## Radar and Scatter
 
 Use `RadarChart` with `RadarGrid`, `RadarAxis`, `RadarLabels`, and one `RadarArea` per series. Set `showFill={false}` for outlines. Use marker callbacks for point readouts and the controlled hover index to highlight a series from a legend. Use `ScatterChart` with `Scatter` and the shared axes and tooltip. An offset ring uses the mark stroke width, while dense samples can use deterministic jitter and nearest-point hover. The showcase includes controls for size, metric count, series count, and point density. [Bklit Radar](https://bklit.com/docs/components/radar-chart) · [Bklit Scatter](https://bklit.com/docs/components/scatter-chart)
+
+## Bar recipes
+
+The [Bklit Bar examples](https://bklit.com/charts/bar-chart) use the existing BarChart and Bar exports. See BarExamples.tsx in the frontend guide for rounded bars, 90 daily bars with a responsive axis, automatic in-bar labels, grouped device series and floating temperature ranges. Pass showValue with a localized valueLabelFormatter. For ranges, use baseKey for the low and dataKey for the high, resolve the tooltip color from the high series, and expose both endpoints in the table. The updated orders sample includes an explicit zero. Labels that cannot fit remain available in the tooltip and table.
