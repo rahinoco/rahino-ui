@@ -1,3 +1,4 @@
+:where(.rds-segmented__panel) { transition: var(--rds-focus-transition); }
 /* Component recipe only: all paint, spacing, rounding and motion resolve to existing foundations. */
 .rds-segmented {
   --rds-segmented-selected-bg: var(--rds-color-surface-base);
@@ -123,7 +124,7 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  transition: color var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard), background-color var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard);
+  transition: color var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard), background-color var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard), var(--rds-focus-transition);
 }
 .rds-segmented__content {
   display: inline-flex;
@@ -172,7 +173,7 @@
 .rds-segmented__track:has(> .rds-segmented__item[data-selected]:active:not(:disabled)) > .rds-segmented__plate > .rds-segmented__inverse-content > [data-selected] .rds-segmented__content {
   transform: scale(var(--rds-motion-scale-subtle));
 }
-.rds-segmented__item:focus-visible, .rds-segmented__panel:focus-visible { outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring); outline-offset: 0; }
+.rds-segmented__item:focus-visible, .rds-segmented__panel:focus-visible { outline: var(--rds-focus-outline); box-shadow: var(--rds-focus-shadow); outline-offset: 0; }
 .rds-segmented__item:disabled { color: var(--rds-color-ink-disabled); cursor: not-allowed; }
 .rds-segmented__plate[data-disabled='true'] { background: var(--rds-color-surface-subtle); color: var(--rds-color-ink-disabled); }
 @media (pointer: coarse) {

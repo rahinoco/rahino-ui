@@ -103,7 +103,7 @@
 @media (hover: hover) and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
   .rds-metric-card[data-clickable]:where(:not([data-reduce-motion='on'], [data-reduce-motion='on'] *)) {
     transition: background-color var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard),
-      box-shadow var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard);
+      var(--rds-focus-transition);
   }
 
   .rds-metric-card[data-clickable][data-surface='veil']:where(:not([data-reduce-motion='on'], [data-reduce-motion='on'] *))::before {
@@ -112,7 +112,8 @@
 }
 
 .rds-metric-card:has(.rds-metric-card__action:focus-visible) {
-  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
+  outline: var(--rds-focus-outline);
+  box-shadow: var(--rds-focus-shadow);
   outline-offset: var(--rds-space-50);
 }
 

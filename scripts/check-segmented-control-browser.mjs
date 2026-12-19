@@ -151,6 +151,7 @@ try {
         await page.locator('#before').focus(); await page.keyboard.press('Tab');
         if (reviewState === 'focus-unselected') await page.keyboard.press(dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight');
       }
+      await target.evaluate(el => Promise.all(el.getAnimations().filter(a => a.transitionProperty === 'box-shadow').map(a => a.finished)));
       const actual = await target.evaluate(el => {
         const style = getComputedStyle(el), track = el.closest('.rds-segmented__track');
         const plate = track.querySelector('.rds-segmented__plate');
@@ -158,7 +159,7 @@ try {
         const mirror = selected && plate.querySelector('.rds-segmented__inverse-content > [data-selected]');
         return { radius: style.borderRadius, trackHeight: track.getBoundingClientRect().height, plateHeight: plate.getBoundingClientRect().height, border: style.borderWidth, shadow: style.boxShadow, color: mirror ? getComputedStyle(mirror).color : style.color, overlay: mirror ? getComputedStyle(plate, '::before').backgroundColor : style.backgroundColor, selected, plate: getComputedStyle(plate).backgroundColor, track: getComputedStyle(el.closest('.rds-segmented__viewport')).backgroundColor, canvas: getComputedStyle(el.closest('main')).backgroundColor, focus: style.outlineColor, focusWidth: style.outlineWidth, focusOffset: style.outlineOffset, icons: el.querySelectorAll('svg').length, disabled: el.disabled, plateDisabled: plate.hasAttribute('data-disabled') };
       });
-      assert.equal(actual.radius, '8px'); assert.equal(actual.border, '0px'); assert.equal(actual.shadow, 'none'); assert.equal(actual.icons, icons ? 1 : 0);
+      assert.equal(actual.radius, '8px'); assert.equal(actual.border, '0px'); if (reviewState.startsWith('focus')) assert.match(actual.shadow, theme === 'dark' ? /6px -0\.25px/ : /5px -0\.25px/); else assert.equal(actual.shadow, 'none'); assert.equal(actual.icons, icons ? 1 : 0);
       assert.equal(actual.trackHeight, { sm: 32, md: 40, lg: 48 }[size]);
       assert.equal(actual.plateHeight, actual.trackHeight - 8);
       assert.equal(await page.locator('#subject button[aria-pressed="true"]').count(), 1);
@@ -171,7 +172,7 @@ try {
         const bg = over(rgb(actual.overlay), actual.selected ? over(rgb(actual.plate), trackBg) : trackBg);
         const textContrast = ratio(rgb(actual.color), bg);
         if (textContrast < 4.5) findings.push({ ...context, state: reviewState, role: 'text', ratio: Number(textContrast.toFixed(4)), target: 4.5 });
-        if (reviewState.startsWith('focus')) { const focusContrast = ratio(rgb(actual.focus), trackBg); if (focusContrast < 3) findings.push({ ...context, state: reviewState, role: 'focus', ratio: Number(focusContrast.toFixed(4)), target: 3 }); }
+        if (reviewState.startsWith('focus')) { const focusContrast = ratio(over(rgb(actual.focus === 'rgba(0, 0, 0, 0)' ? actual.shadow : actual.focus), trackBg), trackBg); if (focusContrast < 3) findings.push({ ...context, state: reviewState, role: 'focus', ratio: Number(focusContrast.toFixed(4)), target: 3 }); }
       }
       if (reviewState.includes('press')) { await page.mouse.move(950, 800); await page.mouse.up(); }
       cases++;

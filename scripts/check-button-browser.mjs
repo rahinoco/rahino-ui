@@ -186,7 +186,7 @@ try {
         const foreground = composite(rgba(css.color), background);
         const a = luminance(foreground), b = luminance(background);
         const focus = getComputedStyle(node.querySelector('.rds-button__face'), '::after');
-        return { id: parent.dataset.case, radius: paint.borderTopLeftRadius, bg: paint.backgroundColor, fg: css.color, shadow: paint.boxShadow, smoothed: node.dataset.smoothed, controlClip: css.clipPath, focusMask: focus.maskImage, focusWidth: focus.outlineWidth, focusColor: focus.outlineColor, disabled, faceTransition: paint.transitionProperty, controlTransition: css.transitionProperty, scale, controlTransform: css.transform, ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), state };
+        return { id: parent.dataset.case, radius: paint.borderTopLeftRadius, bg: paint.backgroundColor, fg: css.color, shadow: paint.boxShadow, smoothed: node.dataset.smoothed, controlClip: css.clipPath, focusMask: focus.maskImage, focusWidth: focus.outlineWidth, focusShadow: focus.boxShadow, disabled, faceTransition: paint.transitionProperty, controlTransition: css.transitionProperty, scale, controlTransform: css.transform, ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), state };
         });
       }, { state, iconography: ICONOGRAPHY });
       assert.equal(snapshots.length, 540);
@@ -198,7 +198,7 @@ try {
         assert.equal(sample.smoothed, undefined, sample.id + ' native rounding');
         assert.equal(sample.focusMask, 'none', sample.id + ' no shape mask');
         assert.equal(sample.controlClip, 'none', sample.id + ' unclipped native control');
-        if (state === 'focus-visible' && !sample.disabled) assert.notEqual(sample.focusColor, 'rgba(0, 0, 0, 0)', sample.id + ' native focus ring');
+        if (state === 'focus-visible' && !sample.disabled) assert.match(sample.focusShadow, theme === 'dark' ? /6px -0\.25px/ : /5px -0\.25px/, sample.id + ' focus halo');
         assert.equal(sample.radius, sample.id.startsWith('less-') ? '8px' : '12px', sample.id);
         assert.notEqual(sample.bg, '', sample.id + ' missing background');
         assert.notEqual(sample.fg, '', sample.id + ' missing foreground');

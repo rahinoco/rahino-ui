@@ -1,3 +1,5 @@
+:where(.rds-action-menu__item, .rds-action-menu__list) { transition: var(--rds-focus-transition); }
+
 .rds-action-menu__portal {
   display: contents;
 }
@@ -159,7 +161,8 @@
 
 .rds-action-menu__item:focus-visible,
 .rds-action-menu__list:focus-visible {
-  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
+  outline: var(--rds-focus-outline);
+  box-shadow: var(--rds-focus-shadow);
   outline-offset: calc(-1 * var(--rds-focus-ring-width));
 }
 

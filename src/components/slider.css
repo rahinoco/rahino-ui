@@ -134,11 +134,11 @@
   border-radius: var(--rds-radius-24);
   background-color: var(--rds-linear-track-ink);
   box-shadow: var(--rds-shadow-sm);
-  transition: box-shadow var(--rds-slider-duration) var(--rds-motion-easing-standard),
+  transition: var(--rds-focus-transition),
     scale var(--rds-slider-duration) var(--rds-motion-easing-standard);
 }
 
-.rds-slider:not([data-disabled]) .rds-slider__thumb:is(:hover, :focus-visible) .rds-slider__thumb-face,
+.rds-slider:not([data-disabled]) .rds-slider__thumb:hover:not(:focus-visible) .rds-slider__thumb-face,
 .rds-slider__interaction[data-dragging] .rds-slider__thumb[data-pressed] .rds-slider__thumb-face {
   box-shadow: var(--rds-shadow-md);
 }
@@ -146,8 +146,9 @@
 .rds-slider__thumb[data-pressed] .rds-slider__thumb-face { scale: var(--rds-motion-scale-pressed); }
 .rds-slider[data-disabled] .rds-slider__thumb-face { box-shadow: none; }
 
-.rds-slider__thumb:focus-visible .rds-slider__thumb-face {
-  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
+.rds-slider:not([data-disabled]) .rds-slider__thumb:focus-visible .rds-slider__thumb-face {
+  outline: var(--rds-focus-outline);
+  box-shadow: var(--rds-focus-shadow);
   outline-offset: var(--rds-focus-offset);
 }
 

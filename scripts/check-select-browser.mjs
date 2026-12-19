@@ -134,8 +134,9 @@ try {
       assert.equal(css.bg, expected, `${key}: foundation surface`);
       if (stateName !== 'disabled') {
         await control.focus();
+        await field.evaluate(node => Promise.all(node.getAnimations({ subtree: true }).filter(a => a.transitionProperty === 'opacity').map(animation => animation.finished.catch(() => {}))));
         const ring = await field.evaluate(node => { const style = getComputedStyle(node, '::after'); return { opacity: style.opacity, shadow: style.boxShadow, inset: style.inset }; });
-        assert.equal(ring.opacity, '1'); assert(ring.shadow.includes('inset') && ring.shadow.includes('2px')); assert.equal(ring.inset, '0px');
+        assert.equal(ring.opacity, '1'); assert(ring.shadow.includes(theme === 'dark' ? '6px -0.25px' : '5px -0.25px')); assert.equal(ring.inset, '0px');
       } else assert(await control.isDisabled());
       if (!['disabled', 'readonly'].includes(stateName)) {
         await control.click(); assert.equal(await control.getAttribute('aria-expanded'), 'true');

@@ -1,3 +1,4 @@
+:where(.rds-sidebar__row, .rds-sidebar__resize) { transition: var(--rds-focus-transition); }
 /* Share the width transition with child rows without delaying a drag on the resize edge. */
 @property --rds-sidebar-expansion {
   syntax: '<number>';
@@ -331,7 +332,8 @@
 .rds-sidebar__row:active { --rds-sidebar-fill: var(--rds-sidebar-pressed-fill); }
 
 :is(.rds-sidebar__row, .rds-sidebar__resize):focus-visible {
-  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
+  outline: var(--rds-focus-outline);
+  box-shadow: var(--rds-focus-shadow);
   outline-offset: calc(-1 * var(--rds-focus-ring-width));
 }
 

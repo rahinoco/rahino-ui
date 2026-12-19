@@ -121,7 +121,7 @@
     --rds-toggle-paint-x var(--rds-toggle-motion),
     --rds-toggle-paint-radius var(--rds-toggle-motion),
     --rds-toggle-paint-thumb var(--rds-toggle-motion),
-    --rds-toggle-paint-overlay var(--rds-toggle-motion);
+    --rds-toggle-paint-overlay var(--rds-toggle-motion), var(--rds-focus-transition);
 }
 
 .rds-toggle__track:dir(rtl) {
@@ -185,7 +185,8 @@
 .rds-toggle:focus-visible { outline: none; }
 
 .rds-toggle:is(:focus-visible, :where([inert][data-toggle-preview='focus'] *)) .rds-toggle__track {
-  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
+  outline: var(--rds-focus-outline);
+  box-shadow: var(--rds-focus-shadow);
   outline-offset: var(--rds-focus-offset);
 }
 

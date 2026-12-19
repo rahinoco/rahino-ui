@@ -1,3 +1,5 @@
+:where(.rds-radio) { transition: var(--rds-focus-transition); }
+
 .rds-radio {
   --rds-radio-indicator-size: var(--rds-icon-size-md);
   --rds-radio-dot-size: var(--rds-space-100);
@@ -57,7 +59,8 @@
 }
 
 .rds-radio:has(:focus-visible) {
-  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
+  outline: var(--rds-focus-outline);
+  box-shadow: var(--rds-focus-shadow);
   outline-offset: var(--rds-focus-offset);
 }
 

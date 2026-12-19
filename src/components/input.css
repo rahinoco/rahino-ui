@@ -74,7 +74,7 @@
 }
 .rds-input__field::after {
   z-index: 2;
-  box-shadow: inset 0 0 0 var(--rds-focus-ring-width) var(--rds-color-focus-ring);
+  box-shadow: var(--rds-focus-shadow); outline: var(--rds-focus-outline); outline-offset: calc(-1 * var(--rds-focus-ring-width)); transition: opacity var(--rds-focus-duration) var(--rds-focus-easing);
 }
 .rds-input__field:has(> .rds-input__control:focus)::after { opacity: 1; }
 @media (hover: hover) {

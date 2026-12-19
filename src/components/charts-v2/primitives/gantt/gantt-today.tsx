@@ -95,7 +95,7 @@ export function GanttToday({
             : `${label}, ${revealed ? "hide" : "show"} ${revealLabel}`)
         }
         className={cn(
-          "group absolute bottom-2 z-10 flex h-6 cursor-pointer touch-manipulation items-center rounded-full border pr-2.5 pl-1.5 font-medium text-[length:var(--rds-type-caption-sm-font-size)] tabular-nums outline-none transition-[scale] duration-150 ease-out before:absolute before:-inset-2 focus-visible:outline-2 focus-visible:outline-foreground/40 focus-visible:outline-offset-2 active:scale-[0.96]",
+          "group absolute bottom-2 z-10 flex h-6 cursor-pointer touch-manipulation items-center rounded-full border pr-2.5 pl-1.5 font-medium text-[length:var(--rds-type-caption-sm-font-size)] tabular-nums outline-none transition-[scale] duration-150 ease-out before:absolute before:-inset-2 rds-focus active:scale-[0.96]",
           className
         )}
         initial={enter ? { opacity: 0, y: 4 } : false}

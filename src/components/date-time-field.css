@@ -1,3 +1,4 @@
+:where(.rds-wheel__scroll) { transition: var(--rds-focus-transition); }
 /* Segments share the Input surface, control typography, states and focus ring. */
 .rds-segment-field {
   gap: var(--rds-space-50);
@@ -83,7 +84,8 @@
 .rds-wheel__scroll[data-scrollbar] { scrollbar-width: thin; }
 .rds-wheel__scroll[data-inactive] { overflow: hidden; }
 .rds-wheel__scroll:focus-visible {
-  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
+  outline: var(--rds-focus-outline);
+  box-shadow: var(--rds-focus-shadow);
   outline-offset: calc(-1 * var(--rds-focus-ring-width));
 }
 .rds-wheel__option {

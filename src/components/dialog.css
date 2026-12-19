@@ -1,3 +1,4 @@
+:where(.rds-dialog__heading h2, .rds-dialog-choice) { transition: var(--rds-focus-transition); }
 /* Maximum widths for the public dialog sizes. */
 .rds-dialog {
   --rds-dialog-max-inline: 35rem;
@@ -159,7 +160,8 @@ main:has(.rds-dialog:modal) {
 }
 
 .rds-dialog__heading h2:focus-visible {
-  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
+  outline: var(--rds-focus-outline);
+  box-shadow: var(--rds-focus-shadow);
   outline-offset: var(--rds-focus-offset);
 }
 
@@ -269,6 +271,7 @@ main:has(.rds-dialog:modal) {
 }
 
 .rds-dialog-choice:focus-visible {
-  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
+  outline: var(--rds-focus-outline);
+  box-shadow: var(--rds-focus-shadow);
   outline-offset: var(--rds-focus-offset);
 }

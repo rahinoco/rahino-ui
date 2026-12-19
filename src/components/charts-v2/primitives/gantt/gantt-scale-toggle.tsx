@@ -93,7 +93,7 @@ export function GanttScaleToggle({
           <button
             aria-pressed={pressed}
             className={cn(
-              "relative h-6 cursor-pointer touch-manipulation rounded-full px-3 font-medium text-[length:var(--rds-type-caption-sm-font-size)] outline-none transition-[color,scale] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-foreground/40 focus-visible:outline-offset-2 active:scale-[0.96]",
+              "relative h-6 cursor-pointer touch-manipulation rounded-full px-3 font-medium text-[length:var(--rds-type-caption-sm-font-size)] outline-none transition-[color,scale] duration-150 ease-out rds-focus active:scale-[0.96]",
               pressed
                 ? "text-[color:var(--chart-foreground)]"
                 : "text-[color:var(--chart-label)] hover:text-[color:var(--chart-foreground)]"

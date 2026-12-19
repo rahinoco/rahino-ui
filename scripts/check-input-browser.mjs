@@ -72,12 +72,12 @@ try {
     }
     const fields = page.locator('[data-case] input:not(:disabled)');
     for (let i = 0; i < await fields.count(); i++) {
-      await fields.nth(i).focus();
+      await fields.nth(i).focus(); await settle();
       const focus = await fields.nth(i).evaluate(input => {
         const field = input.parentElement, css = getComputedStyle(field, '::after');
         return { ring: css.boxShadow, inset: css.inset, opacity: css.opacity, height: field.getBoundingClientRect().height, outline: getComputedStyle(input).outlineWidth };
       });
-      assert(focus.ring.includes('2px inset')); assert.equal(focus.inset, '0px'); assert.equal(focus.opacity, '1'); assert.equal(focus.outline, '0px');
+      assert(focus.ring.includes(theme === 'dark' ? '6px -0.25px' : '5px -0.25px')); assert.equal(focus.inset, '0px'); assert.equal(focus.opacity, '1'); assert.equal(focus.outline, '0px');
     }
     const icon = page.locator('[data-case="md/icon"] .rds-input__icon');
     for (const size of Object.keys(sizes)) {
@@ -125,6 +125,7 @@ try {
       const initialArtwork = await svg.evaluate(node => node.innerHTML);
       await button.focus(); await page.keyboard.press('Enter');
       assert.equal(Number(await page.locator('#icon-actions').textContent()), count + 1);
+      await settle();
       assert.equal(await wrapper.evaluate(node => getComputedStyle(node, '::after').opacity), '1');
       assert.equal(await button.getAttribute('aria-pressed'), null); assert.equal(await button.getAttribute('data-pressed'), null);
       if (kind === 'changing') {
@@ -214,5 +215,5 @@ try {
   await touch.close();
   assert.deepEqual(errors, []);
   fs.writeFileSync(path.join(output, 'results.json'), JSON.stringify({ samples, status: 'behavior-checked; human state approval pending', boundaryContrast: 'sunken/canvas remains an explicit review limitation' }, null, 2));
-  console.log(`PASS: ${samples.length} input size/state/theme/contrast/direction combinations, inset focus, hover, native behavior, accessible descriptions, adornments, reduced motion, forced colors and 320px layout.`);
+  console.log(`PASS: ${samples.length} input size/state/theme/contrast/direction combinations, focus halo, hover, native behavior, accessible descriptions, adornments, reduced motion, forced colors and 320px layout.`);
 } finally { await browser.close(); }

@@ -183,7 +183,7 @@
   font-variant-numeric: inherit;
   cursor: pointer;
   transition: background-color var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard),
-    color var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard);
+    color var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard), var(--rds-focus-transition);
 }
 
 .rds-calendar__day--outside {
@@ -291,7 +291,8 @@
 }
 
 .rds-calendar__day-button:focus-visible {
-  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
+  outline: var(--rds-focus-outline);
+  box-shadow: var(--rds-focus-shadow);
   outline-offset: calc(-1 * var(--rds-focus-ring-width));
 }
 

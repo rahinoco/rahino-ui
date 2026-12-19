@@ -1,3 +1,5 @@
+:where(.rds-chart__plot) { transition: var(--rds-focus-transition); }
+
 .rds-chart {
   --recipe-chart-row-min: var(--rds-space-750);
   display: grid;
@@ -68,7 +70,8 @@
 }
 
 .rds-chart__plot:has(.rds-chart__navigator:focus-visible) {
-  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
+  outline: var(--rds-focus-outline);
+  box-shadow: var(--rds-focus-shadow);
   outline-offset: var(--rds-focus-offset);
   border-radius: var(--rds-radius-4);
 }

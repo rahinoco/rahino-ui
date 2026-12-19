@@ -1,3 +1,4 @@
+import { focusCss } from './focus.ts';
 import contextPolicy from './canonical/master-tokens/context-policy.json' with { type: 'json' };
 import { BUTTON_FOCUS, CONTROL_SIZE, DENSITY, FOCUS, ICON_SIZE, ICON_STROKE, LAYER, SPACE_ROLE, SPACING } from './metrics.ts';
 import { FONT_FILES, FONT_WEIGHT, TYPE_ROLES } from './type.ts';
@@ -139,7 +140,7 @@ export function renderFoundationsCss(canonicalCss = '', modes: Record<'light' | 
     ':root { --rds-density-padding: ' + DENSITY.regular.padding + '; --rds-density-group-gap: ' + DENSITY.regular.groupGap + '; --rds-density-row-min: ' + DENSITY.regular.rowMin + '; --rds-density-cell-block: ' + DENSITY.regular.cellBlock + '; --rds-density-action-gap: ' + DENSITY.regular.actionGap + '; --rds-layout-page-gutter: var(--rds-layout-grid-narrow-margin); }',
     '@media (min-width: 48rem) { :root { --rds-layout-page-gutter: var(--rds-layout-grid-medium-margin); } }',
     '@media (min-width: 64rem) { :root { --rds-layout-page-gutter: var(--rds-layout-grid-wide-margin); } }',
-    '.rds-focus:focus-visible { outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring); outline-offset: var(--rds-focus-offset); }',
+    focusCss,
     '.rds-presentation, .rds-presentation-strong { background-color: var(--rds-color-surface-canvas); }',
     '@media (prefers-reduced-motion: reduce) { .rds-motion { animation: none; transition: none; } }',
     '@media (forced-colors: active) { .rds-stage { color: CanvasText; background: Canvas; } .rds-focus:focus-visible { outline-color: Highlight; } }',

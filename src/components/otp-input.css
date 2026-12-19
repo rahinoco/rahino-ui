@@ -26,7 +26,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .rds-otp-input__slot:where(:not([data-reduce-motion='on'] *)) {
-    transition: background-color var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard);
+    transition: background-color var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard), var(--rds-focus-transition);
   }
 }
 
@@ -78,7 +78,8 @@
   color: var(--rds-color-interaction-selected-fg);
 }
 .rds-otp-input__field:where(:not([data-verified])):focus-within .rds-otp-input__slot[data-active] {
-  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
+  outline: var(--rds-focus-outline);
+  box-shadow: var(--rds-focus-shadow);
   outline-offset: calc(-1 * var(--rds-focus-ring-width));
 }
 

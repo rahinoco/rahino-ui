@@ -27,7 +27,7 @@
   text-align: start;
   cursor: pointer;
   box-shadow: none;
-  transition: background-color var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard);
+  transition: background-color var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard), var(--rds-focus-transition);
 }
 .rds-checkbox__box {
   position: relative;
@@ -77,7 +77,7 @@
 .rds-checkbox[data-pressed='true']:not(:disabled) .rds-checkbox__box::before { background: var(--rds-color-interaction-neutral-pressed); opacity: 1; }
 .rds-checkbox[data-selected='true'][data-pressed='true']:not(:disabled) { --rds-checkbox-fill: var(--rds-color-action-brand-bg-pressed); }
 .rds-checkbox[data-selected='true'] .rds-checkbox__box::before { content: none; }
-.rds-checkbox:focus-visible { outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring); outline-offset: var(--rds-space-50); }
+.rds-checkbox:focus-visible { outline: var(--rds-focus-outline); box-shadow: var(--rds-focus-shadow); outline-offset: var(--rds-space-50); }
 .rds-checkbox[data-type='item'], .rds-checkbox[data-type='item-desc'] {
   --rds-checkbox-container: var(--rds-color-surface-subtle);
   inline-size: 100%;

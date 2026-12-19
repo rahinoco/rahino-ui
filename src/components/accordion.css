@@ -38,7 +38,7 @@
   color: inherit;
   text-align: start;
   cursor: pointer;
-  transition: background-color var(--rds-accordion-duration) var(--rds-accordion-easing);
+  transition: background-color var(--rds-accordion-duration) var(--rds-accordion-easing), var(--rds-focus-transition);
 }
 
 .rds-accordion__trigger:disabled {
@@ -57,7 +57,8 @@
 }
 
 .rds-accordion__trigger:focus-visible {
-  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
+  outline: var(--rds-focus-outline);
+  box-shadow: var(--rds-focus-shadow);
   outline-offset: calc(-1 * var(--rds-focus-ring-width));
 }
 

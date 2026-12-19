@@ -336,15 +336,20 @@
 }
 
 /* Anchor the ring to the hover paint while keeping the full hit target. */
-:is(.rds-button, .rds-pill):focus-visible > :is(.rds-button__face, .rds-pill__face)::after {
+:is(.rds-button, .rds-pill) > :is(.rds-button__face, .rds-pill__face)::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  outline: var(--rds-focus-ring-width) solid var(--rds-button-face-focus-color, var(--rds-color-focus-ring));
+  opacity: 0;
+  transition: opacity var(--rds-focus-duration) var(--rds-focus-easing);
+  outline: var(--rds-focus-outline);
+  box-shadow: var(--rds-focus-shadow);
   outline-offset: var(--rds-button-face-focus-offset, var(--rds-space-50));
   pointer-events: none;
 }
+
+:is(.rds-button, .rds-pill):focus-visible > :is(.rds-button__face, .rds-pill__face)::after { opacity: 1; }
 
 .rds-button__label {
   min-width: 0;

@@ -1,3 +1,4 @@
+:where([data-slot='cascader-trigger'], [data-slot='cascader-chips'], [data-slot='cascader-chip'], [data-slot='cascader-action'], [data-slot='cascader-submenu-trigger']) { transition: var(--rds-focus-transition); }
 /* Cascader recipe. The trigger uses SelectField, the editor uses Input. */
 :is(
   [data-slot='cascader-panel'],
@@ -144,8 +145,8 @@
   [data-slot='cascader-chip']
 ):focus-visible,
 [data-slot='cascader-chips']:focus-within {
-  outline: none;
-  box-shadow: inset 0 0 0 var(--rds-focus-ring-width) var(--rds-color-focus-ring);
+  outline: var(--rds-focus-outline);
+  box-shadow: var(--rds-focus-shadow);
 }
 :is([data-slot='cascader-list-shell'], [data-slot='cascader-columns']) {
   display: flex;
@@ -201,7 +202,7 @@
   text-align: start;
   user-select: none;
   cursor: pointer;
-  transition: background-color var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard);
+  transition: background-color var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard), var(--rds-focus-transition);
 }
 :is(
   button[data-slot='cascader-item'],
