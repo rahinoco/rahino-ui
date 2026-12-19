@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "../motion-recipe";
 import { useEffect, useState } from "react";
 
 /**
@@ -7,7 +8,7 @@ import { useEffect, useState } from "react";
  * gaps between adjacent targets (heatmap cells, choropleth features) so the
  * panel springs to the next target instead of fading out and back in.
  */
-export const TOOLTIP_HIDE_DELAY_MS = 120;
+export const TOOLTIP_HIDE_DELAY_MS = motionSettings.tooltipHideMs;
 
 /**
  * Delays showing (`showDelay`) and hiding (`hideDelay`) hover tooltip data.
@@ -20,7 +21,7 @@ export const TOOLTIP_HIDE_DELAY_MS = 120;
 export function useDelayedTooltipData<T>(
   tooltipData: T | null,
   showDelay = 0,
-  hideDelay = TOOLTIP_HIDE_DELAY_MS
+  hideDelay: number = TOOLTIP_HIDE_DELAY_MS
 ): T | null {
   const [displayData, setDisplayData] = useState<T | null>(null);
   const [prevTooltipData, setPrevTooltipData] = useState<T | null>(null);

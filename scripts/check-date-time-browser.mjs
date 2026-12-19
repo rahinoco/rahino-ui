@@ -103,11 +103,13 @@ try {
   assert.equal(await year.evaluate(el => getComputedStyle(el).textDecorationLine), 'none');
   await popup.locator('button[data-day]').filter({hasText:/^17$/}).first().click({timeout:3000});
   assert.equal((await state()).d, '2026-02-17');
-  assert.equal(await popup.count(), 0);
+  assert.equal(await popup.getAttribute('data-phase'), 'selected');
+  assert(await popup.locator('[data-selected-single="true"]').first().isVisible());
+  await popup.waitFor({state:'detached', timeout:3000});
   await year.press('Alt+ArrowDown');
   assert(await popup.evaluate(el => el.contains(document.activeElement)));
   await page.keyboard.press('Escape');
-  assert.equal(await popup.count(), 0);
+  await popup.waitFor({state:'detached', timeout:3000});
   await page.locator('#date [data-segment=month]').fill('01');
   await page.locator('#date [aria-haspopup="dialog"]').click();
   assert(await popup.locator('button[data-day]:disabled').count() > 0);
@@ -115,7 +117,8 @@ try {
   await page.locator('#jalali input').first().click();
   await page.locator('#jalali [role=dialog] button[data-day][data-selected-single="true"]').waitFor({timeout:3000});
   await page.locator('#input input').click();
-  assert.equal(await page.locator('[role=dialog]').count(), 0);
+  assert.equal(await page.locator('[role=dialog]:not([inert])').count(), 0);
+  await page.locator('[role=dialog]').first().waitFor({state:'detached', timeout:3000});
   await page.locator('#time [data-segment=hour]').fill('02');
   await page.locator('#time [data-segment=minute]').fill('30');
   await page.locator('#time [data-segment=second]').fill('15');

@@ -22,7 +22,7 @@
 .rds-card__spotlight-position {
   position: absolute;
   inset: 0;
-  transform: var(--recipe-card-spotlight-fixed);
+  transform: translate3d(50%, 50%, 0);
 }
 
 .rds-card__spotlight-light {
@@ -46,10 +46,7 @@
 
   .rds-card__spotlight-position {
     transition: transform calc(var(--rds-motion-duration-feedback) * var(--recipe-card-spotlight-time-factor)) var(--rds-motion-easing-standard);
-  }
-
-  .rds-card__spotlight[data-cursor] .rds-card__spotlight-position {
-    transform: var(--recipe-card-spotlight-pointer, var(--recipe-card-spotlight-fixed));
+    transform: var(--recipe-card-spotlight-pointer, translate3d(50%, 50%, 0));
   }
 }
 

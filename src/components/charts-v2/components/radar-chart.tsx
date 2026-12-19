@@ -1,4 +1,5 @@
 "use client";
+import { ChartSpotlightLayer } from "../../ChartSpotlight";
 
 import "../charts.css";
 import { DEFAULT_ANIMATION_DURATION_MS } from "../primitives/animation";
@@ -384,6 +385,7 @@ function RadarChartInner({
           )}
         </g>
       </svg>
+      <ChartSpotlightLayer seriesColor={getColor(hoveredIndex ?? 0)} />
     </RadarProvider>
   );
 }

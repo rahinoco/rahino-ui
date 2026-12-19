@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "../motion-recipe";
 import { m } from "framer-motion";
 import { createPortal } from "react-dom";
 import { cn } from "../../../../lib/cn";
@@ -114,8 +115,8 @@ export function GanttToday({
           boxShadow: "0 1px 2px rgb(0 0 0 / 0.12)",
         }}
         transition={{
-          duration: 0.4,
-          ease: [0.23, 1, 0.32, 1],
+          duration: motionSettings.todayEnter,
+          ease: [...motionSettings.settleEase],
           delay: enter ? 0.5 : 0,
         }}
         type="button"

@@ -39,11 +39,12 @@ export function DateField({ value, defaultValue, onChange, calendar = 'jalali', 
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const popupId = useId();
-  const [opened, setOpened] = useState(false);
+  const [phase, setPhase] = useState<'closed' | 'open' | 'selected' | 'closing'>('closed');
   const [month, setMonth] = useState<Date>();
   const focusGrid = useRef(false);
   const blocked = props.disabled || props.readOnly;
-  const expanded = opened && !blocked;
+  const expanded = phase === 'open' && !blocked;
+  const mounted = phase !== 'closed' && !blocked;
   const title = fa ? 'انتخاب تاریخ' : 'Choose date';
 
   function focusDay() {
@@ -62,17 +63,27 @@ export function DateField({ value, defaultValue, onChange, calendar = 'jalali', 
     const initial = selected ?? new Date();
     setMonth(dateWithin(initial, minDate, maxDate) ? initial : minDate && !dateWithin(initial, minDate) ? minDate : maxDate);
     focusGrid.current = keyboard;
-    setOpened(true);
+    setPhase('open');
   }
-  function close() {
-    setOpened(false);
+  function close(selectedDay = false) {
+    setPhase(selectedDay ? 'selected' : 'closing');
     trigger.current?.focus({ preventScroll: true });
   }
   useLayoutEffect(() => {
-    if (blocked) setOpened(false);
+    if (blocked) setPhase('closed');
+    if (!mounted || expanded) return;
+    let cancelled = false;
+    const animations = panel.current?.getAnimations() ?? [];
+    Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+      if (!cancelled) setPhase('closed');
+    });
+    return () => { cancelled = true; };
+  }, [mounted, expanded, blocked]);
+
+  useLayoutEffect(() => {
     const popup = panel.current;
     const anchor = trigger.current?.closest<HTMLElement>('.rds-date-field');
-    if (!expanded || !popup || !anchor) return;
+    if (!mounted || !popup || !anchor) return;
     popup.showPopover();
     const position = () => {
       const field = anchor.getBoundingClientRect();
@@ -88,28 +99,36 @@ export function DateField({ value, defaultValue, onChange, calendar = 'jalali', 
       popup.style.top = `${up ? field.top - gap - popup.offsetHeight : field.bottom + gap}px`;
     };
     const stop = observeFloatingPosition(anchor, popup, position);
+    return () => {
+      stop();
+      if (popup.matches(':popover-open')) popup.hidePopover();
+    };
+  }, [mounted]);
+
+  useLayoutEffect(() => {
+    const popup = panel.current;
+    const anchor = trigger.current?.closest<HTMLElement>('.rds-date-field');
+    if (!expanded || !popup || !anchor) return;
     const outside = (event: Event) => {
-      if (event.target instanceof Node && !anchor.contains(event.target)) setOpened(false);
+      if (event.target instanceof Node && !anchor.contains(event.target)) setPhase('closing');
     };
     const escape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       event.preventDefault();
       event.stopPropagation();
       if (popup.contains(document.activeElement)) close();
-      else setOpened(false);
+      else setPhase('closing');
     };
     document.addEventListener('pointerdown', outside, true);
     document.addEventListener('focusin', outside, true);
     document.addEventListener('keydown', escape, true);
     if (focusGrid.current) focusDay();
     return () => {
-      stop();
       document.removeEventListener('pointerdown', outside, true);
       document.removeEventListener('focusin', outside, true);
       document.removeEventListener('keydown', escape, true);
-      if (popup.matches(':popover-open')) popup.hidePopover();
     };
-  }, [expanded, blocked]);
+  }, [expanded]);
 
   function change(next: SegmentDraft) {
     setDraft(next);
@@ -129,12 +148,12 @@ export function DateField({ value, defaultValue, onChange, calendar = 'jalali', 
         <CalendarDays aria-hidden="true" />
       </IconButton>
     </span>
-    {expanded && <div ref={panel} id={popupId} popover="manual" role="dialog" aria-label={title}
+    {mounted && <div inert={!expanded} data-phase={phase} ref={panel} id={popupId} popover="manual" role="dialog" aria-label={title}
       className="rds-date-field__popup rds-scroll" dir={calendar === 'jalali' ? 'rtl' : 'ltr'}>
       <Calendar mode="single" required calendar={calendar} numerals={props.numerals} month={month}
         onMonthChange={setMonth} selected={selected} startMonth={minDate} endMonth={maxDate}
         disabled={day => !dateWithin(day, minDate, maxDate)}
-        onSelect={day => { change(serialize(day)); close(); }} />
+        onSelect={day => { change(serialize(day)); close(true); }} />
     </div>}
   </>;
   return <SegmentField {...props} picker={{ open, content }} onValidationChange={onValidationChange}

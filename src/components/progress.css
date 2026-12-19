@@ -73,6 +73,20 @@
   --rds-progress-status-ink: var(--rds-color-surface-sunken);
 }
 
+.rds-progress-state__pulse { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .rds-progress-state__pulse:where(:not([data-reduce-motion='on'] *)) {
+    transform-origin: center;
+    animation: rds-progress-pulse var(--rds-motion-duration-dissolve) var(--rds-motion-easing-standard) infinite alternate;
+  }
+}
+
+@keyframes rds-progress-pulse {
+  from { opacity: 0; transform: scale(var(--rds-motion-scale-pressed)); }
+  to { opacity: 1; transform: scale(var(--rds-motion-scale-rest)); }
+}
+
 .rds-progress-state[data-tone='brand'] {
   --rds-progress-status-ink: var(--rds-color-brand-fg);
 }

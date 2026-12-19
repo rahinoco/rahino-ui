@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "./motion-recipe";
 import { m } from "framer-motion";
 import { useId, useMemo } from "react";
 import { chartCssVars, useChartStable } from "./chart-context";
@@ -61,7 +62,7 @@ interface WeekendRect {
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const ENTER_FADE_MS = 420;
+const ENTER_FADE_MS = motionSettings.layerFadeMs;
 
 /** Center bands on midnight-anchored columns; noon-anchored columns already sit mid-day. */
 function resolveAutoAlign(

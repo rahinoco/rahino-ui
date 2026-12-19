@@ -1,5 +1,6 @@
 "use client";
 
+import { chartMotion, motionSettings } from "../motion-recipe";
 import {
   AnimatePresence,
   type AnimationPlaybackControls,
@@ -93,8 +94,7 @@ export const TOOLTIP_PANEL_INNER_CLASS_NAME = "rds-charts-v2__tooltip-inner";
 /** Panel scale/fade-in on show. */
 const PANEL_ENTRANCE_SPRING = {
   type: "spring",
-  stiffness: 300,
-  damping: 25,
+  ...motionSettings.panelEnter,
 } as const;
 
 /**
@@ -104,8 +104,7 @@ const PANEL_ENTRANCE_SPRING = {
  */
 const PANEL_SIZE_SPRING = {
   type: "spring",
-  stiffness: 500,
-  damping: 45,
+  ...motionSettings.panelSize,
 } as const;
 
 /** Layout sizes (unaffected by transforms) of the panel and its clip box. */
@@ -775,7 +774,7 @@ function TooltipBoxInner({
       initial={{ opacity: 0 }}
       ref={tooltipRef}
       style={{ left: finalLeft, top: finalTop }}
-      transition={{ duration: 0.1 }}
+      transition={{ duration: chartMotion.tooltipFade }}
     >
       <TooltipPanel
         // Positions jump in the static path (a re-render mid-commit), which a

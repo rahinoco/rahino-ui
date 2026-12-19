@@ -130,52 +130,10 @@
   pointer-events: none;
 }
 
-.rds-chart__paths, .rds-chart__spotlight { overflow: hidden; }
+.rds-chart__paths { overflow: hidden; }
 .rds-chart:dir(rtl) :is(.rds-chart__paths, .rds-chart__spotlight) { scale: -1 1; }
 
-.rds-chart__spotlight {
-  --recipe-spotlight-color: var(--recipe-chart-series-color);
-  --recipe-chart-spotlight-enter: var(--rds-motion-duration-reveal);
-  --recipe-chart-spotlight-track: var(--rds-motion-duration-feedback);
-  --recipe-chart-spotlight-exit: var(--rds-motion-duration-conceal);
-}
-
 .rds-chart__spotlight + .rds-chart__guides { position: relative; }
-
-.rds-chart__spotlight-light { opacity: 0; }
-.rds-chart__spotlight-light[data-active] { opacity: 1; }
-.rds-chart__spotlight-light[data-active][data-intensity='soft'] { opacity: var(--rds-opacity-data-spotlight-soft); }
-.rds-chart__spotlight-position { transform-box: view-box; }
-
-.rds-chart__spotlight-beam {
-  r: clamp(var(--rds-space-900), 42%, var(--rds-size-data-spotlight-max));
-  scale: var(--rds-motion-scale-subtle);
-}
-
-.rds-chart__spotlight-light[data-active] .rds-chart__spotlight-beam { scale: var(--rds-motion-scale-rest); }
-.rds-chart__spotlight-halo { r: var(--rds-space-350); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .rds-chart__spotlight-light {
-    transition: opacity var(--recipe-chart-spotlight-exit) var(--rds-motion-easing-exit);
-  }
-
-  .rds-chart__spotlight-light[data-active] {
-    transition: opacity var(--recipe-chart-spotlight-enter) var(--rds-motion-easing-enter);
-  }
-
-  .rds-chart__spotlight-position[data-moving] {
-    transition: transform var(--recipe-chart-spotlight-track) var(--rds-motion-easing-standard);
-  }
-
-  .rds-chart__spotlight[data-tracking] stop {
-    transition: stop-color var(--recipe-chart-spotlight-track) var(--rds-motion-easing-standard);
-  }
-
-  .rds-chart__spotlight-beam {
-    transition: scale var(--recipe-chart-spotlight-enter) var(--rds-motion-easing-enter);
-  }
-}
 
 .rds-chart__stroke {
   fill: none;
@@ -256,7 +214,6 @@
 .rds-chart__state > * { grid-row: 1 / -1; }
 
 @media (forced-colors: active) {
-  .rds-chart__spotlight { display: none; }
   .rds-chart__stroke { stroke: CanvasText; }
   .rds-chart__area { fill: none; }
   .rds-chart__dot { background: CanvasText; forced-color-adjust: none; }

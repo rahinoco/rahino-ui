@@ -1,3 +1,4 @@
+import { motionSettings } from "./motion-recipe";
 /** Consumer-facing fetch / display status on time-series charts. */
 export type ChartStatus = "loading" | "ready";
 
@@ -22,7 +23,7 @@ export type ChartPhase =
 export const DEFAULT_CHART_STATUS: ChartStatus = "ready";
 
 /** Default Y-domain tween when transitioning loading ↔ ready (ms). */
-export const DEFAULT_Y_DOMAIN_TWEEN_MS = 500;
+export const DEFAULT_Y_DOMAIN_TWEEN_MS = motionSettings.dataUpdateMs;
 
 /** Relative domain delta below which Y tween may be skipped (see plan). */
 export const Y_DOMAIN_TWEEN_SKIP_THRESHOLD = 0.02;

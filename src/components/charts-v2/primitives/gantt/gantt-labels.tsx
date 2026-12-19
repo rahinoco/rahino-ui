@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "../motion-recipe";
 import { m } from "framer-motion";
 import type { ReactNode } from "react";
 import { cn } from "../../../../lib/cn";
@@ -42,8 +43,8 @@ export function GanttLabels<T = Record<string, unknown>>({
           key={row.id}
           style={{ height: rowHeight }}
           transition={{
-            duration: 0.5,
-            delay: 0.1 + ganttStaggerIndex(index, rowWindow) * 0.035,
+            duration: motionSettings.labelEnter,
+            delay: motionSettings.labelDelay + ganttStaggerIndex(index, rowWindow) * motionSettings.rowStagger,
           }}
         >
           {children ? (

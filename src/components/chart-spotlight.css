@@ -1,0 +1,55 @@
+.rds-chart__spotlight {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  pointer-events: none;
+  --recipe-chart-spotlight-enter: var(--rds-motion-duration-reveal);
+  --recipe-chart-spotlight-track: var(--rds-motion-duration-feedback);
+  --recipe-chart-spotlight-exit: var(--rds-motion-duration-conceal);
+}
+
+
+
+.rds-chart__spotlight-light { opacity: 0; }
+.rds-chart__spotlight-light[data-active] { opacity: 1; }
+.rds-chart__spotlight-light[data-active][data-intensity='soft'] { opacity: var(--rds-opacity-data-spotlight-soft); }
+.rds-chart__spotlight-position { transform-box: view-box; }
+
+.rds-chart__spotlight-beam {
+  r: var(--rds-space-700);
+  scale: var(--rds-motion-scale-subtle);
+}
+
+.rds-chart__spotlight-light[data-active] .rds-chart__spotlight-beam { scale: var(--rds-motion-scale-rest); }
+.rds-chart__spotlight-core { r: var(--rds-space-300); }
+.rds-chart__spotlight-light[data-intensity='soft'] .rds-chart__spotlight-beam { r: var(--rds-space-600); }
+.rds-compact-chart .rds-chart__spotlight-beam { r: var(--rds-space-600); }
+.rds-compact-chart .rds-chart__spotlight-light[data-intensity='soft'] .rds-chart__spotlight-beam { r: var(--rds-space-500); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rds-chart__spotlight-light {
+    transition: opacity var(--recipe-chart-spotlight-exit) var(--rds-motion-easing-exit);
+  }
+
+  .rds-chart__spotlight-light[data-active] {
+    transition: opacity var(--recipe-chart-spotlight-enter) var(--rds-motion-easing-enter);
+  }
+
+  .rds-chart__spotlight-position[data-moving] {
+    transition: transform var(--recipe-chart-spotlight-track) var(--rds-motion-easing-standard);
+  }
+
+  .rds-chart__spotlight[data-tracking] stop {
+    transition: stop-color var(--recipe-chart-spotlight-track) var(--rds-motion-easing-standard);
+  }
+
+  .rds-chart__spotlight-beam {
+    transition: scale var(--recipe-chart-spotlight-enter) var(--rds-motion-easing-enter);
+  }
+}
+[data-reduce-motion="on"] .rds-chart__spotlight * { transition: none; }
+@media (forced-colors: active) {
+  .rds-chart__spotlight { display: none; }
+}

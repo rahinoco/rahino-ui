@@ -1,5 +1,6 @@
 "use client";
 
+import { chartMotion } from "../motion-recipe";
 import {
   AnimatePresence,
   domAnimation,
@@ -217,7 +218,7 @@ function CursorTooltipPanel({
       initial={{ opacity: 0 }}
       ref={panelRef}
       style={{ x, y }}
-      transition={{ duration: 0.1 }}
+      transition={{ duration: chartMotion.tooltipFade }}
     >
       <TooltipPanel
         animateSize={animateSize && !reducedMotion}

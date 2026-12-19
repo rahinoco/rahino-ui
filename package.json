@@ -53,6 +53,7 @@
     "test:color-resolver": "node scripts/check-color-resolver.mjs",
     "test:color-resolver:browser": "node scripts/check-color-resolver-browser.cjs",
     "test:select": "node scripts/check-select-browser.mjs",
+    "test:cascader": "node scripts/check-cascader-data.mjs && node scripts/check-cascader-browser.mjs",
     "test:calendar": "node scripts/calendar-behavior.mjs && node scripts/check-calendar-browser.mjs",
     "test:date-time": "node scripts/check-date-time-browser.mjs"
   },
@@ -61,9 +62,12 @@
     "react-dom": "^19.0.0"
   },
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
     "@number-flow/react": "^0.6.2",
+    "@radix-ui/react-slot": "^1.5.4",
     "@tanstack/match-sorter-utils": "8.19.4",
     "@tanstack/react-table": "8.21.3",
+    "@tanstack/react-virtual": "^3.15.4",
     "clsx": "^2.1.1",
     "d3-array": "^3.2.5",
     "d3-scale": "^4.0.3",

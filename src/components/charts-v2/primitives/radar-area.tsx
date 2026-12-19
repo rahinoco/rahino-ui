@@ -1,5 +1,6 @@
 "use client";
 
+import { chartMotion, motionSettings } from "./motion-recipe";
 import type { MotionValue } from "framer-motion";
 import { m, useTransform } from "framer-motion";
 import { memo, useEffect, useMemo } from "react";
@@ -63,7 +64,7 @@ const RadarPoint = memo(function RadarPoint({
       <m.circle
         animate={{ r: isHovered ? 6 : 4 }}
         initial={false}
-        transition={animate ? { type: "spring", stiffness: 300, damping: 20 } : { duration: 0 }}
+        transition={animate ? { type: "spring", ...chartMotion.radarPoint } : { duration: 0 }}
         cx={target.x}
         cy={target.y}
         fill={color}
@@ -87,7 +88,7 @@ const RadarPoint = memo(function RadarPoint({
       stroke={radarCssVars.background}
       strokeWidth={2}
       transition={{
-        r: { type: "spring", stiffness: 300, damping: 20 },
+        r: { type: "spring", ...chartMotion.radarPoint },
       }}
     />
   );
@@ -193,7 +194,7 @@ export const RadarArea = memo(function RadarArea({
       style={{ transformOrigin: "0px 0px", cursor: "pointer" }}
       transition={{
         opacity: { duration: animate ? 0.15 : 0 },
-        scale: { type: "spring", stiffness: 400, damping: 25 },
+        scale: { type: "spring", ...chartMotion.markEmphasis },
       }}
     >
       {isStatic ? (
@@ -226,8 +227,8 @@ export const RadarArea = memo(function RadarArea({
               showGlow && isHovered ? `drop-shadow(0 0 12px ${color})` : "none",
           }}
           transition={{
-            fillOpacity: { duration: 0.2 },
-            strokeWidth: { duration: 0.2 },
+            fillOpacity: { duration: motionSettings.radarEmphasis },
+            strokeWidth: { duration: motionSettings.radarEmphasis },
           }}
         />
       )}

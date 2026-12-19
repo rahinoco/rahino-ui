@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { DURATION } from '../foundations/canonical/Motion';
 import { ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react';
 import {
   DateLib,
@@ -237,7 +238,12 @@ function Calendar({
   const resolvedDir: 'rtl' | 'ltr' =
     dir === 'rtl' || dir === 'ltr' ? dir : calendar === 'jalali' ? 'rtl' : 'ltr';
 
-  const [view, setView] = React.useState<CalendarView>('days');
+  const [view, updateView] = React.useState<CalendarView>('days');
+  const [hasNavigated, setHasNavigated] = React.useState(false);
+  function setView(next: CalendarView) {
+    setHasNavigated(true);
+    updateView(next);
+  }
   const captionToRestore = React.useRef<'months' | 'years' | null>(null);
   const monthCaptionRef = React.useRef<HTMLButtonElement | HTMLAnchorElement>(null);
   const yearCaptionRef = React.useRef<HTMLButtonElement | HTMLAnchorElement>(null);
@@ -312,7 +318,7 @@ function Calendar({
     [endMonth, anchorYear, calendar, timeZone],
   );
 
-  const rootClassName = cn('rds-calendar', className);
+  const rootClassName = cn('rds-calendar', hasNavigated && 'rds-calendar--transition', className);
 
   const mergedClassNames = {
     ...classNames,
@@ -565,7 +571,7 @@ function Calendar({
   if (captionLayout === 'panel' && view !== 'days') {
     return (
       <CalendarPickerPanel
-        key={month.getTime()}
+        key={view + month.getTime()}
         view={view}
         month={month}
         calendar={calendar}
@@ -676,7 +682,16 @@ function CalendarPickerPanel({
   onSwitchView: (view: CalendarView) => void;
   onPick: (date: Date) => void;
 }) {
+  const [pending, setPending] = React.useState<Date>();
   const current = calendarParts(month, calendar, timeZone);
+  const highlighted = pending ? calendarParts(pending, calendar, timeZone) : current;
+  const pickRef = React.useRef(onPick);
+  React.useLayoutEffect(() => { pickRef.current = onPick; }, [onPick]);
+  React.useEffect(() => {
+    if (!pending) return;
+    const timer = window.setTimeout(() => pickRef.current(pending), parseFloat(DURATION.feedback));
+    return () => window.clearTimeout(timer);
+  }, [pending]);
   const titleRef = React.useRef<HTMLButtonElement | HTMLAnchorElement>(null);
   React.useEffect(() => {
     titleRef.current?.focus({ preventScroll: true });
@@ -731,6 +746,7 @@ function CalendarPickerPanel({
     : yearPageStart + YEARS_PER_PAGE <= bounds.last;
 
   const step = (direction: -1 | 1) => {
+    setPending(undefined);
     if (isMonths) {
       setPageYear((year) =>
         Math.min(Math.max(year + direction, bounds.first), bounds.last),
@@ -829,7 +845,7 @@ function CalendarPickerPanel({
               const isOutOfBounds =
                 monthIndex < bounds.firstIndex || monthIndex > bounds.lastIndex;
               const isCurrent =
-                index + 1 === current.month && pageYear === current.year;
+                index + 1 === highlighted.month && pageYear === highlighted.year;
               return (
                 <Button
                   key={index}
@@ -840,14 +856,14 @@ function CalendarPickerPanel({
                   disabled={isOutOfBounds}
                   className="rds-calendar__panel-item"
                   aria-current={isCurrent ? 'date' : undefined}
-                  onClick={() => onPick(date)}
+                  onClick={() => setPending(date)}
                 >
                   <span className={calendar === 'gregorian' ? 'rds-latin' : undefined}>{monthName(date)}</span>
                 </Button>
               );
             })
           : years.map((year) => {
-              const isCurrent = year === current.year;
+              const isCurrent = year === highlighted.year;
               const clampedMonth = Math.min(
                 Math.max(
                   current.month,
@@ -871,7 +887,7 @@ function CalendarPickerPanel({
                   size="sm"
                   className="rds-calendar__panel-item rds-calendar__panel-item--year"
                   aria-current={isCurrent ? 'date' : undefined}
-                  onClick={() => onPick(date)}
+                  onClick={() => setPending(date)}
                 >
                   <span className={calendar === 'gregorian' ? 'rds-latin' : undefined}>{yearLabel(date)}</span>
                 </Button>

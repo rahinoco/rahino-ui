@@ -1,4 +1,5 @@
 export { cn } from '@/lib/cn';
+export * from './components/Cascader';
 export {
   Sidebar, type SidebarGroupParent, type SidebarHubParent, type SidebarItem, type SidebarLink, type SidebarProps,
 } from '@/components/Sidebar';
@@ -45,7 +46,7 @@ export {
   type BadgeProps, type BadgeAppearance, type BadgeColor, type BadgeShape, type BadgeSize,
   type BadgePlacement, type BadgeOverlap, type BadgeOffset, type BadgeStackProps,
 } from '@/components/Badge';
-export { Breadcrumb, type BreadcrumbLink, type BreadcrumbGroup, type BreadcrumbProps } from '@/components/Breadcrumb';
+export { Breadcrumb, type BreadcrumbLink, type BreadcrumbGroup, type BreadcrumbProps, type BreadcrumbSize, type BreadcrumbTrailProps } from '@/components/Breadcrumb';
 export {
   Chart, type ChartColorSlot, type ChartCurve, type ChartDomain, type ChartLabels,
   type ChartLegend, type ChartPalette, type ChartPoint, type ChartProps, type ChartSeries,
@@ -55,6 +56,7 @@ export { Accordion, AccordionItem, type AccordionMode, type AccordionVariant, ty
 export type { ButtonAppearance, ButtonIntent, ButtonSize, ButtonRadius } from '@/components/Button';
 export { ButtonGroup, type ButtonGroupProps, type ButtonGroupCommand, type ButtonGroupLayout, type ButtonGroupRows, type ResponsiveButtonGroupProps } from '@/components/ButtonGroup';
 export { default as IconButton, type IconButtonProps } from '@/components/IconButton';
+export { SpecialDeleteButton, type SpecialDeleteButtonProps } from '@/components/SpecialDeleteButton';
 export { default as ToggleButton, type ToggleButtonProps } from '@/components/ToggleButton';
 export { Tooltip, TooltipPopup, TOOLTIP_PLACEMENTS, type TooltipPlacement, type TooltipProps } from '@/components/Tooltip';
 export {
@@ -77,7 +79,7 @@ export { Pill, PillLabel, PillGroup, type PillProps, type PillGroupProps, type P
 export { SegmentedControl, type SegmentedControlProps, type SegmentedControlOption } from '@/components/SegmentedControl';
 export {
   default as Card, CARD_SPOTLIGHT_INTENSITIES, CARD_SPOTLIGHT_RADII,
-  type CardProps, type CardSpotlightColor, type CardSpotlightPosition,
+  type CardProps, type CardSpotlightProps, type CardSpotlightColor,
 } from '@/components/Card';
 export { default as Checkbox, type CheckboxProps, type CheckboxType } from '@/components/Checkbox';
 export { Toggle, type ToggleProps, type ToggleSize, type ToggleVariant } from '@/components/Toggle';

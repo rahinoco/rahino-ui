@@ -41,7 +41,7 @@
 }
 .rds-select__field::before { z-index: -1; background: var(--rds-color-interaction-inset-hover); transition: opacity var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard); }
 .rds-select__field::after { z-index: 2; box-shadow: inset 0 0 0 var(--rds-focus-ring-width) var(--rds-color-focus-ring); }
-.rds-select__field:focus-within::after, .rds-select__field[data-open]::after { opacity: 1; }
+.rds-select__field:not([data-pointer-focus]):has(> input:focus-visible)::after { opacity: 1; }
 .rds-select .rds-select__control {
   display: block; box-sizing: border-box; inline-size: 100%; min-inline-size: 0; min-block-size: var(--rds-select-height);
   padding: var(--rds-select-padding-block) var(--rds-select-padding-inline);
@@ -209,7 +209,8 @@
 .rds-select__filter-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rds-select__filter-count, .rds-select__filter svg { flex: none; }
 .rds-select__filter svg { inline-size: var(--rds-icon-size-sm); block-size: var(--rds-icon-size-sm); stroke-width: var(--rds-icon-stroke-width); }
-.rds-select__filter-trigger:focus-visible, [data-open] > .rds-select__filter-trigger {
+.rds-select__filter-trigger:focus { outline: 0; }
+.rds-select__filter:not([data-pointer-focus]) > .rds-select__filter-trigger:focus-visible {
   outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
   outline-offset: calc(-1 * var(--rds-focus-ring-width));
 }
@@ -322,10 +323,10 @@
     --rds-select-filter-fg: HighlightText;
   }
   .rds-select__filter[data-disabled] { --rds-select-filter-fg: GrayText; }
-  .rds-select__filter-trigger:focus-visible, [data-open] > .rds-select__filter-trigger { outline-color: currentColor; }
+  .rds-select__filter:not([data-pointer-focus]) > .rds-select__filter-trigger:focus-visible { outline-color: currentColor; }
   .rds-select__field { background: Canvas; outline: var(--rds-border-width-default) solid ButtonText; outline-offset: calc(-1 * var(--rds-border-width-default)); }
   .rds-select__field::before, .rds-select__field::after, .rds-select__option::after { display: none; }
-  .rds-select__field:focus-within, .rds-select__field[data-open] { outline: var(--rds-focus-ring-width) solid Highlight; outline-offset: calc(-1 * var(--rds-focus-ring-width)); }
+  .rds-select__field:not([data-pointer-focus]):has(> input:focus-visible) { outline: var(--rds-focus-ring-width) solid Highlight; outline-offset: calc(-1 * var(--rds-focus-ring-width)); }
   .rds-select__field[data-disabled] { outline-color: GrayText; }
   .rds-select__field[data-disabled] .rds-select__control { color: GrayText; -webkit-text-fill-color: GrayText; }
   .rds-select__menu { border: var(--rds-border-width-default) solid ButtonText; background: Canvas; color: CanvasText; }

@@ -1,0 +1,115 @@
+.rds-special-delete {
+  --rds-special-delete-gap: var(--rds-space-75);
+  --rds-special-delete-padding: var(--rds-space-0);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+}
+
+/* Match the space around the centered small action on both axes. */
+.rds-special-delete[data-size='lg'] {
+  --rds-special-delete-padding: var(--rds-space-100);
+}
+
+.rds-special-delete[data-size='md'] {
+  --rds-special-delete-padding: var(--rds-space-75);
+}
+
+@media (pointer: coarse) {
+  .rds-special-delete[data-size] {
+    --rds-special-delete-padding: var(--rds-space-0);
+  }
+  .rds-special-delete[data-size='lg'] {
+    --rds-special-delete-padding: var(--rds-space-75);
+  }
+}
+
+[data-touch-target='on'] .rds-special-delete {
+  --rds-special-delete-padding: var(--rds-space-0);
+}
+
+[data-touch-target='on'] .rds-special-delete[data-size='lg'] {
+  --rds-special-delete-padding: var(--rds-space-75);
+}
+
+/* This viewport starts at the fixed trigger edge. Only its contents move. */
+.rds-special-delete__panel {
+  position: absolute;
+  display: grid;
+  inline-size: max-content;
+  overflow: clip;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.rds-special-delete[data-orientation='horizontal'] .rds-special-delete__panel {
+  inset-inline-end: 100%;
+  block-size: 100%;
+}
+
+.rds-special-delete[data-orientation='vertical'] .rds-special-delete__panel {
+  inset-block-start: 100%;
+  inline-size: 100%;
+}
+
+.rds-special-delete__tray {
+  display: grid;
+  padding-inline-end: var(--rds-special-delete-gap);
+  transform: translateX(100%);
+}
+
+.rds-special-delete__tray:dir(rtl) {
+  transform: translateX(-100%);
+}
+
+.rds-special-delete[data-orientation='vertical'] .rds-special-delete__tray {
+  padding-inline-end: 0;
+  padding-block-start: var(--rds-special-delete-gap);
+  transform: translateY(-100%);
+}
+
+.rds-special-delete[data-expanded='true'] .rds-special-delete__panel .rds-special-delete__tray {
+  transform: none;
+}
+
+.rds-special-delete__actions {
+  display: flex;
+  align-items: center;
+  border-radius: var(--rds-radius-group);
+  padding: var(--rds-special-delete-padding);
+  gap: var(--rds-special-delete-gap);
+  background: var(--rds-color-surface-sunken);
+  pointer-events: auto;
+}
+
+.rds-special-delete[data-orientation='vertical'] .rds-special-delete__actions {
+  flex-direction: column;
+}
+
+.rds-special-delete__success {
+  color: var(--rds-color-status-success-fg);
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .rds-special-delete:where(:not([data-reduce-motion='on'] *)) {
+    --rds-special-delete-timing: var(--rds-motion-duration-feedback) var(--rds-motion-easing-exit);
+  }
+
+  .rds-special-delete[data-expanded='true']:where(:not([data-reduce-motion='on'] *)) {
+    --rds-special-delete-timing: var(--rds-motion-duration-reveal) var(--rds-motion-easing-enter);
+  }
+
+  .rds-special-delete__tray {
+    transition: transform var(--rds-special-delete-timing);
+  }
+
+  /* Lucide Trash2 ends with the lid and handle. */
+  .rds-special-delete .lucide-trash-2 path:nth-last-of-type(-n+2) {
+    transition: translate var(--rds-special-delete-timing);
+  }
+
+  .rds-special-delete[data-state='open']:where(:not([data-reduce-motion='on'] *)) .lucide-trash-2 path:nth-last-of-type(-n+2) {
+    translate: 0 calc(-1 * var(--rds-space-50));
+  }
+}

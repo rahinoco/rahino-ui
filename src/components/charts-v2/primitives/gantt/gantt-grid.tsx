@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "../motion-recipe";
 import { m } from "framer-motion";
 import { useMemo } from "react";
 import { cn } from "../../../../lib/cn";
@@ -131,9 +132,9 @@ export function GanttGrid({
                   ...lineStyle("week", "to right"),
                 }}
                 transition={{
-                  duration: 0.9,
-                  ease: [0.85, 0, 0.15, 1],
-                  delay: 0.05 + ganttStaggerIndex(r.index, rowWindow) * 0.03,
+                  duration: motionSettings.gridEnter,
+                  ease: [...motionSettings.morphEase],
+                  delay: motionSettings.gridDelay + ganttStaggerIndex(r.index, rowWindow) * motionSettings.gridStagger,
                 }}
               />
             ))
@@ -151,9 +152,9 @@ export function GanttGrid({
               key={`m${day}`}
               style={{ left: ganttX(day), ...lineStyle("month", "to bottom") }}
               transition={{
-                duration: 0.9,
-                ease: [0.85, 0, 0.15, 1],
-                delay: 0.05 + i * 0.08,
+                duration: motionSettings.gridEnter,
+                ease: [...motionSettings.morphEase],
+                delay: motionSettings.gridDelay + i * motionSettings.columnStagger,
               }}
             />
           ) : (

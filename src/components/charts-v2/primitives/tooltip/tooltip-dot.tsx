@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "../motion-recipe";
 import { m, useSpring, useTransform } from "framer-motion";
 import { useId } from "react";
 import { type SpringConfig, useChartConfig } from "../chart-config-context";
@@ -47,7 +48,7 @@ export interface TooltipDotProps {
 const DEFAULT_HALO_SCALE = 2.6;
 const DEFAULT_HALO_OPACITY = 0.3;
 /** Entrance spring for the core + halo radius (position uses the tooltip spring). */
-const HALO_SPRING = { type: "spring", stiffness: 420, damping: 28 } as const;
+const HALO_SPRING = { type: "spring", ...motionSettings.halo } as const;
 
 function ringCornerRadius(
   halfExtent: number,

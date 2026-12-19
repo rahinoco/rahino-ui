@@ -1,3 +1,20 @@
+.rds-compact-chart {
+  position: relative;
+  block-size: var(--rds-space-800);
+  inline-size: 100%;
+}
+.rds-compact-chart[tabindex] { touch-action: pan-y; }
+.rds-compact-chart[data-polar="true"] .rds-charts-v2 { --chart-grid: var(--rds-color-surface-sunken); }
+.rds-compact-chart[data-polar="true"] {
+  inline-size: min(100%, var(--rds-space-800));
+  margin-inline: auto;
+}
+.rds-compact-chart:focus-visible {
+  outline: var(--rds-focus-ring-width) solid var(--rds-color-focus-ring);
+  outline-offset: var(--rds-focus-offset);
+}
+.rds-compact-chart[data-polar="true"] .rds-compact-chart__plot { pointer-events: none; }
+
 /* Bklit compatibility names resolved inside each native RDS chart. */
 .rds-charts-v2 {
   --chart-1: var(--rds-color-data-categorical-01);

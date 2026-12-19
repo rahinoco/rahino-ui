@@ -1,5 +1,6 @@
 "use client";
 
+import { chartMotion } from "./motion-recipe";
 import { m, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { memo, useEffect } from "react";
 import { arcPath } from "./arc-path";
@@ -169,9 +170,9 @@ function AnimatedSliceTranslate({
               : "none",
         }}
         transition={{
-          opacity: { duration: 0.15 },
-          x: { type: "spring", stiffness: 400, damping: 25 },
-          y: { type: "spring", stiffness: 400, damping: 25 },
+          opacity: { duration: chartMotion.feedback },
+          x: { type: "spring", ...chartMotion.markEmphasis },
+          y: { type: "spring", ...chartMotion.markEmphasis },
         }}
       />
     );
@@ -194,9 +195,9 @@ function AnimatedSliceTranslate({
           showGlow && isHovered ? `drop-shadow(0 0 12px ${glowColor})` : "none",
       }}
       transition={{
-        opacity: { duration: 0.15 },
-        x: { type: "spring", stiffness: 400, damping: 25 },
-        y: { type: "spring", stiffness: 400, damping: 25 },
+        opacity: { duration: chartMotion.feedback },
+        x: { type: "spring", ...chartMotion.markEmphasis },
+        y: { type: "spring", ...chartMotion.markEmphasis },
       }}
     />
   );
@@ -249,8 +250,7 @@ function AnimatedSliceGrow({
   const enterComplete = useEnterComplete(mountProgress);
 
   const growSpring = useSpring(outerRadius, {
-    stiffness: 400,
-    damping: 25,
+    ...chartMotion.markEmphasis,
   });
 
   useEffect(() => {
@@ -305,8 +305,8 @@ function AnimatedSliceGrow({
               : "none",
         }}
         transition={{
-          opacity: { duration: 0.15 },
-          d: { type: "spring", stiffness: 400, damping: 25 },
+          opacity: { duration: chartMotion.feedback },
+          d: { type: "spring", ...chartMotion.markEmphasis },
         }}
       />
     );
@@ -327,7 +327,7 @@ function AnimatedSliceGrow({
           showGlow && isHovered ? `drop-shadow(0 0 12px ${glowColor})` : "none",
       }}
       transition={{
-        opacity: { duration: 0.15 },
+        opacity: { duration: chartMotion.feedback },
       }}
     />
   );
@@ -469,8 +469,8 @@ export const PieSlice = memo(function PieSlice({
               showGlow && isHovered ? `drop-shadow(0 0 12px ${color})` : "none",
           }}
           transition={{
-            opacity: { duration: 0.15 },
-            d: { type: "spring", stiffness: 400, damping: 25 },
+            opacity: { duration: chartMotion.feedback },
+            d: { type: "spring", ...chartMotion.markEmphasis },
           }}
         />
       );
@@ -497,9 +497,9 @@ export const PieSlice = memo(function PieSlice({
             showGlow && isHovered ? `drop-shadow(0 0 12px ${color})` : "none",
         }}
         transition={{
-          opacity: { duration: 0.15 },
-          x: { type: "spring", stiffness: 400, damping: 25 },
-          y: { type: "spring", stiffness: 400, damping: 25 },
+          opacity: { duration: chartMotion.feedback },
+          x: { type: "spring", ...chartMotion.markEmphasis },
+          y: { type: "spring", ...chartMotion.markEmphasis },
         }}
       />
     );

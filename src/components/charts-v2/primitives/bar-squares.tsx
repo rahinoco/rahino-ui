@@ -1,5 +1,6 @@
 "use client";
 
+import { chartMotion } from "./motion-recipe";
 import { datumPaint } from "./series-color";
 
 import type { ScaleBand as D3ScaleBand } from "d3-scale";
@@ -263,7 +264,7 @@ function SquareColumn({
             enterTransition,
             index * staggerDelay + squareIndex * cascadeStep
           ),
-          opacity: { duration: 0.15 },
+          opacity: { duration: chartMotion.feedback },
         }}
         width={squareSize}
         x={x}

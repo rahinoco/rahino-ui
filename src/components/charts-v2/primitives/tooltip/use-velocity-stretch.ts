@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "../motion-recipe";
 import {
   type MotionValue,
   useSpring,
@@ -28,7 +29,7 @@ const DEFAULTS: Required<DatePillVelocityConfig> = {
  * Settles the swell: fast enough to track a flick, damped so it eases back to
  * rest instead of wobbling when the pointer stops.
  */
-const SWELL_SPRING = { stiffness: 420, damping: 32, mass: 0.6 };
+const SWELL_SPRING = { ...motionSettings.swell };
 
 export function resolveDatePillVelocity(
   value: boolean | DatePillVelocityConfig | undefined

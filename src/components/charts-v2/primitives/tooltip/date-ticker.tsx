@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "../motion-recipe";
 import {
   domAnimation,
   frameData,
@@ -28,7 +29,7 @@ import {
 } from "./liquid-glass";
 
 const TICKER_ITEM_HEIGHT = 24;
-const TICKER_SPRING = { stiffness: 400, damping: 35 };
+const TICKER_SPRING = { ...motionSettings.ticker };
 /** Full scroll stacks are skipped above this count — single label + instant updates. */
 const COMPACT_TICKER_THRESHOLD = 60;
 

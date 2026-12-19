@@ -1,5 +1,6 @@
 "use client";
 
+import { chartMotion } from "./motion-recipe";
 import { m } from "framer-motion";
 import { memo, useMemo } from "react";
 import { createPortal } from "react-dom";
@@ -92,7 +93,7 @@ function BarXAxisLabel({
         animate={{ opacity }}
         className={cn("whitespace-nowrap text-chart-label")}
         initial={{ opacity: 1 }}
-        transition={{ duration: 0.4, ease: "easeInOut" }}
+        transition={{ ...chartMotion.axisShift }}
       >
         {label}
       </m.span>

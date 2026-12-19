@@ -1,5 +1,6 @@
 "use client";
 
+import { chartMotion } from "../motion-recipe";
 import { type MotionValue, m, useSpring } from "framer-motion";
 import { type ReactNode, useEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
@@ -11,7 +12,7 @@ import { useGantt, useGanttHover } from "./gantt-context";
 import { ganttKind, ganttKindColor } from "./gantt-fill";
 import type { GanttRow, GanttSegment } from "./gantt-rows";
 
-const HOVER_SPRING = { stiffness: 300, damping: 30 } as const;
+const HOVER_SPRING = { ...chartMotion.tracking } as const;
 const fmtDay = new Intl.DateTimeFormat("en-US", {
   month: "short",
   day: "numeric",

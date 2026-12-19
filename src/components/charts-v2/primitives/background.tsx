@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "./motion-recipe";
 import { m, type Transition } from "framer-motion";
 import { useId, useMemo } from "react";
 import { useChartStable } from "./chart-context";
@@ -30,7 +31,7 @@ export interface BackgroundProps extends PatternPresetOptions {
   fadeVerticalLength?: number;
 }
 
-const BACKGROUND_ENTER_FADE_MS = 420;
+const BACKGROUND_ENTER_FADE_MS = motionSettings.layerFadeMs;
 
 function clampFadeLength(length: number): number {
   return Math.min(45, Math.max(0, length));

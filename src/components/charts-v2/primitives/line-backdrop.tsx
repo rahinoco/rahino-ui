@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "./motion-recipe";
 import { type CurveFactory, curveNatural } from "d3-shape";
 import { resolveSeriesColor } from "./series-color";
 import { m } from "framer-motion";
@@ -12,7 +13,7 @@ import {
 import { useAnimatedSeriesPath } from "./use-animated-series-path";
 
 /** Fade-in after the series reveal — matches `Background`. */
-const BACKDROP_ENTER_FADE_MS = 420;
+const BACKDROP_ENTER_FADE_MS = motionSettings.layerFadeMs;
 
 /** A colour stop on the backdrop's radial gradient (`offset` 0–1, centre → rim). */
 export interface LineBackdropStop {

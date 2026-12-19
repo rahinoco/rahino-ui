@@ -32,6 +32,22 @@ Dedicated chart density and layout roles, and prescribed stroke widths and effec
 3. Keep the approved source files in the chart directories. Use RDS's existing `cn` and Framer Motion imports. Retain the checked-in license notices and record raw payload SHA-256 digests in `registry-source.json`. Apply color aliases through RDS instead of importing the registry's global light/dark defaults.
 4. Typecheck and build both repos, run the library foundation and color resolver tests, and review the live guide in Chromium. Exercise light and dark, responsive sizes, Persian RTL and English LTR, reduced motion, data updates, keyboard access to the data table, and pointer interactions. Include a multi-instance render to catch SVG ID and tooltip portal collisions.
 
+## Optional point spotlight
+
+Use `color: 'series'` to follow the active mark, including signed bars and donut slices. The guide starts in this mode when enabled. Both intensities use a focused center and a wider falloff. The soft option has a smaller radius and lower brightness.
+
+Wrap a chart or group in `ChartSpotlightProvider` from the charts-v2 entry. Omit the provider or pass `value={null}` to keep the default appearance. For example, use `value={{ intensity: 'soft', color: 'var(--rds-color-data-brand-05)' }}` to help track a point across a dense plot. Use `standard` for the full gradient. Choose an existing RDS data color.
+
+Cartesian charts use ChartTooltip coordinates, skipping missing points and choosing the closest series vertically. Sparklines follow their active datum. Pie, ring, radar, gauge and Gantt follow the pointer within the chart. The decorative overlay ignores pointer events, keeps the final position during exit and respects reduced motion and forced colors.
+
+## Compact KPI charts
+
+The six Cartesian variants use the [Bklit sparkline](https://bklit.com/charts/sparkline) drawing, reveal and hover primitives. Their 900 ms entrance starts on first visibility. Pass `onHoverChange` to show the inspected point in the card headline and restore the latest value on null. Enable the value guide to display the selected day in the MetricCard headerNote slot. The caption below the card keeps the full date range. Donut and progress retain their Pie and Ring interactions.
+
+Use `MetricChartCard` from the charts-v2 entry for linked inspection, or pass `CompactChart` into any MetricCard’s `chart` slot. The original `media` slot remains available for charts and images. Supply a localized label and ordered finite `{ label, value }` points. Use line for daily counts, area for relative volume, bar for discrete periods, and signed for changes around zero. Positive and negative color the whole trend by direction. Use donut for positive parts of a total and progress for one point with a positive max. Keep the primary value and units visible in the card.
+
+The default is static after entry. Supply `onHoverChange` for pointer, touch and keyboard inspection. Left and Right move through points, Home and End select the extremes of the sequence, and Escape dismisses the readout. Use `formatValue` for localized units and `reduceMotion` for a still preview. For gaps, axes or detailed comparisons use the full chart and data table. Review all eight examples at /components/metric-card#compact before product adoption.
+
 ## Progress charts
 
 Use `RingChart` with `Ring`, `RingGrid`, `RingLabels`, and `RingCenter` for several metrics with independent goals. Set each datum’s color once and provide a positive `maxValue`. Use `Gauge` for one value on a 0–100 scale. The showcase includes a partial ring with localized labels and a gauge that switches between solid and notched arcs. Their controls exercise refreshed, zero, and empty data alongside the existing theme, language, and motion settings. Both use the shared ChartCard data disclosure. [Bklit Ring](https://bklit.com/docs/components/ring-chart) · [Bklit Gauge](https://bklit.com/docs/components/gauge-chart)

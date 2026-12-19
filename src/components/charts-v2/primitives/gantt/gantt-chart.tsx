@@ -1,5 +1,7 @@
 "use client";
+import { ChartSpotlightLayer } from "../../../ChartSpotlight";
 
+import { motionSettings } from "../motion-recipe";
 import "../../charts.css";
 
 import {
@@ -68,8 +70,8 @@ import {
 /** Viewport transition (Today reveal + scale zoom). */
 /** Today reveal: the chip morph and the past sliding in, one gesture. */
 export const GANTT_VIEWPORT_TRANSITION = {
-  duration: 0.45,
-  ease: [0.32, 0.72, 0, 1] as [number, number, number, number],
+  duration: motionSettings.viewportShift,
+  ease: [...motionSettings.drawEase] as [number, number, number, number],
 };
 
 /**
@@ -77,13 +79,13 @@ export const GANTT_VIEWPORT_TRANSITION = {
  * almost at once and settles (same curve as the toggle's sliding pill).
  */
 export const GANTT_ZOOM_TRANSITION = {
-  duration: 0.3,
-  ease: [0.23, 1, 0.32, 1] as [number, number, number, number],
+  duration: motionSettings.zoom,
+  ease: [...motionSettings.settleEase] as [number, number, number, number],
 };
 
 export const GANTT_HEADER_HEIGHT = 64;
 /** How long the intro owns `enter` (longest stagger + wipe + progress sweep). */
-const INTRO_MS = 2600;
+const INTRO_MS = motionSettings.introMs;
 /** Panning may run this many days past the first / last bar. */
 const PAN_PAD_DAYS = 7;
 /** Pinch zoom limits: about a week in, about six months out. */
@@ -1207,6 +1209,8 @@ export function GanttChart<T extends Record<string, unknown>>({
               style={rootStyle}
               {...(rest as Record<string, unknown>)}
             >
+              <ChartSpotlightLayer seriesColor={target =>
+                ganttKind(config, target.closest<HTMLElement>("[data-kind]")?.dataset.kind).color} />
               {patternKinds.length > 0 ? (
                 <svg aria-hidden className="absolute size-0">
                   {patternKinds.map(([kind, look]) => (

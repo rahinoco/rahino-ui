@@ -102,6 +102,14 @@ Rahino's motion language should feel **calm, confident, fluid, and purposeful**.
 
 Expressive animations belong primarily in landing pages and presentation experiences, not everyday product workflows.
 
+### Data visualization motion
+
+Use feedback for hover and selection, dissolve for short label changes, and presentation for optional expressive entrances. Keep pointer tracking responsive. On data refresh, preserve continuity from the current state. Under reduced motion, show final geometry immediately and limit useful opacity feedback to 80ms.
+
+Charts V2 keeps its existing spring settings, polar grid sequencing and custom fades in the chart recipe. These are compatibility settings pending visual review. Keep SVG geometry, interpolation and sequencing calculations in code. Propose a new shared role only when multiple uses need the same behavior. Add a raw reference to the master collection only when the existing scale cannot express that approved role.
+
+Review entrance, rapid updates, hover, interruption and reduced motion in RTL and LTR before approving changes.
+
 ## 8. Validation
 
 **Phase one — completed:** Visual motion testing in Figma. This status is based on the foundation owner's confirmation; it does not establish browser behavior, device performance or production accessibility.

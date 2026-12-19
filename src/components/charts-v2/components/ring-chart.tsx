@@ -1,4 +1,5 @@
 "use client";
+import { ChartSpotlightLayer } from "../../ChartSpotlight";
 
 import "../charts.css";
 import { solidSeriesColor } from "../primitives/series-color";
@@ -423,6 +424,7 @@ const RingChartCore = memo(function RingChartCore({
               {svgChildren}
             </g>
           </svg>
+          <ChartSpotlightLayer seriesColor={getColor(hoveredIndex ?? 0)} />
 
           {/* HTML layer with center content - stacked on top via grid */}
           {centerChildren.length > 0 && (

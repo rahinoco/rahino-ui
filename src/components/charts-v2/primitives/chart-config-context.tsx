@@ -1,5 +1,6 @@
 "use client";
 
+import { chartMotion } from "./motion-recipe";
 import { createContext, type ReactNode, useContext, useMemo } from "react";
 
 export interface SpringConfig {
@@ -17,9 +18,9 @@ export interface ChartConfigValue {
 }
 
 export const DEFAULT_CHART_CONFIG: ChartConfigValue = {
-  tooltipSpring: { stiffness: 300, damping: 30 },
-  tooltipBoxSpring: { stiffness: 100, damping: 20 },
-  highlightSpring: { stiffness: 180, damping: 28 },
+  tooltipSpring: { ...chartMotion.tracking },
+  tooltipBoxSpring: { ...chartMotion.panel },
+  highlightSpring: { ...chartMotion.highlight },
 };
 
 const ChartConfigContext = createContext<ChartConfigValue | null>(null);

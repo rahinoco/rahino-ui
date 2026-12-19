@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "./motion-recipe";
 import { MotionGlobalConfig } from "framer-motion";
 import { memo, useLayoutEffect, useRef } from "react";
 import { DEFAULT_ANIMATION_EASING } from "./animation";
@@ -142,7 +143,7 @@ const MARKER_ENTERED_STYLE = { opacity: 1, filter: "blur(0px)" } as const;
  *
  * The fade/unblur is a Web Animation, not a Motion component: same keyframes,
  * delay, duration and easing (`DEFAULT_ANIMATION_EASING` is the chart enter
- * curve `[0.85, 0, 0.15, 1]`), but run by the browser, so a reveal with many
+ * curve `[...motionSettings.morphEase]`), but run by the browser, so a reveal with many
  * markers costs no per-frame JS and no Motion visual element per point. The
  * element renders its entered style and the animation's `backwards` fill
  * holds the hidden keyframe through the delay, before first paint. Like

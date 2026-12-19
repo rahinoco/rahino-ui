@@ -1,5 +1,6 @@
 "use client";
 
+import { chartMotion } from "./motion-recipe";
 import { type MotionValue, m } from "framer-motion";
 import { type RefObject, useId, useLayoutEffect, useRef } from "react";
 
@@ -144,7 +145,7 @@ export function HighlightSegment({
         exit={{ opacity: 0 }}
         initial={{ opacity: 0 }}
         mask={soft ? `url(#${bandId})` : undefined}
-        transition={{ duration: 0.4, ease: "easeInOut" }}
+        transition={{ ...chartMotion.axisShift }}
       >
         {glow ? (
           <path

@@ -1,5 +1,6 @@
 "use client";
 
+import { chartMotion, motionSettings } from "../motion-recipe";
 import { AnimatePresence, m } from "framer-motion";
 import { type CSSProperties, memo, type ReactNode } from "react";
 import { cn } from "../../../../lib/cn";
@@ -21,8 +22,8 @@ import {
 import type { GanttRow, GanttSegment } from "./gantt-rows";
 import { ganttDayOffset } from "./gantt-scales";
 
-const ENTER_EASE = [0.85, 0, 0.15, 1] as const;
-const ROW_STAGGER = 0.035;
+const ENTER_EASE = [...motionSettings.morphEase] as const;
+const ROW_STAGGER = motionSettings.rowStagger;
 const fmtDay = new Intl.DateTimeFormat("en-US", {
   month: "short",
   day: "numeric",
@@ -103,7 +104,7 @@ export function GanttBars<T = Record<string, unknown>>(
             initial={{ opacity: 0, y: hover.row * rowHeight }}
             key="band"
             style={{ height: rowHeight }}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            transition={{ type: "spring", ...chartMotion.tracking }}
           />
         ) : null}
       </AnimatePresence>
@@ -181,7 +182,7 @@ const GanttBarRow = memo(function GanttBarRow({
 
   const openEnd = horizon.end + 1;
   const last = end ?? openEnd;
-  const delay = 0.15 + ganttStaggerIndex(index, rowWindow) * ROW_STAGGER;
+  const delay = motionSettings.taskDelay + ganttStaggerIndex(index, rowWindow) * ROW_STAGGER;
   const fmt = (day: number) => fmtDay.format(dayToDate(day));
   const renderLabel = (
     label: RowLabel<Record<string, unknown>> | undefined,
@@ -214,8 +215,8 @@ const GanttBarRow = memo(function GanttBarRow({
             borderRadius: radius + trackPadding,
           }}
           transition={{
-            duration: 0.6,
-            ease: [0.32, 0.72, 0, 1],
+            duration: motionSettings.taskExpand,
+            ease: [...motionSettings.drawEase],
             delay: delay * 0.6,
           }}
         />
@@ -226,7 +227,7 @@ const GanttBarRow = memo(function GanttBarRow({
         animate={{ clipPath: "inset(-30% 0% -30% 0%)" }}
         className={cn("absolute inset-0 transition-opacity duration-200", dim)}
         initial={enter ? { clipPath: "inset(-30% 100% -30% 0%)" } : false}
-        transition={{ duration: 1.1, ease: ENTER_EASE, delay }}
+        transition={{ duration: motionSettings.taskEnter, ease: ENTER_EASE, delay }}
       >
         {startLabel ? (
           <span
@@ -322,7 +323,7 @@ const GanttBarRow = memo(function GanttBarRow({
             // Hugs the bar (Linear-style): an inset foreground ring, no gap.
             boxShadow: "inset 0 0 0 1.5px var(--chart-foreground)",
           }}
-          transition={{ duration: 0.12, ease: "easeOut" }}
+          transition={{ duration: motionSettings.taskFeedback, ease: "easeOut" }}
         />
       ) : null}
 
@@ -383,7 +384,7 @@ function OffViewPill({
         className
       )}
       initial={enter ? { x: from } : false}
-      transition={{ duration: 0.5, delay }}
+      transition={{ duration: motionSettings.labelEnter, delay }}
     >
       <span
         className="block whitespace-nowrap rounded-[9px] bg-[var(--rds-color-surface-subtle)] px-2.5 py-1.5 text-[length:var(--rds-type-caption-sm-font-size)] text-[color:var(--chart-label)] tabular-nums"
@@ -486,8 +487,8 @@ function Segment({
           : null),
       }}
       transition={{
-        duration: 0.9,
-        ease: [0.32, 0.72, 0, 1],
+        duration: motionSettings.taskGrow,
+        ease: [...motionSettings.drawEase],
         delay: progressDelay,
       }}
     >

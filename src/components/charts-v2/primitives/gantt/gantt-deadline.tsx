@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "../motion-recipe";
 import { m } from "framer-motion";
 import { type CSSProperties, useId } from "react";
 import { cn } from "../../../../lib/cn";
@@ -139,7 +140,7 @@ export function GanttDeadline({
       aria-hidden
       className={cn("pointer-events-none absolute inset-0", className)}
       initial={enter ? { opacity: 0 } : false}
-      transition={{ duration: 0.42, ease: "easeOut", delay: 0.3 }}
+      transition={{ duration: motionSettings.layerFade, ease: "easeOut", delay: motionSettings.axisDelay }}
     >
       {fillType === "none" ? null : (
         <div className="absolute inset-y-0" style={regionStyle}>

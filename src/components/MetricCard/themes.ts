@@ -14,6 +14,7 @@ export type MetricTone =
 
 export type MetricLayout =
   | 'hero'
+  | 'decorative'
   | 'radar'
   | 'stat'
   | 'inline'
@@ -103,9 +104,3 @@ export const METRIC_TONE: Record<MetricTone, MetricToneTheme> = {
     signal: 'bg-error-500',
   },
 };
-
-/** Card shell shared across layouts */
-export const METRIC_CARD_SHELL =
-  'bg-bg-surface rounded-2xl shadow-light transition-colors duration-200';
-
-export const METRIC_CARD_HOVER = 'hover:shadow-heavy';

@@ -1,4 +1,5 @@
 "use client";
+import { ChartSpotlightLayer } from "../../../ChartSpotlight";
 
 import { m, useReducedMotion, useSpring } from "framer-motion";
 import { type CSSProperties, memo, useEffect, useMemo } from "react";
@@ -525,6 +526,13 @@ const ChartTooltipInner = memo(function ChartTooltipInner({
 
   const tooltipContent = (
     <>
+      <ChartSpotlightLayer points={tooltipData ? Object.entries(tooltipData.yPositions)
+        .filter(([key]) => !tooltipData.activeDataKey || key === tooltipData.activeDataKey)
+        .map(([key, y]) => ({
+          ink: resolveSeriesColor(lines.find(line => line.dataKey === key), tooltipData.point),
+          x: (margin.left + (tooltipData.xPositions?.[key] ?? tooltipData.x)) / width,
+          y: (margin.top + y) / height,
+        })) : []} />
       {/* Crosshair indicator - rendered as SVG overlay. The indicator has no
           exit animation (it unmounts when hidden), so the overlay is only
           mounted while hovering. */}

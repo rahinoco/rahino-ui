@@ -1,4 +1,5 @@
 "use client";
+import { ChartSpotlightLayer } from "../../ChartSpotlight";
 
 import "../charts.css";
 import { solidSeriesColor } from "../primitives/series-color";
@@ -901,6 +902,7 @@ function GaugeArcInner(props: GaugeInnerProps) {
 
   return (
     <div className="relative w-full" style={{ height, width }}>
+      <ChartSpotlightLayer seriesColor="var(--rds-gauge-series, var(--chart-line-primary))" />
       {conicSectorOptions ? (
         <GaugeConicSector
           cx={centerX}
@@ -1121,6 +1123,7 @@ function GaugeLinearInner(props: GaugeInnerProps) {
 
   const track = (
     <div className="relative w-full" style={{ height, width }}>
+      <ChartSpotlightLayer seriesColor="var(--rds-gauge-series, var(--chart-line-primary))" />
       <GaugeNotchSvg
         cornerDepth={cornerVerticalDepth}
         defsChildren={fillState.defsChildren}

@@ -3,7 +3,7 @@ import { useId } from 'react';
 import type { ProgressSize, ProgressStatus } from './Progress';
 
 export type ProgressStateStatus = Exclude<ProgressStatus, 'neutral'> | 'unidentified';
-export type ProgressStateVariant = 'stroke' | 'fill';
+export type ProgressStateVariant = 'stroke' | 'fill' | 'pulse';
 
 export interface ProgressStateProps {
   status: ProgressStateStatus;
@@ -41,7 +41,12 @@ export function ProgressState({
       data-status={status} data-size={size} data-variant={variant} data-tone={tone} focusable="false"
       role={label ? 'img' : undefined} aria-label={label} aria-describedby={label ? describedBy : undefined}
       aria-hidden={label ? undefined : true} strokeLinecap="round" strokeLinejoin="round">
-      {variant === 'fill' ? (
+      {variant === 'pulse' ? (
+        <g fill="currentColor">
+          <circle cx="12" cy="12" r="6" />
+          <circle className="rds-progress-state__pulse" cx="12" cy="12" r="10" fill="none" stroke="currentColor" />
+        </g>
+      ) : variant === 'fill' ? (
         <>
           {glyph && <defs>
             {/* Mask values control coverage only. The glyph reveals the surface underneath. */}

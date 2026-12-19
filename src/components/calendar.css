@@ -315,6 +315,11 @@
   background-color: var(--rds-color-surface-sunken);
 }
 
+.rds-calendar__panel-grid .rds-calendar__panel-item.rds-button {
+  --rds-button-padding-inline: var(--rds-space-50);
+  text-align: center;
+}
+
 .rds-calendar--panel[data-fixed-weeks='true'] .rds-calendar__panel-grid {
   min-block-size: calc(6 * var(--rds-calendar-cell-size) + 8 * var(--rds-calendar-row-gap) + var(--rds-calendar-weekday-size));
 }
@@ -355,5 +360,14 @@
 
   .rds-calendar__day-button:focus-visible:where([data-selected-single='true'], [data-range-start='true'], [data-range-end='true']) {
     outline-color: HighlightText;
+  }
+}
+
+@keyframes rds-calendar-view {
+  from { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rds-calendar--transition:not([data-reduce-motion="on"], [data-reduce-motion="on"] *) {
+    animation: rds-calendar-view var(--rds-motion-duration-dissolve) var(--rds-motion-easing-standard);
   }
 }

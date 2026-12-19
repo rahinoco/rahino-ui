@@ -5,7 +5,7 @@ import { SPACING } from '../foundations/metrics';
 import { DataEmptyState, DataErrorState, DataLoadingState } from './DataState';
 import ToggleButton from './ToggleButton';
 import { TooltipPopup } from './Tooltip';
-import { SpotlightGradient } from './SpotlightGradient';
+import { ChartSpotlight } from './ChartSpotlight';
 import { GRID_INTERVALS, chartDomain, chartValue, seriesPath, seriesSegments, xPosition, yPosition,
   type ChartCurve, type ChartDomain, type ChartPoint } from './chartGeometry';
 import './chart.css';
@@ -79,60 +79,22 @@ export interface ChartProps {
 
 type ResolvedSeries = ChartSeries & { slot: ChartColorSlot };
 type ChartSelection = { pointId: string; seriesId?: string };
-type SpotlightTarget = { x: number; y: number; slot: ChartColorSlot };
 
 const monochromeShades = [5, 1, 2, 3, 4] as const;
 
-function seriesColor(slot: ChartColorSlot, palette: ChartPalette) {
+function seriesInk(slot: ChartColorSlot, palette: ChartPalette) {
   const colorSlot = palette === 'monochrome' ? monochromeShades[(slot - 1) % monochromeShades.length] : slot;
-  return { '--recipe-chart-series-color': `var(--rds-color-data-${palette}-0${colorSlot})` } as CSSProperties;
+  return `var(--rds-color-data-${palette}-0${colorSlot})`;
+}
+
+function seriesColor(slot: ChartColorSlot, palette: ChartPalette) {
+  return { '--recipe-chart-series-color': seriesInk(slot, palette) } as CSSProperties;
 }
 
 function Swatch({ slot, palette }: { slot: ChartColorSlot; palette: ChartPalette }) {
   return <svg viewBox="0 0 1 1" className="rds-chart__swatch" aria-hidden="true" style={seriesColor(slot, palette)}>
     <path d="M 0 .5 H 1" className="rds-chart__stroke" data-slot={slot} vectorEffect="non-scaling-stroke" />
   </svg>;
-}
-
-function ChartSpotlight({ target, palette, intensity }: {
-  target?: SpotlightTarget;
-  palette: ChartPalette;
-  intensity: NonNullable<ChartProps['spotlightIntensity']>;
-}) {
-  const id = useId();
-  const gradientId = `${id}-gradient`;
-  const clipId = `${id}-clip`;
-  const [frame, setFrame] = useState<{ point?: SpotlightTarget; moving: boolean }>({ moving: false });
-  const { point, moving } = frame;
-  if (target && (target.x !== point?.x || target.y !== point?.y || target.slot !== point?.slot)) {
-    setFrame({ point: target, moving: point !== undefined });
-  }
-  const x = `${(point?.x ?? 0) * 100}%`;
-  const y = `${(point?.y ?? 0) * 100}%`;
-  const fill = `url(#${gradientId})`;
-
-  return (
-    <svg className="rds-chart__spotlight" aria-hidden="true" focusable="false" data-tracking={moving || undefined}
-      style={point && seriesColor(point.slot, palette)}>
-      <defs>
-        <SpotlightGradient id={gradientId} />
-        <clipPath id={clipId}><rect width="100%" height="100%" /></clipPath>
-      </defs>
-      <g clipPath={`url(#${clipId})`}>
-        <g className="rds-chart__spotlight-light" data-active={target !== undefined || undefined} data-intensity={intensity}
-          onTransitionEnd={event => {
-            if (event.target === event.currentTarget && event.propertyName === 'opacity' && !target) {
-              setFrame({ moving: false });
-            }
-          }}>
-          <g className="rds-chart__spotlight-position" data-moving={moving || undefined} style={{ transform: `translate(${x}, ${y})` }}>
-            <circle className="rds-chart__spotlight-beam" fill={fill} />
-          </g>
-          <circle className="rds-chart__spotlight-halo" cx={x} cy={y} fill={fill} />
-        </g>
-      </g>
-    </svg>
-  );
 }
 
 /** Review candidate for comparing trends and magnitudes across ordered categories. */
@@ -434,8 +396,8 @@ function ChartPlot({
             }} />
           {/* Some browsers expose the native slider index even with aria-valuetext. */}
           <span className="sr-only" role="status">{keyboard ? accessibleValues : ''}</span>
-          {spotlight && <ChartSpotlight palette={palette} intensity={spotlight}
-            target={spotlightMark ? { x: activeX, y: spotlightMark.y, slot: spotlightMark.entry.slot } : undefined} />}
+          {spotlight && <ChartSpotlight intensity={spotlight}
+            target={spotlightMark ? { x: activeX, y: spotlightMark.y, color: seriesInk(spotlightMark.entry.slot, palette) } : undefined} />}
           <div className="rds-chart__guides" aria-hidden="true">
             {ticks.map(({ ratio }, tick) => <span key={ratio} data-axis={tick === GRID_INTERVALS || undefined}
               data-grid={showGrid || undefined} />)}

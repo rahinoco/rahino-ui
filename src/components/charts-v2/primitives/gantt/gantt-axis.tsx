@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "../motion-recipe";
 import { m } from "framer-motion";
 import { useMemo } from "react";
 import { cn } from "../../../../lib/cn";
@@ -177,7 +178,7 @@ export function GanttAxis({
             initial={enter ? { opacity: 0, y: 4 } : false}
             key={`${t.tier}-${t.day}`}
             style={{ left: ganttX(t.day) }}
-            transition={{ duration: 0.5, delay: 0.3 + i * 0.08 }}
+            transition={{ duration: motionSettings.labelEnter, delay: motionSettings.axisDelay + i * motionSettings.columnStagger }}
           >
             <TickLabel
               className={cn(
@@ -198,7 +199,7 @@ export function GanttAxis({
       initial={enter ? { opacity: 0 } : false}
       // Labels straddling the plot edges fade out instead of being cut off.
       style={{ maskImage: EDGE_MASK, WebkitMaskImage: EDGE_MASK }}
-      transition={{ duration: 0.6, delay: 0.6 }}
+      transition={{ duration: motionSettings.axisEnter, delay: motionSettings.axisEndDelay }}
     >
       {ticks.map((t) => (
         // Same structure as XAxisLabel: a zero-width centring box.

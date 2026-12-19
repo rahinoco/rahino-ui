@@ -1,5 +1,6 @@
 "use client";
 
+import { chartMotion } from "./motion-recipe";
 import { m } from "framer-motion";
 import { memo, useMemo } from "react";
 import { createPortal } from "react-dom";
@@ -51,7 +52,7 @@ function BarYAxisLabel({
           color: "var(--chart-label)",
         }}
         style={{ maxWidth: 70 }}
-        transition={{ duration: 0.15 }}
+        transition={{ duration: chartMotion.dissolve }}
       >
         {label}
       </m.span>

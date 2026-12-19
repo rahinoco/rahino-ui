@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "./motion-recipe";
 import { m } from "framer-motion";
 import { useMemo } from "react";
 import { resolveSeriesColor } from "./series-color";
@@ -59,7 +60,7 @@ export function LineSeriesTerminalMarker({
   const fadeTransition =
     enterTransition && typeof enterTransition === "object"
       ? enterTransition
-      : { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const };
+      : { duration: motionSettings.terminalFade, ease: [...motionSettings.releaseEase] as const };
 
   if (!point) {
     return null;

@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "./motion-recipe";
 import { type CurveFactory, curveLinear } from "d3-shape";
 import { m } from "framer-motion";
 import { type ReactNode, useCallback, useId, useMemo } from "react";
@@ -104,7 +105,7 @@ export interface ProjectionLineProps {
   className?: string;
 }
 
-const ENTER_FADE = { duration: 0.42, ease: "easeOut" as const };
+const ENTER_FADE = { duration: motionSettings.layerFade, ease: "easeOut" as const };
 const LABEL_GAP = 8;
 const LABEL_FONT_SIZE = 12;
 

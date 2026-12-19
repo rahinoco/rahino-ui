@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "./motion-recipe";
 import {
   animate,
   type MotionValue,
@@ -31,8 +32,8 @@ export const DEFAULT_GAUGE_SWEEP_TRANSITION: Transition = {
 
 /** Track + ruler fade in before the fill starts sweeping. */
 export const GAUGE_TRACK_ENTER_TRANSITION: Transition = {
-  duration: 0.45,
-  ease: [0.23, 1, 0.32, 1],
+  duration: motionSettings.trackEnter,
+  ease: [...motionSettings.settleEase],
 };
 
 export const clamp01 = (v: number) => Math.min(1, Math.max(0, v));

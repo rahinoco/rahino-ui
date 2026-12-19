@@ -6,6 +6,11 @@ import { VerticalAnimatedChevron } from './AnimatedChevron';
 import IconButton from './IconButton';
 import SelectMenu from './SelectMenu';
 
+/** Filled field surface shared by flat and hierarchical pickers. */
+export function SelectField(props: React.ComponentProps<'div'>) {
+  return <div className="rds-select__field" {...props} />;
+}
+
 export interface SelectOption {
   /** Unique and nonempty. The first occurrence wins for duplicates. */
   value: string;
@@ -19,6 +24,10 @@ export type SelectFilterGroupProps = {
   className?: string;
   dir?: 'rtl' | 'ltr';
   controlSize?: SelectBaseProps['controlSize'];
+  /** Pending results. Only the group clear action is replaced after 250 ms. */
+  applying?: boolean;
+  applyingLabel?: string;
+  disabled?: boolean;
   clearLabel?: string;
 } & (
   | { 'aria-label': string; 'aria-labelledby'?: string }
@@ -26,11 +35,23 @@ export type SelectFilterGroupProps = {
 );
 
 type ClearFilter = (restoreFocus: boolean) => void;
+const FilterGroupDisabled = createContext(false);
 const RegisterFilterClear = createContext<((clear: ClearFilter) => () => void) | null>(null);
 
 export function SelectFilterGroup({
-  children, className, dir, controlSize = 'md', clearLabel = 'پاک کردن همه فیلترها', ...label
+  children, className, dir, controlSize = 'md', disabled = false, clearLabel = 'پاک کردن همه فیلترها',
+  applying = false, applyingLabel = 'در حال اعمال فیلترها', ...label
 }: SelectFilterGroupProps) {
+  const [delayed, setDelayed] = useState(false);
+  useEffect(() => {
+    if (!applying) {
+      setDelayed(false);
+      return;
+    }
+    const timer = setTimeout(() => setDelayed(true), 250);
+    return () => clearTimeout(timer);
+  }, [applying]);
+  const busy = applying && delayed;
   const [clearFilters, setClearFilters] = useState<ClearFilter[]>([]);
   const registerClear = useCallback((clear: ClearFilter) => {
     setClearFilters(filters => [...filters, clear]);
@@ -39,10 +60,13 @@ export function SelectFilterGroup({
 
   return <div {...label} className={clsx('rds-select-filter-group', className)} dir={dir} data-control-size={controlSize} role="group">
     <div className="rds-select-filter-group__items">
-      <RegisterFilterClear value={registerClear}>{children}</RegisterFilterClear>
+      <FilterGroupDisabled value={disabled}>
+        <RegisterFilterClear value={registerClear}>{children}</RegisterFilterClear>
+      </FilterGroupDisabled>
     </div>
     <IconButton appearance="ghost" size={controlSize} className="rds-select-filter-group__clear"
-      aria-label={clearLabel} disabled={clearFilters.length === 0}
+      loading={busy} loadingLabel={applyingLabel}
+      aria-label={busy ? applyingLabel : clearLabel} disabled={disabled || (!busy && clearFilters.length === 0)}
       onClick={() => clearFilters.forEach((clear, index) => clear(index === 0))}>
       <X aria-hidden="true" />
     </IconButton>
@@ -111,11 +135,12 @@ function FilterSummary({ label, extra, separator, measure = false }: {
 /** Review candidate. State approval is separate from implementation and checks. */
 export default function Select(props: SelectProps) {
   const { options: suppliedOptions = [], label, helperText, error, className, controlClassName,
-    placeholder = 'انتخاب کنید', disabled = false, readOnly = false, loading = false,
+    placeholder = 'انتخاب کنید', readOnly = false, loading = false,
     loadingText = 'در حال دریافت گزینه‌ها…', emptyText = 'گزینه‌ای پیدا نشد', required, controlSize = 'md',
     dir, textScript, name, form, 'aria-label': ariaLabel, 'aria-describedby': describedBy } = props;
   const filter = props.variant === 'filter';
   const registerClear = useContext(RegisterFilterClear);
+  const disabled = useContext(FilterGroupDisabled) || !!props.disabled;
   const grouped = filter && registerClear !== null;
   const searchable = !filter && (props.searchable ?? true);
   const autoId = useId();
@@ -141,6 +166,9 @@ export default function Select(props: SelectProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [activeValue, setActiveValue] = useState<string | null>(null);
+  // Text inputs match :focus-visible even on click. Track pointer use separately
+  // from option highlighting, which can change on hover alone.
+  const [pointerFocus, setPointerFocus] = useState(false);
   const [keyboardNavigation, setKeyboardNavigation] = useState(false);
   const menu = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -279,6 +307,7 @@ export default function Select(props: SelectProps) {
     onClick: () => { if (!expanded) show(); else if (!searchable) close(); },
   };
   const fieldState = {
+    'data-pointer-focus': pointerFocus || undefined,
     'data-open': expanded || undefined,
     'data-invalid': hasError || undefined,
     'data-disabled': disabled || undefined,
@@ -291,7 +320,14 @@ export default function Select(props: SelectProps) {
   return <div className={clsx('rds-select', className)} dir={dir} data-control-size={controlSize} data-text-script={textScript}
     data-variant={filter ? 'filter' : undefined}
     data-width={!filter && !searchable && props.width === 'fit' ? 'fit' : undefined}
-    onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) close(); }}>
+    onPointerDownCapture={() => setPointerFocus(true)}
+    onKeyDownCapture={() => setPointerFocus(false)}
+    onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+        setPointerFocus(false);
+        close();
+      }
+    }}>
     {!filter && label != null ? <label className="rds-select__label" id={`${id}-label`} htmlFor={id}
       onClick={event => {
         if (event.target instanceof Element && event.target.closest('a, button, input, select, textarea, [contenteditable]')) return;
@@ -327,7 +363,7 @@ export default function Select(props: SelectProps) {
         <X aria-hidden="true" />
       </IconButton> : null}
       {extra ? <span id={`${id}-selection`} hidden>{summary}</span> : null}
-    </div> : <div className="rds-select__field" {...fieldState}>
+    </div> : <SelectField {...fieldState}>
       <input {...controlProps} ref={input} type="text" autoComplete="off" spellCheck={false}
         className={clsx('rds-select__control', controlClassName)} readOnly={!searchable || readOnly}
         aria-label={ariaLabel ?? (label == null ? placeholder : undefined)} aria-labelledby={!ariaLabel && label != null ? `${id}-label` : undefined}
@@ -340,7 +376,7 @@ export default function Select(props: SelectProps) {
           setQuery(event.target.value); setActiveValue(null); setOpen(true);
         }} />
       <span className="rds-select__icon" aria-hidden="true">{icon}</span>
-    </div>}
+    </SelectField>}
     {hasHint ? <p className="rds-select__hint" id={`${id}-hint`}>{helperText}</p> : null}
     {hasError ? <p className="rds-select__error" id={`${id}-error`} role="alert">{error}</p> : null}
     <SelectMenu ref={menu} id={`${id}-list`} anchorRef={trigger} anchorParent={filter} fitContent={filter} expanded={expanded}

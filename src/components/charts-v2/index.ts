@@ -1,3 +1,5 @@
+export { ChartSpotlightProvider, type ChartSpotlightOptions } from '../ChartSpotlight';
+export { CompactChart, type CompactChartProps } from './components/compact-chart';
 export { LineChart, Line, type LineChartProps, type LineProps } from './components/line-chart';
 export { AreaChart, Area, type AreaChartProps, type AreaProps } from './components/area-chart';
 export { BarChart, type BarChartProps } from './components/bar-chart';
@@ -46,3 +48,5 @@ export * from './primitives/gantt';
 export { ComposedChart, type ComposedChartProps } from './components/composed-chart';
 export { SeriesBar, type SeriesBarProps } from './primitives/series-bar';
 export { curveLinear, curveNatural, curveStepAfter } from 'd3-shape';
+
+export { MetricChartCard, type MetricChartCardProps } from './components/metric-chart-card';

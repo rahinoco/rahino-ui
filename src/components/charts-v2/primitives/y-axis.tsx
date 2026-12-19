@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "./motion-recipe";
 import {
   AnimatePresence,
   m,
@@ -29,12 +30,12 @@ const CROSSHAIR_PILL_HALF_HEIGHT = 16;
 
 /** Vertical drift (px) of labels fading in / out on a y-domain change. */
 const Y_AXIS_LABEL_SHIFT_PX = 8;
-const Y_AXIS_LABEL_EASE_OUT = [0.23, 1, 0.32, 1] as const;
+const Y_AXIS_LABEL_EASE_OUT = [...motionSettings.settleEase] as const;
 const Y_AXIS_LABEL_ENTER_S = 0.4;
 const Y_AXIS_LABEL_EXIT_S = 0.25;
 const Y_AXIS_LABEL_CLIP_BLEED_PX = 12;
 /** Delay between consecutive entering labels (cascade). */
-const Y_AXIS_LABEL_STAGGER_S = 0.05;
+const Y_AXIS_LABEL_STAGGER_S = motionSettings.labelStagger;
 
 /**
  * Direction labels travel while the y-domain tweens: `-1` (up) when the

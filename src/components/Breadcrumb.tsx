@@ -1,5 +1,7 @@
 import { ChevronRight } from 'lucide-react';
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { cloneElement, useLayoutEffect, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
+import { Slot } from '@radix-ui/react-slot';
+import { clsx } from 'clsx';
 
 import Button from './Button';
 
@@ -13,11 +15,58 @@ export interface BreadcrumbGroup {
   href?: undefined;
 }
 
+export type BreadcrumbSize = 'sm' | 'md';
+
 export interface BreadcrumbProps {
+  size?: BreadcrumbSize;
   parents: readonly (BreadcrumbLink | BreadcrumbGroup)[];
   current: string;
   label?: string;
   overflowLabel?: string;
+}
+
+/** A picker can supply an already collapsed trail and navigate without page links. */
+export interface BreadcrumbTrailProps extends Omit<ComponentProps<'nav'>, 'children'> {
+  size?: BreadcrumbSize;
+  render?: ReactElement;
+  segments: readonly {
+    key: string;
+    label: string;
+    title?: string;
+    onSelect?: () => void;
+    'data-slot'?: string;
+  }[];
+}
+
+function breadcrumbClass(size: BreadcrumbSize) {
+  return clsx('rds-breadcrumb', size === 'sm' ? 'rds-type-caption-sm' : 'rds-type-label-sm');
+}
+
+export function Breadcrumb(props: BreadcrumbProps | BreadcrumbTrailProps) {
+  if (!('segments' in props)) return <PageBreadcrumb {...props} />;
+  const { size = 'md', segments, render, className, ...nav } = props;
+  if (!segments.length) return null;
+  const list = (
+    <ol className="rds-breadcrumb__list" role="list">
+      {segments.map(({ key, label, onSelect, ...attrs }, index) => {
+        const current = index === segments.length - 1;
+        return (
+          <BreadcrumbItem key={key} separator={index > 0}>
+            {onSelect && !current ? (
+              <button {...attrs} className="rds-breadcrumb__link rds-focus" type="button" onClick={onSelect}>
+                <bdi>{label}</bdi>
+              </button>
+            ) : (
+              <span {...attrs} className={current ? 'rds-breadcrumb__current' : undefined}
+                aria-current={current ? 'page' : undefined}><bdi>{label}</bdi></span>
+            )}
+          </BreadcrumbItem>
+        );
+      })}
+    </ol>
+  );
+  const shared = { 'data-size': size, 'data-trail': '', className: clsx(breadcrumbClass(size), className), ...nav };
+  return render ? <Slot {...shared}>{cloneElement(render, undefined, list)}</Slot> : <nav {...shared}>{list}</nav>;
 }
 
 function BreadcrumbItem({ separator, children }: { separator: boolean; children: ReactNode }) {
@@ -40,7 +89,8 @@ function BreadcrumbCaption({ groups, children }: { groups: readonly string[]; ch
   );
 }
 
-export function Breadcrumb({
+function PageBreadcrumb({
+  size = 'md',
   parents,
   current,
   label = 'مسیر صفحه',
@@ -94,7 +144,7 @@ export function Breadcrumb({
     observer.observe(nav);
     observer.observe(row);
     return () => observer.disconnect();
-  }, [current, links.length, overflowLabel, parents]);
+  }, [current, links.length, overflowLabel, parents, size]);
 
   if (parents.length === 0) return null;
 
@@ -131,7 +181,7 @@ export function Breadcrumb({
   const visibleLinks = showOverflow && !expanded ? [] : links.slice(keepRoot ? 1 : 0);
 
   return (
-    <nav ref={available} className="rds-breadcrumb rds-type-label-sm" aria-label={label}>
+    <nav ref={available} data-size={size} className={breadcrumbClass(size)} aria-label={label}>
       <ol className="rds-breadcrumb__list" role="list">
         {keepRoot && renderLink(links[0], 0, false)}
         {showOverflow && renderOverflow(keepRoot)}

@@ -18,6 +18,8 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   iconAction?: { label: string; onClick: MouseEventHandler<HTMLButtonElement>; disabled?: boolean; size?: IconButtonProps['size'] };
   /** Content at the reading end, such as a unit or a labeled password visibility button. */
   endAdornment?: ReactNode;
+  /** Sibling controls with their own layout and focus targets. */
+  fieldEnd?: ReactNode;
   className?: string;
   inputClassName?: string;
   mono?: boolean;
@@ -41,7 +43,7 @@ export const InputControl = forwardRef<HTMLInputElement, InputHTMLAttributes<HTM
 /** Filled text input. State approval is tracked separately from implementation. */
 const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   { label, helperText, error, icon, iconPosition = 'start', iconAction, endAdornment, className, inputClassName, required,
-    mono, dense = false, controlSize = 'md', textScript, id: idProp, dir,
+    mono, dense = false, controlSize = 'md', textScript, id: idProp, dir, fieldEnd,
     disabled, readOnly, 'aria-describedby': describedBy, 'aria-invalid': ariaInvalid, ...props }, ref
 ) {
   const autoId = useId();
@@ -70,6 +72,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         className={inputClassName} />
       {iconPosition === 'end' ? iconSlot : null}
       {endAdornment ? <span className="rds-input__end">{endAdornment}</span> : null}
+      {fieldEnd}
   </InputFrame>;
 });
 

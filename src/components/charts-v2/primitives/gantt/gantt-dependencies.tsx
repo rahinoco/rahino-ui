@@ -1,5 +1,6 @@
 "use client";
 
+import { chartMotion, motionSettings } from "../motion-recipe";
 import { m, useMotionValueEvent, useReducedMotion } from "framer-motion";
 import { useId, useMemo, useReducer } from "react";
 import { createPortal } from "react-dom";
@@ -100,7 +101,7 @@ interface Link {
   targetSegment: number;
 }
 
-const ENTER_EASE = [0.32, 0.72, 0, 1] as const;
+const ENTER_EASE = [...motionSettings.drawEase] as const;
 const DEFAULT_STROKE = "var(--chart-link, var(--chart-foreground))";
 const DEFAULT_ACTIVE_STROKE =
   "var(--chart-link-active, var(--chart-negative))";
@@ -445,7 +446,7 @@ function DependencyLink({
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeWidth={strokeWidth + 4}
-            transition={{ duration: 0.7, ease: ENTER_EASE, delay }}
+            transition={{ duration: motionSettings.dependencyEnter, ease: ENTER_EASE, delay }}
           />
         </mask>
       ) : null}
@@ -511,7 +512,7 @@ function RemoveLinkButton({
       onPointerDown={(e) => e.stopPropagation()}
       onPointerUp={(e) => e.stopPropagation()}
       style={{ left: at[0], top: at[1], backgroundColor: color }}
-      transition={{ duration: 0.15, ease: "easeOut" }}
+      transition={{ duration: chartMotion.feedback, ease: "easeOut" }}
       type="button"
     >
       <svg aria-hidden className="size-2.5" fill="none" viewBox="0 0 10 10">
@@ -558,7 +559,7 @@ function LinkMarkers({
           initial={enter ? { opacity: 0 } : false}
           r={markerSize / 2}
           style={{ fill: color, transition: "fill 0.2s ease-out" }}
-          transition={{ duration: 0.25, delay: delay - 0.05 }}
+          transition={{ duration: motionSettings.dependencyFade, delay: delay - motionSettings.dependencyLead }}
         />
       ) : null}
       {markerEnd === "none" ? null : (
@@ -567,7 +568,7 @@ function LinkMarkers({
           d={ganttMarkerPath(markerEnd, end, dir, markerSize)}
           initial={enter ? { opacity: 0 } : false}
           style={{ fill: color, transition: "fill 0.2s ease-out" }}
-          transition={{ duration: 0.2, delay: delay + 0.55 }}
+          transition={{ duration: motionSettings.dependencyTip, delay: delay + motionSettings.tipDelay }}
         />
       )}
     </>

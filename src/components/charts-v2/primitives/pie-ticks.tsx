@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "./motion-recipe";
 import {
   animate,
   type MotionValue,
@@ -37,16 +38,16 @@ const SWEEP_RAMP_TICKS = 4;
 
 /** Default ring sweep: eases out so the last slices settle like a needle. */
 export const DEFAULT_PIE_TICKS_SWEEP_TRANSITION: Transition = {
-  duration: 1.4,
-  ease: [0.32, 0.72, 0, 1],
+  duration: motionSettings.tickEnter,
+  ease: [...motionSettings.drawEase],
 };
 
-const HOVER_SPRING = { stiffness: 420, damping: 32 } as const;
+const HOVER_SPRING = { ...motionSettings.tickHover } as const;
 
 /** Tick hover: snap up fast… */
-const TICK_ATTACK: Transition = { type: "spring", stiffness: 700, damping: 28 };
+const TICK_ATTACK: Transition = { type: "spring", ...motionSettings.tickAttack };
 /** …and fall back slowly, so a sweeping pointer leaves a trail. */
-const TICK_RELEASE: Transition = { duration: 0.75, ease: [0.22, 1, 0.36, 1] };
+const TICK_RELEASE: Transition = { duration: motionSettings.tickRelease, ease: [...motionSettings.releaseEase] };
 /** Lift for the hovered tick and its neighbours, by distance. */
 const TICK_FALLOFF = [1, 0.45, 0.15] as const;
 /** Hovered tick thickens by this fraction of its stroke width at full lift. */
@@ -413,7 +414,7 @@ export function PieTicks({
     sweep.jump(0);
     const controls = animate(sweep, sweepEnd, {
       ...transitionRef.current,
-      delay: 0.1 * enterStaggerScale,
+      delay: motionSettings.tickDelay * enterStaggerScale,
     });
     return () => controls.stop();
   }, [

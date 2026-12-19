@@ -113,7 +113,7 @@ try {
   // Returns to months view for 1403; pick Esfand (leap year) and select 30 Esfand 1403
   await singleCal.getByRole('button', { name: 'اسفند' }).click();
   const leapDayBtn = singleCal.getByRole('button', { name: /۳۰ اسفند ۱۴۰۳|۱۴۰۳ اسفند ۳۰/ });
-  assert(await leapDayBtn.isVisible());
+  await leapDayBtn.waitFor({ state: 'visible', timeout: 3000 });
   await leapDayBtn.click();
   assert.equal((await state(page)).singleIso, '2025-03-20');
 

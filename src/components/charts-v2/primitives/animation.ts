@@ -1,9 +1,9 @@
 import type { Transition } from "framer-motion";
 
-import { DURATION, EASING } from "../../../foundations/metrics";
+import { chartMotion, GRID_RING_STAGGER_S } from "./motion-recipe";
 
-export const DEFAULT_ANIMATION_EASING = EASING.standard;
-export const DEFAULT_ANIMATION_DURATION_MS = Number.parseFloat(DURATION.presentation);
+export const DEFAULT_ANIMATION_EASING = chartMotion.enterEase;
+export const DEFAULT_ANIMATION_DURATION_MS = chartMotion.enterMs;
 const easing = DEFAULT_ANIMATION_EASING.slice("cubic-bezier(".length, -1).split(",").map(Number) as [number, number, number, number];
 
 /** Default enter transition — uses the RDS presentation duration. */
@@ -43,30 +43,15 @@ export function clipRevealTransition(enterTransition?: Transition): Transition {
  * spokes extend outward, then labels fade in.
  */
 
-/** Delay between concentric grid rings, seconds. */
-export const GRID_RING_STAGGER_S = 0.08;
-/** Grid rings scale (and fade) in from the center. */
-export const GRID_RING_SPRING: Transition = {
-  type: "spring",
-  stiffness: 100,
-  damping: 15,
-  mass: 1,
-};
-/** Delay between spokes, seconds. */
-export const GRID_SPOKE_STAGGER_S = 0.05;
-/** Spokes extend from their inner end outward. */
-export const GRID_SPOKE_SPRING: Transition = {
-  type: "spring",
-  stiffness: 80,
-  damping: 15,
-  mass: 1,
-};
-/** Delay between value (level) labels, seconds. */
-export const GRID_VALUE_LABEL_STAGGER_S = 0.06;
-/** Delay between angle (category) labels, seconds. */
-export const GRID_ANGLE_LABEL_STAGGER_S = 0.08;
-/** Angle label fade duration, seconds. */
-export const GRID_ANGLE_LABEL_FADE_S = 0.5;
+export {
+  GRID_RING_STAGGER_S,
+  GRID_RING_SPRING,
+  GRID_SPOKE_STAGGER_S,
+  GRID_SPOKE_SPRING,
+  GRID_VALUE_LABEL_STAGGER_S,
+  GRID_ANGLE_LABEL_STAGGER_S,
+  GRID_ANGLE_LABEL_FADE_S,
+} from "./motion-recipe";
 
 /** Labels start once half of the `ringCount` grid rings have started. */
 export function gridLabelDelay(

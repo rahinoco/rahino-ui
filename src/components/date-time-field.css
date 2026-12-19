@@ -114,3 +114,26 @@
   .rds-input .rds-wheel { --rds-wheel-row: max(var(--rds-size-control-md-min-height), var(--rds-size-touch-min)); }
 }
 
+
+@keyframes rds-date-enter {
+  from { opacity: 0; scale: .98; }
+}
+@keyframes rds-date-exit {
+  to { opacity: 0; scale: .98; }
+}
+.rds-date-field__popup[data-phase="open"] {
+  animation: rds-date-enter var(--rds-motion-duration-overlay) var(--rds-motion-easing-enter);
+}
+.rds-date-field__popup:is([data-phase="closing"], [data-phase="selected"]) {
+  animation: rds-date-exit var(--rds-motion-duration-reveal) var(--rds-motion-easing-exit) forwards;
+  pointer-events: none;
+}
+.rds-date-field__popup[data-phase="selected"] {
+  animation-delay: var(--rds-motion-duration-feedback);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rds-date-field__popup[data-phase] { animation-duration: var(--rds-motion-duration-none); }
+}
+.rds-date-field__popup[data-phase]:where([data-reduce-motion="on"], [data-reduce-motion="on"] *) {
+  animation-duration: var(--rds-motion-duration-none);
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { chartMotion } from "./motion-recipe";
 import { m, useReducedMotion, useTransform } from "framer-motion";
 import { memo } from "react";
 import { arcStartLabelLayout } from "./arc-geometry";
@@ -78,7 +79,7 @@ const RingLabel = memo(function RingLabel({
       <m.g
         animate={{ opacity: hoverOpacity }}
         initial={false}
-        transition={{ duration: 0.15 }}
+        transition={{ duration: chartMotion.dissolve }}
       >
         {node}
       </m.g>

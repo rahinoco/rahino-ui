@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "./motion-recipe";
 import { m } from "framer-motion";
 import { type ReactNode, useId, useMemo } from "react";
 import { useChartStable } from "./chart-context";
@@ -60,7 +61,7 @@ export interface DeadlineProps {
 }
 
 const DEFAULT_COLOR = "var(--chart-negative, var(--color-red-500))";
-const ENTER_FADE_MS = 420;
+const ENTER_FADE_MS = motionSettings.layerFadeMs;
 const LABEL_INSET = 6;
 const LABEL_FLIP_WIDTH = 96;
 

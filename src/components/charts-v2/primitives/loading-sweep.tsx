@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "./motion-recipe";
 import { scaleLinear } from "d3-scale";
 import type { CurveFactory } from "d3-shape";
 import { m, useReducedMotion } from "framer-motion";
@@ -29,7 +30,7 @@ import { areaClosedD, LinePath, linePathD } from "./line-path";
  */
 
 /** One shimmer sweep, in seconds. */
-const DEFAULT_SWEEP_DURATION_S = 2;
+const DEFAULT_SWEEP_DURATION_S = motionSettings.sweepSeconds;
 /** Sweep travel in objectBoundingBox space: off the left edge to off the right. */
 const SWEEP_START_X = -1;
 const SWEEP_END_X = 2;

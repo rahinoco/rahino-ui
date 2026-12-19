@@ -1,4 +1,5 @@
 "use client";
+import { ChartSpotlightLayer } from "../../ChartSpotlight";
 
 import "../charts.css";
 
@@ -432,6 +433,7 @@ const PieChartCore = memo(function PieChartCore({
               {svgChildren}
             </g>
           </svg>
+          <ChartSpotlightLayer seriesColor={getColor(hoveredIndex ?? 0)} />
 
           {/* HTML layer with center content - stacked on top via grid */}
           {centerChildren.length > 0 && (

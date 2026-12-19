@@ -1,5 +1,6 @@
 "use client";
 
+import { chartMotion } from "./motion-recipe";
 import type { Transition } from "framer-motion";
 import { m, useReducedMotion } from "framer-motion";
 import { useMemo } from "react";
@@ -307,7 +308,7 @@ export function SeriesBar({
             key={`${dataKey}-${categoryLabel}`}
             rx={effectiveRadius}
             ry={effectiveRadius}
-            transition={{ opacity: { duration: 0.12 } }}
+            transition={{ opacity: { duration: chartMotion.barFade } }}
             width={barWidth}
             x={barLeft}
             y={valueY}
@@ -355,7 +356,7 @@ function MorphingSeriesBarRect({
       initial={isNew ? { ...box, attrY: baselineY, height: 0 } : false}
       rx={radius}
       ry={radius}
-      transition={{ ...transition, opacity: { duration: 0.12 } }}
+      transition={{ ...transition, opacity: { duration: chartMotion.barFade } }}
     />
   );
 }

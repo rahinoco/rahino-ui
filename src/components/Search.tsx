@@ -4,7 +4,7 @@ import { Search as SearchIcon, X } from 'lucide-react';
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import Input, { type InputProps } from './Input';
 import IconButton from './IconButton';
-import type { SelectOption } from './Select';
+import { SelectFilterGroup, type SelectFilterGroupProps, type SelectOption } from './Select';
 import SelectMenu from './SelectMenu';
 
 export interface SearchOption extends SelectOption {
@@ -15,6 +15,11 @@ export interface SearchOption extends SelectOption {
 export interface SearchProps extends Pick<InputProps, 'id' | 'className' | 'placeholder' | 'helperText' | 'error'
   | 'controlSize' | 'textScript' | 'lang' | 'disabled' | 'aria-describedby'> {
   label: string;
+  /** Filter Selects in reading order. Match their controlSize to the search field. */
+  filters?: SelectFilterGroupProps['children'];
+  filtersLabel?: string;
+  /** Set while fetching results for the latest filter selection. */
+  filtersApplying?: boolean;
   /** Provide options for suggestions. Omit them for a plain search field. */
   options?: readonly SearchOption[];
   dir?: 'rtl' | 'ltr';
@@ -37,7 +42,7 @@ const normalize = (text: string) => text.normalize('NFKC')
 /** Editable search with optional suggestions from a local collection. */
 export default function Search({
   id: idProp, label, options, value, defaultValue = '', onChange, onOptionSelect, className, dir, lang, controlSize = 'md',
-  textScript, disabled = false, clearLabel, emptyText, ...fieldProps
+  textScript, disabled = false, clearLabel, emptyText, filters, filtersLabel, filtersApplying, ...fieldProps
 }: SearchProps) {
   const autoId = useId();
   const id = idProp ?? autoId;
@@ -157,6 +162,10 @@ export default function Search({
     onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) close(); }}>
     <Input {...fieldProps} ref={input} id={id} label={label} dir={dir} controlSize={controlSize} textScript={textScript}
       disabled={disabled} type={hasSuggestions ? 'text' : 'search'} icon={<SearchIcon />}
+      fieldEnd={filters && <SelectFilterGroup className="rds-search__filters" controlSize={controlSize}
+        applying={filtersApplying} applyingLabel={english ? 'Applying filters' : undefined}
+        disabled={disabled} aria-label={filtersLabel ?? (english ? 'Search filters' : 'فیلترهای جستجو')}
+        clearLabel={english ? 'Clear all filters' : undefined}>{filters}</SelectFilterGroup>}
       role={hasSuggestions ? 'combobox' : undefined} aria-autocomplete={hasSuggestions ? 'list' : undefined}
       aria-expanded={hasSuggestions ? expanded : undefined} aria-controls={expanded ? listId : undefined} aria-activedescendant={expanded ? activeId : undefined}
       autoComplete="off" spellCheck={false} enterKeyHint="search" value={text} onKeyDown={hasSuggestions ? onKeyDown : undefined}

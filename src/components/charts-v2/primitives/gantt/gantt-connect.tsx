@@ -1,5 +1,6 @@
 "use client";
 
+import { chartMotion } from "../motion-recipe";
 import { m } from "framer-motion";
 import { type CSSProperties, type PointerEvent, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -333,7 +334,7 @@ function ConnectHandle({
             "--handle": dragging ? "var(--chart-foreground)" : HANDLE_BORDER,
           } as CSSProperties
         }
-        transition={{ duration: 0.15, ease: "easeOut" }}
+        transition={{ duration: chartMotion.feedback, ease: "easeOut" }}
       />
       {dragging ? null : (
         <span className="pointer-events-none absolute bottom-full mb-1.5 whitespace-nowrap rounded-md border bg-[var(--chart-tooltip-background)] px-2 py-1 font-medium text-[length:var(--rds-type-caption-sm-font-size)] text-[color:var(--chart-tooltip-foreground)] opacity-0 shadow-sm transition-opacity delay-0 duration-150 group-hover:opacity-100 group-hover:delay-300">

@@ -1,5 +1,6 @@
 "use client";
 
+import { motionSettings } from "../motion-recipe";
 import { m } from "framer-motion";
 import { useId, useMemo } from "react";
 import { cn } from "../../../../lib/cn";
@@ -77,7 +78,7 @@ export function GanttWeekends({
       aria-hidden
       className={cn("pointer-events-none absolute inset-0", className)}
       initial={enter ? { opacity: 0 } : false}
-      transition={{ duration: 0.42, ease: "easeOut", delay: 0.2 }}
+      transition={{ duration: motionSettings.layerFade, ease: "easeOut", delay: motionSettings.weekendDelay }}
     >
       {usesPattern ? (
         <svg aria-hidden className="absolute size-0">

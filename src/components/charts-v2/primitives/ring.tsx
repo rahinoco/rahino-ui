@@ -1,5 +1,6 @@
 "use client";
 
+import { chartMotion } from "./motion-recipe";
 import {
   type MotionValue,
   m,
@@ -276,7 +277,7 @@ export const Ring = memo(function Ring({
           pointerEvents="none"
           style={groupStyle}
           transition={{
-            scale: { type: "spring", stiffness: 400, damping: 25 },
+            scale: { type: "spring", ...chartMotion.markEmphasis },
             opacity: { duration: animate && !reducedMotion ? 0.15 : 0 },
           }}
         >
@@ -318,7 +319,7 @@ export const Ring = memo(function Ring({
         pointerEvents="none"
         style={groupStyle}
         transition={{
-          scale: { type: "spring", stiffness: 400, damping: 25 },
+          scale: { type: "spring", ...chartMotion.markEmphasis },
           opacity: { duration: animate && !reducedMotion ? 0.15 : 0 },
         }}
       >

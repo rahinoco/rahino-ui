@@ -19,6 +19,13 @@ export interface CheckboxProps {
   'aria-label'?: string;
 }
 
+/** Non-interactive mark for composite options that own their selection semantics. */
+export function CheckboxMark({ checked, indeterminate }: Pick<CheckboxProps, 'checked' | 'indeterminate'>) {
+  return <span className="rds-checkbox__box" aria-hidden="true">
+    {indeterminate ? <Minus /> : checked ? <Check /> : null}
+  </span>;
+}
+
 /** Foundation-based candidate. Human state approval remains separate. */
 export default function Checkbox({ checked = false, indeterminate = false, onChange, className, disabled, label, description, type = 'simple', 'aria-label': ariaLabel, role = 'checkbox', id: controlId, tabIndex }: CheckboxProps) {
   const id = useId();
@@ -52,9 +59,7 @@ export default function Checkbox({ checked = false, indeterminate = false, onCha
       onClick={() => { if (!disabled) onChange?.(indeterminate || !checked); }}
       className={clsx('rds-checkbox', className)} data-type={type} data-selected={selected ? 'true' : undefined}
       data-pressed={pressed && !disabled ? 'true' : undefined}>
-      <span className="rds-checkbox__box" aria-hidden="true">
-        {indeterminate ? <Minus /> : checked ? <Check /> : null}
-      </span>
+      <CheckboxMark checked={checked} indeterminate={indeterminate} />
       {label ? <span className="rds-checkbox__label" id={`${id}-label`}>{label}</span> : null}
       {showDescription ? <span className="rds-checkbox__description" id={`${id}-description`}>{description}</span> : null}
     </button>
