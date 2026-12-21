@@ -179,7 +179,7 @@ export const REFERENCE = {
   /** @token ref.color.gray.900 */
   "ref.color.gray.900": "#2D2C30",
   /** @token ref.color.gray.925 */
-  "ref.color.gray.925": "#262429",
+  "ref.color.gray.925": "#242324",
   /** @token ref.color.gray.935 */
   "ref.color.gray.935": "#28252B",
   /** @token ref.color.gray.940 */
@@ -430,6 +430,10 @@ export const REFERENCE = {
   "ref.color.raspberry.350": "#EC79B0",
   /** @token ref.color.raspberry.625 */
   "ref.color.raspberry.625": "#A32F6A",
+  /** @token ref.color.gold.200 */
+  "ref.color.gold.200": "#FDC058",
+  /** @token ref.color.gold.300 */
+  "ref.color.gold.300": "#ECA630",
   /** @token ref.shadow.offset.0 */
   "ref.shadow.offset.0": "0px",
   /** @token ref.shadow.offset.2 */

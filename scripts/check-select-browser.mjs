@@ -142,6 +142,8 @@ try {
         await control.click(); assert.equal(await control.getAttribute('aria-expanded'), 'true');
         const popup = wrapper.locator('.rds-select__menu');
         assert(await popup.evaluate(node => node.matches(':popover-open')));
+        // Translation during opening can give fractional bounding boxes.
+        await popup.evaluate(node => Promise.all(node.getAnimations().map(animation => animation.finished)));
         const menuStyle = await popup.evaluate(node => { const style = getComputedStyle(node); return { radius: style.borderRadius, shadow: style.boxShadow, bg: style.backgroundColor, rect: node.getBoundingClientRect().toJSON() }; });
         assert.equal(menuStyle.radius, '12px'); assert(menuStyle.shadow !== 'none');
         assert(menuStyle.rect.x >= 7 && menuStyle.rect.right <= 1193 && menuStyle.rect.bottom <= 1093 && menuStyle.rect.y >= 7, `${key}: menu within viewport`);
@@ -177,6 +179,11 @@ try {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   assert.equal(await single.locator('xpath=..').evaluate(node => getComputedStyle(node, '::before').transitionDuration), '0s');
   await page.emulateMedia({ forcedColors: 'active' }); await multi.click();
+  assert.equal(await multi.locator('xpath=..').evaluate(node => getComputedStyle(node).outlineWidth), '1px');
+  await multi.press('Escape');
+  await multi.press('Tab');
+  await page.keyboard.press('Shift+Tab');
+  assert(await multi.evaluate(node => node.matches(':focus-visible')));
   assert.equal(await multi.locator('xpath=..').evaluate(node => getComputedStyle(node).outlineWidth), '2px');
   await page.screenshot({ path: path.join(output, 'forced-colors.png') }); await multi.press('Escape');
   await page.emulateMedia({ forcedColors: 'none' });

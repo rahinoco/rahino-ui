@@ -69,7 +69,7 @@ export default class ErrorBoundary extends Component<ErrorBoundaryProps, State> 
             می‌توانید دوباره تلاش کنید یا صفحه را بارگذاری مجدد کنید.
           </p>
           {showDevMessage && (
-            <pre className="mt-3 text-left text-[11px] font-mono text-error-700 bg-error-50 border border-error-100 rounded-xl p-3 overflow-auto max-h-32 dir-ltr">
+            <pre className="mt-3 text-left text-[11px] font-mono text-error-700 bg-error-50 border border-error-100 rounded-xl p-3 overflow-auto rds-scroll rds-scroll-sm max-h-32 dir-ltr">
               {error.message}
             </pre>
           )}

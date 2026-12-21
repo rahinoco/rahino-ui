@@ -86,7 +86,6 @@
   flex: 1;
   min-block-size: 0;
   overflow: hidden auto;
-  scrollbar-width: none;
 }
 
 .rds-sidebar__list {

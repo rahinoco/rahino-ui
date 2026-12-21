@@ -1210,6 +1210,18 @@
         "scope": "Update categorical slots 01–05 and add positive and negative chart roles.",
         "componentStatesApproved": false
       }
+    },
+    {
+      "id": "warning-gold-2026-12-20",
+      "status": "resolved",
+      "title": "Warning fill and ink",
+      "currentEvidence": "User specified both fills and the shared foreground.",
+      "resolution": {
+        "approval": "warning-gold-2026-12-20",
+        "approvedOn": "2026-12-20",
+        "scope": "Add gold references for #FDC058 and #ECA630 and use amber.925 on both fills.",
+        "componentStatesApproved": false
+      }
     }
   ]
 }

@@ -147,7 +147,7 @@ export function DataTableColumnSettings<T extends object>({
         {table.options.enableHiding && canReorder && ' '}
         {canReorder && 'برای جابه‌جایی، ستون را بکشید یا «تغییر ترتیب» را انتخاب کنید.'}
       </p>
-      <ol role="list" className="rds-table__column-list" aria-label="ترتیب ستون‌ها" aria-describedby={helpId}>
+      <ol role="list" className="rds-table__column-list rds-scroll rds-scroll-sm" aria-label="ترتیب ستون‌ها" aria-describedby={helpId}>
         {columns.map(column => {
           const columnId = column.id;
           const selected = column.getIsVisible();

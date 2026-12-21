@@ -2,7 +2,7 @@
 
 .rds-radio {
   --rds-radio-indicator-size: var(--rds-icon-size-md);
-  --rds-radio-dot-size: var(--rds-space-100);
+  --rds-radio-dot-size: var(--rds-space-85);
   --rds-radio-fill: var(--rds-color-surface-sunken);
   --rds-radio-dot: var(--rds-color-ink-on-brand);
   position: relative;

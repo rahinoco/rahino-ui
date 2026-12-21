@@ -65,7 +65,7 @@ try {
       assert(sample.described && sample.name); assert.equal(sample.invalid, state === 'error' ? 'true' : null); assert.equal(sample.duration, '0.15s');
       assert.equal(sample.helperSize, '12px'); assert.equal(sample.helperLineHeight, '21.6px');
       assert.equal(sample.supportingStartPadding, '4px'); assert.equal(sample.supportingEndPadding, '0px');
-      assert.equal(sample.supportingGap, 4); assert.equal(sample.labelGap, 8); assert.equal(sample.requiredGap, '2px');
+      assert.equal(sample.supportingGap, 4); assert.equal(sample.labelGap, 6); assert.equal(sample.requiredGap, '2px');
       assert.equal(sample.helperVisible, state !== 'error');
       if (state === 'error') assert.deepEqual(sample.error, { icons: 0, fontSize: '12px', paddingInlineStart: '4px' });
       samples.push({ theme, contrast, dir, ...sample });
@@ -126,7 +126,7 @@ try {
       await button.focus(); await page.keyboard.press('Enter');
       assert.equal(Number(await page.locator('#icon-actions').textContent()), count + 1);
       await settle();
-      assert.equal(await wrapper.evaluate(node => getComputedStyle(node, '::after').opacity), '1');
+      assert.equal(await button.evaluate(node => getComputedStyle(node.querySelector('.rds-button__face'), '::after').opacity), '1');
       assert.equal(await button.getAttribute('aria-pressed'), null); assert.equal(await button.getAttribute('data-pressed'), null);
       if (kind === 'changing') {
         assert.equal(await input.getAttribute('type'), 'text'); assert.notEqual(await svg.evaluate(node => node.innerHTML), initialArtwork);
@@ -192,7 +192,9 @@ try {
   assert.equal(await page.locator('#controlled').getAttribute('dir'), null);
   await page.locator('#password + .rds-input__end button').click(); assert.equal(await page.locator('#password').getAttribute('type'), 'text');
   assert.equal(await page.locator('#password').getAttribute('dir'), 'ltr');
-  assert.equal(await page.locator('#password').evaluate(input => getComputedStyle(input.parentElement, '::after').opacity), '1');
+  await settle();
+  assert(await page.locator('#password + .rds-input__end button').evaluate(button => button === document.activeElement));
+  assert.equal(await page.locator('#password').evaluate(input => getComputedStyle(input.parentElement, '::after').opacity), '0');
   await page.locator('#uncontrolled').fill('changed'); await page.locator('#native-form button').click(); assert.equal(await page.locator('#uncontrolled').inputValue(), 'RH-1');
   await page.emulateMedia({ reducedMotion: 'reduce' }); assert.equal(await page.locator('.rds-input__field').first().evaluate(node => getComputedStyle(node).transitionDuration), '0s');
   await page.emulateMedia({ forcedColors: 'active' }); await page.locator('#controlled').focus();

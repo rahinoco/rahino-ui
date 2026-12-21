@@ -1,50 +1,69 @@
 {
   "name": "@rahinoco/rahino-ui",
   "version": "0.1.0",
-  "description": "Rahino Design System candidate — Phase 1 extraction from Qipper shared UI. Not yet canonical.",
+  "description": "Rahino Design System (RDS) for React, with shared components, design tokens, themes and Persian RTL support.",
+  "homepage": "https://design.rahino.co",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rahinoco/rahino-ui.git"
+  },
+  "keywords": [
+    "rahino",
+    "design-system",
+    "react",
+    "design-tokens",
+    "rtl",
+    "persian"
+  ],
   "type": "module",
   "license": "UNLICENSED",
   "sideEffects": [
     "**/*.css"
   ],
-  "main": "./src/index.ts",
-  "module": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
   "exports": {
     ".": {
-      "types": "./src/index.ts",
-      "import": "./src/index.ts"
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
     },
-    "./styles.css": "./src/styles/index.css",
+    "./styles.css": "./dist/styles.css",
     "./sidebar": {
-      "types": "./src/components/Sidebar.tsx",
-      "import": "./src/components/Sidebar.tsx"
+      "types": "./dist/types/components/Sidebar.d.ts",
+      "import": "./dist/sidebar.js"
     },
-    "./sidebar.css": "./src/styles/sidebar.css",
-    "./fonts.css": "./src/styles/fonts.css",
-    "./inventory": "./src/inventory/catalog.ts",
-    "./qippo": "./src/qippo/catalog.ts",
+    "./sidebar.css": "./dist/sidebar.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./inventory": {
+      "types": "./dist/types/inventory/catalog.d.ts",
+      "import": "./dist/inventory.js"
+    },
+    "./qippo": {
+      "types": "./dist/types/qippo/catalog.d.ts",
+      "import": "./dist/qippo.js"
+    },
     "./foundations": {
-      "types": "./src/foundations/index.ts",
-      "import": "./src/foundations/index.ts"
+      "types": "./dist/types/foundations/index.d.ts",
+      "import": "./dist/foundations.js"
     },
     "./color-resolver": {
-      "types": "./src/foundations/canonical/master-tokens/generated/color-resolver.d.mts",
-      "import": "./src/foundations/canonical/master-tokens/generated/color-resolver.mjs"
+      "types": "./dist/types/foundations/canonical/master-tokens/generated/color-resolver.d.mts",
+      "import": "./dist/color-resolver.js"
     },
     "./charts-v2": {
-      "types": "./src/components/charts-v2/index.ts",
-      "import": "./src/components/charts-v2/index.ts"
+      "types": "./dist/types/components/charts-v2/index.d.ts",
+      "import": "./dist/charts-v2.js"
     }
   },
   "files": [
     "dist",
-    "src"
+    "CHANGELOG.md"
   ],
   "scripts": {
     "dev": "vite build --watch",
     "prebuild": "npm run tokens:check",
-    "build": "vite build",
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/package-types.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "tokens:build": "node scripts/generate-foundations.ts",
     "tokens:check": "node scripts/generate-foundations.ts --check",
@@ -55,7 +74,12 @@
     "test:select": "node scripts/check-select-browser.mjs",
     "test:cascader": "node scripts/check-cascader-data.mjs && node scripts/check-cascader-browser.mjs",
     "test:calendar": "node scripts/calendar-behavior.mjs && node scripts/check-calendar-browser.mjs",
-    "test:date-time": "node scripts/check-date-time-browser.mjs"
+    "test:date-time": "node scripts/check-date-time-browser.mjs",
+    "prepack": "npm run build",
+    "test:package": "node scripts/check-package.mjs",
+    "test:button": "node scripts/check-button-browser.mjs",
+    "test:input": "node scripts/check-input-browser.mjs",
+    "test:foundation-audit": "node scripts/check-foundation-audit-browser.mjs"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -68,6 +92,8 @@
     "@tanstack/match-sorter-utils": "8.19.4",
     "@tanstack/react-table": "8.21.3",
     "@tanstack/react-virtual": "^3.15.4",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-shape": "^3.2.0",
     "clsx": "^2.1.1",
     "d3-array": "^3.2.5",
     "d3-scale": "^4.0.3",
@@ -81,8 +107,6 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.18",
     "@types/d3-array": "^3.2.2",
-    "@types/d3-scale": "^4.0.9",
-    "@types/d3-shape": "^3.2.0",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",

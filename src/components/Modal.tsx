@@ -163,7 +163,7 @@ function OpenModal({
       }}
     >
       <div className="rds-dialog__panel" data-rds-field-surface="panel">
-        <div className="rds-dialog__content">
+        <div className="rds-dialog__content rds-scroll rds-scroll-sm">
           {(title || subtitle || Icon || headerExtra || !hideClose) && (
             <div className="rds-dialog__header">
               {(title || Icon || !hideClose) && (
@@ -188,7 +188,7 @@ function OpenModal({
               {headerExtra}
             </div>
           )}
-          {children != null && <div className={['rds-dialog__body', bodyClassName].filter(Boolean).join(' ')}>{children}</div>}
+          {children != null && <div className={['rds-dialog__body rds-scroll rds-scroll-sm', bodyClassName].filter(Boolean).join(' ')}>{children}</div>}
           {footer && <div className="rds-dialog__footer">{footer}</div>}
         </div>
       </div>

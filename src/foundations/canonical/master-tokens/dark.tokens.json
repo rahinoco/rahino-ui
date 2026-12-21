@@ -1553,8 +1553,8 @@
       "focus": {
         "ring": {
           "$type": "color",
-          "$value": "{ref.color.plum.500}",
-          "$description": "Visible keyboard focus ring, generally via :focus-visible and focus geometry tokens (width) defined elsewhere.",
+          "$value": "{ref.color.plum.450}",
+          "$description": "Solid outline reserved for increased contrast. Standard focus uses the halo. Forced colors use Highlight.",
           "$extensions": {
             "rahino": {
               "status": "adopted",
@@ -2082,7 +2082,7 @@
           },
           "fill": {
             "$type": "color",
-            "$value": "{ref.color.amber.400}",
+            "$value": "{ref.color.gold.300}",
             "$description": "Solid warning pill/badge or alert marker.",
             "$extensions": {
               "rahino": {
@@ -2122,7 +2122,7 @@
           "on-fill": {
             "$type": "color",
             "$value": "{ref.color.amber.925}",
-            "$description": "Text/icons on warning.fill; light/dark inks differ intentionally.",
+            "$description": "Text/icons on warning.fill; both themes use dark amber ink.",
             "$extensions": {
               "rahino": {
                 "status": "adopted",
@@ -2139,7 +2139,7 @@
                 "sourceDocuments": [],
                 "sourceAnnotations": {
                   "token": "rds.color.status.warning.on-fill",
-                  "usage": "Text/icons on warning.fill; light/dark inks differ intentionally."
+                  "usage": "Text/icons on warning.fill; both themes use dark amber ink."
                 },
                 "reviewIssues": [],
                 "layer": "shared",

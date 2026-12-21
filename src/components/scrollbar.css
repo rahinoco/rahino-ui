@@ -18,6 +18,10 @@
   --rds-scroll-thumb-inset-inside: var(--rds-space-50);
   --rds-scroll-track-inset: var(--rds-space-75);
   --rds-scroll-thumb-min: var(--rds-size-touch-min);
+}
+
+/* Embedded scrollports own their overflow axes and responsive gutter layout. */
+.rds-scroll:where(:not(.rds-scroll-sm)) {
   overflow: auto;
   scrollbar-gutter: stable;
   scrollbar-width: auto;
@@ -35,6 +39,11 @@
 /* Inherit the platform's timing, geometry and contrast for touch and accessibility preferences. */
 @media (hover: hover) and (pointer: fine) and (forced-colors: none) and (prefers-contrast: no-preference) {
   @supports selector(::-webkit-scrollbar-thumb) {
+    .rds-scroll:is([data-scroll-size='sm'], .rds-scroll-sm)::-webkit-scrollbar {
+      width: var(--rds-space-200);
+      height: var(--rds-space-200);
+    }
+
     .rds-scroll::-webkit-scrollbar,
     .rds-scroll::-webkit-scrollbar-track,
     .rds-scroll::-webkit-scrollbar-corner { background: transparent; }
@@ -88,6 +97,7 @@
   }
 
   @supports not selector(::-webkit-scrollbar-thumb) {
+    .rds-scroll:is([data-scroll-size='sm'], .rds-scroll-sm) { scrollbar-width: thin; }
     .rds-scroll { scrollbar-color: var(--rds-scroll-thumb) transparent; }
     .rds-scroll:focus-visible { scrollbar-color: var(--rds-scroll-thumb-focus) transparent; }
 

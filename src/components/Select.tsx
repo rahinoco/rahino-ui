@@ -163,6 +163,11 @@ export default function Select(props: SelectProps) {
   const formatExtra = (count: number) => count > 0 ? `+${latin ? count : toPersianDigits(count)}` : '';
   const extra = filter ? formatExtra(selected.length - 1) : '';
   const firstLabel = selected[0]?.label;
+  // Keep the outgoing text in the same grid cell while the default label fades in.
+  const [lastSelection, setLastSelection] = useState({ label: '', extra: '' });
+  useLayoutEffect(() => {
+    if (grouped && firstLabel !== undefined) setLastSelection({ label: firstLabel, extra });
+  }, [grouped, firstLabel, extra]);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [activeValue, setActiveValue] = useState<string | null>(null);
@@ -342,7 +347,8 @@ export default function Select(props: SelectProps) {
         aria-label={firstLabel ? `${ariaLabel ?? props.label}: ${firstLabel}${extra ? separator + extra : ''}` : ariaLabel ?? props.label}
         aria-describedby={filterDescription}>
         {grouped ? <span className="rds-select__filter-content">
-          <FilterSummary label={firstLabel ?? props.label} extra={extra} separator={separator} />
+          <FilterSummary label={props.label} extra="" separator={separator} />
+          <FilterSummary label={firstLabel ?? lastSelection.label} extra={firstLabel === undefined ? lastSelection.extra : extra} separator={separator} />
           <FilterSummary label={props.label} extra="" separator={separator} measure />
           {options.map(option => <FilterSummary key={option.value} label={option.label} extra="" separator={separator} measure />)}
           {countedOptions.length > 0 ? <span className="rds-select__filter-summary" aria-hidden="true">

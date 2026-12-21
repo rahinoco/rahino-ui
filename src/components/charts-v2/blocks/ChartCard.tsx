@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react';
 import Card from '../../Card';
-import { DataEmptyState } from '../../DataState';
+import { DataFeedback } from '../../DataFeedback';
 import '../charts.css';
 
 export interface ChartCardProps {
@@ -26,7 +26,7 @@ export function ChartCard({ title, columns, rows, dataLabel, emptyLabel, interac
             <div className="rds-chart-card__plot" aria-hidden={interactive ? undefined : true}>{children}</div>
             <details>
               <summary>{dataLabel}</summary>
-              <div className="rds-chart-card__data">
+              <div className="rds-chart-card__data rds-scroll rds-scroll-sm">
                 <table aria-labelledby={titleId}>
                   <thead><tr>{columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
                   <tbody>{rows.map(([name, ...values], index) => (
@@ -39,7 +39,7 @@ export function ChartCard({ title, columns, rows, dataLabel, emptyLabel, interac
               </div>
             </details>
           </>
-        ) : <DataEmptyState title={emptyLabel} compact />}
+        ) : <DataFeedback title={emptyLabel} compact />}
       </figure>
     </Card>
   );

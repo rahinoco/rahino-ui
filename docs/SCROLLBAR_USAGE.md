@@ -14,6 +14,8 @@ Import `@rahinoco/rahino-ui/styles.css` and put `rds-scroll` on the element that
 ```
 
 - Use a visible heading with `aria-labelledby` or supply an accessible name. When keyboard users otherwise have no way into the scrollport, make it focusable and use `rds-focus` for the shared focus indicator. Keep the indication clear of any clipping by surrounding elements.
+- Add `data-scroll-size="sm"` to `rds-scroll` for compact option lists, nested panels or horizontal strips. Styled gutters are 12px on both axes with the same thumb feedback and minimum length. Standards-only browsers use native thin scrollbars. Omit the attribute for the default size.
+- Shared component scrollports use SM. When a component already controls overflow (including responsive layouts, textareas and short dialogs), use `className="rds-scroll rds-scroll-sm"` to apply the SM visuals without changing its layout. Otherwise use `rds-scroll` with `data-scroll-size="sm"`. Keep these on the actual scrolling element, including nested and portalled lists. Avoid local scrollbar-width overrides.
 - Put the class on each intended scrollport in a nested layout. Native scroll chaining lets users continue into the enclosing scrollport at an edge.
 - `DataTable` applies the recipe to its own scrollport. A height-constrained table supports both directions and keeps its header and cells in the same horizontal scrollport.
 - Give scroll content its usual layout padding, including at the edges where an OS overlay scrollbar may temporarily paint. Allow flexible content to shrink and wrap when it is expected to fit.

@@ -13,6 +13,8 @@ The toast calls `onDismiss` after five seconds by default. Set `durationMs` to c
 
 The toast fills its layout container. Size that container to set the toast width.
 
+For product notifications, mount one `<ToastViewport placement="screen" toasts={toasts} />` at the app root outside transformed containers. It stacks upward from the bottom right with page gutters and a standard cap of 20rem (320px at the default root size), using the foundation fluid minimum as the compact measure. On smaller screens it shrinks to fit. If a fixed navigation bar or action strip occupies that corner, set `--rds-toast-bottom-clearance` on the app shell to the distance from the screen bottom to the top of that control, including any safe area. The viewport adds the page gutter. The default `container` placement preserves embedded previews and custom layouts.
+
 For concurrent notifications, render one `ToastViewport` at the bottom edge of the existing toast container. Supply the active notifications in insertion order with a unique, stable `id` per notification. Remove an entry in `onDismiss` or when dismissing it programmatically. Keep the viewport mounted so removed entries can finish their exit. The viewport displays the newest three by default. Older notifications keep counting down and can move into view when a visible one closes. Hover and keyboard focus expand the stack and pause every countdown. When both leave the stack, the countdowns resume from their remaining time. Swipe a toast sideways or downward to dismiss it.
 
 ```tsx

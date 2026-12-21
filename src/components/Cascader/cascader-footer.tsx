@@ -559,7 +559,7 @@ function CascaderSubmenuContent({
           tabIndex={-1}
           onKeyDown={handleKeyDown}
           data-menu-target=""
-          className={className}
+          className={['rds-scroll rds-scroll-sm', className].filter(Boolean).join(' ')}
           {...props}
         >
           <CascaderMenuContext.Provider value={true}>{children}</CascaderMenuContext.Provider>

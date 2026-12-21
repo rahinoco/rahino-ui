@@ -473,7 +473,7 @@ function GanttBody({
       className={cn(
         "grid",
         scrolls &&
-          "overflow-y-auto overscroll-contain [scrollbar-gutter:stable] [scrollbar-width:thin]"
+          "overflow-y-auto rds-scroll rds-scroll-sm overscroll-contain [scrollbar-gutter:stable]"
       )}
       data-gantt-body={scrolls ? "" : undefined}
       // Scrolling moves rows under a resting pointer: drop the stale hover.
@@ -1173,7 +1173,7 @@ export function GanttChart<T extends Record<string, unknown>>({
   const gutter =
     bodyHeight === undefined
       ? undefined
-      : "overflow-hidden [scrollbar-gutter:stable] [scrollbar-width:thin]";
+      : "overflow-hidden [scrollbar-gutter:stable] rds-scroll rds-scroll-sm";
   const bodyRow = hasHeader ? 2 : 1;
   const footerRow = bodyRow + 1;
 

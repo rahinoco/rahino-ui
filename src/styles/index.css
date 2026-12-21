@@ -4,6 +4,7 @@
 @import "./rds-legacy-bridge.css";
 @import "./brandbook-legacy-palette.css";
 @import "./rds-foundations.css";
+@import "./indicator-size.css";
 @import "./field-width.css";
 @import "./products.css";
 @import "../qippo/qippo.css";
@@ -170,7 +171,6 @@
 
 body {
   font-family: var(--font-sans);
-  direction: rtl;
   background-color: var(--color-bg-body);
   color: var(--color-fg);
   min-height: 100vh;

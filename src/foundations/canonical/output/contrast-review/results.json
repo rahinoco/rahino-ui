@@ -228,9 +228,9 @@
           "family": "Control edge on neutral parent",
           "foreground": "rds.color.edge.control",
           "background": "rds.color.surface.canvas",
-          "foregroundValue": "#7A8493",
+          "foregroundValue": "#526C7B",
           "backgroundValue": "#F3F1F2",
-          "ratio": 3.3653056928,
+          "ratio": 4.9277519808,
           "threshold": 3,
           "passes": true
         },
@@ -238,9 +238,9 @@
           "family": "Control edge on neutral parent",
           "foreground": "rds.color.edge.control",
           "background": "rds.color.surface.base",
-          "foregroundValue": "#7A8493",
+          "foregroundValue": "#526C7B",
           "backgroundValue": "#FFFFFF",
-          "ratio": 3.7842355141,
+          "ratio": 5.5411828086,
           "threshold": 3,
           "passes": true
         },
@@ -248,9 +248,9 @@
           "family": "Control edge on neutral parent",
           "foreground": "rds.color.edge.control",
           "background": "rds.color.surface.subtle",
-          "foregroundValue": "#7A8493",
+          "foregroundValue": "#526C7B",
           "backgroundValue": "#FBF9FA",
-          "ratio": 3.6098983338,
+          "ratio": 5.2859042502,
           "threshold": 3,
           "passes": true
         },
@@ -258,9 +258,9 @@
           "family": "Control edge on neutral parent",
           "foreground": "rds.color.edge.control",
           "background": "rds.color.surface.raised",
-          "foregroundValue": "#7A8493",
+          "foregroundValue": "#526C7B",
           "backgroundValue": "#FFFFFF",
-          "ratio": 3.7842355141,
+          "ratio": 5.5411828086,
           "threshold": 3,
           "passes": true
         },
@@ -268,11 +268,11 @@
           "family": "Control edge on neutral parent",
           "foreground": "rds.color.edge.control",
           "background": "rds.color.surface.sunken",
-          "foregroundValue": "#7A8493",
+          "foregroundValue": "#526C7B",
           "backgroundValue": "#E3DFE1",
-          "ratio": 2.8667381939,
+          "ratio": 4.1977092434,
           "threshold": 3,
-          "passes": false
+          "passes": true
         },
         {
           "family": "Enabled primary label",
@@ -348,9 +348,9 @@
           "family": "Status text on solid fill",
           "foreground": "rds.color.status.warning.on-fill",
           "background": "rds.color.status.warning.fill",
-          "foregroundValue": "#FFFFFF",
-          "backgroundValue": "#9E6A19",
-          "ratio": 4.6363027783,
+          "foregroundValue": "#1B1407",
+          "backgroundValue": "#FDC058",
+          "ratio": 11.18286018,
           "threshold": 4.5,
           "passes": true
         },
@@ -514,16 +514,6 @@
           "backgroundValue": "#E3DFE1",
           "ratio": 4.2718597576,
           "threshold": 4.5,
-          "passes": false
-        },
-        {
-          "family": "Control edge on neutral parent",
-          "foreground": "rds.color.edge.control",
-          "background": "rds.color.surface.sunken",
-          "foregroundValue": "#7A8493",
-          "backgroundValue": "#E3DFE1",
-          "ratio": 2.8667381939,
-          "threshold": 3,
           "passes": false
         }
       ]
@@ -736,9 +726,9 @@
           "family": "Control edge on neutral parent",
           "foreground": "rds.color.edge.control",
           "background": "rds.color.surface.canvas",
-          "foregroundValue": "#7A8493",
+          "foregroundValue": "#526C7B",
           "backgroundValue": "#FFFFFF",
-          "ratio": 3.7842355141,
+          "ratio": 5.5411828086,
           "threshold": 3,
           "passes": true
         },
@@ -746,9 +736,9 @@
           "family": "Control edge on neutral parent",
           "foreground": "rds.color.edge.control",
           "background": "rds.color.surface.base",
-          "foregroundValue": "#7A8493",
+          "foregroundValue": "#526C7B",
           "backgroundValue": "#FFFFFF",
-          "ratio": 3.7842355141,
+          "ratio": 5.5411828086,
           "threshold": 3,
           "passes": true
         },
@@ -756,9 +746,9 @@
           "family": "Control edge on neutral parent",
           "foreground": "rds.color.edge.control",
           "background": "rds.color.surface.subtle",
-          "foregroundValue": "#7A8493",
+          "foregroundValue": "#526C7B",
           "backgroundValue": "#FBF9FA",
-          "ratio": 3.6098983338,
+          "ratio": 5.2859042502,
           "threshold": 3,
           "passes": true
         },
@@ -766,9 +756,9 @@
           "family": "Control edge on neutral parent",
           "foreground": "rds.color.edge.control",
           "background": "rds.color.surface.raised",
-          "foregroundValue": "#7A8493",
+          "foregroundValue": "#526C7B",
           "backgroundValue": "#FFFFFF",
-          "ratio": 3.7842355141,
+          "ratio": 5.5411828086,
           "threshold": 3,
           "passes": true
         },
@@ -776,11 +766,11 @@
           "family": "Control edge on neutral parent",
           "foreground": "rds.color.edge.control",
           "background": "rds.color.surface.sunken",
-          "foregroundValue": "#7A8493",
+          "foregroundValue": "#526C7B",
           "backgroundValue": "#E3DFE1",
-          "ratio": 2.8667381939,
+          "ratio": 4.1977092434,
           "threshold": 3,
-          "passes": false
+          "passes": true
         },
         {
           "family": "Enabled primary label",
@@ -856,9 +846,9 @@
           "family": "Status text on solid fill",
           "foreground": "rds.color.status.warning.on-fill",
           "background": "rds.color.status.warning.fill",
-          "foregroundValue": "#FFFFFF",
-          "backgroundValue": "#9E6A19",
-          "ratio": 4.6363027783,
+          "foregroundValue": "#1B1407",
+          "backgroundValue": "#FDC058",
+          "ratio": 11.18286018,
           "threshold": 4.5,
           "passes": true
         },
@@ -1013,18 +1003,7 @@
           "passes": true
         }
       ],
-      "failures": [
-        {
-          "family": "Control edge on neutral parent",
-          "foreground": "rds.color.edge.control",
-          "background": "rds.color.surface.sunken",
-          "foregroundValue": "#7A8493",
-          "backgroundValue": "#E3DFE1",
-          "ratio": 2.8667381939,
-          "threshold": 3,
-          "passes": false
-        }
-      ]
+      "failures": []
     },
     {
       "appearance": "dark",
@@ -1045,8 +1024,8 @@
           "foreground": "rds.color.ink.primary",
           "background": "rds.color.surface.base",
           "foregroundValue": "#EEEEF0",
-          "backgroundValue": "#262429",
-          "ratio": 13.2599626864,
+          "backgroundValue": "#242324",
+          "ratio": 13.515907015,
           "threshold": 4.5,
           "passes": true
         },
@@ -1095,8 +1074,8 @@
           "foreground": "rds.color.ink.secondary",
           "background": "rds.color.surface.base",
           "foregroundValue": "#C0BDC6",
-          "backgroundValue": "#262429",
-          "ratio": 8.2937613211,
+          "backgroundValue": "#242324",
+          "ratio": 8.4538478328,
           "threshold": 4.5,
           "passes": true
         },
@@ -1145,8 +1124,8 @@
           "foreground": "rds.color.ink.tertiary",
           "background": "rds.color.surface.base",
           "foregroundValue": "#AAA6B0",
-          "backgroundValue": "#262429",
-          "ratio": 6.4316076732,
+          "backgroundValue": "#242324",
+          "ratio": 6.555750821,
           "threshold": 4.5,
           "passes": true
         },
@@ -1184,9 +1163,9 @@
           "family": "Focus on neutral parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.surface.canvas",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#1A181B",
-          "ratio": 4.0696788969,
+          "ratio": 4.7664200956,
           "threshold": 3,
           "passes": true
         },
@@ -1194,9 +1173,9 @@
           "family": "Focus on neutral parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.surface.base",
-          "foregroundValue": "#A9638B",
-          "backgroundValue": "#262429",
-          "ratio": 3.5444938385,
+          "foregroundValue": "#A47891",
+          "backgroundValue": "#242324",
+          "ratio": 4.2314507631,
           "threshold": 3,
           "passes": true
         },
@@ -1204,9 +1183,9 @@
           "family": "Focus on neutral parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.surface.subtle",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#2D2C30",
-          "ratio": 3.1987174168,
+          "ratio": 3.7463474053,
           "threshold": 3,
           "passes": true
         },
@@ -1214,19 +1193,19 @@
           "family": "Focus on neutral parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.surface.raised",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#333135",
-          "ratio": 2.9693966326,
+          "ratio": 3.4777662169,
           "threshold": 3,
-          "passes": false
+          "passes": true
         },
         {
           "family": "Focus on neutral parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.surface.sunken",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#030203",
-          "ratio": 4.7782807529,
+          "ratio": 5.5963367087,
           "threshold": 3,
           "passes": true
         },
@@ -1245,8 +1224,8 @@
           "foreground": "rds.color.edge.control",
           "background": "rds.color.surface.base",
           "foregroundValue": "#7A8493",
-          "backgroundValue": "#262429",
-          "ratio": 4.0601440326,
+          "backgroundValue": "#242324",
+          "ratio": 4.1385130947,
           "threshold": 3,
           "passes": true
         },
@@ -1334,11 +1313,11 @@
           "family": "Focus on status parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.status.success.bg",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#203B2A",
-          "ratio": 2.815890544,
+          "ratio": 3.2979794269,
           "threshold": 3,
-          "passes": false
+          "passes": true
         },
         {
           "family": "Status text on soft background",
@@ -1355,8 +1334,8 @@
           "foreground": "rds.color.status.warning.on-fill",
           "background": "rds.color.status.warning.fill",
           "foregroundValue": "#1B1407",
-          "backgroundValue": "#BE882E",
-          "ratio": 5.8714038085,
+          "backgroundValue": "#ECA630",
+          "ratio": 8.7531132921,
           "threshold": 4.5,
           "passes": true
         },
@@ -1364,11 +1343,11 @@
           "family": "Focus on status parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.status.warning.bg",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#40341D",
-          "ratio": 2.8052894231,
+          "ratio": 3.2855633623,
           "threshold": 3,
-          "passes": false
+          "passes": true
         },
         {
           "family": "Status text on soft background",
@@ -1394,9 +1373,9 @@
           "family": "Focus on status parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.status.error.bg",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#42262B",
-          "ratio": 3.1381144639,
+          "ratio": 3.6753690456,
           "threshold": 3,
           "passes": true
         },
@@ -1424,11 +1403,11 @@
           "family": "Focus on status parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.status.info.bg",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#23354B",
-          "ratio": 2.8797109047,
+          "ratio": 3.3727260242,
           "threshold": 3,
-          "passes": false
+          "passes": true
         },
         {
           "family": "Brand text on soft background",
@@ -1444,9 +1423,9 @@
           "family": "Focus on brand parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.brand.bg.default",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#321A29",
-          "ratio": 3.6829555561,
+          "ratio": 4.3134885623,
           "threshold": 3,
           "passes": true
         },
@@ -1464,9 +1443,9 @@
           "family": "Focus on brand parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.brand.bg.hover",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#400C2C",
-          "ratio": 3.7067461808,
+          "ratio": 4.3413522131,
           "threshold": 3,
           "passes": true
         },
@@ -1511,48 +1490,7 @@
           "passes": true
         }
       ],
-      "failures": [
-        {
-          "family": "Focus on neutral parent",
-          "foreground": "rds.color.focus.ring",
-          "background": "rds.color.surface.raised",
-          "foregroundValue": "#A9638B",
-          "backgroundValue": "#333135",
-          "ratio": 2.9693966326,
-          "threshold": 3,
-          "passes": false
-        },
-        {
-          "family": "Focus on status parent",
-          "foreground": "rds.color.focus.ring",
-          "background": "rds.color.status.success.bg",
-          "foregroundValue": "#A9638B",
-          "backgroundValue": "#203B2A",
-          "ratio": 2.815890544,
-          "threshold": 3,
-          "passes": false
-        },
-        {
-          "family": "Focus on status parent",
-          "foreground": "rds.color.focus.ring",
-          "background": "rds.color.status.warning.bg",
-          "foregroundValue": "#A9638B",
-          "backgroundValue": "#40341D",
-          "ratio": 2.8052894231,
-          "threshold": 3,
-          "passes": false
-        },
-        {
-          "family": "Focus on status parent",
-          "foreground": "rds.color.focus.ring",
-          "background": "rds.color.status.info.bg",
-          "foregroundValue": "#A9638B",
-          "backgroundValue": "#23354B",
-          "ratio": 2.8797109047,
-          "threshold": 3,
-          "passes": false
-        }
-      ]
+      "failures": []
     },
     {
       "appearance": "dark",
@@ -1712,9 +1650,9 @@
           "family": "Focus on neutral parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.surface.canvas",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#030203",
-          "ratio": 4.7782807529,
+          "ratio": 5.5963367087,
           "threshold": 3,
           "passes": true
         },
@@ -1722,9 +1660,9 @@
           "family": "Focus on neutral parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.surface.base",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#1A181B",
-          "ratio": 4.0696788969,
+          "ratio": 4.7664200956,
           "threshold": 3,
           "passes": true
         },
@@ -1732,9 +1670,9 @@
           "family": "Focus on neutral parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.surface.subtle",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#2D2C30",
-          "ratio": 3.1987174168,
+          "ratio": 3.7463474053,
           "threshold": 3,
           "passes": true
         },
@@ -1742,19 +1680,19 @@
           "family": "Focus on neutral parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.surface.raised",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#333135",
-          "ratio": 2.9693966326,
+          "ratio": 3.4777662169,
           "threshold": 3,
-          "passes": false
+          "passes": true
         },
         {
           "family": "Focus on neutral parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.surface.sunken",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#030203",
-          "ratio": 4.7782807529,
+          "ratio": 5.5963367087,
           "threshold": 3,
           "passes": true
         },
@@ -1862,11 +1800,11 @@
           "family": "Focus on status parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.status.success.bg",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#203B2A",
-          "ratio": 2.815890544,
+          "ratio": 3.2979794269,
           "threshold": 3,
-          "passes": false
+          "passes": true
         },
         {
           "family": "Status text on soft background",
@@ -1883,8 +1821,8 @@
           "foreground": "rds.color.status.warning.on-fill",
           "background": "rds.color.status.warning.fill",
           "foregroundValue": "#1B1407",
-          "backgroundValue": "#BE882E",
-          "ratio": 5.8714038085,
+          "backgroundValue": "#ECA630",
+          "ratio": 8.7531132921,
           "threshold": 4.5,
           "passes": true
         },
@@ -1892,11 +1830,11 @@
           "family": "Focus on status parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.status.warning.bg",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#40341D",
-          "ratio": 2.8052894231,
+          "ratio": 3.2855633623,
           "threshold": 3,
-          "passes": false
+          "passes": true
         },
         {
           "family": "Status text on soft background",
@@ -1922,9 +1860,9 @@
           "family": "Focus on status parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.status.error.bg",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#42262B",
-          "ratio": 3.1381144639,
+          "ratio": 3.6753690456,
           "threshold": 3,
           "passes": true
         },
@@ -1952,11 +1890,11 @@
           "family": "Focus on status parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.status.info.bg",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#23354B",
-          "ratio": 2.8797109047,
+          "ratio": 3.3727260242,
           "threshold": 3,
-          "passes": false
+          "passes": true
         },
         {
           "family": "Brand text on soft background",
@@ -1972,9 +1910,9 @@
           "family": "Focus on brand parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.brand.bg.default",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#321A29",
-          "ratio": 3.6829555561,
+          "ratio": 4.3134885623,
           "threshold": 3,
           "passes": true
         },
@@ -1992,9 +1930,9 @@
           "family": "Focus on brand parent",
           "foreground": "rds.color.focus.ring",
           "background": "rds.color.brand.bg.hover",
-          "foregroundValue": "#A9638B",
+          "foregroundValue": "#A47891",
           "backgroundValue": "#400C2C",
-          "ratio": 3.7067461808,
+          "ratio": 4.3413522131,
           "threshold": 3,
           "passes": true
         },
@@ -2039,49 +1977,8 @@
           "passes": true
         }
       ],
-      "failures": [
-        {
-          "family": "Focus on neutral parent",
-          "foreground": "rds.color.focus.ring",
-          "background": "rds.color.surface.raised",
-          "foregroundValue": "#A9638B",
-          "backgroundValue": "#333135",
-          "ratio": 2.9693966326,
-          "threshold": 3,
-          "passes": false
-        },
-        {
-          "family": "Focus on status parent",
-          "foreground": "rds.color.focus.ring",
-          "background": "rds.color.status.success.bg",
-          "foregroundValue": "#A9638B",
-          "backgroundValue": "#203B2A",
-          "ratio": 2.815890544,
-          "threshold": 3,
-          "passes": false
-        },
-        {
-          "family": "Focus on status parent",
-          "foreground": "rds.color.focus.ring",
-          "background": "rds.color.status.warning.bg",
-          "foregroundValue": "#A9638B",
-          "backgroundValue": "#40341D",
-          "ratio": 2.8052894231,
-          "threshold": 3,
-          "passes": false
-        },
-        {
-          "family": "Focus on status parent",
-          "foreground": "rds.color.focus.ring",
-          "background": "rds.color.status.info.bg",
-          "foregroundValue": "#A9638B",
-          "backgroundValue": "#23354B",
-          "ratio": 2.8797109047,
-          "threshold": 3,
-          "passes": false
-        }
-      ]
+      "failures": []
     }
   ],
-  "failureCount": 11
+  "failureCount": 1
 }

@@ -105,7 +105,7 @@
 }
 
 .rds-badge[data-size='xs'] {
-  --rds-badge-min: var(--rds-space-300);
+  --rds-badge-min: var(--rds-size-indicator-xs);
   --rds-badge-dot: var(--rds-space-75);
   --rds-badge-dot-mark: var(--rds-space-50);
   --rds-badge-padding: var(--rds-space-75);
@@ -157,16 +157,45 @@
 .rds-badge[data-content='counter']:not([data-square]) { padding-inline: var(--rds-badge-counter-padding); }
 
 .rds-badge__count {
-  font-weight: var(--rds-font-weight-emphasis);
+  font-weight: var(--rds-font-weight-regular);
   /* Trim the space below the numerals before flex centers the line. */
   text-box-trim: trim-end;
   text-box-edge: text;
 }
 
-.rds-badge[data-size='xs'] .rds-badge__count,
-.rds-badge:is([data-size='xs'], [data-size='sm']) .rds-badge__text {
+.rds-badge[data-size='sm'] .rds-badge__text {
   text-box-trim: trim-both;
   text-box-edge: text;
+}
+
+/* Center XS counters and labels on the same baseline without expanding the badge. */
+.rds-badge[data-size='xs'] :is(.rds-badge__count, .rds-badge__text) {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+/* Persian numerals sit above the Latin cap center in the RDS typeface. */
+.rds-badge[data-size='xs'] .rds-badge__count[lang='fa'] {
+  text-box-edge: text;
+  position: relative;
+  inset-block-start: var(--rds-space-25);
+}
+
+.rds-badge[data-content='icon-number'] {
+  --rds-badge-padding: var(--rds-space-75);
+  padding-block: var(--rds-space-50);
+  gap: var(--rds-space-75);
+}
+.rds-badge[data-content='icon-number'][data-color='neutral'][data-appearance='subtle'] {
+  --rds-badge-bg: light-dark(var(--rds-color-surface-sunken), var(--rds-color-surface-raised));
+}
+.rds-badge__number {
+  font-weight: var(--rds-font-weight-regular);
+  font-variant-numeric: tabular-nums;
+  text-box-trim: trim-both;
+  text-box-edge: text;
+  position: relative;
+  inset-block-start: var(--rds-space-25);
 }
 
 .rds-badge__icon {

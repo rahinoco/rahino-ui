@@ -1,0 +1,154 @@
+.rds-filter-card-group {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--rds-space-100);
+  min-inline-size: 0;
+}
+.rds-filter-card {
+  --rds-filter-card-motion: var(--rds-motion-duration-feedback) var(--rds-motion-easing-standard);
+  container: rds-filter-card / inline-size;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  border-radius: var(--rds-radius-12);
+  background: var(--rds-color-surface-base);
+  color: var(--rds-color-ink-primary);
+  transition: background-color var(--rds-filter-card-motion), box-shadow var(--rds-filter-card-motion);
+}
+.rds-filter-card:hover {
+  background: var(--rds-color-interaction-neutral-hover);
+  box-shadow: var(--rds-shadow-sm);
+}
+.rds-filter-card[data-selected="true"] {
+  background: var(--rds-color-interaction-surface-selected);
+  color: var(--rds-color-brand-fg);
+}
+.rds-filter-card[data-selected="true"]:hover { background: var(--rds-color-brand-bg-hover); }
+.rds-filter-card:has(:focus-visible) {
+  outline: var(--rds-focus-outline);
+  outline-offset: var(--rds-space-50);
+  box-shadow: var(--rds-focus-shadow);
+}
+.rds-filter-card__target {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--rds-icon-size-md);
+  align-items: center;
+  gap: var(--rds-space-100);
+  padding: var(--rds-space-200);
+  block-size: 100%;
+  cursor: pointer;
+  user-select: none;
+}
+.rds-filter-card__target:dir(ltr) { grid-template-columns: var(--rds-icon-size-md) minmax(0, 1fr); }
+.rds-filter-card__target:dir(ltr) > .rds-filter-card__body { grid-column: 2; grid-row: 1; }
+.rds-filter-card__body {
+  font-family: var(--rds-type-label-sm-font-family);
+  font-size: var(--rds-type-label-sm-font-size);
+  font-weight: var(--rds-type-label-sm-font-weight);
+  line-height: var(--rds-type-label-sm-line-height);
+
+  display: flex;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+.rds-filter-card__body:dir(ltr) { flex-direction: row-reverse; }
+/* Center the full touch target on the visible mark without adding its inset to the card padding. */
+.rds-filter-card__control {
+  flex: none;
+  display: grid;
+  grid-template-rows: max(1lh, var(--rds-icon-size-md));
+  justify-content: center;
+  align-items: center;
+  inline-size: 0;
+  margin-left: 0;
+  transition: inline-size var(--rds-filter-card-motion), margin-left var(--rds-filter-card-motion);
+}
+.rds-filter-card__body[data-variant="checkbox"] .rds-filter-card__control {
+  inline-size: var(--rds-icon-size-md);
+  margin-left: var(--rds-space-100);
+}
+.rds-filter-card__content { flex: 1; min-inline-size: 0; }
+.rds-filter-card__heading {
+  font-weight: var(--rds-font-weight-bold);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--rds-space-50);
+  min-block-size: var(--rds-icon-size-md);
+  margin-block-end: var(--rds-space-100);
+}
+.rds-filter-card__heading:dir(ltr), .rds-filter-card__metrics:dir(ltr) { justify-content: flex-end; }
+.rds-filter-card__heading bdi { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.rds-filter-card__metrics, .rds-filter-card__metrics > span {
+  display: flex;
+  align-items: center;
+  gap: var(--rds-space-50);
+}
+.rds-filter-card__metrics {
+  flex-wrap: wrap;
+  column-gap: var(--rds-space-200);
+  color: var(--rds-color-ink-secondary);
+  font-family: var(--rds-type-caption-sm-font-family);
+  font-size: var(--rds-type-caption-sm-font-size);
+  font-weight: var(--rds-type-caption-sm-font-weight);
+  line-height: var(--rds-type-caption-sm-line-height);
+  overflow-wrap: anywhere;
+}
+.rds-filter-card__metrics bdi {
+  text-box-trim: trim-both;
+  text-box-edge: text;
+  position: relative;
+  inset-block-start: var(--rds-space-25);
+}
+.rds-filter-card__metrics svg {
+  flex: none;
+  inline-size: var(--rds-icon-size-sm);
+  block-size: var(--rds-icon-size-sm);
+  stroke-width: var(--rds-icon-stroke-width);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rds-filter-card, .rds-filter-card__control { transition: none; }
+}
+@media (forced-colors: active) {
+  .rds-filter-card[data-selected="true"] bdi { text-decoration: underline; }
+  .rds-filter-card:has(:focus-visible) { outline: var(--rds-border-width-strong) dashed ButtonText; }
+}
+
+/* Tighten spacing before dropping information. Reserve room for both counts and the badge stack. */
+@container rds-filter-card (inline-size < 11rem) {
+  .rds-filter-card__target {
+    padding: var(--rds-space-100);
+    gap: var(--rds-space-75);
+    min-block-size: var(--rds-size-touch-min);
+  }
+  .rds-filter-card__metrics { column-gap: var(--rds-space-75); }
+  .rds-filter-card__body { font-size: var(--rds-type-caption-sm-font-size); }
+  .rds-filter-card__body[data-variant="checkbox"] .rds-filter-card__control { margin-left: var(--rds-space-75); }
+}
+@container rds-filter-card (inline-size < 9rem) {
+  .rds-filter-card__heading { margin-block-end: 0; }
+  .rds-filter-card__metrics { display: none; }
+}
+@container rds-filter-card (inline-size < 8rem) {
+  .rds-filter-card__target {
+    display: flex;
+    padding-inline: var(--rds-space-75);
+  }
+  .rds-filter-card__target > .rds-badge,
+  .rds-filter-card__target > .rds-badge-stack { display: none; }
+  /* Keep the native checkbox focusable and label-activated in name-only mode. */
+  .rds-filter-card__body[data-variant="checkbox"] .rds-filter-card__control {
+    position: absolute;
+    inline-size: 0;
+    block-size: 0;
+    overflow: clip;
+    margin: 0;
+    transition: none;
+  }
+  .rds-filter-card__body .rds-filter-card__heading { justify-content: center; text-align: center; }
+  .rds-filter-card__heading bdi { white-space: normal; overflow-wrap: anywhere; }
+}

@@ -76,7 +76,7 @@ const data = {
     "ref.color.gray.600": "#625F69",
     "ref.color.gray.850": "#333135",
     "ref.color.gray.900": "#2D2C30",
-    "ref.color.gray.925": "#262429",
+    "ref.color.gray.925": "#242324",
     "ref.color.gray.935": "#28252B",
     "ref.color.gray.940": "#222222",
     "ref.color.gray.950": "#1A181B",
@@ -201,7 +201,9 @@ const data = {
     "ref.color.coral.275": "#F69C85",
     "ref.color.coral.625": "#A74735",
     "ref.color.raspberry.350": "#EC79B0",
-    "ref.color.raspberry.625": "#A32F6A"
+    "ref.color.raspberry.625": "#A32F6A",
+    "ref.color.gold.200": "#FDC058",
+    "ref.color.gold.300": "#ECA630"
   },
   "palettes": {
     "light": {
@@ -244,7 +246,7 @@ const data = {
         "rds.color.action.brand.bg.disabled": "#DCC7D4",
         "rds.color.action.brand.fg": "#FFFFFF",
         "rds.color.edge.subtle": "rgb(15 23 42 / 0.12)",
-        "rds.color.edge.control": "#7A8493",
+        "rds.color.edge.control": "#526C7B",
         "rds.color.link.fg": "#631244",
         "rds.color.focus.ring": "#99507A",
         "rds.color.interaction.inset.hover": "rgb(33 29 32 / 0.04)",
@@ -259,8 +261,8 @@ const data = {
         "rds.color.status.warning.bg": "#FEF3DF",
         "rds.color.status.warning.edge": "#E8C98C",
         "rds.color.status.warning.fg": "#8A5A12",
-        "rds.color.status.warning.fill": "#9E6A19",
-        "rds.color.status.warning.on-fill": "#FFFFFF",
+        "rds.color.status.warning.fill": "#FDC058",
+        "rds.color.status.warning.on-fill": "#1B1407",
         "rds.color.status.error.bg": "#FCE9EB",
         "rds.color.status.error.edge": "#EDB3B8",
         "rds.color.status.error.fg": "#A33A43",
@@ -332,7 +334,7 @@ const data = {
     "dark": {
       "standard": {
         "rds.color.surface.canvas": "#1A181B",
-        "rds.color.surface.base": "#262429",
+        "rds.color.surface.base": "#242324",
         "rds.color.surface.subtle": "#2D2C30",
         "rds.color.surface.raised": "#333135",
         "rds.color.surface.sunken": "#030203",
@@ -371,7 +373,7 @@ const data = {
         "rds.color.edge.subtle": "rgb(255 255 255 / 0.10)",
         "rds.color.edge.control": "#7A8493",
         "rds.color.link.fg": "#E7B6D0",
-        "rds.color.focus.ring": "#A9638B",
+        "rds.color.focus.ring": "#A47891",
         "rds.color.interaction.inset.hover": "rgb(0 0 0 / 0.25)",
         "rds.color.interaction.neutral.hover": "rgb(238 238 240 / 0.08)",
         "rds.color.interaction.neutral.pressed": "rgb(238 238 240 / 0.12)",
@@ -384,7 +386,7 @@ const data = {
         "rds.color.status.warning.bg": "#40341D",
         "rds.color.status.warning.edge": "#9B7937",
         "rds.color.status.warning.fg": "#F0C86F",
-        "rds.color.status.warning.fill": "#BE882E",
+        "rds.color.status.warning.fill": "#ECA630",
         "rds.color.status.warning.on-fill": "#1B1407",
         "rds.color.status.error.bg": "#42262B",
         "rds.color.status.error.edge": "#AA5963",

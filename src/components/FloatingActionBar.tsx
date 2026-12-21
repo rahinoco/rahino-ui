@@ -1,6 +1,7 @@
 import { clsx } from 'clsx';
 import { useLayoutEffect, useRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 
+import { EASING } from '../foundations/canonical/Motion';
 import { FULL_RADIUS_CSS, LAYER } from '../foundations/metrics';
 
 export interface FloatingActionBarProps extends Omit<ComponentPropsWithoutRef<'div'>, 'role' | 'aria-label'> {
@@ -13,6 +14,7 @@ export interface FloatingActionBarProps extends Omit<ComponentPropsWithoutRef<'d
   trailingActions?: ReactNode;
   /** Render a separate dismiss control at the inline start, with rounded rectangular surfaces. */
   dismissAction?: ReactNode;
+  /** Container placement overlays the nearest positioned ancestor. */
   placement?: 'viewport' | 'container';
   /** Opt in only after validating every action state over the actual backdrop. */
   backdrop?: 'unknown' | 'controlled';
@@ -71,8 +73,11 @@ export function FloatingActionBar({
   useLayoutEffect(() => {
     const bar = barRef.current;
     const surface = surfaceRef.current;
-    if (!bar || !surface || open === false || !surface.querySelector('.rds-floating-action-bar__collapsible-label')) return;
-    const dismiss = split ? bar.firstElementChild : null;
+    if (!bar || !surface || open === false) return;
+    const dismiss = split ? bar.querySelector<HTMLElement>('.rds-floating-action-bar__dismiss') : null;
+
+    const adaptive = surface.querySelector('.rds-floating-action-bar__collapsible-label');
+    if (!adaptive) return;
 
     const updateDensity = () => {
       const availableWidth = bar.getBoundingClientRect().width;
@@ -82,9 +87,8 @@ export function FloatingActionBar({
       const fits = (density: 'full' | 'medium') => {
         bar.dataset.measureSummary = '';
         bar.dataset.barDensity = density;
-        const main = surface.getBoundingClientRect();
-        const close = dismiss?.getBoundingClientRect() ?? main;
-        return Math.max(close.right, main.right) - Math.min(close.left, main.left) <= availableWidth;
+        const gap = dismiss ? parseFloat(getComputedStyle(bar).columnGap) : 0;
+        return surface.offsetWidth + (dismiss?.offsetWidth ?? 0) + gap <= availableWidth;
       };
 
       const density = fits('full') ? 'full' : fits('medium') ? 'medium' : 'compact';
@@ -105,6 +109,65 @@ export function FloatingActionBar({
     return () => observer.disconnect();
   });
 
+  const motion = useRef<Animation[]>([]);
+  const previousOpen = useRef<boolean | undefined>(undefined);
+  useLayoutEffect(() => {
+    const bar = barRef.current;
+    const surface = surfaceRef.current;
+    const dismiss = bar?.firstElementChild;
+    const active = motion.current;
+    const wasOpen = previousOpen.current;
+    previousOpen.current = open;
+    if (!bar || !surface || !dismiss || !split || open === undefined || !bar.animate ||
+        bar.closest('[data-reduce-motion="on"]') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      active.forEach(animation => animation.cancel());
+      motion.current = [];
+      return;
+    }
+
+    // Reversing in flight also preserves the current position on rapid selection changes.
+    if (active.some(animation => animation.playState === 'running')) {
+      active.forEach(animation => animation.reverse());
+      return;
+    }
+    if (!open && !wasOpen) return;
+
+    const style = getComputedStyle(bar);
+    const travel = parseFloat(style.getPropertyValue('--rds-motion-duration-conceal'));
+    const fadeStart = parseFloat(style.getPropertyValue('--rds-motion-duration-reveal'));
+    const duration = fadeStart + parseFloat(style.getPropertyValue('--rds-motion-duration-dissolve'));
+    if (!duration || !travel) return;
+    const options: KeyframeAnimationOptions = { duration, direction: open ? 'reverse' : 'normal' };
+    const bounds = bar.getBoundingClientRect();
+    const center = (part: Element) => {
+      const rect = part.getBoundingClientRect();
+      return bounds.left + bounds.width / 2 - rect.left - rect.width / 2;
+    };
+    const slide = style.direction === 'rtl' ? 25 : -25;
+    const folded = {
+      translate: `calc(${center(surface)}px + ${slide}%)`,
+      clipPath: `inset(0 ${50 + slide}% 0 ${50 - slide}% round var(--rds-radius-group))`,
+    };
+    const centered = { translate: `${center(dismiss)}px` };
+    const arrival = travel / duration;
+    motion.current = [
+      bar.animate([
+        { visibility: 'visible', opacity: 1 },
+        { visibility: 'visible', opacity: 1, offset: fadeStart / duration, easing: EASING.exit },
+        { visibility: 'visible', opacity: 0 },
+      ], options),
+      dismiss.animate([
+        { translate: '0px', easing: EASING.exit },
+        { ...centered, offset: arrival },
+        centered,
+      ], options),
+      surface.animate([
+        { translate: '0px', clipPath: 'inset(-100% -10%)', easing: EASING.exit },
+        { ...folded, offset: arrival },
+        folded,
+      ], options),
+    ];
+  }, [open, split]);
   return (
     <div
       {...props}
@@ -123,7 +186,7 @@ export function FloatingActionBar({
           {dismissAction}
         </div>
       )}
-      <div ref={surfaceRef} className="rds-floating-action-bar__surface" data-backdrop={backdrop}>
+      <div ref={surfaceRef} className="rds-floating-action-bar__surface rds-scroll rds-scroll-sm" data-backdrop={backdrop}>
         {summary && (
           <FloatingActionBarText role="status" collapsibleLabel={summary.label}>
             <strong><bdi>{summary.count}</bdi></strong>

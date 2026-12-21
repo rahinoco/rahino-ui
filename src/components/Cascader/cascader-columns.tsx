@@ -63,7 +63,7 @@ function CascaderColumns({
           ...(height != null ? { '--cascader-max-height': toCss(height) } : null),
         } as React.CSSProperties
       }
-      className={className}
+      className={['rds-scroll rds-scroll-sm', className].filter(Boolean).join(' ')}
       {...props}
     >
       {columns.map((column) =>

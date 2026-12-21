@@ -7,7 +7,7 @@ import { VerticalAnimatedChevron } from '@/components/AnimatedChevron';
 import Checkbox from '@/components/Checkbox';
 import IconButton from '@/components/IconButton';
 import { Pill, PillLabel } from '@/components/Pill';
-import { DataEmptyState, DataErrorState, DataLoadingState } from '@/components/DataState';
+import { DataFeedback } from '@/components/DataFeedback';
 import { DURATION, EASING, SPACING } from '@/foundations/metrics';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { useScrollbarHover } from '@/hooks/useScrollbarHover';
@@ -316,7 +316,7 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
     {reducedMotion ? hiddenColumnTray : <AnimatePresence initial={false}>
       {hiddenColumnTray && <TableReveal key="hidden-columns">{hiddenColumnTray}</TableReveal>}
     </AnimatePresence>}
-    <motion.div ref={content} role="table" aria-label={ariaLabel} aria-busy={loading || undefined} className="rds-table__content rds-scroll" layoutScroll={animateSort}
+    <motion.div ref={content} role="table" aria-label={ariaLabel} aria-busy={loading || undefined} className="rds-table__content rds-scroll" data-scroll-size="sm" layoutScroll={animateSort}
       tabIndex={filled || sized || tier === 0 ? 0 : undefined}>
       <div role="presentation" className="rds-table__tracks">
         {showHeader && <div role="rowgroup" className="rds-table__headgroup"><div ref={header} role="row" className="rds-table__header rds-table__grid" onKeyDown={exitEditing}>
@@ -402,7 +402,7 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
         </div></div>}
         <div role="rowgroup" className="rds-table__body">
           {unavailable || !rows.length ? <div role="row"><div role="cell">
-            {loading ? <DataLoadingState compact /> : error ? <DataErrorState compact message={error} onRetry={onRetry} /> : <DataEmptyState compact title={emptyTitle} description={emptyDescription} />}
+            {loading ? <DataFeedback loading compact /> : error ? <DataFeedback error compact message={error} onRetry={onRetry} /> : <DataFeedback compact title={emptyTitle} description={emptyDescription} />}
           </div></div> : rows.map((row, index) => {
             const original = row.original;
             const disabled = Boolean(isRowDisabled?.(original));

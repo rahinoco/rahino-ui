@@ -77,7 +77,7 @@ function WheelColumnControl({ column, value, onChange, count, loop, disabled, re
     <div ref={scroll} role="listbox" aria-labelledby={`${id}-label`} aria-describedby={describedBy}
       aria-activedescendant={options.length ? `${id}-option-${active}` : undefined}
       aria-invalid={invalid || undefined} aria-required={required || undefined} aria-disabled={disabled || undefined} aria-readonly={readOnly || undefined}
-      tabIndex={disabled ? -1 : 0} className={`rds-wheel__scroll${showScrollbar ? ' rds-scroll rds-scroll-thin' : ''}`}
+      tabIndex={disabled ? -1 : 0} className={`rds-wheel__scroll${showScrollbar ? ' rds-scroll rds-scroll-sm' : ''}`}
       data-scroll-axis="y" data-scrollbar={showScrollbar || undefined} data-inactive={disabled || readOnly || undefined}
       style={{ '--rds-wheel-count': count } as CSSProperties}
       onScroll={() => {

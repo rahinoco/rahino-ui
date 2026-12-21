@@ -2,7 +2,7 @@
 
 **Canonical foundation. Values and outputs are generated from this collection.**
 
-214 shared and theme-dependent typed tokens, 16 semantic text styles, 246 raw references, and 14 supporting definitions.
+214 shared and theme-dependent typed tokens, 16 semantic text styles, 248 raw references, and 14 supporting definitions.
 
 ## How to read this list
 
@@ -52,9 +52,9 @@ Current resolved colors appear below. See the [color-value changes](../output/co
 | [`rds.color.brand.bg.pressed`](../Color.ts#L61) | #E7B6D0<br>`ref.color.plum.200` | #631244<br>`ref.color.plum.775` | Temporary pressed fill on a soft branded action or branded selected action |
 | [`rds.color.brand.fg`](../Color.ts#L59) | #631244<br>`ref.color.plum.775` | #E7B6D0<br>`ref.color.plum.200` | Branded text/icon emphasis on appropriate light/dark backgrounds, especially on brand.bg.default, soft brand controls and toned badges. |
 | [`rds.color.brand.seed`](../Color.ts#L53) | #631244<br>`ref.color.plum.775` | #631244<br>`ref.color.plum.775` | Immutable corporate identity reference, brand signatures and recipes that explicitly require the original brand seed in either appearance. |
-| [`rds.color.edge.control`](../Color.ts#L100) | #7A8493<br>`ref.color.gray-cool.450` | #7A8493<br>`ref.color.gray-cool.450` | 1px boundary for enabled inputs, selects, or secondary controls only when their filled treatment needs a clearer affordance. |
+| [`rds.color.edge.control`](../Color.ts#L100) | #526C7B<br>`ref.color.gray-cool.550` | #7A8493<br>`ref.color.gray-cool.450` | 1px boundary for enabled inputs, selects, or secondary controls only when their filled treatment needs a clearer affordance. |
 | [`rds.color.edge.subtle`](../Color.ts#L98) | rgb(15 23 42 / 0.12)<br>`ref.color.gray-cool.925-alpha-12` | rgb(255 255 255 / 0.1)<br>`ref.color.white-alpha-10` | Optional 1px separators in dense tables or between adjacent panels when spacing and surface contrast are insufficient. |
-| [`rds.color.focus.ring`](../Color.ts#L82) | #99507A<br>`ref.color.plum.575` | #A9638B<br>`ref.color.plum.500` | Visible keyboard focus ring, generally via :focus-visible and focus geometry tokens (width) defined elsewhere. |
+| [`rds.color.focus.ring`](../Color.ts#L82) | #99507A<br>`ref.color.plum.575` | #A47891<br>`ref.color.plum.450` | Solid outline reserved for increased contrast |
 | [`rds.color.identity.amber.bg`](../master-tokens/generated/reference.ts#L2) | #E5B567<br>`ref.color.amber.225` | #926119<br>`ref.color.amber.550` | Decorative amber fill for an identity marker such as a monogram. |
 | [`rds.color.identity.blue.bg`](../master-tokens/generated/reference.ts#L2) | #85B7ED<br>`ref.color.blue.300` | #386EAA<br>`ref.color.blue.575` | Decorative blue fill for an identity marker such as a monogram. |
 | [`rds.color.identity.on-fill`](../master-tokens/generated/reference.ts#L2) | #211D20<br>`ref.color.gray-warm.875` | #FFFFFF<br>`ref.color.white` | Text and icons on identity color fills. |
@@ -95,9 +95,9 @@ Current resolved colors appear below. See the [color-value changes](../output/co
 | [`rds.color.status.warning.bg`](../Color.ts#L118) | #FEF3DF<br>`ref.color.amber.50` | #40341D<br>`ref.color.amber.775` | Warning callout/banner background. |
 | [`rds.color.status.warning.edge`](../Color.ts#L120) | #E8C98C<br>`ref.color.amber.200` | #9B7937<br>`ref.color.amber.475` | Warning field/alert border. |
 | [`rds.color.status.warning.fg`](../Color.ts#L122) | #8A5A12<br>`ref.color.amber.575` | #F0C86F<br>`ref.color.amber.175` | Warning text/icon; reserve for caution, not generic emphasis. |
-| [`rds.color.status.warning.fill`](../Color.ts#L124) | #9E6A19<br>`ref.color.amber.500` | #BE882E<br>`ref.color.amber.400` | Solid warning pill/badge or alert marker. |
-| [`rds.color.status.warning.on-fill`](../Color.ts#L126) | #FFFFFF<br>`ref.color.white` | #1B1407<br>`ref.color.amber.925` | Text/icons on warning.fill; light/dark inks differ intentionally. |
-| [`rds.color.surface.base`](../Color.ts#L16) | #FFFFFF<br>`ref.color.white` | #262429<br>`ref.color.gray.925` | Default content surface for cards, panels, and sections within the page |
+| [`rds.color.status.warning.fill`](../Color.ts#L124) | #FDC058<br>`ref.color.gold.200` | #ECA630<br>`ref.color.gold.300` | Solid warning pill/badge or alert marker. |
+| [`rds.color.status.warning.on-fill`](../Color.ts#L126) | #1B1407<br>`ref.color.amber.925` | #1B1407<br>`ref.color.amber.925` | Text/icons on warning.fill; both themes use dark amber ink. |
+| [`rds.color.surface.base`](../Color.ts#L16) | #FFFFFF<br>`ref.color.white` | #242324<br>`ref.color.gray.925` | Default content surface for cards, panels, and sections within the page |
 | [`rds.color.surface.canvas`](../Color.ts#L14) | #F3F1F2<br>`ref.color.gray-warm.75` | #1A181B<br>`ref.color.gray.950` | Root application/page background |
 | [`rds.color.surface.disabled`](../Color.ts#L26) | #E8E3E5<br>`ref.color.gray-warm.100` | #28252B<br>`ref.color.gray.935` | Surface fill for disabled, non-interactive regions; combine with disabled ink and actual disabled behavior. |
 | [`rds.color.surface.inset`](../Color.ts#L28) | #E3DFE1<br>`rds.color.surface.sunken` → `ref.color.gray-warm.140` | #0E0D0F<br>`ref.color.gray.965` | Fill for editable inset surfaces that need a lighter default relative to the surrounding surface. |
@@ -389,7 +389,7 @@ Detailed rules stay in their foundation documents:
 
 ## Open decisions
 
-0 open items. Full evidence and 53 resolved decisions are retained in [decisions.json](decisions.json).
+0 open items. Full evidence and 54 resolved decisions are retained in [decisions.json](decisions.json).
 
 | ID | Issue | Needed next |
 | --- | --- | --- |
@@ -455,6 +455,8 @@ These are the reusable values behind the catalog. Color names use hue families a
 | [`ref.color.blue.775`](../master-tokens/generated/reference.ts#L367) | color | #23354B |
 | [`ref.color.coral.275`](../master-tokens/generated/reference.ts#L425) | color | #F69C85 |
 | [`ref.color.coral.625`](../master-tokens/generated/reference.ts#L427) | color | #A74735 |
+| [`ref.color.gold.200`](../master-tokens/generated/reference.ts#L433) | color | #FDC058 |
+| [`ref.color.gold.300`](../master-tokens/generated/reference.ts#L435) | color | #ECA630 |
 | [`ref.color.gray-cool.250`](../master-tokens/generated/reference.ts#L269) | color | #A4BECD |
 | [`ref.color.gray-cool.450`](../master-tokens/generated/reference.ts#L271) | color | #7A8493 |
 | [`ref.color.gray-cool.550`](../master-tokens/generated/reference.ts#L273) | color | #526C7B |
@@ -488,7 +490,7 @@ These are the reusable values behind the catalog. Color names use hue families a
 | [`ref.color.gray.850`](../master-tokens/generated/reference.ts#L177) | color | #333135 |
 | [`ref.color.gray.875-alpha-18`](../master-tokens/generated/reference.ts#L201) | color | rgb(37 37 37 / 0.18) |
 | [`ref.color.gray.900`](../master-tokens/generated/reference.ts#L179) | color | #2D2C30 |
-| [`ref.color.gray.925`](../master-tokens/generated/reference.ts#L181) | color | #262429 |
+| [`ref.color.gray.925`](../master-tokens/generated/reference.ts#L181) | color | #242324 |
 | [`ref.color.gray.925-alpha-76`](../master-tokens/generated/reference.ts#L203) | color | rgb(26 25 27 / 0.76) |
 | [`ref.color.gray.925-alpha-92`](../master-tokens/generated/reference.ts#L205) | color | rgb(26 25 27 / 0.92) |
 | [`ref.color.gray.935`](../master-tokens/generated/reference.ts#L183) | color | #28252B |
@@ -620,23 +622,23 @@ These are the reusable values behind the catalog. Color names use hue families a
 
 | Reference | Type | Value |
 | --- | --- | --- |
-| [`ref.number.2-25`](../master-tokens/generated/reference.ts#L473) | number | 2.25 |
-| [`ref.number.24`](../master-tokens/generated/reference.ts#L471) | number | 24 |
+| [`ref.number.2-25`](../master-tokens/generated/reference.ts#L477) | number | 2.25 |
+| [`ref.number.24`](../master-tokens/generated/reference.ts#L475) | number | 24 |
 
 ### opacity
 
 | Reference | Type | Value |
 | --- | --- | --- |
-| [`ref.opacity.0`](../master-tokens/generated/reference.ts#L475) | number | 0 |
-| [`ref.opacity.4`](../master-tokens/generated/reference.ts#L477) | number | 0.04 |
-| [`ref.opacity.6`](../master-tokens/generated/reference.ts#L479) | number | 0.06 |
-| [`ref.opacity.12`](../master-tokens/generated/reference.ts#L481) | number | 0.12 |
-| [`ref.opacity.18`](../master-tokens/generated/reference.ts#L483) | number | 0.18 |
-| [`ref.opacity.20`](../master-tokens/generated/reference.ts#L485) | number | 0.2 |
-| [`ref.opacity.28`](../master-tokens/generated/reference.ts#L487) | number | 0.28 |
-| [`ref.opacity.65`](../master-tokens/generated/reference.ts#L489) | number | 0.65 |
-| [`ref.opacity.data-area-fade.end`](../master-tokens/generated/reference.ts#L493) | number | 0 |
-| [`ref.opacity.data-area-fade.start`](../master-tokens/generated/reference.ts#L491) | number | 0.3 |
+| [`ref.opacity.0`](../master-tokens/generated/reference.ts#L479) | number | 0 |
+| [`ref.opacity.4`](../master-tokens/generated/reference.ts#L481) | number | 0.04 |
+| [`ref.opacity.6`](../master-tokens/generated/reference.ts#L483) | number | 0.06 |
+| [`ref.opacity.12`](../master-tokens/generated/reference.ts#L485) | number | 0.12 |
+| [`ref.opacity.18`](../master-tokens/generated/reference.ts#L487) | number | 0.18 |
+| [`ref.opacity.20`](../master-tokens/generated/reference.ts#L489) | number | 0.2 |
+| [`ref.opacity.28`](../master-tokens/generated/reference.ts#L491) | number | 0.28 |
+| [`ref.opacity.65`](../master-tokens/generated/reference.ts#L493) | number | 0.65 |
+| [`ref.opacity.data-area-fade.end`](../master-tokens/generated/reference.ts#L497) | number | 0 |
+| [`ref.opacity.data-area-fade.start`](../master-tokens/generated/reference.ts#L495) | number | 0.3 |
 
 ### radius
 
@@ -653,30 +655,30 @@ These are the reusable values behind the catalog. Color names use hue families a
 
 | Reference | Type | Value |
 | --- | --- | --- |
-| [`ref.shadow.blur.6`](../master-tokens/generated/reference.ts#L445) | dimension | 6px |
-| [`ref.shadow.blur.10`](../master-tokens/generated/reference.ts#L447) | dimension | 10px |
-| [`ref.shadow.blur.20`](../master-tokens/generated/reference.ts#L449) | dimension | 20px |
-| [`ref.shadow.blur.36`](../master-tokens/generated/reference.ts#L451) | dimension | 36px |
-| [`ref.shadow.offset.0`](../master-tokens/generated/reference.ts#L433) | dimension | 0px |
-| [`ref.shadow.offset.2`](../master-tokens/generated/reference.ts#L435) | dimension | 2px |
-| [`ref.shadow.offset.3`](../master-tokens/generated/reference.ts#L437) | dimension | 3px |
-| [`ref.shadow.offset.6`](../master-tokens/generated/reference.ts#L439) | dimension | 6px |
-| [`ref.shadow.offset.8`](../master-tokens/generated/reference.ts#L441) | dimension | 8px |
-| [`ref.shadow.offset.16`](../master-tokens/generated/reference.ts#L443) | dimension | 16px |
-| [`ref.shadow.spread.0`](../master-tokens/generated/reference.ts#L453) | dimension | 0px |
+| [`ref.shadow.blur.6`](../master-tokens/generated/reference.ts#L449) | dimension | 6px |
+| [`ref.shadow.blur.10`](../master-tokens/generated/reference.ts#L451) | dimension | 10px |
+| [`ref.shadow.blur.20`](../master-tokens/generated/reference.ts#L453) | dimension | 20px |
+| [`ref.shadow.blur.36`](../master-tokens/generated/reference.ts#L455) | dimension | 36px |
+| [`ref.shadow.offset.0`](../master-tokens/generated/reference.ts#L437) | dimension | 0px |
+| [`ref.shadow.offset.2`](../master-tokens/generated/reference.ts#L439) | dimension | 2px |
+| [`ref.shadow.offset.3`](../master-tokens/generated/reference.ts#L441) | dimension | 3px |
+| [`ref.shadow.offset.6`](../master-tokens/generated/reference.ts#L443) | dimension | 6px |
+| [`ref.shadow.offset.8`](../master-tokens/generated/reference.ts#L445) | dimension | 8px |
+| [`ref.shadow.offset.16`](../master-tokens/generated/reference.ts#L447) | dimension | 16px |
+| [`ref.shadow.spread.0`](../master-tokens/generated/reference.ts#L457) | dimension | 0px |
 
 ### size
 
 | Reference | Type | Value |
 | --- | --- | --- |
-| [`ref.size.16`](../master-tokens/generated/reference.ts#L455) | dimension | 16px |
-| [`ref.size.20`](../master-tokens/generated/reference.ts#L457) | dimension | 20px |
-| [`ref.size.24`](../master-tokens/generated/reference.ts#L459) | dimension | 24px |
-| [`ref.size.32`](../master-tokens/generated/reference.ts#L461) | dimension | 32px |
-| [`ref.size.40`](../master-tokens/generated/reference.ts#L463) | dimension | 40px |
-| [`ref.size.150`](../master-tokens/generated/reference.ts#L465) | dimension | 150px |
-| [`ref.size.width.8-rem`](../master-tokens/generated/reference.ts#L467) | dimension | 8rem |
-| [`ref.size.width.16-rem`](../master-tokens/generated/reference.ts#L469) | dimension | 16rem |
+| [`ref.size.16`](../master-tokens/generated/reference.ts#L459) | dimension | 16px |
+| [`ref.size.20`](../master-tokens/generated/reference.ts#L461) | dimension | 20px |
+| [`ref.size.24`](../master-tokens/generated/reference.ts#L463) | dimension | 24px |
+| [`ref.size.32`](../master-tokens/generated/reference.ts#L465) | dimension | 32px |
+| [`ref.size.40`](../master-tokens/generated/reference.ts#L467) | dimension | 40px |
+| [`ref.size.150`](../master-tokens/generated/reference.ts#L469) | dimension | 150px |
+| [`ref.size.width.8-rem`](../master-tokens/generated/reference.ts#L471) | dimension | 8rem |
+| [`ref.size.width.16-rem`](../master-tokens/generated/reference.ts#L473) | dimension | 16rem |
 
 ### space
 

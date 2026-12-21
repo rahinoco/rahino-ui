@@ -66,6 +66,7 @@
 }
 
 .rds-otp-input__field[data-invalid] .rds-otp-input__slot { background-color: var(--rds-color-status-error-bg); }
+.rds-otp-input__field[data-invalid] .rds-otp-input__slot[data-active] { --rds-focus-shadow: var(--rds-focus-shadow-error); }
 .rds-otp-input__field[data-verified] .rds-otp-input__slot { background-color: var(--rds-color-status-success-bg); }
 .rds-otp-input__field[data-disabled] .rds-otp-input__slot {
   background-color: var(--rds-color-surface-subtle);

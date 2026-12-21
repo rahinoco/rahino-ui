@@ -377,7 +377,7 @@ function MenuPanel({
         aria-label={label}
         aria-orientation={orientation}
         tabIndex={-1}
-        className="rds-action-menu__list"
+        className="rds-action-menu__list rds-scroll rds-scroll-sm"
         onKeyDown={onKeyDown}
         onScroll={() => setPointerCue(undefined)}
       >

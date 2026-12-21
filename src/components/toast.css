@@ -219,6 +219,16 @@
   pointer-events: none;
 }
 
+.rds-toast-viewport[data-placement='screen'] {
+  position: fixed;
+  z-index: var(--rds-layer-notification);
+  right: max(var(--rds-layout-page-gutter), env(safe-area-inset-right));
+  left: max(var(--rds-layout-page-gutter), env(safe-area-inset-left));
+  bottom: calc(var(--rds-layout-page-gutter) + max(env(safe-area-inset-bottom), var(--rds-toast-bottom-clearance, 0px)));
+  margin-left: auto;
+  max-inline-size: var(--rds-toast-standard-width);
+}
+
 /* A continuous hit area covers the gaps while the stack is open. */
 .rds-toast-viewport[data-expanded]::before {
   content: '';

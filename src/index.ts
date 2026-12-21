@@ -39,8 +39,8 @@ export {
   type UiThemeMode,
 } from '@/theme';
 
-export { default as AppearanceControls } from '@/components/AppearanceControls';
-export { default as AuthShell, type AuthShellProps } from '@/components/AuthShell';
+
+
 export {
   default as Badge, BadgeStack, BADGE_PLACEMENTS,
   type BadgeProps, type BadgeAppearance, type BadgeColor, type BadgeShape, type BadgeSize,
@@ -81,17 +81,11 @@ export {
   default as Card, CARD_SPOTLIGHT_INTENSITIES, CARD_SPOTLIGHT_RADII,
   type CardProps, type CardSpotlightProps, type CardSpotlightColor,
 } from '@/components/Card';
+export { default as FilterCard, FilterCardGroup, updateFilterSelection, type FilterCardProps, type FilterCardMetric } from '@/components/FilterCard';
 export { default as Checkbox, type CheckboxProps, type CheckboxType } from '@/components/Checkbox';
 export { Toggle, type ToggleProps, type ToggleSize, type ToggleVariant } from '@/components/Toggle';
 export { default as ConfirmationModal, type ConfirmationModalProps } from '@/components/ConfirmationModal';
-export {
-  DataEmptyState,
-  DataErrorState,
-  DataLoadingState,
-  type DataEmptyStateProps,
-  type DataErrorStateProps,
-  type DataLoadingStateProps,
-} from '@/components/DataState';
+
 export {
   Calendar,
   CalendarDayButton,
@@ -102,20 +96,11 @@ export {
   type CalendarSystem,
 } from '@/components/Calendar';
 export { default as DatePicker, type DatePickerChangePayload, type DatePickerProps } from '@/components/DatePicker';
-export { default as DateTimePicker, type DateTimePickerProps } from '@/components/DateTimePicker';
-export { DefinitionRow, SpecRow, type DefinitionRowProps, type SpecRowProps } from '@/components/DefinitionRow';
+
+
 export { default as ErrorBoundary, type ErrorBoundaryProps } from '@/components/ErrorBoundary';
-export {
-  default as FormField,
-  FieldError,
-  FieldLabel,
-  FormRow,
-  type FieldErrorProps,
-  type FieldLabelProps,
-  type FormFieldProps,
-  type FormRowProps,
-} from '@/components/FormField';
-export { InlineNotice, type InlineNoticeProps } from '@/components/InlineNotice';
+export { FieldLabel, FieldError, type FieldLabelProps, type FieldErrorProps } from '@/components/FormField';
+
 export { Toast, type ToastCountdownTone, type ToastProps, type ToastVariant } from '@/components/Toast';
 export { ToastViewport, type ToastEntry, type ToastViewportProps } from '@/components/ToastViewport';
 export { default as Input, type InputProps } from '@/components/Input';
@@ -137,15 +122,13 @@ export {
   type MetricTone,
 } from '@/components/MetricCard';
 export {
-  ChoiceTile,
   default as Modal,
   ModalFormCard,
-  type ChoiceTileProps,
   type ModalFormCardProps,
   type ModalProps,
   type ModalSize,
 } from '@/components/Modal';
-export { default as PageHeader, type PageHeaderProps } from '@/components/PageHeader';
+
 export {
   CircularProgress, CircularProgressStatus, LinearProgress,
   type CircularProgressProps, type CircularProgressStatusProps, type LinearProgressProps,
@@ -171,15 +154,10 @@ export {
   type VerticalStepperSubstep,
   type VerticalStepperSubstepStatus,
 } from '@/components/VerticalStepper';
-export {
-  default as PageShell,
-  SurfacePanel,
-  type PageShellProps,
-  type SurfacePanelProps,
-} from '@/components/PageShell';
-export { default as RadioGroup, RadioPills, type RadioGroupProps, type RadioOption, type RadioPillsProps } from '@/components/RadioGroup';
+
+
 export { Radio, type RadioProps, type RadioVariant } from '@/components/Radio';
-export { default as SectionHeader, type SectionHeaderProps } from '@/components/SectionHeader';
+
 export { HorizontalAnimatedChevron, VerticalAnimatedChevron, type AnimatedChevronProps } from '@/components/AnimatedChevron';
 export {
   default as Select, SelectFilterGroup, type SelectFilterGroupProps, type SelectOption, type SelectProps,
@@ -190,26 +168,10 @@ export {
   type FileUploadHandler, type FileUploadMode, type FileUploadRejection, type FileUploadStatus,
 } from '@/components/useFileUpload';
 export { default as Search, type SearchOption, type SearchProps } from '@/components/Search';
-export { SegmentedPills, type PillOption, type SegmentedPillsProps } from '@/components/SegmentedPills';
+
 export { default as StatCard } from '@/components/StatCard';
-export {
-  default as Table,
-  Tbody,
-  Td,
-  Th,
-  Thead,
-  Tr,
-  type TableColumn,
-  type TableProps,
-} from '@/components/Table';
-export {
-  default as Tabs,
-  SegmentedTabs,
-  UnderlineTabs,
-  type TabItem,
-  type TabsProps,
-  type UnderlineTabsProps,
-} from '@/components/Tabs';
+export { Tbody, Td, Th, Thead, Tr } from '@/components/Table';
+
 export { default as Textarea, type TextareaProps } from '@/components/Textarea';
 export { default as TimePicker, type TimePickerProps } from '@/components/TimePicker';
 export {

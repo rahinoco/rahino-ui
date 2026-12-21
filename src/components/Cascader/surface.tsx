@@ -13,7 +13,7 @@ export function ScrollArea({ children }: { children: ReactNode }) {
   const viewport = useRef<HTMLDivElement>(null);
   useScrollbarHover(viewport);
   return (
-    <div ref={viewport} className="rds-scroll" data-slot="scroll-area-viewport" tabIndex={-1}>
+    <div ref={viewport} className="rds-scroll" data-scroll-size="sm" data-slot="scroll-area-viewport" tabIndex={-1}>
       {children}
     </div>
   );

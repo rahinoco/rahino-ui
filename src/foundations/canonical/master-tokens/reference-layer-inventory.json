@@ -178,7 +178,9 @@
     "ref.font.size.rem-1-25",
     "ref.font.size.rem-1-5",
     "ref.color.hex-625b60",
-    "ref.color.hex-b5b2bc"
+    "ref.color.hex-b5b2bc",
+    "ref.color.hex-fdc058",
+    "ref.color.hex-eca630"
   ],
   "newReferenceCountsByFamily": {
     "ref.radius": 6,
@@ -191,7 +193,7 @@
     "ref.font.weight": 4,
     "ref.font.line-height": 4,
     "ref.blur": 5,
-    "ref.color": 124,
+    "ref.color": 126,
     "ref.shadow.offset": 4,
     "ref.shadow.blur": 3,
     "ref.shadow.spread": 1,

@@ -182,7 +182,7 @@ function ClassicShell({ children, className }: ClassicShellProps) {
   return (
     <div
       className={twMerge(
-        'w-full overflow-x-auto rounded-[1.75rem] bg-bg-surface/80 shadow-[0_8px_32px_rgba(15,23,42,0.04)]',
+        'w-full overflow-x-auto rds-scroll rds-scroll-sm rounded-[1.75rem] bg-bg-surface/80 shadow-[0_8px_32px_rgba(15,23,42,0.04)]',
         className
       )}
     >
@@ -216,10 +216,18 @@ export interface TrProps {
 export function Tr({ children, className, onClick }: TrProps) {
   return (
     <tr
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={onClick ? event => {
+        if (event.target !== event.currentTarget || event.defaultPrevented) return;
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          if (!event.repeat) event.currentTarget.click();
+        }
+      } : undefined}
       onClick={onClick}
       className={clsx(
         'hover:bg-slate-50/70 transition-colors duration-200 group',
-        onClick && 'cursor-pointer',
+        onClick && 'cursor-pointer rds-focus',
         className
       )}
     >

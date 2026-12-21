@@ -151,6 +151,8 @@ export type ColorTokenName =
   | "ref.color.coral.625"
   | "ref.color.raspberry.350"
   | "ref.color.raspberry.625"
+  | "ref.color.gold.200"
+  | "ref.color.gold.300"
   | "rds.color.surface.canvas"
   | "rds.color.surface.base"
   | "rds.color.surface.subtle"

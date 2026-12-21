@@ -4,6 +4,7 @@ Badge is a review candidate for short, non-interactive indicators. The showcase 
 
 | Use case | Composition |
 | --- | --- |
+| Inline metrics | Use `content="icon-number"` with an icon and a numeric child for package or people totals. Pass `locale="fa"` for Persian digits. Formatted strings and an unavailable dash are also supported. Supply an accessible name including the unit. |
 | Unread notifications | Place a counter over the notification `IconButton`. Include the actual count in the button's accessible name and set `aria-hidden` on the duplicate badge. |
 | Presence | Attach a small dot to an `Avatar`. Give the indicator an accessible label or provide the status in adjacent text and hide the duplicate dot from assistive technology. |
 | Account verification | Place an icon badge beside the username and give it an accessible name such as “Verified”. |

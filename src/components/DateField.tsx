@@ -2,7 +2,7 @@ import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { CalendarDays } from 'lucide-react';
 import { Calendar, type CalendarSystem } from './Calendar';
 import IconButton from './IconButton';
-import { floatingViewport, observeFloatingPosition } from './floatingPopover';
+import { usePickerPosition } from './usePickerPosition';
 import { SegmentField, useSegmentDraft, type SegmentedFieldProps, type SegmentDraft, type SegmentSpec } from './SegmentField';
 import { dateFromParts, dateParts, dateWithin, daysInMonth } from '../utils/dateTime';
 
@@ -80,30 +80,7 @@ export function DateField({ value, defaultValue, onChange, calendar = 'jalali', 
     return () => { cancelled = true; };
   }, [mounted, expanded, blocked]);
 
-  useLayoutEffect(() => {
-    const popup = panel.current;
-    const anchor = trigger.current?.closest<HTMLElement>('.rds-date-field');
-    if (!mounted || !popup || !anchor) return;
-    popup.showPopover();
-    const position = () => {
-      const field = anchor.getBoundingClientRect();
-      const gap = parseFloat(getComputedStyle(popup).getPropertyValue('--rds-space-100')) || 0;
-      const bounds = floatingViewport(gap);
-      const below = bounds.bottom - field.bottom - gap;
-      const above = field.top - bounds.top - gap;
-      const up = below < popup.scrollHeight && above > below;
-      popup.style.maxWidth = `${bounds.right - bounds.left}px`;
-      popup.style.maxHeight = `${Math.max(0, up ? above : below)}px`;
-      const left = anchor.parentElement?.matches(':dir(rtl)') ? field.right - popup.offsetWidth : field.left;
-      popup.style.left = `${Math.max(bounds.left, Math.min(left, bounds.right - popup.offsetWidth))}px`;
-      popup.style.top = `${up ? field.top - gap - popup.offsetHeight : field.bottom + gap}px`;
-    };
-    const stop = observeFloatingPosition(anchor, popup, position);
-    return () => {
-      stop();
-      if (popup.matches(':popover-open')) popup.hidePopover();
-    };
-  }, [mounted]);
+  usePickerPosition(mounted, trigger, panel);
 
   useLayoutEffect(() => {
     const popup = panel.current;
@@ -149,7 +126,7 @@ export function DateField({ value, defaultValue, onChange, calendar = 'jalali', 
       </IconButton>
     </span>
     {mounted && <div inert={!expanded} data-phase={phase} ref={panel} id={popupId} popover="manual" role="dialog" aria-label={title}
-      className="rds-date-field__popup rds-scroll" dir={calendar === 'jalali' ? 'rtl' : 'ltr'}>
+      className="rds-date-field__popup rds-scroll" data-scroll-size="sm" dir={calendar === 'jalali' ? 'rtl' : 'ltr'}>
       <Calendar mode="single" required calendar={calendar} numerals={props.numerals} month={month}
         onMonthChange={setMonth} selected={selected} startMonth={minDate} endMonth={maxDate}
         disabled={day => !dateWithin(day, minDate, maxDate)}

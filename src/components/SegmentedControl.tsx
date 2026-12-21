@@ -164,7 +164,7 @@ export function SegmentedControl({
     data-rds-script={textScript} data-appearance-variant={appearance} data-mode={mode} data-tone={tone}
     data-size={size} data-full-width={fullWidth || undefined} data-disabled={disabled || undefined}>
     {label && <span className="rds-segmented__label" id={labelId}>{label}</span>}
-    <div className="rds-segmented__viewport" ref={viewportRef}>
+    <div className="rds-segmented__viewport rds-scroll rds-scroll-sm" ref={viewportRef}>
       <div className="rds-segmented__track" ref={trackRef} role={isTabs ? 'tablist' : 'group'} aria-labelledby={label ? labelId : undefined}
         aria-label={label ? undefined : ariaLabel} aria-describedby={describedBy} aria-disabled={disabled || undefined}
         onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocusedValue(undefined); }}>

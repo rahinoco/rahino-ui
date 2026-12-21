@@ -84,7 +84,7 @@ export default function SelectMenu({
   }, [expanded, menu, scrollResetKey]);
 
   return <div ref={menu} popover="manual" inert={!expanded} aria-hidden={!expanded || undefined}
-    className="rds-select__menu" data-control-size={controlSize}
+    className="rds-select__menu rds-scroll rds-scroll-sm" data-control-size={controlSize}
     onMouseDown={event => event.preventDefault()}>
     <div id={id} role="listbox" aria-multiselectable={multiple || undefined}
       aria-labelledby={labelledBy} aria-label={label} aria-busy={loading || undefined}>

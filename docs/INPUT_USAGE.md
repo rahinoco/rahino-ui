@@ -88,7 +88,7 @@ Interactive icons on either edge have a minimum width of 40px. On touch devices 
 
 `copyReference` must write the current value with `navigator.clipboard.writeText(reference)` and update `copyStatus` only after success or failure. The frontend's live examples and Storybook share the working implementation of both behaviors, on both edges.
 
-The shared Input has its own recipe. Legacy Select, DatePicker, TimePicker, Textarea, Qippo reference and Rahino floating-label comparison components retain their separate recipes; this change does not approve or redesign them.
+Input, Textarea, DatePicker and TimePicker share the field frame. For multiline notes, keep the usual background and text colors. Show the error message below the field and use its color for the inset ring while focused. Select and the Qippo and Rahino comparison controls retain separate recipes.
 
 ## Review status
 

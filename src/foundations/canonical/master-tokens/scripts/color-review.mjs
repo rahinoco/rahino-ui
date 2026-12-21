@@ -65,7 +65,7 @@ export async function renderColorReview(model) {
     '# Color contrast review',
     'Generated from the current [master collection](../../master-tokens/Master-Token-List.md). Rebuild with `node master-tokens/scripts/build.mjs`. Token roles and usage mappings are unchanged.',
     '## Current findings',
-    `${contexts.reduce((sum, context) => sum + context.tests.length, 0)} opaque color-pair checks cover light/dark and standard/enhanced contrast. ${failures.length} context/pair checks fall below their existing targets. Targets are evaluated before rounding.`,
+    `${contexts.reduce((sum, context) => sum + context.tests.length, 0)} opaque color-pair checks cover light/dark and standard/enhanced contrast. Checks below target: ${failures.length}. Targets are evaluated before rounding.`,
     failureTable,
     'Below-target results remain unresolved. Each listed pair is registered in [known-contrast-exceptions.json](../../master-tokens/known-contrast-exceptions.json) as a diagnostic exception. Any below-target pair that is not registered fails the color check, and approved usage families cannot be registered. This review also includes tinted focus parents and ordinary resting text. These findings do not authorize different color values or usage mappings.',
     '## Neutral resting text',

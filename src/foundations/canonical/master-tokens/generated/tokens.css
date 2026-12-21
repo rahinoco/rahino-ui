@@ -184,7 +184,7 @@
   --ref-color-gray-600: #625F69;
   --ref-color-gray-850: #333135;
   --ref-color-gray-900: #2D2C30;
-  --ref-color-gray-925: #262429;
+  --ref-color-gray-925: #242324;
   --ref-color-gray-935: #28252B;
   --ref-color-gray-940: #222222;
   --ref-color-gray-950: #1A181B;
@@ -310,6 +310,8 @@
   --ref-color-coral-625: #A74735;
   --ref-color-raspberry-350: #EC79B0;
   --ref-color-raspberry-625: #A32F6A;
+  --ref-color-gold-200: #FDC058;
+  --ref-color-gold-300: #ECA630;
   --ref-shadow-offset-0: 0px;
   --ref-shadow-offset-2: 2px;
   --ref-shadow-offset-3: 3px;
@@ -434,7 +436,7 @@
   --rds-color-action-brand-bg-disabled: var(--ref-color-plum-375);
   --rds-color-action-brand-fg: var(--rds-color-ink-on-brand);
   --rds-color-edge-subtle: var(--ref-color-gray-cool-925-alpha-12);
-  --rds-color-edge-control: var(--ref-color-gray-cool-450);
+  --rds-color-edge-control: var(--ref-color-gray-cool-550);
   --rds-color-link-fg: var(--rds-color-brand-fg);
   --rds-color-focus-ring: var(--ref-color-plum-575);
   --rds-color-interaction-inset-hover: var(--rds-color-interaction-neutral-hover);
@@ -449,8 +451,8 @@
   --rds-color-status-warning-bg: var(--ref-color-amber-50);
   --rds-color-status-warning-edge: var(--ref-color-amber-200);
   --rds-color-status-warning-fg: var(--ref-color-amber-575);
-  --rds-color-status-warning-fill: var(--ref-color-amber-500);
-  --rds-color-status-warning-on-fill: var(--ref-color-white);
+  --rds-color-status-warning-fill: var(--ref-color-gold-200);
+  --rds-color-status-warning-on-fill: var(--ref-color-amber-925);
   --rds-color-status-error-bg: var(--ref-color-red-50);
   --rds-color-status-error-edge: var(--ref-color-red-225);
   --rds-color-status-error-fg: var(--ref-color-red-625);
@@ -563,7 +565,7 @@
   --rds-color-edge-subtle: var(--ref-color-white-alpha-10);
   --rds-color-edge-control: var(--ref-color-gray-cool-450);
   --rds-color-link-fg: var(--rds-color-brand-fg);
-  --rds-color-focus-ring: var(--ref-color-plum-500);
+  --rds-color-focus-ring: var(--ref-color-plum-450);
   --rds-color-interaction-inset-hover: var(--ref-color-black-alpha-25);
   --rds-color-interaction-neutral-hover: var(--ref-color-gray-50-alpha-8);
   --rds-color-interaction-neutral-pressed: var(--ref-color-gray-50-alpha-12);
@@ -576,7 +578,7 @@
   --rds-color-status-warning-bg: var(--ref-color-amber-775);
   --rds-color-status-warning-edge: var(--ref-color-amber-475);
   --rds-color-status-warning-fg: var(--ref-color-amber-175);
-  --rds-color-status-warning-fill: var(--ref-color-amber-400);
+  --rds-color-status-warning-fill: var(--ref-color-gold-300);
   --rds-color-status-warning-on-fill: var(--ref-color-amber-925);
   --rds-color-status-error-bg: var(--ref-color-red-800);
   --rds-color-status-error-edge: var(--ref-color-red-525);
@@ -690,7 +692,7 @@
   --rds-color-edge-subtle: var(--ref-color-white-alpha-10);
   --rds-color-edge-control: var(--ref-color-gray-cool-450);
   --rds-color-link-fg: var(--rds-color-brand-fg);
-  --rds-color-focus-ring: var(--ref-color-plum-500);
+  --rds-color-focus-ring: var(--ref-color-plum-450);
   --rds-color-interaction-inset-hover: var(--ref-color-black-alpha-25);
   --rds-color-interaction-neutral-hover: var(--ref-color-gray-50-alpha-8);
   --rds-color-interaction-neutral-pressed: var(--ref-color-gray-50-alpha-12);
@@ -703,7 +705,7 @@
   --rds-color-status-warning-bg: var(--ref-color-amber-775);
   --rds-color-status-warning-edge: var(--ref-color-amber-475);
   --rds-color-status-warning-fg: var(--ref-color-amber-175);
-  --rds-color-status-warning-fill: var(--ref-color-amber-400);
+  --rds-color-status-warning-fill: var(--ref-color-gold-300);
   --rds-color-status-warning-on-fill: var(--ref-color-amber-925);
   --rds-color-status-error-bg: var(--ref-color-red-800);
   --rds-color-status-error-edge: var(--ref-color-red-525);

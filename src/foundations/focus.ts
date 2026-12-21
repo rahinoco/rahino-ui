@@ -15,7 +15,11 @@ export const focusCss = `
   --rds-color-focus-halo: var(--ref-color-plum-675-alpha-85);
   --rds-focus-duration: var(--ref-motion-duration-150);
   --rds-focus-easing: var(--ref-motion-easing-curve-02);
-  --rds-focus-shadow: 0 0 var(--rds-focus-blur) var(--rds-focus-spread) var(--rds-color-focus-halo);
+  --rds-focus-geometry: 0 0 var(--rds-focus-blur) var(--rds-focus-spread);
+  --rds-focus-shadow: var(--rds-focus-geometry) var(--rds-color-focus-halo);
+  --rds-focus-shadow-error: var(--rds-focus-geometry) var(--rds-color-status-error-fg);
+  --rds-focus-shadow-success: var(--rds-focus-geometry) var(--rds-color-status-success-fg);
+  /* Standard focus uses the halo. Reserve the solid color for the contrast overrides below. */
   --rds-focus-outline: var(--rds-focus-ring-width) solid transparent;
   --rds-focus-transition: box-shadow var(--rds-focus-duration) var(--rds-focus-easing);
 }
@@ -38,8 +42,15 @@ export const focusCss = `
   }
 }
 @media (forced-colors: active) {
-  :root, .rds-stage { --rds-focus-shadow: none; --rds-focus-outline: var(--rds-focus-ring-width) solid Highlight; }
+  :root, .rds-stage {
+    --rds-focus-shadow: none;
+    --rds-focus-shadow-error: none;
+    --rds-focus-shadow-success: none;
+    --rds-focus-outline: var(--rds-focus-ring-width) solid Highlight;
+  }
 }
 .rds-focus { transition: var(--rds-focus-transition); }
+.rds-focus[data-focus-tone="error"] { --rds-focus-shadow: var(--rds-focus-shadow-error); }
+.rds-focus[data-focus-tone="success"] { --rds-focus-shadow: var(--rds-focus-shadow-success); }
 .rds-focus:focus-visible { outline: var(--rds-focus-outline); outline-offset: var(--rds-focus-offset); box-shadow: var(--rds-focus-shadow); }
 `.trim();

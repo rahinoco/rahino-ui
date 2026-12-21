@@ -197,7 +197,7 @@ export function Sidebar({
         </IconButton>
         {brand != null && <div className="rds-sidebar__brand">{brand}</div>}
       </div>
-      <nav id={navId} className="rds-sidebar__nav" aria-label={label}>
+      <nav id={navId} className="rds-sidebar__nav rds-scroll rds-scroll-sm" aria-label={label}>
         <ul className="rds-sidebar__list" role="list">
           {items.map(item => {
             const group = item.children;

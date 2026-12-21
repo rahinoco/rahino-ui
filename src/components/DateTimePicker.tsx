@@ -1,13 +1,35 @@
 /**
  * DateTimePicker — Date + Time side-by-side (never one ugly combined popup).
  */
-import { useEffect, useState } from 'react';
+import { formatJalali, toJalaliParts } from 'persian-date-kit';
+import { dateFromParts, normalizeDigits } from '../utils/dateTime';
+import { useState } from 'react';
 
 import DatePicker from '@/components/DatePicker';
 import { FormRow } from '@/components/FormField';
 import TimePicker from '@/components/TimePicker';
 
 type DateTimeMode = 'datetime' | 'date' | 'time';
+
+// Accept the existing Jalali display payload as well as a local date or ISO timestamp.
+function readValue(raw: string | null, mode: DateTimeMode) {
+  const text = normalizeDigits(raw ?? '').trim();
+  const [day, clock] = text.split('، ساعت ');
+  const parts = /^(\d{4})([/\-])(\d{1,2})\2(\d{1,2})$/.exec(day);
+  let date: Date | null = null;
+  let time = mode === 'time' ? text : clock ?? '';
+  if (mode !== 'time' && parts) {
+    date = dateFromParts({ year: +parts[1], month: +parts[3], day: +parts[4] },
+      parts[2] === '/' ? 'jalali' : 'gregorian');
+  } else if (/^\d{4}-\d{2}-\d{2}T/.test(day)) {
+    const instant = new Date(day);
+    if (Number.isFinite(instant.getTime())) {
+      date = instant;
+      time = instant.toTimeString().slice(0, 5);
+    }
+  }
+  return { date, time: /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time) ? time : '' };
+}
 
 export interface DateTimePickerProps {
   value?: string | null;
@@ -30,23 +52,16 @@ export default function DateTimePicker({
   error,
   required,
 }: DateTimePickerProps) {
-  const [dateIso, setDateIso] = useState<string | null>(null);
-  const [dateDisplay, setDateDisplay] = useState('');
-  const [timeValue, setTimeValue] = useState('09:00');
+  const [draft, setDraft] = useState({ date: null as Date | null, time: '09:00' });
+  const { date, time } = value === undefined ? draft : readValue(value, mode);
 
-  useEffect(() => {
-    if (!value) {
-      setDateIso(null);
-      setDateDisplay('');
-    }
-  }, [value]);
-
-  const emit = (d: string, t: string) => {
-    if (mode === 'time') return onChange?.(t || '');
-    if (mode === 'date') return onChange?.(d || '');
-    if (!d && !t) return onChange?.('');
-    onChange?.(`${d || '—'}، ساعت ${t || '—'}`);
-  };
+  function update(nextDate: Date | null, nextTime: string) {
+    if (value === undefined) setDraft({ date: nextDate, time: nextTime });
+    const display = nextDate ? formatJalali(toJalaliParts(nextDate)) : '';
+    if (mode === 'time') return onChange?.(nextTime);
+    if (mode === 'date') return onChange?.(display);
+    onChange?.(display || nextTime ? [display || '—', nextTime || '—'].join('، ساعت ') : '');
+  }
 
   if (mode === 'time') {
     return (
@@ -55,12 +70,9 @@ export default function DateTimePicker({
         error={error}
         required={required}
         placeholder={placeholder}
-        value={timeValue}
+        value={time}
         className={className}
-        onChange={(t) => {
-          setTimeValue(t);
-          emit('', t);
-        }}
+        onChange={t => update(date, t)}
       />
     );
   }
@@ -72,38 +84,27 @@ export default function DateTimePicker({
         error={error}
         required={required}
         placeholder={placeholder}
-        value={dateIso}
+        value={date}
         className={className}
-        onChange={({ iso, display }) => {
-          setDateIso(iso);
-          setDateDisplay(display);
-          emit(display, '');
-        }}
+        onChange={next => update(next.date, time)}
       />
     );
   }
 
   return (
-    <div className={className}>
-      <FormRow cols={2} gap="gap-3">
+    <div className={className} style={{ width: '100%', minWidth: 0 }}>
+      <FormRow cols={2} gap="gap-(--rds-space-200)">
         <DatePicker
           label={label || 'تاریخ'}
           required={required}
           error={error}
-          value={dateIso}
-          onChange={({ iso, display }) => {
-            setDateIso(iso);
-            setDateDisplay(display);
-            emit(display, timeValue);
-          }}
+          value={date}
+          onChange={next => update(next.date, time)}
         />
         <TimePicker
           label="ساعت"
-          value={timeValue}
-          onChange={(t) => {
-            setTimeValue(t);
-            emit(dateDisplay, t);
-          }}
+          value={time}
+          onChange={t => update(date, t)}
         />
       </FormRow>
     </div>

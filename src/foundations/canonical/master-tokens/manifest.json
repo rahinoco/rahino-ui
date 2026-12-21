@@ -2438,6 +2438,81 @@
         ],
         "alpha": 1
       }
+    },
+    {
+      "approval": "warning-gold-2026-12-20",
+      "set": "light",
+      "publicPath": "rds.color.status.warning.fill",
+      "beforeAlias": "{ref.color.amber.500}",
+      "afterAlias": "{ref.color.gold.200}",
+      "beforeValue": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6196078431372549,
+          0.41568627450980394,
+          0.09803921568627451
+        ],
+        "alpha": 1
+      },
+      "afterValue": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9921568627450981,
+          0.7529411764705882,
+          0.34509803921568627
+        ],
+        "alpha": 1
+      }
+    },
+    {
+      "approval": "warning-gold-2026-12-20",
+      "set": "light",
+      "publicPath": "rds.color.status.warning.on-fill",
+      "beforeAlias": "{ref.color.white}",
+      "afterAlias": "{ref.color.amber.925}",
+      "beforeValue": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1
+      },
+      "afterValue": {
+        "colorSpace": "srgb",
+        "components": [
+          0.10588235294117647,
+          0.0784313725490196,
+          0.027450980392156862
+        ],
+        "alpha": 1
+      }
+    },
+    {
+      "approval": "warning-gold-2026-12-20",
+      "set": "dark",
+      "publicPath": "rds.color.status.warning.fill",
+      "beforeAlias": "{ref.color.amber.400}",
+      "afterAlias": "{ref.color.gold.300}",
+      "beforeValue": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7450980392156863,
+          0.5333333333333333,
+          0.1803921568627451
+        ],
+        "alpha": 1
+      },
+      "afterValue": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9254901960784314,
+          0.6509803921568628,
+          0.18823529411764706
+        ],
+        "alpha": 1
+      }
     }
   ],
   "retiredReferences": [

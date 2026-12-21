@@ -14,7 +14,7 @@ export const SURFACE = {
   /** @token rds.color.surface.canvas @lightAlias ref.color.gray-warm.75 @darkAlias ref.color.gray.950 */
   "canvas": pair("#F3F1F2", "#1A181B"),
   /** @token rds.color.surface.base @lightAlias ref.color.white @darkAlias ref.color.gray.925 */
-  "base": pair("#FFFFFF", "#262429"),
+  "base": pair("#FFFFFF", "#242324"),
   /** @token rds.color.surface.subtle @lightAlias ref.color.gray-warm.25 @darkAlias ref.color.gray.900 */
   "subtle": pair("#FBF9FA", "#2D2C30"),
   /** @token rds.color.surface.raised @lightAlias ref.color.white @darkAlias ref.color.gray.850 */
@@ -79,8 +79,8 @@ export const ACTION_BRAND_BG = {
 /** @token rds.color.action.brand.fg @alias rds.color.ink.on-brand */
 export const ACTION_BRAND_FG = INK["on-brand"];
 
-/** @token rds.color.focus.ring @lightAlias ref.color.plum.575 @darkAlias ref.color.plum.500 */
-export const FOCUS_RING = pair("#99507A", "#A9638B");
+/** @token rds.color.focus.ring @lightAlias ref.color.plum.575 @darkAlias ref.color.plum.450 */
+export const FOCUS_RING = pair("#99507A", "#A47891");
 
 export const INTERACTION = {
   /** @token rds.color.interaction.inset.hover @lightAlias rds.color.interaction.neutral.hover @darkAlias ref.color.black-alpha-25 */
@@ -97,8 +97,8 @@ export const INTERACTION_SELECTED_SURFACE = BRAND.bg;
 export const EDGE = {
   /** @token rds.color.edge.subtle @lightAlias ref.color.gray-cool.925-alpha-12 @darkAlias ref.color.white-alpha-10 */
   "subtle": pair("rgb(15 23 42 / 0.12)", "rgb(255 255 255 / 0.10)"),
-  /** @token rds.color.edge.control @alias ref.color.gray-cool.450 */
-  "control": pair("#7A8493", "#7A8493"),
+  /** @token rds.color.edge.control @lightAlias ref.color.gray-cool.550 @darkAlias ref.color.gray-cool.450 */
+  "control": pair("#526C7B", "#7A8493"),
 } as const;
 
 export const STATUS = {
@@ -121,10 +121,10 @@ export const STATUS = {
       "edge": pair("#E8C98C", "#9B7937"),
       /** @token rds.color.status.warning.fg @lightAlias ref.color.amber.575 @darkAlias ref.color.amber.175 */
       "fg": pair("#8A5A12", "#F0C86F"),
-      /** @token rds.color.status.warning.fill @lightAlias ref.color.amber.500 @darkAlias ref.color.amber.400 */
-      "fill": pair("#9E6A19", "#BE882E"),
-      /** @token rds.color.status.warning.on-fill @lightAlias ref.color.white @darkAlias ref.color.amber.925 */
-      "on-fill": pair("#FFFFFF", "#1B1407"),
+      /** @token rds.color.status.warning.fill @lightAlias ref.color.gold.200 @darkAlias ref.color.gold.300 */
+      "fill": pair("#FDC058", "#ECA630"),
+      /** @token rds.color.status.warning.on-fill @alias ref.color.amber.925 */
+      "on-fill": pair("#1B1407", "#1B1407"),
     },
   "error": {
       /** @token rds.color.status.error.bg @lightAlias ref.color.red.50 @darkAlias ref.color.red.800 */
@@ -196,21 +196,21 @@ export const CONTRAST_REFERENCE: Record<AppearanceName, Record<ReferenceInk, Rec
   "dark": {
     "primary": {
       "canvas": 15.22,
-      "base": 13.26,
+      "base": 13.52,
       "subtle": 11.97,
       "raised": 11.11,
       "sunken": 17.88
     },
     "secondary": {
       "canvas": 9.52,
-      "base": 8.29,
+      "base": 8.45,
       "subtle": 7.48,
       "raised": 6.95,
       "sunken": 11.18
     },
     "tertiary": {
       "canvas": 7.38,
-      "base": 6.43,
+      "base": 6.56,
       "subtle": 5.8,
       "raised": 5.39,
       "sunken": 8.67

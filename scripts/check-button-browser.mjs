@@ -56,7 +56,7 @@ try {
     assert.equal(await control.evaluate(node => {
       const face = node.querySelector('.rds-button__face');
       return getComputedStyle(face, node.dataset.iconOnly === 'true' ? null : '::before').transitionDuration;
-    }), '0.15s, 0s');
+    }), await control.getAttribute('data-icon-only') === 'true' ? '0.15s, 0.15s' : '0.15s, 0s');
     const resting = await colors();
     await control.hover();
     assert.deepEqual(await colors(), resting, 'Buttons with hover suppressed preserve their resting colors');

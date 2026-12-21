@@ -41,9 +41,9 @@ try {
   await page.keyboard.press('Escape'); await confirmation.waitFor({ state: 'detached' });
   await page.getByRole('button', { name: 'Open pickers', exact: true }).click();
   const modal = page.getByRole('dialog', { name: 'Pickers' });
-  const date = modal.getByPlaceholder('Pick a date');
+  const date = modal.getByRole('button', { name: 'Date', exact: true });
   await date.click();
-  const calendar = modal.locator('.qipper-pdp-popover');
+  const calendar = modal.locator('.rds-date-field__popup');
   assert(await calendar.isVisible());
   const calendarDay = calendar.locator('button').last();
   assert(await calendarDay.evaluate(el => {

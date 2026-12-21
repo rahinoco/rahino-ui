@@ -80,8 +80,8 @@
   --rds-color-light-bg-raised: #FFFFFF;
   --rds-color-light-bg-scrim: rgb(20 12 17 / 0.52);
   --rds-color-light-border-subtle: rgb(15 23 42 / 0.12);
-  --rds-color-light-border-default: #7A8493;
-  --rds-color-light-border-strong: #7A8493;
+  --rds-color-light-border-default: #526C7B;
+  --rds-color-light-border-strong: #526C7B;
   --rds-color-light-border-disabled: #AAA3A7;
   --rds-color-light-border-focus: #99507A;
   --rds-color-light-brand-seed: #631244;
@@ -116,8 +116,8 @@
   --rds-color-light-status-warning-surface: #FEF3DF;
   --rds-color-light-status-warning-border: #E8C98C;
   --rds-color-light-status-warning-foreground: #8A5A12;
-  --rds-color-light-status-warning-solid: #9E6A19;
-  --rds-color-light-status-warning-on-solid: #FFFFFF;
+  --rds-color-light-status-warning-solid: #FDC058;
+  --rds-color-light-status-warning-on-solid: #1B1407;
   --rds-color-light-status-error-surface: #FCE9EB;
   --rds-color-light-status-error-border: #EDB3B8;
   --rds-color-light-status-error-foreground: #A33A43;
@@ -136,7 +136,7 @@
   --rds-color-light-veil-opaque-fill: #FFFFFF;
   --rds-color-light-bg-raised: #FFFFFF;
   --rds-color-dark-bg-canvas: #1A181B;
-  --rds-color-dark-bg-surface: #262429;
+  --rds-color-dark-bg-surface: #242324;
   --rds-color-dark-bg-surface-subtle: #2D2C30;
   --rds-color-dark-bg-surface-raised: #333135;
   --rds-color-dark-bg-surface-sunken: #030203;
@@ -146,12 +146,12 @@
   --rds-color-dark-border-default: #7A8493;
   --rds-color-dark-border-strong: #7A8493;
   --rds-color-dark-border-disabled: #625F69;
-  --rds-color-dark-border-focus: #A9638B;
+  --rds-color-dark-border-focus: #A47891;
   --rds-color-dark-brand-seed: #631244;
   --rds-color-dark-brand-surface: #321A29;
   --rds-color-dark-brand-surface-hover: #400C2C;
   --rds-color-dark-brand-foreground: #E7B6D0;
-  --rds-color-dark-focus-ring: #A9638B;
+  --rds-color-dark-focus-ring: #A47891;
   --rds-color-dark-interaction-neutral-hover: rgb(238 238 240 / 0.08);
   --rds-color-dark-interaction-neutral-pressed: rgb(238 238 240 / 0.12);
   --rds-color-dark-interaction-selected-surface: #321A29;
@@ -179,7 +179,7 @@
   --rds-color-dark-status-warning-surface: #40341D;
   --rds-color-dark-status-warning-border: #9B7937;
   --rds-color-dark-status-warning-foreground: #F0C86F;
-  --rds-color-dark-status-warning-solid: #BE882E;
+  --rds-color-dark-status-warning-solid: #ECA630;
   --rds-color-dark-status-warning-on-solid: #1B1407;
   --rds-color-dark-status-error-surface: #42262B;
   --rds-color-dark-status-error-border: #AA5963;
@@ -196,6 +196,6 @@
   --rds-color-dark-veil-core-fill: rgb(26 25 24 / 0.56);
   --rds-color-dark-veil-shelter-fill: rgb(26 25 27 / 0.76);
   --rds-color-dark-veil-solid-fill: rgb(26 25 27 / 0.92);
-  --rds-color-dark-veil-opaque-fill: #262429;
+  --rds-color-dark-veil-opaque-fill: #242324;
   --rds-color-dark-bg-raised: #333135;
 }

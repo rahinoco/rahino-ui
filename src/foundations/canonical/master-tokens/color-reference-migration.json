@@ -14,8 +14,8 @@
     "alpha": "Alpha is included in the typed color. The suffix describes opacity, not a shade. An alpha-only swatch does not require publishing an unused opaque token.",
     "growth": "Keep current colors and shadow treatments. Add a raw value for a real requirement or an explicitly designed and reviewed scale, rather than speculative combinations."
   },
-  "preservedReferenceCount": 124,
-  "renamedReferenceCount": 123,
+  "preservedReferenceCount": 126,
+  "renamedReferenceCount": 125,
   "foundationHashes": {
     "Border.md": "5cb5ee435042b5d89c940d6a89cf2e1e133db7d0f6a6cc5897e0f3769a30b13f",
     "Border.ts": "a37e7f0e242c5efc626e806fb97857957011e8b66ba196f4286d5f11ce348b24",
@@ -561,6 +561,16 @@
       "family": "olive",
       "step": 550,
       "hex": "#637437"
+    },
+    {
+      "family": "gold",
+      "step": 200,
+      "hex": "#FDC058"
+    },
+    {
+      "family": "gold",
+      "step": 300,
+      "hex": "#ECA630"
     }
   ],
   "mappings": [
@@ -2296,6 +2306,34 @@
           0.7098039215686275,
           0.6980392156862745,
           0.7372549019607844
+        ],
+        "alpha": 1
+      }
+    },
+    {
+      "from": "ref.color.hex-fdc058",
+      "to": "ref.color.gold.200",
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9921568627450981,
+          0.7529411764705882,
+          0.34509803921568627
+        ],
+        "alpha": 1
+      }
+    },
+    {
+      "from": "ref.color.hex-eca630",
+      "to": "ref.color.gold.300",
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9254901960784314,
+          0.6509803921568628,
+          0.18823529411764706
         ],
         "alpha": 1
       }

@@ -40,7 +40,7 @@ export async function renderDocuments(model) {
     ['rds.color.edge.subtle', value('rds.color.edge.subtle'), value('rds.color.edge.subtle', 'dark'), 'Optional decorative dividers'],
     ['rds.color.edge.control', value('rds.color.edge.control'), value('rds.color.edge.control', 'dark'), 'Control boundary when needed'],
     ['rds.focus.ring.width', value('rds.focus.ring.width'), value('rds.focus.ring.width'), 'Independent focus outline'],
-    ['rds.color.focus.ring', value('rds.color.focus.ring'), value('rds.color.focus.ring', 'dark'), 'Keyboard focus color'],
+    ['rds.color.focus.ring', value('rds.color.focus.ring'), value('rds.color.focus.ring', 'dark'), 'Increased-contrast outline only'],
   ].map(([p, a, b, use]) => [code(p), withRef(p), withRef(p, 'dark'), use]));
   models.fonts = table(['Content', 'Semantic token', 'Reference', 'Font'], [
     ['Persian', 'rds.font.family.fa'], ['English', 'rds.font.family.latin'], ['Technical text', 'rds.font.family.code'],

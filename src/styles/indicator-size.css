@@ -1,0 +1,7 @@
+/* Foundation proposal pending review. Compact numeric and text indicators
+   need a 17px minimum for glyph clearance between the 16px and 20px sizes.
+   This does not change spacing, icon sizes, or notification dots. */
+:root, [data-rds-theme] {
+  --ref-size-17: 17px;
+  --rds-size-indicator-xs: var(--ref-size-17);
+}

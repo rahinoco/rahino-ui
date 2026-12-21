@@ -1,6 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 
 import { ToastBody, type ToastProps } from './Toast';
+import { LAYOUT } from '../foundations/metrics';
 
 export interface ToastEntry extends Omit<ToastProps, 'open'> {
   id: string;
@@ -10,6 +11,7 @@ export interface ToastViewportProps {
   /** Active toasts in insertion order, oldest first. Remove a toast to dismiss it. */
   toasts: readonly ToastEntry[];
   limit?: number;
+  placement?: 'container' | 'screen';
   className?: string;
   'aria-label'?: string;
 }
@@ -38,7 +40,7 @@ function layoutStack(toasts: readonly ToastEntry[], limit: number, heights: Read
   return { layers, stackHeight };
 }
 
-export function ToastViewport({ toasts, limit = 3, className, 'aria-label': label }: ToastViewportProps) {
+export function ToastViewport({ toasts, limit = 3, placement = 'container', className, 'aria-label': label }: ToastViewportProps) {
   const visibleLimit = Number.isFinite(limit) ? Math.max(1, Math.trunc(limit)) : 3;
   const [hovered, setHovered] = useState(false);
   const [keyboardFocused, setKeyboardFocused] = useState(false);
@@ -113,11 +115,13 @@ export function ToastViewport({ toasts, limit = 3, className, 'aria-label': labe
   return (
     <div
       ref={viewportRef}
+      data-placement={placement}
       className={className ? `rds-toast-viewport ${className}` : 'rds-toast-viewport'}
       role={label ? 'region' : undefined}
       aria-label={label}
       data-expanded={expanded || undefined}
       style={{
+        '--rds-toast-standard-width': LAYOUT.fluidMin,
         '--rds-toast-stack-height': `calc(${stackHeight}px + ${Math.max(0, visibleCount - 1)} * var(--rds-toast-gap))`,
       } as CSSProperties}
       onPointerEnter={event => { if (event.pointerType !== 'touch') setHovered(true); }}

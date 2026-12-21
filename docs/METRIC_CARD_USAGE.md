@@ -1,5 +1,7 @@
 # Dashboard metric cards
 
+MetricCardGrid responds to the width of its container. The default preset can show four cards across a wide dashboard, two in a sidebar and one when two no longer fit. Use the scroll preset for a horizontally browsable row on narrow screens.
+
 Use the `hero` layout in a `MetricCardGrid` for KPIs that users need to compare at a glance. Give each metric a short label and show its unit beside its value. Use `formatAsMoney` for monetary values and the foundation `formatPercent` helper for percentage values such as attendance.
 
 - Show supplier debt with `details` and `DrillDownList` when users need its monetary breakdown alongside the total.

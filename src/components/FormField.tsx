@@ -69,7 +69,9 @@ export default function FormField({
   if (dense) {
     return (
       <div className={twMerge('relative w-full min-w-0 flex items-center', className)}>
+        {label && <label className="sr-only" htmlFor={htmlFor}>{label}</label>}
         {children}
+        {error && <span className="sr-only">{error}</span>}
       </div>
     );
   }
@@ -80,7 +82,7 @@ export default function FormField({
     <div className={twMerge('w-full min-w-0 flex flex-col', className)}>
       {showLabelSlot ? (
         <FieldLabel htmlFor={htmlFor} required={required} srOnly={hideLabel && label != null}>
-          {hideLabel ? null : label}
+          {label}
         </FieldLabel>
       ) : null}
       <div className="relative w-full min-h-[var(--rds-size-control-md-min-height)] flex items-center">{children}</div>

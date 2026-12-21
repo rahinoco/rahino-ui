@@ -2,7 +2,7 @@ import { clsx } from 'clsx';
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 
 import { SPACING } from '../foundations/metrics';
-import { DataEmptyState, DataErrorState, DataLoadingState } from './DataState';
+import { DataFeedback } from './DataFeedback';
 import ToggleButton from './ToggleButton';
 import { TooltipPopup } from './Tooltip';
 import { ChartSpotlight } from './ChartSpotlight';
@@ -132,11 +132,11 @@ export function Chart({
   }
 
   let content;
-  if (loading) content = <DataLoadingState label={copy.loading} compact />;
-  else if (error) content = <DataErrorState message={error} onRetry={onRetry} retryLabel={copy.retry} compact />;
-  else if (!available.length) content = <DataEmptyState title={copy.empty} compact />;
-  else if (!visible.length) content = <DataEmptyState title={copy.noVisibleSeries} compact />;
-  else if (!visible.some(entry => available.includes(entry))) content = <DataEmptyState title={copy.empty} compact />;
+  if (loading) content = <DataFeedback loading label={copy.loading} compact />;
+  else if (error) content = <DataFeedback error message={error} onRetry={onRetry} retryLabel={copy.retry} compact />;
+  else if (!available.length) content = <DataFeedback title={copy.empty} compact />;
+  else if (!visible.length) content = <DataFeedback title={copy.noVisibleSeries} compact />;
+  else if (!visible.some(entry => available.includes(entry))) content = <DataFeedback title={copy.empty} compact />;
 
   return (
     <figure className={clsx('rds-chart', className)} dir={dir} lang={locale} aria-labelledby={`${id}-label`}

@@ -32,6 +32,7 @@ type IndicatorLabel =
   | { 'aria-hidden': true | 'true' };
 
 type BadgeContent =
+  | { content: 'icon-number'; icon: UiIcon; children: string | number; count?: never }
   | { content?: 'text' | 'icon-text'; children?: ReactNode; icon?: UiIcon; count?: never }
   | ({ content: 'dot'; children?: never; icon?: never; count?: never } & IndicatorLabel)
   | ({ content: 'icon'; children?: never; icon: UiIcon; count?: never } & IndicatorLabel)
@@ -122,8 +123,12 @@ export default function Badge({
       {counter ? (
         <>
           {countLabel && <span className="sr-only">{countLabel}</span>}
-          <bdi className="rds-badge__count" dir="ltr" aria-hidden={Boolean(countLabel || labelledBy) || undefined}>{countText}</bdi>
+          <bdi className="rds-badge__count" lang={locale} dir="ltr" aria-hidden={Boolean(countLabel || labelledBy) || undefined}>{countText}</bdi>
         </>
+      ) : kind === 'icon-number' ? (
+        <bdi className="rds-badge__number" dir="ltr" lang={typeof children === 'number' ? locale : undefined}>
+          {typeof children === 'number' && locale === 'fa' ? toPersianDigits(String(children)) : children}
+        </bdi>
       ) : children != null && <span className="rds-badge__text">{children}</span>}
     </span>
   );

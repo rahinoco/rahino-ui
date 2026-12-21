@@ -45,7 +45,6 @@
   background-color: var(--rds-color-surface-raised);
   overflow: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
 }
 
 .rds-action-menu__group,
