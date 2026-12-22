@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
-import { foundationDir, json, save, renderReview, at } from './lib.mjs';
+import { foundationPath, linkSources, json, save, renderReview, at } from './lib.mjs';
 import { loadModel, renderFoundationFiles, rawOutputFile, cssName, contrastRatio, roundRatio } from './foundations.mjs';
 import { renderDocuments } from './docs.mjs';
 import { renderCss } from './css.mjs';
@@ -18,7 +18,7 @@ export async function renderOutputs() {
     ...Object.fromEntries(['light', 'dark'].map(appearance => { const t = model.token(p, appearance); return [appearance, { type: t.$type, value: t.$value }]; })),
   }));
   return { ...code, ...docs.outputs, ...await renderColorResolver(model),
-    'output/contrast-review/Contrast-Review.md': colorReview.markdown,
+    'output/contrast-review/Contrast-Review.md': linkSources('output/contrast-review/Contrast-Review.md', colorReview.markdown),
     'output/contrast-review/results.json': JSON.stringify(colorReview.data, null, 2) + '\n',
     'master-tokens/generated/tokens.css': await renderCss(model),
     'master-tokens/generated/design-map.json': JSON.stringify({ purpose: 'Design-tool handoff names and typed values; preserve units when importing. Not a Figma API payload.', tokens: map }, null, 2) + '\n',
@@ -27,7 +27,7 @@ export async function renderOutputs() {
 export async function build() {
   const outputs = await renderOutputs();
   for (const [file, text] of Object.entries(outputs)) {
-    const target = path.join(foundationDir, file);
+    const target = foundationPath(file);
     await mkdir(path.dirname(target), { recursive: true });
     await writeFile(target, text, 'utf8');
   }
@@ -87,7 +87,7 @@ export async function build() {
     }
   }
   await save(manifest.supplementaryFile, supplementary);
-  await writeFile(path.join(foundationDir, 'master-tokens/Master-Token-List.md'), await renderReview(), 'utf8');
+  await writeFile(foundationPath('master-tokens/Master-Token-List.md'), await renderReview(), 'utf8');
   return Object.keys(outputs);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

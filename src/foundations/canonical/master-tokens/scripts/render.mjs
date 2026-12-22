@@ -1,6 +1,5 @@
 import { writeFile } from 'node:fs/promises';
-import path from 'node:path';
-import { masterDir, renderReview } from './lib.mjs';
+import { foundationPath, renderReview } from './lib.mjs';
 
-await writeFile(path.join(masterDir, 'Master-Token-List.md'), await renderReview(), 'utf8');
-console.log('Updated master-tokens/Master-Token-List.md from the master JSON collection.');
+await writeFile(foundationPath('master-tokens/Master-Token-List.md'), await renderReview(), 'utf8');
+console.log('Updated docs/foundation/master-tokens/Master-Token-List.md from the master JSON collection.');

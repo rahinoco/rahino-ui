@@ -3,7 +3,6 @@ export * from './components/Cascader';
 export {
   Sidebar, type SidebarGroupParent, type SidebarHubParent, type SidebarItem, type SidebarLink, type SidebarProps,
 } from '@/components/Sidebar';
-export { FIELD } from '@/tokens/fieldTokens';
 export { useMediaQuery } from '@/hooks/useMediaQuery';
 export { useScrollbarHover } from '@/hooks/useScrollbarHover';
 export {
@@ -63,7 +62,7 @@ export {
   ActionMenu, type ActionMenuProps, type ActionMenuTriggerProps, type ActionMenuEntry,
   type ActionMenuAction, type ActionMenuGroup, type ActionMenuSubmenu,
 } from '@/components/ActionMenu';
-export { ACTION_MENU_PLACEMENTS, type ActionMenuPlacement, type ActionMenuAlignment } from '@/components/actionMenuPosition';
+export { ACTION_MENU_PLACEMENTS, type ActionMenuPlacement, type ActionMenuAlignment } from '@/components/ActionMenu/actionMenuPosition';
 export {
   Avatar, AvatarLabel, AvatarGroup,
   type AvatarSize, type AvatarFallbackTone, type AvatarProps, type AvatarLabelProps, type AvatarGroupMember, type AvatarGroupProps,
@@ -99,7 +98,6 @@ export { default as DatePicker, type DatePickerChangePayload, type DatePickerPro
 
 
 export { default as ErrorBoundary, type ErrorBoundaryProps } from '@/components/ErrorBoundary';
-export { FieldLabel, FieldError, type FieldLabelProps, type FieldErrorProps } from '@/components/FormField';
 
 export { Toast, type ToastCountdownTone, type ToastProps, type ToastVariant } from '@/components/Toast';
 export { ToastViewport, type ToastEntry, type ToastViewportProps } from '@/components/ToastViewport';
@@ -166,11 +164,10 @@ export { FileUpload, FileUploadModal, type FileUploadLabels, type FileUploadProp
 export {
   useFileUpload, type UseFileUploadOptions, type FileUploadController, type FileUploadEntry,
   type FileUploadHandler, type FileUploadMode, type FileUploadRejection, type FileUploadStatus,
-} from '@/components/useFileUpload';
+} from '@/components/FileUpload/useFileUpload';
 export { default as Search, type SearchOption, type SearchProps } from '@/components/Search';
 
 export { default as StatCard } from '@/components/StatCard';
-export { Tbody, Td, Th, Thead, Tr } from '@/components/Table';
 
 export { default as Textarea, type TextareaProps } from '@/components/Textarea';
 export { default as TimePicker, type TimePickerProps } from '@/components/TimePicker';
@@ -201,45 +198,6 @@ export {
 } from '@/components/DataTable';
 export { SubTable, SubTableList, type SubTableListProps, type SubTableProps } from '@/components/SubTable';
 
-export {
-  INVENTORY,
-  inventoryByCategory,
-  inventoryByStatus,
-  NOT_FOR_SHARED_SYSTEM,
-  type InventoryCategory,
-  type InventoryItem,
-  type InventoryPresence,
-  type InventoryStatus,
-} from '@/inventory/catalog';
-export { inventoryWithQippo } from '@/inventory/withQippo';
-export { DECISIONS, getDecision, type DecisionOutcome, type DecisionStatus, type DesignDecision } from '@/decisions';
-export { RELEASE, RELEASE_NOTE } from '@/contracts/release';
-export { anchorsOf, pageByPath, type ContractBlock, type ContractPage, type ContractSection } from '@/contracts/blocks';
-export { BUTTON_LIMITS, BUTTON_PROPS, CONFIRMATION_PROPS, MODAL_LIMITS, MODAL_PROPS } from '@/contracts/componentApi';
-export { BUTTON_DOC_PAGE, COMPONENT_DOC_PAGES, COMPONENT_INDEX_PAGE, DIALOG_DOC_PAGE } from '@/contracts/componentGuide';
-export { CONTENT_PAGES } from '@/content/pages';
-export { DEVELOP_PAGES } from '@/development/guide';
-export { GOVERNANCE_PAGES } from '@/governance/guide';
-export {
-  COMPARISON_REGISTRY,
-  comparisonReviewQueue,
-  getComparison,
-  type ComparisonEntry,
-  type ComparisonPresence,
-  type ComparisonSourceId,
-  type ComparisonSourceMeta,
-  type SourceAvailability,
-} from '@/comparison/registry';
-export {
-  QIPPO_CATALOG,
-  QIPPO_REVIEW_FIRST,
-  getQippoComponent,
-  qippoByPresence,
-  type QippoComponentRef,
-  type QippoConfidence,
-  type QippoPresence,
-} from '@/qippo/catalog';
-export { QIPPO_FIGMA, QIPPO_KIT_SECTIONS, qippoFigmaUrl } from '@/qippo/figma';
 export { VeilPanel } from '@/foundations/VeilPanel';
 export {
   CONTROL_SIZE,
@@ -271,55 +229,7 @@ export {
   type VeilRequest,
   type VeilResolution,
 } from '@/foundations';
-export { QIPPO_OBSERVED_TOKENS } from '@/qippo/tokens';
-export {
-  QippoSelect,
-  type QippoSelectOption,
-  type QippoSelectProps,
-  type QippoSelectSize,
-} from '@/qippo/Select';
-export { QippoInput, type QippoInputProps, type QippoInputSize } from '@/qippo/Input';
-export {
-  QippoCheckbox,
-  type QippoCheckboxProps,
-  type QippoCheckboxType,
-} from '@/qippo/Checkbox';
-export {
-  QippoRadio,
-  type QippoRadioOption,
-  type QippoRadioProps,
-  type QippoRadioType,
-} from '@/qippo/Radio';
-export { QippoSwitch, type QippoSwitchProps, type QippoSwitchSize } from '@/qippo/Switch';
-export { QippoTabs, type QippoTabItem, type QippoTabsProps } from '@/qippo/Tabs';
-export {
-  QippoSegmented,
-  type QippoSegmentedOption,
-  type QippoSegmentedProps,
-  type QippoSegmentedSize,
-} from '@/qippo/Segmented';
-export {
-  QippoAvatar,
-  type QippoAvatarProps,
-  type QippoAvatarSize,
-  type QippoAvatarType,
-} from '@/qippo/Avatar';
-export { QippoCard, type QippoCardProps } from '@/qippo/Card';
-export { QippoOtp, type QippoOtpProps, type QippoOtpTone } from '@/qippo/Otp';
-export {
-  QippoSnackbar,
-  type QippoSnackbarProps,
-  type QippoSnackbarTone,
-} from '@/qippo/Snackbar';
-export {
-  RahinoInput,
-  RahinoSelect,
-  type RahinoInputProps,
-  type RahinoSelectOption,
-  type RahinoSelectProps,
-} from '@/rahino';
-
-export { BORDER_WIDTH, FOCUS_RING_GEOMETRY, DURATION, EASING, SCALE, TRANSLATION, FULL_RADIUS_CSS, SHADOW, SPACE, SPACING, VEIL, BREAKPOINTS, PAGE_GRID, PAGE_MAX_WIDTH, LINE_HEIGHT, TEXT_LAYOUT, TYPOGRAPHY, TYPOGRAPHY_BY_SCRIPT, REFERENCE, FOUNDATION_GUIDES, resolveContext } from '@/foundations';
+export { BORDER_WIDTH, FOCUS_RING_GEOMETRY, DURATION, EASING, SCALE, TRANSLATION, FULL_RADIUS_CSS, SHADOW, SPACE, SPACING, VEIL, BREAKPOINTS, PAGE_GRID, PAGE_MAX_WIDTH, LINE_HEIGHT, TEXT_LAYOUT, TYPOGRAPHY, TYPOGRAPHY_BY_SCRIPT, REFERENCE, resolveContext } from '@/foundations';
 export { ACTION_BRAND_BG, ACTION_BRAND_FG, BRAND, DATA_CATEGORICAL_TOKENS, DATA_SEQUENTIAL_TOKENS, DATA_DIVERGING_TOKENS, DATA_CATEGORICAL, DATA_SEQUENTIAL, DATA_DIVERGING, DATA_ON_FILL, EDGE, FOCUS_RING, HIGH_CONTRAST, INTERACTION, INTERACTION_SELECTED_SURFACE, LINK_FG, SCRIM } from '@/foundations/color';
 export type { TypographyRole, TypographyStyle, TypographyProfile, FoundationSettings, FoundationEnvironment } from '@/foundations';
 

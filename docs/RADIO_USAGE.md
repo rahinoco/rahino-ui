@@ -16,4 +16,4 @@ Tab enters an enabled group. Arrow keys move and select within the group, and Sp
 - In forced colors, solid system-color fills and a contrasting checked dot distinguish the states. The keyboard focus ring is independent of the indicator.
 - The `item-desc` label and description use `space.help-gap`, which maps to `space.75` (4 px) in the [spacing foundation](../src/foundations/guides.ts). The foundation identifies this value for tight label relationships. Row padding and the indicator-to-label spacing follow the selectable row recipe.
 
-The [control fill semantic](CHECKBOX_TOKEN_PROPOSAL.md) remains proposed. The shared unchecked fill has a contrast limitation on neutral surfaces, and all Radio states require design approval before product use.
+The [control fill semantic](foundation/CHECKBOX_TOKEN_PROPOSAL.md) remains proposed. The shared unchecked fill has a contrast limitation on neutral surfaces, and all Radio states require design approval before product use.

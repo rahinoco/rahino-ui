@@ -1,12 +1,12 @@
 # RDS Charts v2
 
-Import chart parts from `@rahinoco/rahino-ui/charts-v2` and load `@rahinoco/rahino-ui/styles.css` through the same Tailwind build as other RDS components. The package root continues to expose the existing `Chart` API.
+Import chart parts from `@rahinoco/ui/charts` and load `@rahinoco/ui/styles.css` through the same Tailwind build as other RDS components. The package root continues to expose the existing `Chart` API.
 
 ## Sources and layout
 
-- `src/components/charts-v2/components/` holds the official Line, Area, Bar, and Pie chart roots. Donut is a Pie configuration.
+- `src/charts/components/` contains one folder per chart or card with an entry, implementation, review metadata and use cases. The chart modules share `src/charts/charts.css` and palette tokens. Read `CHART_INVENTORY` from `@rahinoco/ui/inventory` for review states.
 - `primitives/` holds their editable registry dependencies, including marks, scales, axes, patterns, gradients, interaction, and animation. Place marks and axes directly under the root so Bklit can discover their configuration.
-- `blocks/ChartCard.tsx` composes the RDS Card and empty state with a chart and semantic data table. Keep product metrics, labels, and example data in recipes.
+- `src/charts/components/ChartCard/ChartCard.tsx` composes the RDS Card and empty state with a chart and semantic data table. Keep product metrics, labels, and example data in recipes.
 - The frontend guide at `/components/chart#charts-v2` renders recipes from `src/site/components/chart-recipes/`. These adapt Bklit's [Hatched backdrop and Gradient glow](https://bklit.com/recipes), [grouped bars](https://bklit.com/docs/components/bar-chart), and [donut with an animated center](https://bklit.com/docs/components/pie-chart).
 
 ## Use cases

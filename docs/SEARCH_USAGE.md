@@ -12,7 +12,7 @@ Search is an editable search bar with optional autocomplete suggestions from a l
 ## API
 
 ```tsx
-import { Search, type SearchOption } from '@rahinoco/rahino-ui';
+import { Search, type SearchOption } from '@rahinoco/ui';
 
 const branches: SearchOption[] = [
   { value: 'kashan-central', label: 'کاشان مرکزی' },

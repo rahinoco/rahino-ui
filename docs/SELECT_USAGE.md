@@ -23,7 +23,7 @@ Status: implemented review candidate, 2026-11-04. Human state approval is pendin
 
 Use visible radio buttons or checkboxes when the choices should remain visible. Do not use Select for commands, navigation, free text, creation, or a large data explorer. Nested groups, select-all, virtualization, and remote request management are outside this recipe.
 
-Use the [shared field width presets](../src/foundations/canonical/Layout.md#form-field-widths) for standard selects. Check realistic option labels in supported languages beside the chevron. Use Fill when the labels need more room. The filter variant sizes itself to its content.
+Use the [shared field width presets](foundation/Layout.md#form-field-widths) for standard selects. Check realistic option labels in supported languages beside the chevron. Use Fill when the labels need more room. The filter variant sizes itself to its content.
 
 ## Filter variant
 
@@ -92,7 +92,7 @@ The requested text-field-style 12px trigger is an explicit recipe choice over th
 ## Foundation review still required
 
 - The existing sunken field fill does not establish 3:1 silhouette contrast on every host surface. This is inherited from the chosen text-field treatment; do not manufacture a replacement.
-- The unchecked checkbox retains the already documented unselected-control semantic proposal in `CHECKBOX_TOKEN_PROPOSAL.md` and its contrast findings.
+- See the [control fill proposal](foundation/CHECKBOX_TOKEN_PROPOSAL.md) for the unchecked checkbox and its contrast findings.
 - Options have no focus ring. The field keeps its independent inset ring; keyboard navigation uses the existing neutral interaction layer (system Highlight fill in forced colors).
 - A future semantic improvement must describe a reusable control/state role, terminate at an approved reference color and update the master collection. This component does not silently adopt a foundation proposal.
 
@@ -104,7 +104,7 @@ The requested text-field-style 12px trigger is an explicit recipe choice over th
 
 `name` and `form` use a visually hidden native select for actual FormData participation, multiple values, required validity and external form association. Invalid submission focuses the visible control without opening a hidden native popup. Caller-provided `error` owns the visible correction message. Readonly controls skip required validation and submit their committed value. Disabled controls do not submit. Native autofill, asynchronous request races and server validation remain caller concerns.
 
-`searchable` remains true by default for existing consumers. Use false for the supplied compact browse pattern. `controlSize`, `dir`, `textScript`, `helperText`, `loadingText`, `emptyText`, `aria-label` and `aria-describedby` cover sizing, scripts, naming and support. `className` belongs to the root; legacy trigger-only classes should migrate to `controlClassName`, and neither should override foundation styling. The separate historical RahinoSelect and QippoSelect exports remain reference implementations.
+`searchable` remains true by default for existing consumers. Use false for the supplied compact browse pattern. `controlSize`, `dir`, `textScript`, `helperText`, `loadingText`, `emptyText`, `aria-label` and `aria-describedby` cover sizing, scripts, naming and support. `className` belongs to the root; legacy trigger-only classes should migrate to `controlClassName`, and neither should override foundation styling.
 
 ## Interaction and accessibility
 

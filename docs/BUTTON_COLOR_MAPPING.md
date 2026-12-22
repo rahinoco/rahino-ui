@@ -4,7 +4,7 @@ The owner approved the 2% press effect for the button family. The face keeps its
 
 ## Foundation roles used by button recipes
 
-Paths below begin with `rds.color.`. Reference paths begin with `ref.color.`. Semantic aliases shown in parentheses terminate at the references listed. Reusable pressed-color roles remain in the [color foundation](../src/foundations/canonical/Color.md) for other controls and existing consumers.
+Paths below begin with `rds.color.`. Reference paths begin with `ref.color.`. Semantic aliases shown in parentheses terminate at the references listed. Reusable pressed-color roles remain in the [color foundation](foundation/Color.md) for other controls and existing consumers.
 
 | Semantic role | Light reference | Dark reference | Use case |
 | --- | --- | --- | --- |

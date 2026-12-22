@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { resolveButtonGroupLayout } from '../src/components/buttonGroupLayout.ts';
+import { resolveButtonGroupLayout } from '../src/components/ButtonGroup/buttonGroupLayout.ts';
 
 const gap = 8;
 const text = (width) => ({ width, fixed: false });

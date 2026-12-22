@@ -4,6 +4,19 @@ import path from 'node:path';
 
 export const masterDir = fileURLToPath(new URL('../', import.meta.url));
 export const foundationDir = path.resolve(masterDir, '..');
+// Manifest paths stay relative to the adopted collection. Only Markdown lives in docs.
+export const foundationDocsDir = path.resolve(foundationDir, '../../../docs/foundation');
+export const foundationPath = file => path.join(file.endsWith('.md') ? foundationDocsDir : foundationDir, file);
+
+// Generated guides link to implementation files that remain in the canonical source tree.
+export function linkSources(guide, text) {
+  return text.replace(/\]\(([^)#]+\.(?:json|ts|mjs|css))(#[^)]*)?\)/g, (match, href, anchor) => {
+    if (/^(?:https?:|\/)/.test(href)) return match;
+    const source = path.resolve(foundationDir, path.dirname(guide), decodeURI(href));
+    const relative = path.relative(path.dirname(foundationPath(guide)), source).split(path.sep).join('/');
+    return '](' + encodeURI(relative) + (anchor || '') + ')';
+  });
+}
 // Generated files are compared with LF endings; Windows checkouts may store CRLF.
 export const readText = async file => (await readFile(file, 'utf8')).replaceAll('\r\n', '\n');
 export const json = async name => JSON.parse(await readText(path.join(masterDir, name)));
@@ -288,5 +301,5 @@ export async function renderReview() {
     'Current color-pair findings and their targets are generated from the master in the [contrast review](../output/contrast-review/Contrast-Review.md). Build success and fresh documentation do not establish a contrast pass. Historical naming and adoption receipts retain their original values.',
     'Release still requires compiler, full format-conformance, component accessibility and consumer-migration checks. See the [maintenance guide](README.md) for the workflow and implementation history.',
   ];
-  return sections.join('\n\n') + '\n';
+  return linkSources('master-tokens/Master-Token-List.md', sections.join('\n\n') + '\n');
 }

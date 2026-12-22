@@ -3,10 +3,10 @@ import { createRoot } from 'react-dom/client';
 import { VerticalStepper, type VerticalStepperStep } from '../src/components/VerticalStepper';
 import '../src/styles/rds-foundations.css';
 import '../src/styles/fonts.css';
-import '../src/components/button.css';
-import '../src/components/animated-chevron.css';
-import '../src/components/progress.css';
-import '../src/components/vertical-stepper.css';
+import '../src/components/Button/Button.css';
+import '../src/components/AnimatedChevron/AnimatedChevron.css';
+import '../src/components/Progress/Progress.css';
+import '../src/components/VerticalStepper/VerticalStepper.css';
 
 const examples = {
   fa: {

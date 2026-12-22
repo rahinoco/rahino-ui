@@ -17,8 +17,8 @@ For a live alert, set `showAlert`, `alertColor` (neutral, info, success, warning
 ## Example
 
 ```tsx
-import { Badge, DrillDownList } from '@rahinoco/rahino-ui';
-import { MetricChartCard } from '@rahinoco/rahino-ui/charts-v2';
+import { Badge, DrillDownList } from '@rahinoco/ui';
+import { MetricChartCard } from '@rahinoco/ui/charts-v2';
 import { ShoppingCart } from 'lucide-react';
 
 <MetricChartCard

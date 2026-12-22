@@ -1,19 +1,19 @@
 # Rahino Design System (RDS)
 
-`@rahinoco/rahino-ui` provides React components, design tokens, themes and utilities for Qipper, Qippo and other Rahino products.
+`@rahinoco/ui` provides React components, design tokens, themes and utilities for Qipper, Qippo and other Rahino products.
 
 [Component showcase](https://design.rahino.co) · [Source](https://github.com/rahinoco/rahino-ui) · [Changelog](CHANGELOG.md)
 
 ## Install
 
-The first release is in preparation. The version in the repository tracks development. Registry access and the first installable version are pending.
+The npm package name is `@rahinoco/ui`.
 
 Use React 19 and React DOM 19 with a bundler that supports ES modules and CSS imports. TypeScript declarations and compiled styles are included. No Tailwind plugin or RDS source alias is required.
 
-Once your team has configured registry access for the `@rahinoco` scope, replace `<version>` with the exact version approved for your product.
+Pin the version approved for your product. Install version 0.1.0 with npm.
 
 ```sh
-npm install --save-exact "@rahinoco/rahino-ui@<version>"
+npm install --save-exact "@rahinoco/ui@0.1.0"
 ```
 
 Commit both the package manifest and lockfile. Each product adopts updates independently.
@@ -23,8 +23,8 @@ Commit both the package manifest and lockfile. Each product adopts updates indep
 Import the stylesheet once in the application entry point. Mount one theme provider at the root. This example uses a Persian interface and delegates the save action to the product.
 
 ```tsx
-import { Button, ThemeProvider } from '@rahinoco/rahino-ui';
-import '@rahinoco/rahino-ui/styles.css';
+import { Button, ThemeProvider } from '@rahinoco/ui';
+import '@rahinoco/ui/styles.css';
 
 export function App({ onSave }: { onSave: () => void }) {
   return (
@@ -47,17 +47,19 @@ For a fully Persian application, set `lang="fa"` and `dir="rtl"` on the document
 
 ## Public imports
 
-Append the following paths to `@rahinoco/rahino-ui`. Use the package root for shared components, hooks and theme APIs.
+Append the following paths to `@rahinoco/ui`. Use the package root for shared components, hooks and theme APIs.
 
 | Path | Purpose |
 | --- | --- |
+| [Component entries](docs/architecture/components.md) | Individual React imports using the shared stylesheet |
 | `/styles.css` | Main compiled stylesheet |
 | `/fonts.css` | Standalone font registration |
 | `/sidebar`, `/sidebar.css` | Sidebar components and standalone styles |
-| `/charts-v2` | Chart components and helpers |
+| `/charts`, `/charts-v2` | Chart components and helpers |
 | `/foundations` | Foundation values, formatting and contrast utilities |
 | `/color-resolver` | Color resolution and appearance preferences |
-| `/inventory`, `/qippo` | Component inventory and Qippo catalog |
+| `/inventory` | Component inventory |
+| `/docs` | Documentation pages and API descriptions |
 
 Avoid deep imports from `src` or `dist`. Internal file names can change between builds.
 
@@ -71,6 +73,8 @@ npm run typecheck
 npm run test:foundations
 npm run test:color-resolver
 npm run build
+npm run test:registry
+npm run test:api
 npm run test:package
 ```
 
@@ -78,7 +82,7 @@ The build checks token freshness, compiles JavaScript and CSS, and generates dec
 
 For component review, check out `rahino-ui-frontend` beside `rahino-ui`. Run `npm ci` and `npm run dev` in the frontend directory. Update the showcase and [usage guides](https://github.com/rahinoco/rahino-ui/tree/main/docs) with component changes. Review keyboard navigation, responsive layouts, RTL, both themes and interaction states before approval.
 
-Edit foundation sources in `src/foundations/canonical/master-tokens/`. Run `npm run tokens:build` after source changes and `npm run tokens:check` to validate the generated files. Review known contrast findings separately.
+Read the [Foundation guides](docs/foundation/README.md). Edit foundation sources in `src/foundations/canonical/master-tokens/`. Run `npm run tokens:build` after source changes and `npm run tokens:check` to validate the generated files. Review known contrast findings separately.
 
 ## Releases and upgrades
 
@@ -86,4 +90,4 @@ Follow the [versioning policy](https://github.com/rahinoco/rahino-ui/blob/main/V
 
 ## License and distribution
 
-The package is marked `UNLICENSED`. No public license is granted. The current build includes IRANYekanX and Roboto Condensed font assets. Confirm redistribution rights for the intended registry and products before sharing an archive or publishing a release.
+The package is marked `UNLICENSED`. No public license is granted. The current build includes IRANYekanX and Roboto Condensed font assets. Redistribution of these fonts in this public npm package is approved. Separate use remains subject to their respective licenses.

@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { CircularProgress, CircularProgressStatus } from '../src/components/Progress';
 import '../src/styles/rds-foundations.css';
 import '../src/styles/fonts.css';
-import '../src/components/progress.css';
+import '../src/components/Progress/Progress.css';
 
 const sizes = ['sm', 'md', 'lg'] as const;
 const outcomes = [

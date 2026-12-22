@@ -4,8 +4,8 @@ import Select from '../src/components/Select';
 import Checkbox from '../src/components/Checkbox';
 import '../src/styles/rds-foundations.css';
 import '../src/styles/fonts.css';
-import '../src/components/checkbox.css';
-import '../src/components/select.css';
+import '../src/components/Checkbox/Checkbox.css';
+import '../src/components/Select/Select.css';
 
 const options = [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta', disabled: true }, { value: 'c', label: 'Charlie' }, { value: 'd', label: 'Delta' }];
 const persian = [{ value: 'one', label: 'ارسال عادی' }, { value: 'two', label: 'ارسال سریع' }, { value: 'three', label: 'دریافت حضوری' }, { value: 'four', label: 'گزینه غیرفعال', disabled: true }];

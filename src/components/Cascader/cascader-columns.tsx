@@ -10,7 +10,7 @@ import { CASCADER_ROOT_KEY, focusCascaderHome, warnCascaderOnce } from './cascad
 import { Combobox as ComboboxPrimitive } from '@base-ui/react';
 
 import { ScrollArea } from './surface';
-import { Spinner } from '../buttonShared';
+import { Spinner } from '../Button/buttonShared';
 
 export interface CascaderColumnsProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   /** Width of each column. */

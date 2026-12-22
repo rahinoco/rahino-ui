@@ -15,7 +15,7 @@ The floating action bar is a composable container for text and actions near the 
 ```tsx
 import {
   Button, FloatingActionBar, FloatingActionBarGroup, FloatingActionBarText, formatGrouped, IconButton,
-} from '@rahinoco/rahino-ui';
+} from '@rahinoco/ui';
 import { ArrowDown, Trash2, X } from 'lucide-react';
 
 <FloatingActionBar open={selected.length > 0} aria-label="عملیات اقلام انتخاب‌شده">

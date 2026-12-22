@@ -1,0 +1,55 @@
+# Component imports
+
+Use the path after `@rahinoco/ui/`. All entries use the shared stylesheet. Availability does not imply product approval.
+
+| Module | Subpath |
+| --- | --- |
+| [Accordion](../../src/components/Accordion/README.md) | `accordion` |
+| [ActionMenu](../../src/components/ActionMenu/README.md) | `action-menu` |
+| [AnimatedChevron](../../src/components/AnimatedChevron/README.md) | `animated-chevron` |
+| [Avatar](../../src/components/Avatar/README.md) | `avatar` |
+| [Badge](../../src/components/Badge/README.md) | `badge` |
+| [Breadcrumb](../../src/components/Breadcrumb/README.md) | `breadcrumb` |
+| [Button](../../src/components/Button/README.md) | `button` |
+| [ButtonGroup](../../src/components/ButtonGroup/README.md) | `button-group` |
+| [Calendar](../../src/components/Calendar/README.md) | `calendar` |
+| [Card](../../src/components/Card/README.md) | `card` |
+| [Cascader](../../src/components/Cascader/README.md) | `cascader` |
+| [Chart](../../src/components/Chart/README.md) | `chart` |
+| [Checkbox](../../src/components/Checkbox/README.md) | `checkbox` |
+| [ConfirmationModal](../../src/components/ConfirmationModal/README.md) | `confirmation-modal` |
+| [DataTable](../../src/components/DataTable/README.md) | `data-table` |
+| [DateField](../../src/components/DateField/README.md) | `date-field` |
+| [DatePicker](../../src/components/DatePicker/README.md) | `date-picker` |
+| [FileUpload](../../src/components/FileUpload/README.md) | `file-upload` |
+| [FilterCard](../../src/components/FilterCard/README.md) | `filter-card` |
+| [FloatingActionBar](../../src/components/FloatingActionBar/README.md) | `floating-action-bar` |
+| [IconButton](../../src/components/IconButton/README.md) | `icon-button` |
+| [Input](../../src/components/Input/README.md) | `input` |
+| [MetricCard](../../src/components/MetricCard/README.md) | `metric-card` |
+| [Modal](../../src/components/Modal/README.md) | `modal` |
+| [NumberInput](../../src/components/NumberInput/README.md) | `number-input` |
+| [OtpInput](../../src/components/OtpInput/README.md) | `otp-input` |
+| [Pill](../../src/components/Pill/README.md) | `pill` |
+| [Progress](../../src/components/Progress/README.md) | `progress` |
+| [ProgressState](../../src/components/ProgressState/README.md) | `progress-state` |
+| [ProgressStepper](../../src/components/ProgressStepper/README.md) | `progress-stepper` |
+| [Radio](../../src/components/Radio/README.md) | `radio` |
+| [Scrollbar](../../src/components/Scrollbar/README.md) | `scrollbar` |
+| [Search](../../src/components/Search/README.md) | `search` |
+| [SegmentedControl](../../src/components/SegmentedControl/README.md) | `segmented-control` |
+| [Select](../../src/components/Select/README.md) | `select` |
+| [Sidebar](../../src/components/Sidebar/README.md) | `sidebar` |
+| [Slider](../../src/components/Slider/README.md) | `slider` |
+| [SpecialDeleteButton](../../src/components/SpecialDeleteButton/README.md) | `special-delete-button` |
+| [SubTable](../../src/components/SubTable/README.md) | `sub-table` |
+| [Textarea](../../src/components/Textarea/README.md) | `textarea` |
+| [TimeField](../../src/components/TimeField/README.md) | `time-field` |
+| [TimePicker](../../src/components/TimePicker/README.md) | `time-picker` |
+| [Toast](../../src/components/Toast/README.md) | `toast` |
+| [ToastViewport](../../src/components/ToastViewport/README.md) | `toast-viewport` |
+| [Toggle](../../src/components/Toggle/README.md) | `toggle` |
+| [ToggleButton](../../src/components/ToggleButton/README.md) | `toggle-button` |
+| [Tooltip](../../src/components/Tooltip/README.md) | `tooltip` |
+| [VerticalStepper](../../src/components/VerticalStepper/README.md) | `vertical-stepper` |
+| [WheelPicker](../../src/components/WheelPicker/README.md) | `wheel-picker` |

@@ -12,7 +12,7 @@ Use `SubTable` to show one labeled value inside an expanded Data Table row. Grou
 ## Example
 
 ```tsx
-import { DateCell, SubTable, SubTableList } from '@rahinoco/rahino-ui';
+import { DateCell, SubTable, SubTableList } from '@rahinoco/ui';
 
 const renderExpandedRow = (row: PartRequest) => (
   <SubTableList layout="rows">

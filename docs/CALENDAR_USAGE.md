@@ -21,7 +21,7 @@ Interactive date grid for single, range, and multiple `Date` selection. Defaults
 ## Usage
 
 ```tsx
-import { Calendar, type CalendarDateRange } from '@rahinoco/rahino-ui';
+import { Calendar, type CalendarDateRange } from '@rahinoco/ui';
 
 // Single selection (Jalali default, RTL, Persian numerals)
 <Calendar mode="single" selected={date} onSelect={setDate} />

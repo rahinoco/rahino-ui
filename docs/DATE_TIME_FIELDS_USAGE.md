@@ -6,7 +6,6 @@ Review candidates; owner state approval is still required.
 
 - Use DatePicker to choose a delivery date from the Jalali RDS Calendar. Use DateField when users also need to type a date.
 - Use TimePicker for quarter-hour appointment slots. Choose the hour, then the minute. Use TimeField for other minute intervals or seconds.
-- Use DateTimePicker to reschedule an appointment while keeping the other half of the date and time unchanged. The two controls share the Input frame and DateField popup positioning. Escape returns focus to the control.
 
 - DateField: type an invoice date, birth date or due date, or select it from the floating RDS Calendar. Click the field or calendar button to open it. Alt+Down moves keyboard focus to a day. Escape dismisses the calendar without clearing the draft.
 - TimeField: enter a start/end time, appointment or shift time, optionally including seconds.

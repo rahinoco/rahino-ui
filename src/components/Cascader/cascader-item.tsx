@@ -1,7 +1,7 @@
 // Adapted from ReUI Radix Cascader under MIT. See LICENSE.txt.
 import { indentSize } from './surface';
 import { DURATION } from '../../foundations/metrics';
-import { CheckboxMark } from '../Checkbox';
+import { CheckboxMark } from '../Checkbox/Checkbox';
 
 import * as React from 'react';
 import { useCascaderActions, useCascaderRender, useCascaderState } from './cascader-context';
@@ -11,7 +11,7 @@ import { Combobox as ComboboxPrimitive } from '@base-ui/react';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 
-import { Spinner } from '../buttonShared';
+import { Spinner } from '../Button/buttonShared';
 import { VerticalAnimatedChevron, HorizontalAnimatedChevron } from '../AnimatedChevron';
 import { CheckIcon, RotateCwIcon } from 'lucide-react';
 

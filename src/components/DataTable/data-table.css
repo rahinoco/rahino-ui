@@ -1,4 +1,4 @@
-:where(.rds-table__activate, .rds-table__resize, .rds-table__content, .rds-table__header-pill .rds-pill__label) { transition: var(--rds-focus-transition); }
+:where(.rds-table__sort, .rds-table__activate, .rds-table__resize, .rds-table__content, .rds-table__header-pill .rds-pill__label) { transition: var(--rds-focus-transition); }
 /* Review recipe. Every visual value resolves to the existing foundation. */
 .rds-table {
   --rds-table-radius: var(--rds-radius-16);
@@ -319,7 +319,7 @@
 .rds-table__header-pill .rds-pill__label:focus-visible {
   outline: var(--rds-focus-outline);
   box-shadow: var(--rds-focus-shadow);
-  outline-offset: var(--rds-space-50);
+  outline-offset: var(--rds-focus-offset);
 }
 .rds-table__header > [data-drop]::after {
   content: '';

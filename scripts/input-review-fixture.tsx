@@ -5,8 +5,8 @@ import Input from '../src/components/Input';
 import IconButton from '../src/components/IconButton';
 import '../src/styles/rds-foundations.css';
 import '../src/styles/fonts.css';
-import '../src/components/button.css';
-import '../src/components/input.css';
+import '../src/components/Button/Button.css';
+import '../src/components/Input/Input.css';
 
 function Review() {
   const [value, setValue] = useState('');

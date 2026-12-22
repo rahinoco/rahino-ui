@@ -5,7 +5,7 @@
 Use Chart for ordered categories such as dates, reporting periods, or workflow stages. Use `line` to compare trends on a shared unit and scale. Use `area` to emphasize magnitude, such as completed orders over time or completed orders against a target. Pair the visualization with a data table when users need bulk lookup or export.
 
 ```tsx
-import { Chart, type ChartPoint, type ChartSeries } from '@rahinoco/rahino-ui';
+import { Chart, type ChartPoint, type ChartSeries } from '@rahinoco/ui';
 
 const series: ChartSeries[] = [
   { id: 'progress', label: 'Progress' },
@@ -52,6 +52,6 @@ For a trend inside a metric card, pass `size="sm" embedded legend="none" showXAx
 
 ## Foundations
 
-The selected palette uses `rds.color.data.brand.*`, `rds.color.data.monochrome.*`, or `rds.color.data.categorical.*` for its fills, strokes, and swatches in both appearances. Background guides use `rds.color.data.gridline` and the baseline uses `rds.color.edge.subtle`. Legends reuse ToggleButton, floating readouts use the animated Tooltip popup, and data states use the shared DataState components. The chart recipe uses local variables for calculated positions and palette selection.
+The selected palette uses `rds.color.data.brand.*`, `rds.color.data.monochrome.*`, or `rds.color.data.categorical.*` for its fills, strokes, and swatches in both appearances. Background guides use `rds.color.data.gridline` and the baseline uses `rds.color.edge.subtle`. Legends reuse ToggleButton, floating readouts use the animated Tooltip popup, and data states use the internal DataFeedback component. The chart recipe uses local variables for calculated positions and palette selection.
 
 Each area uses its series color and the `rds.opacity.data-area-fade.*` gradient stops. The fill fades vertically from 30% to transparent. Forced colors use the series outlines to show trends.

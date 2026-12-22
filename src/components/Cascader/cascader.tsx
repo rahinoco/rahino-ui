@@ -1,5 +1,5 @@
 import { DirectionProvider } from '@base-ui/react/direction-provider';
-import { SelectField } from '../Select';
+import { SelectField } from '../Select/Select';
 import { popupPadding } from './surface';
 // Adapted from ReUI Radix Cascader under MIT. See LICENSE.txt.
 import { popupGap, rowSize } from './surface';

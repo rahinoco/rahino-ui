@@ -3,7 +3,7 @@
 Use Accordion for related sections people can scan by heading and open as needed. Use the default `single` mode for support answers or a focused review. Use `multiple` for independent details users may want to see together, such as warehouse preparation and delivery coordination. Keep information required for the current task visible on the page.
 
 ```tsx
-import { Accordion, AccordionItem } from '@rahinoco/rahino-ui';
+import { Accordion, AccordionItem } from '@rahinoco/ui';
 
 <Accordion mode="multiple" defaultExpandedIds={['warehouse']} headingLevel={3}>
   <AccordionItem value="warehouse" label="آماده‌سازی در انبار">

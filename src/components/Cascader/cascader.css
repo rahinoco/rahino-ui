@@ -137,6 +137,7 @@
   color: var(--rds-color-ink-disabled);
   cursor: not-allowed;
 }
+:is([data-slot='cascader-trigger'], [data-slot='cascader-chips'])[data-invalid] { --rds-focus-shadow: var(--rds-focus-shadow-error); }
 :is(
   [data-slot='cascader-trigger'],
   [data-slot='cascader-item'],

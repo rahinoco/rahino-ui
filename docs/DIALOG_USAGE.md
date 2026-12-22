@@ -12,7 +12,6 @@ Status: redesign candidate for state review. See the interactive examples at `/c
 | `ConfirmationModal` warning | Make a short decision about a significant shared consequence. | Same safe path as danger. Use the warning variant only when the message warrants immediate attention. |
 | `ConfirmationModal` info | Record a brief confirmation in a workflow that intentionally pauses for the answer. | Header Close, Cancel, Escape, or a click outside the dialog. The standard dialog role is used. |
 | `ModalFormCard` | Group closely related controls inside a legacy modal form. | Uses the parent dialog's dismissal behavior. |
-| `ChoiceTile` | Present a labeled, immediate choice with optional supporting copy in an existing choice flow. | The caller owns the choice and the parent dialog's dismissal. |
 
 Use a docked panel for tools that need to stay open during other work. Use an inline message for validation or routine feedback. For routine reversible removal, provide real restoration through Undo. For multi-step tasks or a lengthy review, use a dedicated page.
 
@@ -29,6 +28,6 @@ Use a docked panel for tools that need to stay open during other work. Use an in
 
 ## Foundation follow-up
 
-The existing dark `focus.ring` on `surface.raised` measures 2.9694:1 in the foundation diagnostic. A correction belongs in the reusable focus role and its reference mapping. The redesign keeps the existing focus treatment pending that foundation decision. [Foundation contrast report](../src/foundations/canonical/output/contrast-review/Contrast-Review.md)
+The existing dark `focus.ring` on `surface.raised` measures 2.9694:1 in the foundation diagnostic. A correction belongs in the reusable focus role and its reference mapping. The redesign keeps the existing focus treatment pending that foundation decision. [Foundation contrast report](foundation/output/contrast-review/Contrast-Review.md)
 
 Review each state with keyboard, pointer, touch, screen readers, light and dark, increased contrast, forced colors, RTL and LTR, and a real mobile keyboard before approval.

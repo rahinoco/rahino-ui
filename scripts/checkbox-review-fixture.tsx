@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Checkbox from '../src/components/Checkbox';
 import '../src/styles/rds-foundations.css';
 import '../src/styles/fonts.css';
-import '../src/components/checkbox.css';
+import '../src/components/Checkbox/Checkbox.css';
 
 function Review() {
   const [checked, setChecked] = useState(false);

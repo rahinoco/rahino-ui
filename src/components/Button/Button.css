@@ -1,0 +1,482 @@
+@property --rds-button-solid-neutral-hover-layer {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+:is(.rds-button, .rds-pill) {
+  --rds-button-hover-transition: background-color var(--rds-button-hover-duration, var(--rds-motion-duration-none)) var(--rds-motion-easing-standard);
+}
+
+.rds-button {
+  --rds-button-bg: var(--rds-button-soft-neutral-bg);
+  --rds-button-bg-hover: var(--rds-button-soft-neutral-bg-hover);
+  --rds-button-fg: var(--rds-color-ink-primary);
+  --rds-button-fg-hover: var(--rds-button-fg);
+  --rds-button-shadow: var(--rds-shadow-sm);
+  --rds-button-radius: var(--rds-radius-8);
+  --rds-button-icon: var(--rds-icon-size-md, var(--rds-space-350));
+  /* Button recipe dimensions reuse the foundation scale; shared fields keep their sizing. */
+  --rds-button-height: var(--ref-space-40);
+  --rds-button-padding-block: var(--rds-space-75);
+  --rds-button-padding-inline: var(--rds-size-control-md-padding-inline, var(--rds-space-300));
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rds-space-icon-gap, var(--rds-space-100));
+  max-width: 100%;
+  min-height: var(--rds-button-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--rds-button-radius);
+  --rds-button-fill: var(--rds-button-bg);
+  background: none;
+  color: var(--rds-button-fg);
+  font-family: var(--rds-font-family-fa);
+  font-size: var(--rds-size-control-md-label, var(--rds-type-label-sm-font-size));
+  font-weight: var(--rds-font-weight-control, var(--rds-font-weight-medium));
+  font-synthesis: none;
+  line-height: var(--rds-type-label-sm-line-height);
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  cursor: pointer;
+  user-select: none;
+  overflow: visible;
+}
+
+.rds-button__face {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+  align-items: inherit;
+  justify-content: inherit;
+  gap: inherit;
+  min-inline-size: 0;
+  padding-inline: var(--rds-button-padding-inline);
+  padding-block: var(--rds-button-padding-block);
+  border-radius: inherit;
+}
+
+/* A labeled button compresses its paint while the content stays in place. */
+.rds-button:not([data-icon-only='true']) > .rds-button__face {
+  isolation: isolate;
+}
+
+.rds-button:not([data-icon-only='true']) > .rds-button__face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.rds-button[data-icon-only='true'] > .rds-button__face,
+.rds-button:not([data-icon-only='true']) > .rds-button__face::before {
+  background: var(--rds-button-fill);
+  box-shadow: var(--rds-button-shadow);
+  transform: scale(var(--rds-button-press-scale, var(--rds-motion-scale-rest)));
+  transition: var(--rds-button-press-transition,
+    var(--rds-button-face-press-transition),
+    var(--rds-button-hover-transition));
+}
+
+:is(.rds-button__face, .rds-pill__face) {
+  --rds-button-face-press-transition: transform var(--rds-button-press-duration, var(--rds-motion-duration-feedback)) var(--rds-motion-easing-standard);
+}
+
+.rds-pill__face {
+  transform: scale(var(--rds-button-press-scale, var(--rds-motion-scale-rest)));
+  transition: var(--rds-button-press-transition,
+    var(--rds-button-face-press-transition),
+    var(--rds-button-hover-transition));
+}
+
+.rds-button[data-radius='more'] {
+  --rds-button-radius: var(--rds-radius-12);
+}
+
+.rds-button[data-size='sm'] {
+  --rds-button-icon: var(--rds-icon-size-sm);
+  --rds-button-height: var(--ref-size-32);
+  --rds-button-padding-block: var(--rds-space-50);
+  --rds-button-padding-inline: var(--rds-size-control-sm-padding-inline);
+  font-size: var(--rds-size-control-sm-label);
+}
+
+.rds-button[data-size='lg'] {
+  --rds-button-icon: var(--rds-icon-size-lg);
+  --rds-button-height: var(--ref-space-48);
+  --rds-button-padding-block: var(--rds-space-100);
+  --rds-button-padding-inline: var(--rds-size-control-lg-padding-inline);
+  font-size: var(--rds-size-control-lg-label);
+  line-height: var(--rds-type-label-md-line-height);
+}
+
+.rds-button[data-appearance='solid'][data-intent='neutral'] {
+  --rds-button-bg: var(--rds-button-solid-neutral-bg);
+  --rds-button-bg-hover: light-dark(var(--rds-button-solid-neutral-bg-hover), var(--rds-button-bg));
+  --rds-button-solid-neutral-hover-layer: transparent;
+  --rds-button-fg: var(--rds-color-ink-inverse);
+}
+
+.rds-button[data-appearance='solid'][data-intent='neutral'][data-icon-only='true'] > .rds-button__face,
+.rds-button[data-appearance='solid'][data-intent='neutral']:not([data-icon-only='true']) > .rds-button__face::before {
+  background-image: linear-gradient(var(--rds-button-solid-neutral-hover-layer), var(--rds-button-solid-neutral-hover-layer));
+}
+
+.rds-button[data-appearance='solid'][data-intent='brand'] {
+  --rds-button-bg: var(--rds-color-action-brand-bg-default);
+  --rds-button-bg-hover: var(--rds-color-action-brand-bg-hover);
+  --rds-button-fg: var(--rds-color-ink-on-brand);
+}
+
+.rds-button[data-appearance='solid'][data-intent='danger'] {
+  --rds-button-bg: var(--rds-button-solid-danger-bg);
+  --rds-button-bg-hover: var(--rds-button-solid-danger-bg-hover);
+  --rds-button-fg: var(--rds-color-status-error-on-fill);
+}
+
+.rds-button[data-appearance='soft'][data-intent='brand'] {
+  --rds-button-bg: var(--rds-color-brand-bg-default);
+  --rds-button-bg-hover: var(--rds-color-brand-bg-hover);
+  --rds-button-fg: var(--rds-color-brand-fg);
+}
+
+.rds-button[data-appearance='soft'][data-intent='danger'] {
+  --rds-button-bg: var(--rds-button-soft-danger-bg);
+  --rds-button-bg-hover: var(--rds-button-soft-danger-bg-hover);
+  --rds-button-fg: var(--rds-button-soft-danger-fg);
+  --rds-button-fg-hover: var(--rds-button-soft-danger-fg-hover);
+}
+
+.rds-button[data-appearance='ghost'] {
+  /* No paint at rest; absence of a fill is not a new transparent color. */
+  --rds-button-bg: none;
+  --rds-button-shadow: none;
+}
+
+.rds-button[data-appearance='ghost'][data-intent='neutral'] {
+  --rds-button-fg: var(--rds-color-ink-primary);
+  --rds-button-bg-hover: var(--rds-color-interaction-neutral-hover);
+}
+
+.rds-button[data-appearance='ghost'][data-intent='brand'] {
+  --rds-button-fg: var(--rds-button-soft-brand-fg);
+  --rds-button-bg-hover: var(--rds-button-soft-brand-bg);
+}
+
+.rds-button[data-appearance='ghost'][data-intent='danger'] {
+  --rds-button-fg: var(--rds-color-status-error-fg);
+  --rds-button-bg-hover: var(--rds-button-soft-danger-bg);
+}
+
+.rds-button[data-full-width='true'] {
+  width: 100%;
+}
+
+.rds-button[data-icon-only='true'] {
+  width: var(--rds-button-height);
+  min-width: var(--rds-button-height);
+  --rds-button-padding-inline: 0;
+}
+
+.rds-button[data-attached] {
+  --rds-button-face-focus-offset: calc(-1 * var(--rds-focus-ring-width));
+}
+
+.rds-button[data-attached='start'] {
+  border-start-start-radius: var(--rds-radius-0);
+  border-end-start-radius: var(--rds-radius-0);
+}
+
+.rds-button[data-attached='end'] {
+  border-start-end-radius: var(--rds-radius-0);
+  border-end-end-radius: var(--rds-radius-0);
+}
+
+@media (pointer: coarse) {
+  .rds-button {
+    min-block-size: max(var(--rds-button-height), var(--rds-size-touch-min));
+    min-inline-size: var(--rds-size-touch-min);
+  }
+
+  .rds-button[data-icon-only='true'] {
+    inline-size: max(var(--rds-button-height), var(--rds-size-touch-min));
+    min-inline-size: max(var(--rds-button-height), var(--rds-size-touch-min));
+  }
+
+  .rds-button[data-size='sm']:where(:not(.rds-input__start *, .rds-input__end *)) > .rds-button__face {
+    align-self: center;
+    min-block-size: var(--rds-button-height);
+  }
+
+  .rds-button[data-size='sm'][data-icon-only='true']:where(:not(.rds-input__start *, .rds-input__end *)) > .rds-button__face {
+    flex: none;
+    inline-size: var(--rds-button-height);
+    block-size: var(--rds-button-height);
+  }
+}
+
+.rds-button:where([data-touch-target='on'], [data-touch-target='on'] *) {
+  min-block-size: max(var(--rds-button-height), var(--rds-size-touch-min));
+  min-inline-size: var(--rds-size-touch-min);
+}
+
+.rds-button[data-icon-only='true']:where([data-touch-target='on'], [data-touch-target='on'] *) {
+  inline-size: max(var(--rds-button-height), var(--rds-size-touch-min));
+  min-inline-size: max(var(--rds-button-height), var(--rds-size-touch-min));
+}
+
+.rds-button[data-size='sm']:where([data-touch-target='on'], [data-touch-target='on'] *):where(:not(.rds-input__start *, .rds-input__end *)) > .rds-button__face {
+  align-self: center;
+  min-block-size: var(--rds-button-height);
+}
+
+.rds-button[data-size='sm'][data-icon-only='true']:where([data-touch-target='on'], [data-touch-target='on'] *):where(:not(.rds-input__start *, .rds-input__end *)) > .rds-button__face {
+  flex: none;
+  inline-size: var(--rds-button-height);
+  block-size: var(--rds-button-height);
+}
+
+.rds-button:disabled,
+.rds-button[aria-disabled='true'] {
+  --rds-button-fill: var(--rds-button-bg-disabled, var(--rds-color-surface-subtle));
+  color: var(--rds-button-fg-disabled, var(--rds-color-ink-disabled));
+  --rds-button-shadow: none;
+  --rds-button-press-transition: none;
+  cursor: not-allowed;
+}
+
+.rds-button[data-appearance='ghost']:is(:disabled, [aria-disabled='true']:not([data-loading='true'])) {
+  --rds-button-fill: none;
+}
+
+.rds-button[data-appearance='solid'][data-intent='brand']:disabled,
+.rds-button[data-appearance='solid'][data-intent='brand'][aria-disabled='true'] {
+  --rds-button-fill: var(--rds-button-solid-brand-bg-disabled);
+  color: var(--rds-color-ink-primary);
+}
+
+.rds-button[data-pressed='true']:not(:disabled):not([aria-disabled='true']) {
+  --rds-button-selected-bg: var(--rds-button-selected-neutral-bg);
+  --rds-button-selected-bg-hover: var(--rds-button-selected-neutral-bg-hover);
+  --rds-button-selected-fg: var(--rds-button-selected-neutral-fg);
+  --rds-button-fill: var(--rds-button-selected-bg);
+  --rds-button-fg: var(--rds-button-selected-fg);
+}
+
+.rds-button[data-pressed='true'][data-intent='brand']:not(:disabled):not([aria-disabled='true']) {
+  --rds-button-selected-bg: var(--rds-button-selected-brand-bg);
+  --rds-button-selected-bg-hover: var(--rds-button-selected-brand-bg-hover);
+  --rds-button-selected-fg: var(--rds-button-selected-brand-fg);
+}
+
+.rds-button[data-pressed='true'][data-intent='danger']:not(:disabled):not([aria-disabled='true']) {
+  --rds-button-fg-hover: var(--rds-button-soft-danger-fg-hover);
+  --rds-button-selected-bg: var(--rds-button-selected-danger-bg);
+  --rds-button-selected-bg-hover: var(--rds-button-selected-danger-bg-hover);
+  --rds-button-selected-fg: var(--rds-button-selected-danger-fg);
+}
+
+/* Hover follows the selection recipes so selected toggles keep their own fill. */
+/* Inside a PillLabel, the pill surface provides hover feedback. */
+@media (hover: hover) and (pointer: fine) {
+  .rds-button:hover:not(:disabled):not([aria-disabled='true']):where(:not([data-hover='false'], .rds-pill--label *)) {
+    --rds-button-fill: var(--rds-button-bg-hover);
+    color: var(--rds-button-fg-hover);
+  }
+  .rds-button[data-pressed='true']:hover:not(:disabled):not([aria-disabled='true']):where(:not([data-hover='false'], .rds-pill--label *)) {
+    --rds-button-fill: var(--rds-button-selected-bg-hover);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  .rds-button[data-appearance='solid'][data-intent='neutral']:hover:where(:not(:disabled, [aria-disabled='true'], [data-pressed='true'], [data-hover='false'], .rds-pill--label *)) {
+    --rds-button-solid-neutral-hover-layer: light-dark(transparent, var(--rds-button-solid-neutral-bg-hover));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  /* Declare transitions at rest so pointer entry and exit both animate. */
+  :is(.rds-button, .rds-pill):where(:not(:disabled, [aria-disabled='true'], [data-hover='false'], .rds-pill--label *, [data-reduce-motion='on'], [data-reduce-motion='on'] *)) {
+    --rds-button-hover-duration: var(--rds-motion-duration-feedback);
+    transition: color var(--rds-button-hover-duration) var(--rds-motion-easing-standard);
+  }
+  .rds-button[data-appearance='solid'][data-intent='neutral']:where(:not(:disabled, [aria-disabled='true'], [data-hover='false'], .rds-pill--label *, [data-reduce-motion='on'], [data-reduce-motion='on'] *)) {
+    --rds-button-hover-transition: background-color var(--rds-button-hover-duration) var(--rds-motion-easing-standard),
+      --rds-button-solid-neutral-hover-layer var(--rds-button-hover-duration) var(--rds-motion-easing-standard);
+  }
+}
+
+:is(.rds-button, .rds-pill):is(:active, [data-press-key], [data-press-pointer]):not(:disabled, [aria-disabled='true']) > :is(.rds-button__face, .rds-pill__face) {
+  --rds-button-press-scale: var(--rds-button-press-scale-enabled, var(--rds-motion-scale-subtle));
+  --rds-button-press-duration: var(--rds-button-press-enter-duration, var(--rds-motion-duration-feedback));
+  outline: var(--rds-button-press-cue, none);
+  outline-offset: calc(-1 * var(--rds-border-width-default));
+}
+
+/* A mouse press that leaves the hit area releases the visual face. */
+@media (hover: hover) and (pointer: fine) {
+  :is(.rds-button, .rds-pill):active:not(:hover, [data-press-key], [data-press-pointer]) > :is(.rds-button__face, .rds-pill__face) {
+    --rds-button-press-scale: var(--rds-motion-scale-rest);
+    --rds-button-press-duration: var(--rds-motion-duration-feedback);
+    outline: none;
+  }
+}
+
+:is(.rds-button, .rds-pill):has(> :is(.rds-button__face, .rds-pill__face)):focus-visible {
+  outline: 0;
+}
+
+/* Anchor the ring to the hover paint while keeping the full hit target. */
+:is(.rds-button, .rds-pill) > :is(.rds-button__face, .rds-pill__face)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity var(--rds-focus-duration) var(--rds-focus-easing);
+  outline: var(--rds-focus-outline);
+  box-shadow: var(--rds-focus-shadow);
+  outline-offset: var(--rds-button-face-focus-offset, var(--rds-focus-offset));
+  pointer-events: none;
+}
+
+:is(.rds-button, .rds-pill):focus-visible > :is(.rds-button__face, .rds-pill__face)::after { opacity: 1; }
+
+.rds-button__label {
+  min-width: 0;
+}
+
+/* The expanding slot owns its gap; at rest it contributes no inline space. */
+.rds-button[data-selection-mark='true'] {
+  column-gap: 0;
+}
+
+.rds-button__mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  width: 0;
+  margin-inline-end: 0;
+  overflow: clip;
+  transition:
+    width var(--rds-motion-duration-feedback) var(--rds-motion-easing-enter),
+    margin-inline-end var(--rds-motion-duration-feedback) var(--rds-motion-easing-enter);
+}
+
+.rds-button__mark[data-visible='true'] {
+  width: var(--rds-button-icon);
+  margin-inline-end: var(--rds-space-icon-gap);
+}
+
+.rds-button .rds-latin {
+  font-family: var(--rds-font-family-latin);
+}
+
+.rds-button__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--rds-button-icon);
+  height: var(--rds-button-icon);
+}
+
+.rds-button__icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  /* Unitless SVG grid coordinates scale with the canonical icon size. */
+  stroke-width: var(--rds-icon-stroke-width, var(--rds-border-width-strong));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: none;
+}
+
+.rds-button:dir(rtl) .rds-button__icon[data-mirror='true'] {
+  transform: scaleX(-1);
+}
+
+.rds-button__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.rds-button__spinner {
+  animation: rds-button-spin calc(var(--rds-motion-duration-feedback) * 6) var(--rds-motion-easing-linear) infinite;
+}
+
+@keyframes rds-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rds-button,
+  .rds-pill {
+    --rds-button-press-scale-enabled: var(--rds-motion-scale-rest);
+    --rds-button-press-transition: none;
+  }
+
+  .rds-button__mark,
+  .rds-button__spinner {
+    animation: none;
+    transition: none;
+  }
+}
+
+:is(.rds-button, .rds-pill):where([data-reduce-motion='on'], [data-reduce-motion='on'] *) {
+  --rds-button-press-scale-enabled: var(--rds-motion-scale-rest);
+  --rds-button-press-transition: none;
+}
+
+:is(.rds-button__mark, .rds-button__spinner):where([data-reduce-motion='on'] *) {
+  animation: none;
+  transition: none;
+}
+
+@media (forced-colors: active) {
+  .rds-button,
+  .rds-pill {
+    --rds-button-press-scale-enabled: var(--rds-motion-scale-rest);
+    --rds-button-press-transition: none;
+    --rds-button-press-cue: var(--rds-border-width-default) solid currentColor;
+    --rds-button-face-focus-color: Highlight;
+  }
+  .rds-button[data-appearance][data-intent],
+  .rds-button[data-appearance][data-intent]:is(:hover:where(:not([data-hover='false'], .rds-pill--label *)), :active, [data-pressed='true']):not(:disabled):not([aria-disabled='true']) {
+    border: var(--rds-border-width-default) solid ButtonText;
+    --rds-button-fill: ButtonFace;
+    --rds-button-shadow: none;
+    color: ButtonText;
+    forced-color-adjust: none;
+  }
+
+  .rds-button[data-appearance][data-intent]:is(:disabled, [aria-disabled='true']) {
+    --rds-button-fill: ButtonFace;
+    color: GrayText;
+    border-color: GrayText;
+  }
+
+  .rds-button[data-appearance][data-intent][data-pressed='true']:not(:disabled):not([aria-disabled='true']) {
+    border-color: Highlight;
+    color: Highlight;
+  }
+}

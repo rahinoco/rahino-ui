@@ -4,7 +4,7 @@ import { MoneyCell } from '../src/components/DataTable/cells/MoneyCell';
 import { MonoIdCell } from '../src/components/DataTable/cells/MonoIdCell';
 import { RowActionCell } from '../src/components/DataTable/cells/RowActionCell';
 import ConfirmationModal from '../src/components/ConfirmationModal';
-import { DataLoadingState } from '../src/components/DataState';
+import { DataFeedback } from '../src/components/DataFeedback';
 import DatePicker from '../src/components/DatePicker';
 import Modal from '../src/components/Modal';
 import TimePicker from '../src/components/TimePicker';
@@ -20,7 +20,7 @@ function Review() {
       <RowActionCell onAction={() => setCalls(n => n + 1)} />
     </div>
     <output id="calls">{calls}</output>
-    <DataLoadingState />
+    <DataFeedback loading />
     <button type="button" onClick={() => setOpen(true)}>Open confirmation</button>
     <button type="button" onClick={() => setPickers(true)}>Open pickers</button>
     <ConfirmationModal isOpen={open} onClose={() => setOpen(false)} onConfirm={() => setOpen(false)} title="تأیید عملیات" message="این یک نمونه بازبینی است" confirmText="تأیید" cancelText="انصراف" />

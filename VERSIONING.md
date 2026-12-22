@@ -1,6 +1,6 @@
 # RDS Versioning Policy
 
-`@rahinoco/rahino-ui` is an independent npm package for Qipper, Qippo and other Rahino products.
+`@rahinoco/ui` is an independent npm package for Qipper, Qippo and other Rahino products.
 Components, tokens, foundations, themes, styles and utilities share one [SemVer](https://semver.org/) version: `MAJOR.MINOR.PATCH`.
 Version numbers communicate consumer impact, not development effort or commit count.
 ## Version increments

@@ -19,7 +19,7 @@ Use `size="sm"` for a 32 px Pill in compact filter rows. `size="md"` is the 40 p
 
 ```tsx
 import { Check } from 'lucide-react';
-import { Pill, PillGroup } from '@rahinoco/rahino-ui';
+import { Pill, PillGroup } from '@rahinoco/ui';
 
 <Pill icon={Check} iconVisibility="selected">In stock</Pill>
 
@@ -54,7 +54,7 @@ Pill faces use fill without a border. The selected fill and semibold label ident
 | `ref.stroke.width.2` | `rds.focus.ring.width` | Keyboard focus outline width |
 | `ref.motion.scale.0-98` | `rds.motion.scale.subtle` | Shared Button press scale |
 
-The [radius foundation](../src/foundations/canonical/Radius.md) defines Full as a geometry rule for pills.
+The [radius foundation](foundation/Radius.md) defines Full as a geometry rule for pills.
 
 PillLabel uses the same selected and hover fills as Pill and defaults to `size="sm"` (32 px). The pill face provides hover feedback across the label and action. Buttons inside PillLabel keep their resting colors and still respond to presses and keyboard focus. Use it at `size="sm"` for a draggable column label with an independent `size="sm"` ghost brand IconButton that hides the column (moving it to an unselected `size="sm"` Pill with a plus icon).
 

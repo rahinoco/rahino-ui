@@ -7,7 +7,7 @@ import { isValidElement, type ReactNode } from 'react';
 
 import { ProgressState } from '../ProgressState';
 import { LinearProgress, type ProgressStatus } from '../Progress';
-import { CardSurface, type CardSpotlightProps } from '@/components/Card';
+import { CardSurface, type CardSpotlightProps } from '@/components/Card/Card';
 import Select from '@/components/Select';
 import {
   type MetricLayout,

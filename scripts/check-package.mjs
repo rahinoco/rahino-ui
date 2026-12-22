@@ -12,8 +12,15 @@ try {
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
   const dest = path.join(root, 'node_modules', pkg.name);
   fs.mkdirSync(dest, { recursive: true });
-  const archive = execFileSync(process.execPath, [process.env.npm_execpath, 'pack', '--silent', '--ignore-scripts', '--pack-destination', root], { encoding: 'utf8' }).trim();
-  execFileSync('tar', ['-xf', path.join(root, archive), '--strip-components', '1', '-C', dest]);
+  const archive = process.argv[2] ? path.resolve(process.argv[2]) : execFileSync(process.execPath, [process.env.npm_execpath, 'pack', '--silent', '--ignore-scripts', '--pack-destination', root], { encoding: 'utf8' }).trim();
+  execFileSync('tar', ['-xf', path.resolve(root, archive), '--strip-components', '1', '-C', dest]);
+  const packed = JSON.parse(fs.readFileSync(path.join(dest, 'package.json'), 'utf8'));
+  assert.equal(packed.name, pkg.name);
+  assert.equal(packed.version, pkg.version);
+  assert.deepEqual(packed.exports, pkg.exports);
+  assert.equal(packed.private, false);
+  assert.deepEqual(packed.publishConfig, { access: 'public', registry: 'https://registry.npmjs.org/' });
+  assert.deepEqual(packed.repository, pkg.repository);
   fs.writeFileSync(path.join(root, 'package.json'), '{"name":"rds-consumer","type":"module"}');
   fs.writeFileSync(path.join(root, 'tsconfig.json'), '{}');
   const imports = [];

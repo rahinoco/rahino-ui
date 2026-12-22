@@ -11,7 +11,7 @@ Set `appearance`, `orientation`, `color`, and `size` independently. The filled n
 
 ```tsx
 import { useState } from 'react';
-import { Slider, type SliderRangeValue } from '@rahinoco/rahino-ui';
+import { Slider, type SliderRangeValue } from '@rahinoco/ui';
 
 const [price, setPrice] = useState<SliderRangeValue>([50, 180]);
 

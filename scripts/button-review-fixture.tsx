@@ -7,8 +7,8 @@ import { PillLabel } from '../src/components/Pill';
 import ToggleButton from '../src/components/ToggleButton';
 import '../src/styles/rds-foundations.css';
 import '../src/styles/fonts.css';
-import '../src/components/button.css';
-import '../src/components/pill.css';
+import '../src/components/Button/Button.css';
+import '../src/components/Pill/Pill.css';
 
 function Review() {
   const [calls, setCalls] = useState(0);

@@ -13,8 +13,8 @@ import {
   Cascader, CascaderTrigger, CascaderValue, CascaderContent, CascaderPanel,
   CascaderNav, CascaderInput, CascaderBreadcrumb, CascaderEmpty, CascaderList,
   CascaderItems, CascaderStatus, CASCADER_LABELS_FA,
-} from '@rahinoco/rahino-ui'
-import '@rahinoco/rahino-ui/styles.css'
+} from '@rahinoco/ui'
+import '@rahinoco/ui/styles.css'
 
 export function Location() {
   const items = [{ value: 'tehran', label: 'تهران', children: [

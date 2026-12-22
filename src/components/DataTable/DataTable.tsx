@@ -303,7 +303,7 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
     },
   };
 
-  return <div ref={frame} {...tooltips.handlers} className={clsx('qipper-table rahino-table rds-table', className)} data-variant={variant} data-surface={surface} data-hover-tone={hoverTone}
+  return <div ref={frame} {...tooltips.handlers} className={clsx('rahino-table rds-table', className)} data-variant={variant} data-surface={surface} data-hover-tone={hoverTone}
     data-filled={filled || undefined} data-sized={sized || undefined}
     data-editing-columns={editingColumns || undefined} dir={dir} style={style}>
     <DataTableControls table={table} columnsById={columnsById} visibleColumns={visible} unavailableColumns={unavailableColumns}

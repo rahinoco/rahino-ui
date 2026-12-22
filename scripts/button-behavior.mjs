@@ -13,14 +13,15 @@ const server = await createServer({
       '@': fileURLToPath(new URL('../src/', import.meta.url)),
     },
   },
+  optimizeDeps: { noDiscovery: true, include: [] },
   server: { middlewareMode: true },
   appType: 'custom',
   logLevel: 'error',
 });
 
-const { default: Button } = await server.ssrLoadModule(fileURLToPath(new URL('../src/components/Button.tsx', import.meta.url)));
-const { default: IconButton } = await server.ssrLoadModule(fileURLToPath(new URL('../src/components/IconButton.tsx', import.meta.url)));
-const { default: ToggleButton } = await server.ssrLoadModule(fileURLToPath(new URL('../src/components/ToggleButton.tsx', import.meta.url)));
+const { default: Button } = await server.ssrLoadModule(fileURLToPath(new URL('../src/components/Button/Button.tsx', import.meta.url)));
+const { default: IconButton } = await server.ssrLoadModule(fileURLToPath(new URL('../src/components/IconButton/IconButton.tsx', import.meta.url)));
+const { default: ToggleButton } = await server.ssrLoadModule(fileURLToPath(new URL('../src/components/ToggleButton/ToggleButton.tsx', import.meta.url)));
 
 const failures = [];
 function check(name, ok) {

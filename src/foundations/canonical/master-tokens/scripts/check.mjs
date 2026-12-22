@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
-import { masterDir, foundationDir, json, readText, at, encode, encodedSourceValue, flatten, resolve, isAlias, leaves, renderReview } from './lib.mjs';
+import { masterDir, foundationPath, json, readText, at, encode, encodedSourceValue, flatten, resolve, isAlias, leaves, renderReview } from './lib.mjs';
 import { roundRatio } from './foundations.mjs';
 import { checkContrastPolicy } from './contrast-policy.mjs';
 import { renderLayout } from './layout.mjs';
@@ -111,11 +111,11 @@ const amendedValue = (set, publicPath, initial, property) => {
 };
 
 for (const baseline of trackedSources) {
-  const bytes = await readText(path.join(foundationDir, baseline.file));
+  const bytes = await readText(foundationPath(baseline.file));
   const hash = createHash('sha256').update(bytes).digest('hex');
   if (auditAdoption) assert.equal(hash, expectedHashes.get(baseline.file), `Changed since adoption: ${baseline.file}`);
   if (baseline.file.endsWith('.ts')) {
-    modules[baseline.file] = await import(pathToFileURL(path.join(foundationDir, baseline.file)));
+    modules[baseline.file] = await import(pathToFileURL(foundationPath(baseline.file)));
     assert.deepEqual(Object.keys(modules[baseline.file]).sort(), expectedExports[baseline.file], `Unrecorded export change: ${baseline.file}`);
     for (const match of bytes.toString('utf8').matchAll(/@token\s+([a-z0-9.-]+)/g)) annotated.add(`${baseline.file}:${match[1]}`);
   }
@@ -248,7 +248,7 @@ if (auditAdoption && manifest.referenceLayer) {
   assert(decisions.items.some(item => item.status === 'resolved' && item.resolution?.approval === config.approval));
   if (config.foundationFilesUnchanged) {
     for (const source of baseline.foundationFiles) {
-      assert.equal(createHash('sha256').update(await readText(path.join(foundationDir, source.file))).digest('hex'), hashAfterApprovedChanges(source.file, source.sha256), `Unapproved change since reference-layer stage: ${source.file}`);
+      assert.equal(createHash('sha256').update(await readText(foundationPath(source.file))).digest('hex'), hashAfterApprovedChanges(source.file, source.sha256), `Unapproved change since reference-layer stage: ${source.file}`);
     }
   }
   for (const [name, snapshot] of Object.entries(baseline.sets)) {
@@ -337,7 +337,7 @@ if (auditAdoption && manifest.referenceLayer) {
     }
     assert.equal(colorReferencesRenamed, colorMigration.renamedReferenceCount);
     for (const [file, hash] of Object.entries(colorMigration.foundationHashes)) {
-      assert.equal(createHash('sha256').update(await readText(path.join(foundationDir, file))).digest('hex'), hashAfterApprovedChanges(file, hash), `Unapproved change since color naming: ${file}`);
+      assert.equal(createHash('sha256').update(await readText(foundationPath(file))).digest('hex'), hashAfterApprovedChanges(file, hash), `Unapproved change since color naming: ${file}`);
     }
     for (const document of [pending, ...Object.values(sets).map(tokens => [...tokens])]) {
       const aliases = JSON.stringify(document).match(/\{ref\.color\.[^{}]+\}/g) ?? [];
@@ -453,7 +453,7 @@ for (const entry of supplementary.entries) {
     const original = mark(entry.source, null);
     assert.deepEqual(entry.sourceValue ?? entry.value, original, `Supplementary source value changed: ${entry.id}`);
   } else {
-    const sourceText = await readText(path.join(foundationDir, entry.source.file));
+    const sourceText = await readText(foundationPath(entry.source.file));
     assert(sourceText.split('\n').length >= entry.source.line, `Bad document source location: ${entry.id}`);
   }
 }
@@ -463,7 +463,7 @@ for (const projection of manifest.derivedExports ?? []) {
   const named = module[projection.sourceExport];
   assert.deepEqual(Object.keys(named), projection.sourceOrder, `Changed public chart slot order: ${projection.sourceExport}`);
   assert.deepEqual(module[projection.exportName], projection.sourceOrder.map(slot => named[slot]), `Changed derived export: ${projection.exportName}`);
-  const sourceText = await readText(path.join(foundationDir, projection.file));
+  const sourceText = await readText(foundationPath(projection.file));
   mark({ file: projection.file, exportPath: [projection.exportName],
     line: sourceText.slice(0, sourceText.indexOf('export const ' + projection.exportName + ':')).split('\n').length }, null);
 }
@@ -494,7 +494,7 @@ for (const projection of manifest.derivedTypographyExports ?? []) {
       assert.deepEqual(entry.resolvedExports[script], [projection.exportName, script, role]);
     }
   }
-  const sourceText = await readText(path.join(foundationDir, projection.file));
+  const sourceText = await readText(foundationPath(projection.file));
   const declaration = sourceText.indexOf('export const ' + projection.exportName + ' =');
   assert(declaration >= 0, 'Missing complete typography export declaration.');
   mark({ file: projection.file, exportPath: [projection.exportName], line: sourceText.slice(0, declaration).split('\n').length }, null);
@@ -544,17 +544,17 @@ assert.equal(sets.shared.get(widePath).$value, `{${readingPath}}`);
 assert.equal(typeof sets.shared.get(widePath).$deprecated, 'string');
 assert.equal(modules['Typography.ts'].TEXT_LAYOUT.measure.reading, '42rem');
 assert.equal(modules['Typography.ts'].TEXT_LAYOUT.measure.wide, '42rem');
-const layoutSpec = await readText(path.join(foundationDir, 'Layout.md'));
-const typographySpec = await readText(path.join(foundationDir, 'Typography.md'));
-const colorSource = await readText(path.join(foundationDir, 'Color.ts'));
-const motionSource = await readText(path.join(foundationDir, 'Motion.ts'));
-const motionSpec = await readText(path.join(foundationDir, 'Motion.md'));
+const layoutSpec = await readText(foundationPath('Layout.md'));
+const typographySpec = await readText(foundationPath('Typography.md'));
+const colorSource = await readText(foundationPath('Color.ts'));
+const motionSource = await readText(foundationPath('Motion.ts'));
+const motionSpec = await readText(foundationPath('Motion.md'));
 for (const stale of ['rahino-ui', 'Light/Dark.tokens.json', 'css.ts', 'newer comparison table', '@alias rds.color.edge.focus']) {
   assert(!colorSource.includes(stale), `Obsolete Color reference: ${stale}`);
 }
 for (const local of ['Color.md']) {
   assert(colorSource.includes(local), `Missing local Color reference: ${local}`);
-  await readText(path.join(foundationDir, local));
+  await readText(foundationPath(local));
 }
 assert(motionSource.includes('Guide: Motion.md.'));
 assert(motionSpec.includes('Phase one — visual motion testing in Figma completed'));
@@ -574,7 +574,7 @@ const expectedGrid = {
 };
 assert.deepEqual(layoutModule.PAGE_GRID, expectedGrid);
 assert.equal(layoutModule.PAGE_MAX_WIDTH, '1600px');
-assert.equal(await readText(path.join(foundationDir, 'layout.ts')), await renderLayout(), 'Generated layout.ts is stale.');
+assert.equal(await readText(foundationPath('layout.ts')), await renderLayout(), 'Generated layout.ts is stale.');
 assert.equal([...sets.shared.keys()].filter(key => key.startsWith('rds.layout.')).length, 14);
 assert.equal(sets.shared.get('rds.layout.field-width.narrow').$value, '{ref.size.width.8-rem}');
 assert.equal(sets.shared.get('rds.layout.field-width.standard').$value, '{ref.size.width.16-rem}');
@@ -597,8 +597,8 @@ for (const appearance of ['light', 'dark']) {
   assert.equal([...sets[appearance].keys()].filter(key => key.startsWith('rds.shadow.')).length, 3);
 }
 assert.deepEqual(Object.keys(modules['Shadow.ts'].SHADOW), ['sm', 'md', 'lg']);
-const veilAndShadowSpec = await readText(path.join(foundationDir, 'Veil & Shadow.md'));
-const shadowSource = await readText(path.join(foundationDir, 'Shadow.ts'));
+const veilAndShadowSpec = await readText(foundationPath('Veil & Shadow.md'));
+const shadowSource = await readText(foundationPath('Shadow.ts'));
 assert(!veilAndShadowSpec.includes('xlg'));
 assert(!shadowSource.includes('xlg'));
 assert(veilAndShadowSpec.includes('Use `lg` for modal and confirmation dialogs'));
@@ -642,11 +642,11 @@ for (const key of Object.keys(modules['Veil.ts'].VEIL)) {
   assert(sets.shared.has(`${group}.blur`));
   for (const appearance of ['light','dark']) assert(sets[appearance].has(`${group}.color`));
 }
-const fileReview = await readText(path.join(masterDir, manifest.reviewFile));
+const fileReview = await readText(foundationPath('master-tokens/' + manifest.reviewFile));
 assert.equal(fileReview, await renderReview(), 'Generated review is stale. Run node master-tokens/scripts/render.mjs');
 const generatedOutputs = await renderOutputs();
 for (const [file, expected] of Object.entries(generatedOutputs)) {
-  assert.equal(await readText(path.join(foundationDir, file)), expected, `Generated output is stale: ${file}`);
+  assert.equal(await readText(foundationPath(file)), expected, `Generated output is stale: ${file}`);
 }
 if (stateNamingMigration) {
   assert.equal(stateNamingMigration.status, 'approved-applied');

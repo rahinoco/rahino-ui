@@ -11,8 +11,8 @@ Use `Toggle` for a binary setting that takes effect immediately, such as auto-sa
 | A value that can be inspected but cannot currently change | Use `readOnly` to retain normal styling and keyboard focus, or `disabled` when the entire control is unavailable. |
 
 ```tsx
-import { Toggle } from '@rahinoco/rahino-ui';
-import '@rahinoco/rahino-ui/styles.css';
+import { Toggle } from '@rahinoco/ui';
+import '@rahinoco/ui/styles.css';
 
 <Toggle label="Auto-save" defaultChecked />
 

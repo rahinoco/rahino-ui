@@ -25,7 +25,7 @@ await build({
     outDir,
     emptyOutDir: false,
     lib: {
-      entry: path.join(root, 'src/components/Calendar.tsx'),
+      entry: path.join(root, 'src/components/Calendar/Calendar.tsx'),
       formats: ['es'],
       fileName: () => 'calendar-ssr.mjs',
     },

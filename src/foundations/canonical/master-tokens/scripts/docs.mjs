@@ -1,6 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import path from 'node:path';
-import { foundationDir, referenceChain, isAlias } from './lib.mjs';
+import { foundationPath, referenceChain, isAlias } from './lib.mjs';
 import { loadModel } from './foundations.mjs';
 import { renderColorReview } from './color-review.mjs';
 
@@ -97,7 +96,7 @@ export async function renderDocuments(model) {
   };
   const outputs = {};
   for (const [file, sections] of Object.entries(configs)) {
-    let text = (await readFile(path.join(foundationDir, file), 'utf8')).replaceAll('\r\n', '\n');
+    let text = (await readFile(foundationPath(file), 'utf8')).replaceAll('\r\n', '\n');
     for (const [name, heading] of sections) {
       const start = `<!-- rds:generated:${name}:start -->`, end = `<!-- rds:generated:${name}:end -->`;
       if (text.includes(start)) {

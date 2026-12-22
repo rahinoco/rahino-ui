@@ -22,7 +22,7 @@ Implementation updated on 3 November 2026 from the owner's reviewed preview. Rep
 
 Use Textarea for multiple lines and Select for choosing options. Avoid placeholders unless they add nonessential information; essential examples and instructions belong outside the field. A placeholder never replaces an accessible name. `dense` visually hides a supplied label while preserving its association; use only when context makes the purpose clear. Without `label`, supply `aria-label` or `aria-labelledby`.
 
-Use the form layout to set field width. The [shared field width presets](../src/foundations/canonical/Layout.md#form-field-widths) apply to the wrapper around the full field. Use Narrow for a short value such as a year, Standard for a phone number, and Fill for values such as email addresses.
+Use the form layout to set field width. The [shared field width presets](foundation/Layout.md#form-field-widths) apply to the wrapper around the full field. Use Narrow for a short value such as a year, Standard for a phone number, and Fill for values such as email addresses.
 
 ## Fields inside panels
 

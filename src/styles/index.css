@@ -1,51 +1,45 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 @custom-variant dark (&:where(.dark, .dark *));
-@import "./tokens.css";
-@import "./rds-legacy-bridge.css";
-@import "./brandbook-legacy-palette.css";
 @import "./rds-foundations.css";
 @import "./indicator-size.css";
-@import "./field-width.css";
-@import "./products.css";
-@import "../qippo/qippo.css";
-@import "../rahino/rahino.css";
+@import "../primitives/field-width.css";
 @import "./fonts.css";
-@import "../components/button.css";
-@import "../components/special-delete-button.css";
-@import "../components/button-group.css";
-@import "../components/breadcrumb.css";
-@import "../components/floating-action-bar.css";
-@import "../components/sidebar.css";
-@import "../components/pill.css";
-@import "../components/badge.css";
-@import "../components/checkbox.css";
-@import "../components/toggle.css";
-@import "../components/radio.css";
-@import "../components/field-surface.css";
-@import "../components/input.css";
-@import "../components/number-input.css";
-@import "../components/otp-input.css";
-@import "../components/linear-track.css";
-@import "../components/progress.css";
-@import "../components/slider.css";
-@import "../components/progress-stepper.css";
-@import "../components/vertical-stepper.css";
-@import "../components/animated-chevron.css";
-@import "../components/accordion.css";
-@import "../components/select.css";
+@import "../components/Button/Button.css";
+@import "../components/SpecialDeleteButton/SpecialDeleteButton.css";
+@import "../components/ButtonGroup/ButtonGroup.css";
+@import "../components/Breadcrumb/Breadcrumb.css";
+@import "../components/FloatingActionBar/FloatingActionBar.css";
+@import "../components/Sidebar/Sidebar.css";
+@import "../components/Pill/Pill.css";
+@import "../components/Badge/Badge.css";
+@import "../components/Checkbox/Checkbox.css";
+@import "../components/Toggle/Toggle.css";
+@import "../components/Radio/Radio.css";
+@import "../primitives/field-surface.css";
+@import "../components/Input/Input.css";
+@import "../components/NumberInput/NumberInput.css";
+@import "../components/OtpInput/OtpInput.css";
+@import "../primitives/linear-track.css";
+@import "../components/Progress/Progress.css";
+@import "../components/Slider/Slider.css";
+@import "../components/ProgressStepper/ProgressStepper.css";
+@import "../components/VerticalStepper/VerticalStepper.css";
+@import "../components/AnimatedChevron/AnimatedChevron.css";
+@import "../components/Accordion/Accordion.css";
+@import "../components/Select/Select.css";
 @import "../components/Cascader/cascader.css";
-@import "../components/file-upload.css";
-@import "../components/search.css";
-@import "../components/segmented-control.css";
-@import "../components/scrollbar.css";
+@import "../components/FileUpload/FileUpload.css";
+@import "../components/Search/Search.css";
+@import "../components/SegmentedControl/SegmentedControl.css";
+@import "../components/Scrollbar/scrollbar.css";
 @import "../components/DataTable/data-table.css";
-@import "../components/sub-table.css";
-@import "../components/data-state.css";
-@import "../components/dialog.css";
-@import "../components/toast.css";
-@import "../components/avatar.css";
-@import "../components/calendar.css";
-@import "../components/date-time-field.css";
+@import "../components/SubTable/SubTable.css";
+@import "../components/DataFeedback/data-state.css";
+@import "../components/Modal/dialog.css";
+@import "../components/Toast/Toast.css";
+@import "../components/Avatar/Avatar.css";
+@import "../components/Calendar/Calendar.css";
+@import "../components/DateField/date-time-field.css";
 
 /* Shared vertical line for adjacent table headers and floating action groups. */
 :is(.rds-table__resize, .rds-table__column-divider, .rds-floating-action-bar__group[data-divider])::before {
@@ -54,93 +48,94 @@
   border-inline-start: var(--rds-border-width-strong) solid var(--rds-color-edge-subtle);
 }
 
-/*
- * Tailwind v4 must scan library components AND the workbench stories.
- * Without this, classes that exist only in extracted TSX (shadow-glow, field
- * focus rings, !h-12 overrides) never generate — the main visual mismatch.
- */
 @source "../**/*.{ts,tsx}";
-@source "../../../rahino-ui-frontend/src/**/*.tsx";
-@source "../../../rahino-ui-frontend/.storybook/**/*.tsx";
 
-@theme {
-  --color-primary-50: var(--qipper-brand-50);
-  --color-primary-100: var(--qipper-brand-100);
-  --color-primary-200: var(--qipper-brand-200);
-  --color-primary-300: var(--qipper-brand-300);
-  --color-primary-400: var(--qipper-brand-400);
-  --color-primary-500: var(--qipper-brand-500);
-  --color-primary-600: var(--qipper-brand-600);
-  --color-primary-700: var(--qipper-brand-700);
-  --color-primary-800: var(--qipper-brand-800);
-  --color-primary-900: var(--qipper-brand-900);
-
-  --color-bg-body: var(--qipper-bg-body);
-  --color-bg-surface: var(--qipper-bg-surface);
-  --color-bg-muted: var(--qipper-bg-muted);
-  --color-bg-elevated: var(--qipper-bg-elevated);
-  --color-fg: var(--qipper-fg);
-  --color-fg-muted: var(--qipper-fg-muted);
-  --color-fg-subtle: var(--qipper-fg-subtle);
-  --color-fg-on-primary: var(--qipper-fg-on-primary, #ffffff);
-  --color-border: var(--qipper-border);
-  --color-border-subtle: var(--qipper-border-subtle);
-  --color-overlay: var(--qipper-overlay);
-
-  --color-slate-50: var(--qipper-slate-50);
-  --color-slate-100: var(--qipper-slate-100);
-  --color-slate-200: var(--qipper-slate-200);
-  --color-slate-300: var(--qipper-slate-300);
-  --color-slate-400: var(--qipper-slate-400);
-  --color-slate-500: var(--qipper-slate-500);
-  --color-slate-600: var(--qipper-slate-600);
-  --color-slate-700: var(--qipper-slate-700);
-  --color-slate-800: var(--qipper-slate-800);
-  --color-slate-900: var(--qipper-slate-900);
-  --color-slate-950: var(--qipper-slate-950);
-
-  --color-neutral-100: var(--qipper-neutral-100);
-  --color-neutral-200: var(--qipper-neutral-200);
-  --color-neutral-300: var(--qipper-neutral-300);
-  --color-neutral-400: var(--qipper-neutral-400);
-  --color-neutral-500: var(--qipper-neutral-500);
-  --color-neutral-600: var(--qipper-neutral-600);
-  --color-neutral-700: var(--qipper-neutral-700);
-  --color-neutral-800: var(--qipper-neutral-800);
-  --color-neutral-900: var(--qipper-neutral-900);
-
-  --color-error-50: var(--qipper-error-50);
-  --color-error-100: var(--qipper-error-100);
-  --color-error-200: var(--qipper-error-subtle, #ffaaaa);
-  --color-error-300: var(--qipper-error, #ff7f7f);
-  --color-error-400: var(--qipper-error, #ff5555);
-  --color-error-500: var(--qipper-error, #fe2a2a);
-  --color-error-600: var(--qipper-error, #cb2222);
-  --color-error-700: var(--qipper-error, #981919);
-  --color-error-800: var(--qipper-error, #661111);
-  --color-error-900: var(--qipper-error, #330808);
-
-  --color-success-50: var(--qipper-success-50);
-  --color-success-100: var(--qipper-success-100);
-  --color-success-200: var(--qipper-success-subtle, #b9e2a0);
-  --color-success-300: var(--qipper-success, #96d471);
-  --color-success-400: var(--qipper-success, #74c643);
-  --color-success-500: var(--qipper-success, #53b816);
-  --color-success-600: var(--qipper-success, #429312);
-  --color-success-700: var(--qipper-success, #326e0d);
-  --color-success-800: var(--qipper-success, #214a09);
-  --color-success-900: var(--qipper-success, #112504);
-
-  --color-warning-50: var(--qipper-warning-50);
-  --color-warning-100: var(--qipper-warning-100);
-  --color-warning-200: #fde68a;
-  --color-warning-300: #fcd34d;
-  --color-warning-400: #fbbf24;
-  --color-warning-500: #f59e0b;
-  --color-warning-600: #d97706;
-  --color-warning-700: #b45309;
-  --color-warning-800: #92400e;
-  --color-warning-900: #78350f;
+/* Tailwind utilities resolve through the current foundation. */
+@theme static {
+  --color-bg-body: var(--rds-color-surface-canvas);
+  --color-bg-surface: var(--rds-color-surface-base);
+  --color-bg-muted: var(--rds-color-surface-subtle);
+  --color-bg-elevated: var(--rds-color-surface-raised);
+  --color-fg: var(--rds-color-ink-primary);
+  --color-fg-muted: var(--rds-color-ink-secondary);
+  --color-fg-subtle: var(--rds-color-ink-tertiary);
+  --color-fg-on-primary: var(--rds-color-ink-on-brand);
+  --color-border-focus: var(--rds-color-focus-ring);
+  --color-border: var(--rds-color-edge-control);
+  --color-border-subtle: var(--rds-color-edge-subtle);
+  --color-overlay: var(--rds-color-scrim-modal);
+  --shadow-light: var(--rds-shadow-sm);
+  --shadow-heavy: var(--rds-shadow-md);
+  --shadow-glow: var(--rds-shadow-sm);
+  --color-success-50: var(--rds-color-status-success-bg);
+  --color-success-100: var(--rds-color-status-success-edge);
+  --color-success: var(--rds-color-status-success-fg);
+  --color-success-subtle: var(--rds-color-status-success-edge);
+  --color-warning-50: var(--rds-color-status-warning-bg);
+  --color-warning-100: var(--rds-color-status-warning-edge);
+  --color-warning: var(--rds-color-status-warning-fg);
+  --color-warning-subtle: var(--rds-color-status-warning-edge);
+  --color-error-50: var(--rds-color-status-error-bg);
+  --color-error-100: var(--rds-color-status-error-edge);
+  --color-error: var(--rds-color-status-error-fg);
+  --color-error-subtle: var(--rds-color-status-error-edge);
+  --color-primary-50: var(--ref-color-plum-50);
+  --color-primary-100: var(--ref-color-plum-100);
+  --color-primary-200: var(--ref-color-plum-300);
+  --color-primary-300: var(--ref-color-plum-375);
+  --color-primary-400: var(--ref-color-plum-725);
+  --color-primary-500: var(--ref-color-plum-775);
+  --color-primary-600: var(--ref-color-plum-900);
+  --color-primary-700: var(--ref-color-plum-850);
+  --color-primary-800: var(--ref-color-plum-900);
+  --color-primary-900: var(--ref-color-plum-925);
+  --color-slate-50: var(--ref-color-gray-warm-25);
+  --color-neutral-50: var(--ref-color-gray-warm-25);
+  --color-slate-100: var(--ref-color-gray-warm-100);
+  --color-neutral-100: var(--ref-color-gray-warm-100);
+  --color-slate-200: var(--ref-color-gray-warm-200);
+  --color-neutral-200: var(--ref-color-gray-warm-200);
+  --color-slate-300: var(--ref-color-gray-225);
+  --color-neutral-300: var(--ref-color-gray-225);
+  --color-slate-400: var(--ref-color-gray-warm-325);
+  --color-neutral-400: var(--ref-color-gray-warm-325);
+  --color-slate-500: var(--ref-color-gray-warm-575);
+  --color-neutral-500: var(--ref-color-gray-warm-575);
+  --color-slate-600: var(--ref-color-gray-warm-600);
+  --color-neutral-600: var(--ref-color-gray-warm-600);
+  --color-slate-700: var(--ref-color-gray-warm-625);
+  --color-neutral-700: var(--ref-color-gray-warm-625);
+  --color-slate-800: var(--ref-color-gray-850);
+  --color-neutral-800: var(--ref-color-gray-850);
+  --color-slate-900: var(--ref-color-gray-warm-875);
+  --color-neutral-900: var(--ref-color-gray-warm-875);
+  --color-slate-950: var(--ref-color-gray-950);
+  --color-neutral-950: var(--ref-color-gray-950);
+  --color-success-200: var(--rds-color-status-success-edge);
+  --color-success-300: var(--rds-color-status-success-fg);
+  --color-success-400: var(--rds-color-status-success-fg);
+  --color-success-500: var(--rds-color-status-success-fg);
+  --color-success-600: var(--rds-color-status-success-fg);
+  --color-success-700: var(--rds-color-status-success-fg);
+  --color-success-800: var(--rds-color-status-success-fg);
+  --color-success-900: var(--rds-color-status-success-fg);
+  --color-warning-200: var(--rds-color-status-warning-edge);
+  --color-warning-300: var(--rds-color-status-warning-fg);
+  --color-warning-400: var(--rds-color-status-warning-fg);
+  --color-warning-500: var(--rds-color-status-warning-fg);
+  --color-warning-600: var(--rds-color-status-warning-fg);
+  --color-warning-700: var(--rds-color-status-warning-fg);
+  --color-warning-800: var(--rds-color-status-warning-fg);
+  --color-warning-900: var(--rds-color-status-warning-fg);
+  --color-error-200: var(--rds-color-status-error-edge);
+  --color-error-300: var(--rds-color-status-error-fg);
+  --color-error-400: var(--rds-color-status-error-fg);
+  --color-error-500: var(--rds-color-status-error-fg);
+  --color-error-600: var(--rds-color-status-error-fg);
+  --color-error-700: var(--rds-color-status-error-fg);
+  --color-error-800: var(--rds-color-status-error-fg);
+  --color-error-900: var(--rds-color-status-error-fg);
+  --color-primary: var(--rds-color-brand-seed);
 
   --font-sans: var(--rds-font-family-fa);
 
@@ -158,15 +153,39 @@
   --spacing-page-x-md: 1.5rem;
   --spacing-page-x-lg: 2rem;
 
-  --radius-sm: 8px;
-  --radius-md: 16px;
+  --radius-sm: var(--rds-radius-8);
+  --radius-md: var(--rds-radius-16);
   --radius-lg: 20px;
 
-  --shadow-light: var(--qipper-shadow-light);
-  --shadow-heavy: var(--qipper-shadow-heavy);
-  --shadow-glow: var(--qipper-shadow-glow);
-
   --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root.dark {
+  --color-primary-50: var(--rds-color-brand-bg-default);
+  --color-primary-100: var(--rds-color-brand-bg-hover);
+  --color-primary-600: var(--rds-color-brand-fg);
+  --color-slate-50: var(--ref-color-gray-950);
+  --color-neutral-50: var(--ref-color-gray-950);
+  --color-slate-100: var(--ref-color-gray-925);
+  --color-neutral-100: var(--ref-color-gray-925);
+  --color-slate-200: var(--ref-color-gray-900);
+  --color-neutral-200: var(--ref-color-gray-900);
+  --color-slate-300: var(--ref-color-gray-850);
+  --color-neutral-300: var(--ref-color-gray-850);
+  --color-slate-400: var(--ref-color-gray-600);
+  --color-neutral-400: var(--ref-color-gray-600);
+  --color-slate-500: var(--ref-color-gray-325);
+  --color-neutral-500: var(--ref-color-gray-325);
+  --color-slate-600: var(--ref-color-gray-275);
+  --color-neutral-600: var(--ref-color-gray-275);
+  --color-slate-700: var(--ref-color-gray-225);
+  --color-neutral-700: var(--ref-color-gray-225);
+  --color-slate-800: var(--ref-color-gray-50);
+  --color-neutral-800: var(--ref-color-gray-50);
+  --color-slate-900: var(--ref-color-gray-50);
+  --color-neutral-900: var(--ref-color-gray-50);
+  --color-slate-950: var(--ref-color-white);
+  --color-neutral-950: var(--ref-color-white);
 }
 
 body {
@@ -208,47 +227,6 @@ body {
   height: 0;
 }
 
-.qipper-pdp,
-.qipper-pdp-popover,
-.qipper-datepicker,
-.rahino-pdp,
-.rahino-pdp-popover,
-.rahino-datepicker {
-  --dvx-pdp-bg: var(--qipper-bg-surface);
-  --dvx-pdp-fg: var(--qipper-fg);
-  --dvx-pdp-muted: var(--qipper-fg-subtle);
-  --dvx-pdp-border: var(--qipper-border);
-  --dvx-pdp-shadow: var(--qipper-shadow-heavy);
-  --dvx-pdp-accent: var(--qipper-brand-500);
-  --dvx-pdp-accentFg: #ffffff;
-  --dvx-pdp-ring: color-mix(in srgb, var(--qipper-brand-500) 22%, transparent);
-  --dvx-pdp-dayHover: color-mix(in srgb, var(--qipper-brand-500) 8%, transparent);
-  font-family: var(--font-sans) !important;
-}
-
-.qipper-pdp *,
-.qipper-pdp-popover *,
-.qipper-datepicker *,
-.rahino-pdp *,
-.rahino-pdp-popover *,
-.rahino-datepicker * {
-  font-family: var(--font-sans) !important;
-}
-
-.qipper-datepicker .dvx-pdp,
-.qipper-datepicker .dvx-pdp__control,
-.rahino-datepicker .dvx-pdp,
-.rahino-datepicker .dvx-pdp__control {
-  width: 100%;
-  display: block;
-}
-
-.qipper-datepicker .dvx-pdp__input,
-.rahino-datepicker .dvx-pdp__input {
-  width: 100%;
-  box-sizing: border-box;
-}
-
 button,
 input,
 select,
@@ -283,66 +261,6 @@ td {
   font-weight: var(--rds-font-weight-control);
 }
 
-.dark .bg-white {
-  background-color: var(--qipper-bg-surface) !important;
-}
-.dark .hover\:bg-white:hover {
-  background-color: var(--qipper-bg-surface) !important;
-}
-.dark .bg-white\/95 {
-  background-color: color-mix(in srgb, var(--qipper-bg-surface) 95%, transparent) !important;
-}
-.dark .bg-white\/90 {
-  background-color: color-mix(in srgb, var(--qipper-bg-surface) 90%, transparent) !important;
-}
-.dark .bg-white\/80 {
-  background-color: color-mix(in srgb, var(--qipper-bg-surface) 80%, transparent) !important;
-}
-.dark .bg-white\/70 {
-  background-color: color-mix(in srgb, var(--qipper-bg-surface) 70%, transparent) !important;
-}
-.dark .bg-white\/60 {
-  background-color: color-mix(in srgb, var(--qipper-bg-surface) 60%, transparent) !important;
-}
-.dark .bg-white\/50 {
-  background-color: color-mix(in srgb, var(--qipper-bg-surface) 50%, transparent) !important;
-}
-.dark .bg-white\/40 {
-  background-color: color-mix(in srgb, var(--qipper-bg-surface) 40%, transparent) !important;
-}
-.dark .bg-white\/30 {
-  background-color: color-mix(in srgb, var(--qipper-bg-surface) 30%, transparent) !important;
-}
-.dark .bg-white\/20 {
-  background-color: color-mix(in srgb, var(--qipper-bg-surface) 20%, transparent) !important;
-}
-.dark .bg-white\/10 {
-  background-color: color-mix(in srgb, var(--qipper-bg-surface) 10%, transparent) !important;
-}
-.dark .bg-white\/5 {
-  background-color: color-mix(in srgb, var(--qipper-bg-surface) 5%, transparent) !important;
-}
-.dark .bg-\[\#f8fafc\],
-.dark .bg-\[\#f8f9fc\],
-.dark .bg-\[\#f3f5fa\],
-.dark .bg-\[\#eef1f6\],
-.dark .bg-\[\#e8ecf3\],
-.dark .bg-\[\#F8FAFC\],
-.dark .bg-\[\#F8F9FC\] {
-  background-color: var(--qipper-bg-body) !important;
-}
-.dark .bg-\[\#ffffff\],
-.dark .bg-\[\#fff\],
-.dark .bg-\[\#FFFFFF\] {
-  background-color: var(--qipper-bg-surface) !important;
-}
-.dark .bg-white\/95.backdrop-blur-xl,
-.dark .bg-white\/90.backdrop-blur-xl,
-.dark .backdrop-blur-xl.bg-white\/95,
-.dark .backdrop-blur-xl.bg-white\/90 {
-  background-color: color-mix(in srgb, var(--qipper-bg-elevated) 88%, transparent) !important;
-}
-
 .rahino-ui {
   font-family: var(--rds-font-family-fa);
   font-synthesis: none;
@@ -354,8 +272,3 @@ td {
 .rahino-ui *::after {
   box-sizing: border-box;
 }
-
-/* Floating date-picker contents use the opaque raised surface, matching their popup container. */
-.qipper-pdp-popover, .rahino-pdp-popover { --dvx-pdp-bg: var(--rds-color-surface-raised); }
-
-@source "../components/charts-v2";

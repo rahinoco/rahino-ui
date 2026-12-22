@@ -1,6 +1,6 @@
 # Scrollbar usage
 
-Import `@rahinoco/rahino-ui/styles.css` and put `rds-scroll` on the element that scrolls. Its size must be constrained by the surrounding layout. The class uses native `overflow: auto` on both axes. Set `data-scroll-axis="y"` for a vertical list or panel and `data-scroll-axis="x"` for a horizontal strip. For example, an activity panel can set its maximum height through its layout and expose a named region for keyboard scrolling.
+Import `@rahinoco/ui/styles.css` and put `rds-scroll` on the element that scrolls. Its size must be constrained by the surrounding layout. The class uses native `overflow: auto` on both axes. Set `data-scroll-axis="y"` for a vertical list or panel and `data-scroll-axis="x"` for a horizontal strip. For example, an activity panel can set its maximum height through its layout and expose a named region for keyboard scrolling.
 
 ```tsx
 <section

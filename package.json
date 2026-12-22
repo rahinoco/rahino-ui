@@ -1,5 +1,6 @@
 {
-  "name": "@rahinoco/rahino-ui",
+  "name": "@rahinoco/ui",
+  "private": false,
   "version": "0.1.0",
   "description": "Rahino Design System (RDS) for React, with shared components, design tokens, themes and Persian RTL support.",
   "homepage": "https://design.rahino.co",
@@ -17,6 +18,10 @@
   ],
   "type": "module",
   "license": "UNLICENSED",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "sideEffects": [
     "**/*.css"
   ],
@@ -29,19 +34,31 @@
       "import": "./dist/index.js"
     },
     "./styles.css": "./dist/styles.css",
+    "./button": {
+      "types": "./dist/types/components/Button/index.d.ts",
+      "import": "./dist/button.js"
+    },
+    "./input": {
+      "types": "./dist/types/components/Input/index.d.ts",
+      "import": "./dist/input.js"
+    },
+    "./select": {
+      "types": "./dist/types/components/Select/index.d.ts",
+      "import": "./dist/select.js"
+    },
     "./sidebar": {
-      "types": "./dist/types/components/Sidebar.d.ts",
+      "types": "./dist/types/components/Sidebar/index.d.ts",
       "import": "./dist/sidebar.js"
     },
     "./sidebar.css": "./dist/sidebar.css",
     "./fonts.css": "./dist/fonts.css",
-    "./inventory": {
-      "types": "./dist/types/inventory/catalog.d.ts",
-      "import": "./dist/inventory.js"
+    "./docs": {
+      "types": "./dist/types/documentation/index.d.ts",
+      "import": "./dist/docs.js"
     },
-    "./qippo": {
-      "types": "./dist/types/qippo/catalog.d.ts",
-      "import": "./dist/qippo.js"
+    "./inventory": {
+      "types": "./dist/types/registry/catalog.d.ts",
+      "import": "./dist/inventory.js"
     },
     "./foundations": {
       "types": "./dist/types/foundations/index.d.ts",
@@ -51,9 +68,193 @@
       "types": "./dist/types/foundations/canonical/master-tokens/generated/color-resolver.d.mts",
       "import": "./dist/color-resolver.js"
     },
-    "./charts-v2": {
-      "types": "./dist/types/components/charts-v2/index.d.ts",
+    "./charts": {
+      "types": "./dist/types/charts/index.d.ts",
       "import": "./dist/charts-v2.js"
+    },
+    "./charts-v2": {
+      "types": "./dist/types/charts/index.d.ts",
+      "import": "./dist/charts-v2.js"
+    },
+    "./accordion": {
+      "types": "./dist/types/components/Accordion/index.d.ts",
+      "import": "./dist/accordion.js"
+    },
+    "./action-menu": {
+      "types": "./dist/types/components/ActionMenu/index.d.ts",
+      "import": "./dist/action-menu.js"
+    },
+    "./animated-chevron": {
+      "types": "./dist/types/components/AnimatedChevron/index.d.ts",
+      "import": "./dist/animated-chevron.js"
+    },
+    "./avatar": {
+      "types": "./dist/types/components/Avatar/index.d.ts",
+      "import": "./dist/avatar.js"
+    },
+    "./badge": {
+      "types": "./dist/types/components/Badge/index.d.ts",
+      "import": "./dist/badge.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/types/components/Breadcrumb/index.d.ts",
+      "import": "./dist/breadcrumb.js"
+    },
+    "./button-group": {
+      "types": "./dist/types/components/ButtonGroup/index.d.ts",
+      "import": "./dist/button-group.js"
+    },
+    "./calendar": {
+      "types": "./dist/types/components/Calendar/index.d.ts",
+      "import": "./dist/calendar.js"
+    },
+    "./card": {
+      "types": "./dist/types/components/Card/index.d.ts",
+      "import": "./dist/card.js"
+    },
+    "./cascader": {
+      "types": "./dist/types/components/Cascader/index.d.ts",
+      "import": "./dist/cascader.js"
+    },
+    "./chart": {
+      "types": "./dist/types/components/Chart/index.d.ts",
+      "import": "./dist/chart.js"
+    },
+    "./checkbox": {
+      "types": "./dist/types/components/Checkbox/index.d.ts",
+      "import": "./dist/checkbox.js"
+    },
+    "./confirmation-modal": {
+      "types": "./dist/types/components/ConfirmationModal/index.d.ts",
+      "import": "./dist/confirmation-modal.js"
+    },
+    "./data-table": {
+      "types": "./dist/types/components/DataTable/index.d.ts",
+      "import": "./dist/data-table.js"
+    },
+    "./date-field": {
+      "types": "./dist/types/components/DateField/index.d.ts",
+      "import": "./dist/date-field.js"
+    },
+    "./date-picker": {
+      "types": "./dist/types/components/DatePicker/index.d.ts",
+      "import": "./dist/date-picker.js"
+    },
+    "./file-upload": {
+      "types": "./dist/types/components/FileUpload/index.d.ts",
+      "import": "./dist/file-upload.js"
+    },
+    "./filter-card": {
+      "types": "./dist/types/components/FilterCard/index.d.ts",
+      "import": "./dist/filter-card.js"
+    },
+    "./floating-action-bar": {
+      "types": "./dist/types/components/FloatingActionBar/index.d.ts",
+      "import": "./dist/floating-action-bar.js"
+    },
+    "./icon-button": {
+      "types": "./dist/types/components/IconButton/index.d.ts",
+      "import": "./dist/icon-button.js"
+    },
+    "./metric-card": {
+      "types": "./dist/types/components/MetricCard/index.d.ts",
+      "import": "./dist/metric-card.js"
+    },
+    "./modal": {
+      "types": "./dist/types/components/Modal/index.d.ts",
+      "import": "./dist/modal.js"
+    },
+    "./number-input": {
+      "types": "./dist/types/components/NumberInput/index.d.ts",
+      "import": "./dist/number-input.js"
+    },
+    "./otp-input": {
+      "types": "./dist/types/components/OtpInput/index.d.ts",
+      "import": "./dist/otp-input.js"
+    },
+    "./pill": {
+      "types": "./dist/types/components/Pill/index.d.ts",
+      "import": "./dist/pill.js"
+    },
+    "./progress": {
+      "types": "./dist/types/components/Progress/index.d.ts",
+      "import": "./dist/progress.js"
+    },
+    "./progress-state": {
+      "types": "./dist/types/components/ProgressState/index.d.ts",
+      "import": "./dist/progress-state.js"
+    },
+    "./progress-stepper": {
+      "types": "./dist/types/components/ProgressStepper/index.d.ts",
+      "import": "./dist/progress-stepper.js"
+    },
+    "./radio": {
+      "types": "./dist/types/components/Radio/index.d.ts",
+      "import": "./dist/radio.js"
+    },
+    "./scrollbar": {
+      "types": "./dist/types/components/Scrollbar/index.d.ts",
+      "import": "./dist/scrollbar.js"
+    },
+    "./search": {
+      "types": "./dist/types/components/Search/index.d.ts",
+      "import": "./dist/search.js"
+    },
+    "./segmented-control": {
+      "types": "./dist/types/components/SegmentedControl/index.d.ts",
+      "import": "./dist/segmented-control.js"
+    },
+    "./slider": {
+      "types": "./dist/types/components/Slider/index.d.ts",
+      "import": "./dist/slider.js"
+    },
+    "./special-delete-button": {
+      "types": "./dist/types/components/SpecialDeleteButton/index.d.ts",
+      "import": "./dist/special-delete-button.js"
+    },
+    "./sub-table": {
+      "types": "./dist/types/components/SubTable/index.d.ts",
+      "import": "./dist/sub-table.js"
+    },
+    "./textarea": {
+      "types": "./dist/types/components/Textarea/index.d.ts",
+      "import": "./dist/textarea.js"
+    },
+    "./time-field": {
+      "types": "./dist/types/components/TimeField/index.d.ts",
+      "import": "./dist/time-field.js"
+    },
+    "./time-picker": {
+      "types": "./dist/types/components/TimePicker/index.d.ts",
+      "import": "./dist/time-picker.js"
+    },
+    "./toast": {
+      "types": "./dist/types/components/Toast/index.d.ts",
+      "import": "./dist/toast.js"
+    },
+    "./toast-viewport": {
+      "types": "./dist/types/components/ToastViewport/index.d.ts",
+      "import": "./dist/toast-viewport.js"
+    },
+    "./toggle": {
+      "types": "./dist/types/components/Toggle/index.d.ts",
+      "import": "./dist/toggle.js"
+    },
+    "./toggle-button": {
+      "types": "./dist/types/components/ToggleButton/index.d.ts",
+      "import": "./dist/toggle-button.js"
+    },
+    "./tooltip": {
+      "types": "./dist/types/components/Tooltip/index.d.ts",
+      "import": "./dist/tooltip.js"
+    },
+    "./vertical-stepper": {
+      "types": "./dist/types/components/VerticalStepper/index.d.ts",
+      "import": "./dist/vertical-stepper.js"
+    },
+    "./wheel-picker": {
+      "types": "./dist/types/components/WheelPicker/index.d.ts",
+      "import": "./dist/wheel-picker.js"
     }
   },
   "files": [
@@ -76,8 +277,11 @@
     "test:calendar": "node scripts/calendar-behavior.mjs && node scripts/check-calendar-browser.mjs",
     "test:date-time": "node scripts/check-date-time-browser.mjs",
     "prepack": "npm run build",
+    "test:registry": "node tests/registry.mjs",
+    "test:api": "node scripts/audit/public-api.mjs",
     "test:package": "node scripts/check-package.mjs",
     "test:button": "node scripts/check-button-browser.mjs",
+    "test:controls": "node scripts/check-controls-browser.mjs",
     "test:input": "node scripts/check-input-browser.mjs",
     "test:foundation-audit": "node scripts/check-foundation-audit-browser.mjs"
   },

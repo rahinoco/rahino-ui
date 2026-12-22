@@ -4,7 +4,7 @@ import { List, LayoutGrid, Columns3, Calendar } from 'lucide-react';
 import { SegmentedControl, type SegmentedControlProps } from '../src/components/SegmentedControl';
 import '../src/styles/rds-foundations.css';
 import '../src/styles/fonts.css';
-import '../src/components/segmented-control.css';
+import '../src/components/SegmentedControl/SegmentedControl.css';
 
 const options = [{ value: 'a', label: 'فهرست', icon: List }, { value: 'b', label: 'شبکه', icon: LayoutGrid, disabled: true }, { value: 'c', label: 'تابلو', icon: Columns3 }, { value: 'd', label: 'تقویم', icon: Calendar }];
 type Config = { theme: 'light' | 'dark'; contrast: 'standard' | 'more'; dir: 'rtl' | 'ltr'; appearance: NonNullable<SegmentedControlProps['appearance']>; tone: NonNullable<SegmentedControlProps['tone']>; size: 'sm' | 'md' | 'lg'; icons: boolean; disabled: boolean; selectedDisabled: boolean; removed: boolean; fullWidth: boolean; manual: boolean; long: boolean; allDisabled: boolean; invalid: boolean };

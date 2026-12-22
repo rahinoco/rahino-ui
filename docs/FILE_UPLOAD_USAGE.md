@@ -13,7 +13,7 @@ Use the shared File Upload for selecting, validating, and tracking files. Its pr
 | `FileUploadModal` | Collect attachments in a dialog. Use manual mode to place Start Uploads in the footer. The shared Modal handles overflow, focus, and viewport constraints. |
 
 ```tsx
-import { FileUpload, useFileUpload, type FileUploadHandler } from '@rahinoco/rahino-ui';
+import { FileUpload, useFileUpload, type FileUploadHandler } from '@rahinoco/ui';
 
 function Attachments({ sendFile }: { sendFile: FileUploadHandler }) {
   const controller = useFileUpload({

@@ -36,7 +36,7 @@ Reference patterns [W3C disclosure navigation](https://www.w3.org/WAI/ARIA/apg/p
 - Provide stable, unique IDs across the rail, including children. Set `currentId` from the router. Leave it unset for routes with no corresponding item.
 - Provide a localized `label`, `collapseLabel`, `expandLabel`, and `resizeLabel`. The resize edge label defaults to Persian. Set `dir` when the sidebar needs a different direction from its shell.
 - Use plain `href` values for navigable destinations. With a client router, use `onNavigate` to intercept ordinary internal activations and leave modified clicks, context menus, and new-tab navigation to the browser.
-- Import from `@rahinoco/rahino-ui` with the full Rahino stylesheet or use `@rahinoco/rahino-ui/sidebar` with `@rahinoco/rahino-ui/sidebar.css` in a host that already loads the RDS foundation. The component-only stylesheet includes the shared Button recipe for the header, submenu controls, and footer. Qipper keeps its canonical token sheet and theme provider.
+- Import from `@rahinoco/ui` with the full Rahino stylesheet or use `@rahinoco/ui/sidebar` with `@rahinoco/ui/sidebar.css` in a host that already loads the RDS foundation. The component-only stylesheet includes the shared Button recipe for the header, submenu controls, and footer. Qipper keeps its canonical token sheet and theme provider.
 - The Qipper review patch uses the sibling `rahino-ui` checkout to resolve the candidate. A deployment needs access to the approved package revision or an equivalent pinned artifact.
 
 ## Foundation mapping

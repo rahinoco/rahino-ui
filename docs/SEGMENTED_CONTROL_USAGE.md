@@ -1,6 +1,6 @@
 # Segmented control — design and review contract
 
-**Review candidate.** All tones and states are pending approval for product use. Owner choices recorded 2026-11-04 cover view switching, mutually exclusive filters, RadioGroup for form values, text and icon-with-text options, and neutral and branded selection treatments.
+**Review candidate.** All tones and states are pending approval for product use. Owner choices recorded 2026-11-04 cover view switching, mutually exclusive filters, Radio for form values, text and icon-with-text options, and neutral and branded selection treatments.
 
 Spacing/focus revision, 2026-11-04: the track inset and inter-segment gap increased to 4px. Segment inline padding changed to 6/8/12px and block padding to 0/2/4px for sm/md/lg. The independent 2px focus outline has zero offset and follows the native 8px segment edge. The 12px track corner and 4px inset give consistent nested geometry. In forced colors, use ButtonText for the outside focus outline against Canvas.
 
@@ -26,7 +26,7 @@ Use `appearance="ghost"` with `tone="inverse"` or `tone="brand"` when the select
 
 Brand Ghost defaults to primary-colored badges. The selected badge uses white text on a solid brand fill, and the unselected badge uses the subtle brand palette. Set a badge color to use a specific status or neutral treatment.
 
-Use 2–5 related options. Use RadioGroup or Select for saved form values, Button for actions, and Checkbox or a multi-select for multiple simultaneous filters. Announce loading, errors, and async results outside the control.
+Use 2–5 related options. Use Radio or Select for saved form values, Button for actions, and Checkbox or a multi-select for multiple simultaneous filters. Announce loading, errors, and async results outside the control.
 
 Each group can mix text, icon, icon and text, text and badge, icon and badge, or all three. Badge defaults to `xs`. Neutral and brand use `subtle` for unselected badges and `solid` for the selection. Inverse uses `solid` for unselected badges and `subtle` on the sliding selection, so neutral badges are dark at rest and light when selected in light mode, with the reverse in dark mode. Disabled badges default to `subtle`. The configured Badge color is preserved. Pass `badge.appearance` to keep a fixed treatment. Keep inline badge contents non-interactive.
 
@@ -51,7 +51,7 @@ Each group can mix text, icon, icon and text, text and badge, icon and badge, or
 | Label gap / icon-text gap | `rds.space.85` (6px) |
 | Touch | Segments use the existing `size.touch.min` (40px), giving a minimum 48px outer track with both insets. |
 
-The 2026-11-06 size decision applies to the outer track. The grid stretches the segment to fill the space inside its 4px insets and allows the track to grow under text zoom. The small track uses `ref.size.32`, the medium track uses the 40px touch size, and the large track uses the existing 48px recipe value. The [reusable control-height foundation proposal](COMPONENT_FOUNDATION_AUDIT_2026-11-04.md) should cover the 32/40/48px outer heights if adopted.
+The 2026-11-06 size decision applies to the outer track. The grid stretches the segment to fill the space inside its 4px insets and allows the track to grow under text zoom. The small track uses `ref.size.32`, the medium track uses the 40px touch size, and the large track uses the existing 48px recipe value. The [reusable control-height foundation proposal](foundation/COMPONENT_FOUNDATION_AUDIT_2026-11-04.md) should cover the 32/40/48px outer heights if adopted.
 
 Small segment text uses the existing unitless `ref.font.line-height.1-7` so the 14px label fits within 24px and scales with text zoom. The visible group label and larger segments keep the standard UI line height. If other compact controls need this treatment, consider a shared line-height role for compact, single-line labels.
 

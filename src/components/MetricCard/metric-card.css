@@ -114,7 +114,7 @@
 .rds-metric-card:has(.rds-metric-card__action:focus-visible) {
   outline: var(--rds-focus-outline);
   box-shadow: var(--rds-focus-shadow);
-  outline-offset: var(--rds-space-50);
+  outline-offset: var(--rds-focus-offset);
 }
 
 .rds-metric-card__header {

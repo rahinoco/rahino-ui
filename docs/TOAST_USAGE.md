@@ -18,7 +18,7 @@ For product notifications, mount one `<ToastViewport placement="screen" toasts={
 For concurrent notifications, render one `ToastViewport` at the bottom edge of the existing toast container. Supply the active notifications in insertion order with a unique, stable `id` per notification. Remove an entry in `onDismiss` or when dismissing it programmatically. Keep the viewport mounted so removed entries can finish their exit. The viewport displays the newest three by default. Older notifications keep counting down and can move into view when a visible one closes. Hover and keyboard focus expand the stack and pause every countdown. When both leave the stack, the countdowns resume from their remaining time. Swipe a toast sideways or downward to dismiss it.
 
 ```tsx
-import { ToastViewport } from '@rahinoco/rahino-ui';
+import { ToastViewport } from '@rahinoco/ui';
 
 <ToastViewport
   aria-label="Notifications"
@@ -36,7 +36,7 @@ Set `description` when the main message needs a short explanation or next step. 
 Supply one optional action when the user can do something directly related to the message. Use `action={{ href: '/list', label: 'View list' }}` for navigation. It renders a small ghost Button as a native link beneath the toast text. For an in-place action, provide `icon`, `label`, and `onPress`. The caller can dismiss or update the toast when the in-place action runs.
 
 ```tsx
-import { Toast } from '@rahinoco/rahino-ui';
+import { Toast } from '@rahinoco/ui';
 import { RotateCw } from 'lucide-react';
 
 <Toast

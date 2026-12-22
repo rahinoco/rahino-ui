@@ -3,9 +3,9 @@ import { useState } from 'react';
 import { Calendar, type CalendarDateRange } from '../src/components/Calendar';
 import '../src/styles/rds-foundations.css';
 import '../src/styles/fonts.css';
-import '../src/components/button.css';
-import '../src/components/select.css';
-import '../src/components/calendar.css';
+import '../src/components/Button/Button.css';
+import '../src/components/Select/Select.css';
+import '../src/components/Calendar/Calendar.css';
 
 const ANCHOR = new Date(2026, 11, 16, 12); // ۲۵ آذر ۱۴۰۵ / 2026-12-16
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12);

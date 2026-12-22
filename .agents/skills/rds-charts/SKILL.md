@@ -5,7 +5,7 @@ description: Add or review Rahino Charts v2 React compositions, chart palettes, 
 
 Read [Rahino development rules](../../../../AI_DEVELOPMENT_RULES.md) and [Charts v2](../../../docs/CHARTS_V2.md). Use the installed [bklit-ui](../bklit-ui/SKILL.md) skill for API and registry work. Load [bklit-ui-design](../bklit-ui-design/SKILL.md) or [bklit-ui-vocabulary](../bklit-ui-vocabulary/SKILL.md) only for the corresponding task. Use [bklit-ui-migrate](../bklit-ui-migrate/SKILL.md) for an explicitly scoped migration.
 
-- Import roots and marks from `@rahinoco/rahino-ui/charts-v2` and load `@rahinoco/rahino-ui/styles.css`. Compose marks, axes, and tooltips as direct children so Bklit can discover the series.
+- Import roots and marks from `@rahinoco/ui/charts-v2` and load `@rahinoco/ui/styles.css`. Compose marks, axes, and tooltips as direct children so Bklit can discover the series.
 - Keep installed roots in `components/`, editable marks and internals in `primitives/`, and shared card composition in `blocks/`, under `src/components/charts-v2/`. Follow the existing frontend chart recipes for actual compositions and controls.
 - Map styling through `charts.css` and `palettes.ts`. Preserve theme inheritance and use stable series colors. Record missing foundation roles before styling new effects.
 - Register a semantic or categorical series paint once. Use `colorKey` for datum overrides and `resolveSeriesColor` for data indicators, markers, and legend swatches. Tooltip content can use its `seriesColor(dataKey)` callback. Key custom rows by `dataKey` so ordering and missing values cannot swap indicator colors.

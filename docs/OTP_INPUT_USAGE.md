@@ -3,7 +3,7 @@
 Use `OtpInput` for fixed-length numeric codes in phone verification, two-factor authentication, and account recovery. The default is six digits. Set `length` to match the code issued by the service.
 
 ```tsx
-import { OtpInput } from '@rahinoco/rahino-ui';
+import { OtpInput } from '@rahinoco/ui';
 
 <OtpInput
   label="Verification code"

@@ -6,12 +6,12 @@ import { WheelPicker, DateWheelPicker, TimeWheelPicker } from '../src/components
 import Input from '../src/components/Input';
 import { dateFromParts, dateParts, daysInMonth, normalizeDigits, type TimeValue } from '../src/utils/dateTime';
 import '../src/styles/rds-foundations.css';
-import '../src/components/field-surface.css';
-import '../src/components/input.css';
-import '../src/components/button.css';
-import '../src/components/calendar.css';
-import '../src/components/scrollbar.css';
-import '../src/components/date-time-field.css';
+import '../src/primitives/field-surface.css';
+import '../src/components/Input/Input.css';
+import '../src/components/Button/Button.css';
+import '../src/components/Calendar/Calendar.css';
+import '../src/components/Scrollbar/scrollbar.css';
+import '../src/components/DateField/date-time-field.css';
 
 const data = Array.from({length: 10}, (_, i) => ({ value: String(i), label: String(i) }));
 const date = new Date(2026, 11, 17, 12);

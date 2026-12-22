@@ -17,12 +17,16 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm install
+      - run: npm ci
       - run: npm run tokens:check-generated
       - run: npm run test:foundations
       - run: npm run test:color-resolver
       - run: npm run typecheck
       - run: npm run build
+      - run: node scripts/check-button-group-layout.mjs
+      - run: node scripts/button-behavior.mjs
+      - run: npm run test:registry
+      - run: npm run test:api
       - run: npm run test:package
 
   dispatch-docs:

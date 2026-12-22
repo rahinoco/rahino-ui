@@ -1,7 +1,7 @@
 import { useRef, type ReactNode } from 'react';
 import { SPACING } from '../../foundations/metrics';
 import { useScrollbarHover } from '../../hooks/useScrollbarHover';
-import { floatingViewport } from '../floatingPopover';
+import { floatingViewport } from '../FloatingPopover/floatingPopover';
 
 export const rowSize = parseFloat(SPACING[600]);
 export const columnSize = 'calc(6 * var(--rds-space-600))';

@@ -4,7 +4,7 @@ Status is proposed for design review. The frontend showcase is available at `/co
 
 ## Reference patterns
 
-- The internal Qippo Avatar snapshot uses six circular footprints and offers photo, initials, and icon treatments. Qipper records a product-level `PersianAvatar` in the dashboard. Rahino keeps Qippo’s footprints and binds the recipe to shared Rahino typography, spacing, and colors. [Qippo Avatar](../src/qippo/Avatar.tsx) · [Qippo recipe](../src/qippo/qippo.css) · [Qipper inventory](../src/inventory/catalog.ts)
+- The internal Qippo Avatar snapshot uses six circular footprints and offers photo, initials, and icon treatments. Qipper records a product-level `PersianAvatar` in the dashboard. Rahino keeps Qippo’s footprints and binds the recipe to shared Rahino typography, spacing, and colors. [Component inventory](../src/registry/catalog.ts)
 - Fluent uses circular individual avatars and compact overlapping groups with an exact hidden count. Its base avatars are static. [Fluent Avatar](https://fluent2.microsoft.design/components/web/react/core/avatar/usage) · [Fluent Avatar Group](https://fluent2.microsoft.design/components/web/react/core/avatargroup/usage)
 - Atlassian documents a `+N` summary and recommends a descriptive list label and an accessible name for each identity. [Atlassian Avatar Group](https://atlassian.design/components/avatar-group/usage)
 

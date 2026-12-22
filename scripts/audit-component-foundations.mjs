@@ -9,10 +9,10 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const workspace = path.dirname(root);
 const read = file => fs.readFileSync(path.join(workspace, file), 'utf8');
 const cssFiles = [
-  ...['button', 'checkbox', 'input', 'select', 'segmented-control', 'data-state', 'DataTable/data-table'].map(name => `rahino-ui/src/components/${name}.css`),
+  ...['Button/Button', 'Checkbox/Checkbox', 'Input/Input', 'Select/Select', 'SegmentedControl/SegmentedControl', 'DataFeedback/data-state', 'DataTable/data-table'].map(name => `rahino-ui/src/components/${name}.css`),
   ...['input-page', 'select-page', 'segmented-control-page', 'data-table-page'].map(name => `rahino-ui-frontend/src/site/components/${name}.css`),
 ];
-const tsFiles = ['Button', 'IconButton', 'ToggleButton', 'buttonShared', 'Checkbox', 'Input', 'Select', 'SegmentedControl', 'DataState', 'Modal', 'ConfirmationModal', 'Card', 'DataTable/DataTable', 'DataTable/DataTableMobileCard', 'DataTable/DataTablePagination', 'DataTable/cells/PrimarySecondaryCell', 'DataTable/cells/TypeBadgeCell', 'DataTable/cells/MoneyCell', 'DataTable/cells/MonoIdCell', 'DataTable/cells/RowActionCell'].map(name => `rahino-ui/src/components/${name}.tsx`);
+const tsFiles = ['Button/Button', 'IconButton/IconButton', 'ToggleButton/ToggleButton', 'Button/buttonShared', 'Checkbox/Checkbox', 'Input/Input', 'Select/Select', 'SegmentedControl/SegmentedControl', 'DataFeedback/DataFeedback', 'Modal/Modal', 'ConfirmationModal/ConfirmationModal', 'Card/Card', 'DataTable/DataTable', 'DataTable/DataTableMobileCard', 'DataTable/DataTablePagination', 'DataTable/cells/PrimarySecondaryCell', 'DataTable/cells/TypeBadgeCell', 'DataTable/cells/MoneyCell', 'DataTable/cells/MonoIdCell', 'DataTable/cells/RowActionCell'].map(name => `rahino-ui/src/components/${name}.tsx`);
 const master = 'rahino-ui/src/foundations/canonical/master-tokens';
 const canonical = new Map();
 for (const set of ['shared', 'light', 'dark']) for (const [name, token] of flatten(JSON.parse(read(`${master}/${set}.tokens.json`)))) canonical.set('--' + name.replaceAll('.', '-'), { path: name, type: token.$type });
