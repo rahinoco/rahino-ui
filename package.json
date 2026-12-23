@@ -1,7 +1,7 @@
 {
   "name": "@rahinoco/ui",
   "private": false,
-  "version": "0.1.0",
+  "version": "0.2.0-beta.1",
   "description": "Rahino Design System (RDS) for React, with shared components, design tokens, themes and Persian RTL support.",
   "homepage": "https://design.rahino.co",
   "repository": {
