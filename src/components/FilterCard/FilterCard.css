@@ -1,3 +1,13 @@
+.rds-filter-card__cue[popover] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-inline-size: min(24rem, 100vi - 2 * var(--rds-space-100));
+  pointer-events: none;
+}
 .rds-filter-card-group {
   display: grid;
   grid-auto-flow: column;

@@ -33,6 +33,8 @@ export interface DataTableColumn<T> {
   minWidth?: number;
   maxWidth?: number;
   width?: number;
+  /** Priority mode keeps higher values longer. Omitted or 'always' means essential. */
+  priority?: number | 'always';
   hideBelow?: DataTableBreakpoint;
   /** @deprecated Table entries use right alignment. */
   align?: 'start' | 'center' | 'end';
@@ -98,6 +100,7 @@ export interface DataTableProps<T extends object> {
   data: T[];
   columns: DataTableColumn<T>[];
   rowKey: (row: T) => string | number;
+  responsiveMode?: 'breakpoints' | 'priority';
   variant?: DataTableVariant;
   /** `toolbar-card` adds heading padding and leaves the heading and frame unfilled. */
   surface?: 'frame' | 'toolbar-card';

@@ -66,6 +66,9 @@ function OpenModal({
   const closeRef = useRef<HTMLButtonElement>(null);
   const pointerStartedOnBackdrop = useRef(false);
   const focusOptions = useRef({ initialFocusRef, returnFocusRef });
+  useLayoutEffect(() => {
+    focusOptions.current = { initialFocusRef, returnFocusRef };
+  }, [initialFocusRef, returnFocusRef]);
   const titleId = useId();
   const descriptionId = useId();
 
@@ -97,10 +100,13 @@ function OpenModal({
       viewport?.removeEventListener('resize', fitViewport);
       viewport?.removeEventListener('scroll', fitViewport);
       dialog.close();
-      requestAnimationFrame(() => {
-        if (dialog.open || document.activeElement !== document.body) return;
-        focus.returnFocusRef?.current?.focus();
-      });
+      // close() restores the opener synchronously. A valid explicit target takes precedence.
+      const target = focusOptions.current.returnFocusRef?.current;
+      if (target?.isConnected && !target.matches(':disabled, [aria-disabled="true"]') &&
+          !target.closest('[inert], dialog:not([open])')) {
+        // Native focus ignores hidden nodes and targets made inert by another modal.
+        target.focus({ preventScroll: true });
+      }
     };
   }, [isPresent]);
 

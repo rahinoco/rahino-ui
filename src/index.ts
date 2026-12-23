@@ -74,6 +74,7 @@ export {
   type FloatingActionBarGroupProps,
   type FloatingActionBarProps,
 } from '@/components/FloatingActionBar';
+export * from './components/FloatingPanel';
 export { Pill, PillLabel, PillGroup, type PillProps, type PillGroupProps, type PillGroupOption, type PillSize } from '@/components/Pill';
 export { SegmentedControl, type SegmentedControlProps, type SegmentedControlOption } from '@/components/SegmentedControl';
 export {

@@ -1,5 +1,8 @@
 import { clsx } from 'clsx';
-import { useState, type ComponentPropsWithoutRef, type ComponentType, type SVGProps } from 'react';
+import { TooltipPopup } from '../Tooltip';
+import { floatingViewport, observeFloatingPosition } from '../FloatingPopover/floatingPopover';
+import { SPACING } from '../../foundations/metrics';
+import { useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ComponentType, type SVGProps } from 'react';
 import { CardSurface } from '../Card/Card';
 import Checkbox from '../Checkbox';
 import Badge, { BadgeStack, type BadgeProps } from '../Badge';
@@ -49,6 +52,54 @@ export default function FilterCard({
   defaultSelected = false, onSelectedChange, dir, className,
 }: FilterCardProps) {
   const [internal, setInternal] = useState(defaultSelected);
+  const heading = useRef<HTMLElement>(null);
+  const popup = useRef<HTMLSpanElement>(null);
+  const [hover, setHover] = useState(false);
+  const [focus, setFocus] = useState(false);
+  const [touch, setTouch] = useState(false);
+  const [clipped, setClipped] = useState(false);
+  const reveal = clipped && (hover || focus || touch);
+  useLayoutEffect(() => {
+    const node = heading.current!;
+    const measure = () => setClipped(node.scrollWidth > node.clientWidth);
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    measure();
+    document.fonts.addEventListener('loadingdone', measure);
+    return () => {
+      observer.disconnect();
+      document.fonts.removeEventListener('loadingdone', measure);
+    };
+  }, [label]);
+  useLayoutEffect(() => {
+    if (!reveal) return;
+    const anchor = heading.current!;
+    const cue = popup.current!;
+    cue.showPopover();
+    const stop = observeFloatingPosition(anchor, cue, () => {
+      const bounds = floatingViewport(parseFloat(SPACING[100]));
+      const gap = parseFloat(SPACING[75]);
+      const rect = anchor.getBoundingClientRect();
+      const left = rect.left + (rect.width - cue.offsetWidth) / 2;
+      const above = rect.top - cue.offsetHeight - gap;
+      cue.style.left = Math.max(bounds.left, Math.min(left, bounds.right - cue.offsetWidth)) + 'px';
+      cue.style.top = Math.max(bounds.top, Math.min(above >= bounds.top ? above : rect.bottom + gap,
+        bounds.bottom - cue.offsetHeight)) + 'px';
+    });
+    const dismiss = () => { setTouch(false); setFocus(false); setHover(false); };
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') dismiss(); };
+    const scroll = () => setTouch(false);
+    document.addEventListener('scroll', scroll, true);
+    document.addEventListener('keydown', escape);
+    document.addEventListener('pointerdown', dismiss, true);
+    return () => {
+      stop();
+      cue.hidePopover();
+      document.removeEventListener('scroll', scroll, true);
+      document.removeEventListener('keydown', escape);
+      document.removeEventListener('pointerdown', dismiss, true);
+    };
+  }, [reveal]);
   const active = selected ?? internal;
   function change(next: boolean) {
     if (selected === undefined) setInternal(next);
@@ -67,14 +118,22 @@ export default function FilterCard({
 
   return <CardSurface dir={dir} className={clsx('rds-filter-card', className)} data-selected={active}>
     {/* Native label activation delegates all clicks to the one nested control. */}
-    <label className="rds-filter-card__target">
+    <label className="rds-filter-card__target"
+      onPointerEnter={event => setHover(event.pointerType !== 'touch')} onPointerLeave={() => setHover(false)}
+      onFocus={event => setFocus(event.target.matches(':focus-visible'))} onBlur={() => setFocus(false)}>
       {variant === 'standard' && <button className="sr-only" type="button" aria-label={name} aria-pressed={active} onClick={() => change(!active)} />}
       <span className="rds-filter-card__body" data-variant={variant}>
         <span className="rds-filter-card__control">
           {variant === 'checkbox' && <Checkbox aria-label={name} checked={active} onChange={change} />}
         </span>
         <span className="rds-filter-card__content">
-          <span className="rds-filter-card__heading"><bdi>{label}</bdi></span>
+          <span className="rds-filter-card__heading"><bdi ref={heading}
+            onClick={event => {
+              if (clipped && (event.nativeEvent as PointerEvent).pointerType === 'touch') {
+                event.preventDefault();
+                setTouch(true);
+              }
+            }}>{label}</bdi></span>
           <span className="rds-filter-card__metrics">
             {metrics.map(({ label: title, icon: Icon, value }) =>
               <span key={title} title={title}><Icon aria-hidden="true" /><bdi>{value ?? '—'}</bdi></span>)}
@@ -83,5 +142,8 @@ export default function FilterCard({
       </span>
       {badges.length > 1 ? <BadgeStack>{badges}</BadgeStack> : badges}
     </label>
+    <TooltipPopup popupRef={popup} className="rds-filter-card__cue" popover="manual" open={reveal} aria-hidden="true">
+      <bdi>{label}</bdi>
+    </TooltipPopup>
   </CardSurface>;
 }

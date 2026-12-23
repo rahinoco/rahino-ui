@@ -39,6 +39,7 @@
   overflow-y: hidden;
   scrollbar-gutter: auto;
 }
+.rds-table[data-priority] > .rds-table__content > .rds-table__tracks { min-inline-size: 0; }
 .rds-table__tracks {
   display: grid;
   grid-template-columns: var(--rds-table-grid-columns);

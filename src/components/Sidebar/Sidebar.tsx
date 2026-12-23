@@ -40,6 +40,8 @@ export type SidebarItem =
 export interface SidebarProps {
   label: string;
   items: readonly SidebarItem[];
+  footerLinks?: readonly (SidebarLink & { icon: ReactNode })[];
+  surface?: 'canvas' | 'transparent';
   currentId?: string;
   collapsed: boolean;
   onCollapsedChange: (collapsed: boolean) => void;
@@ -146,7 +148,7 @@ function useCompactLabels(collapsed: boolean) {
 }
 
 export function Sidebar({
-  label, items, currentId, collapsed, onCollapsedChange, collapseLabel, expandLabel,
+  label, items, footerLinks, surface = 'canvas', currentId, collapsed, onCollapsedChange, collapseLabel, expandLabel,
   resizeLabel = 'تنظیم عرض ناوبری', brand, action, onNavigate, dir, className,
 }: SidebarProps) {
   const navId = useId();
@@ -187,7 +189,7 @@ export function Sidebar({
   }
 
   return (
-    <aside ref={rail} className={clsx('rds-sidebar', className)} dir={dir} data-collapsed={collapsed}
+    <aside ref={rail} className={clsx('rds-sidebar', className)} dir={dir} data-surface={surface} data-collapsed={collapsed}
       style={{ '--rds-sidebar-expanded-width': `${width}px` } as CSSProperties} onClickCapture={compactLabels.hide}>
       <div className="rds-sidebar__header">
         <IconButton appearance="ghost" size="sm" className="rds-sidebar__toggle" aria-label={toggleLabel} aria-controls={navId}
@@ -275,6 +277,20 @@ export function Sidebar({
           })}
         </ul>
       </nav>
+      {!!footerLinks?.length && (
+        <ul className="rds-sidebar__fixed rds-sidebar__list" role="list">
+          {footerLinks.map(link => (
+            <li key={link.id}>
+              <a className="rds-sidebar__row" href={link.href} onClick={onNavigate}
+                aria-current={currentId === link.id ? 'page' : undefined}
+                data-selected={currentId === link.id || undefined} {...compactLabels.forLabel(link.label)}>
+                <span className="rds-sidebar__icon" aria-hidden="true">{link.icon}</span>
+                <span className="rds-sidebar__label">{link.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
       {action && (
         <div className="rds-sidebar__footer">
           <Button appearance="ghost" className="rds-sidebar__action"

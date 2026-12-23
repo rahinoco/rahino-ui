@@ -219,7 +219,10 @@ export function MetricCard({
       spotlightRadius={spotlightRadius} spotlightSpeed={spotlightSpeed} aria-busy={loading || undefined}
       data-clickable={onClick ? true : undefined}
       onClick={onClick && (event => {
-        if (!event.currentTarget.contains(event.target as Node) || (event.target as Element).closest('button,a,input,select,textarea,[tabindex],[role="button"],.rds-metric-card__period,.rds-metric-card__chart')) return;
+        const target = event.target;
+        if (!(target instanceof Element) || !event.currentTarget.contains(target)) return;
+        const control = target.closest('button,a,input,select,textarea,[tabindex],[role="button"],.rds-metric-card__period,.rds-metric-card__chart');
+        if (control && control !== event.currentTarget && event.currentTarget.contains(control)) return;
         onClick();
       })}>
       {onClick && <button type="button" className="sr-only rds-metric-card__action" aria-label={label} onClick={onClick} />}

@@ -84,7 +84,7 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(
       style: { ...widthStyle, ...style },
       "aria-busy": loading || undefined,
       "aria-disabled": blocked || undefined,
-      "aria-labelledby": children ? labelId : undefined,
+      "aria-labelledby": props["aria-labelledby"] ?? (props["aria-label"] || children == null ? undefined : labelId),
     };
     function blockKeys(
       event: KeyboardEvent<HTMLButtonElement | HTMLAnchorElement>,

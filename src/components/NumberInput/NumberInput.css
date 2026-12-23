@@ -5,7 +5,7 @@
 }
 
 /* IRANYekanX ss01 renders ASCII digits as Persian glyphs in the native number editor. */
-.rds-number-input:dir(rtl) .rds-input .rds-input__control {
+.rds-number-input:dir(rtl) .rds-input .rds-input__control[type="number"] {
   font-family: var(--rds-font-family-fa);
   font-feature-settings: 'ss01';
 }

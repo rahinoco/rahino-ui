@@ -59,7 +59,7 @@ export function PickerField({ value, placeholder, icon, children, ...props }: Pi
       aria-invalid={Boolean(props.error) || undefined} aria-haspopup="dialog" aria-expanded={expanded}
       aria-controls={expanded ? id + '-popup' : undefined} disabled={props.disabled}
       onClick={() => setOpen(!expanded)}>
-      <bdi data-empty={!value || undefined}>{value || placeholder}</bdi>{icon}
+      <bdi dir={value ? "ltr" : "auto"} data-empty={!value || undefined}>{value || placeholder}</bdi>{icon}
     </button>
     {expanded && <div ref={panel} id={id + '-popup'} role="dialog" aria-label={title} popover="manual"
       data-phase="open" className="rds-date-field__popup rds-scroll" data-scroll-size="sm">

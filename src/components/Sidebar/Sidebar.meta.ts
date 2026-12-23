@@ -8,7 +8,7 @@ export const navigationMenuMetadata = {
   qipperSource: 'src/widgets/layout/Sidebar.tsx',
   exportName: 'Sidebar',
   extractedPath: 'src/components/Sidebar/Sidebar.tsx',
-  variants: ['expanded', 'compact'],
+  variants: ['expanded', 'compact', 'transparent', 'fixed footer links'],
   states: ['default', 'hover', 'pressed', 'focus', 'current-page', 'current-section', 'group-open', 'group-closed', 'resizing', 'action-loading'],
   dependencies: ['Button', 'IconButton', 'VerticalAnimatedChevron', 'Lucide'],
   notes: 'Desktop app navigation. See docs/SIDEBAR_USAGE.md for use cases and review states.',

@@ -61,19 +61,33 @@ function columnsAt<T>(columns: DataTableColumn<T>[], tier: number) {
   return columns.filter(column => !column.hideBelow || columnTier[column.hideBelow] <= tier);
 }
 
+function fitColumns<T>(columns: DataTableColumn<T>[], available: number) {
+  let total = columns.reduce((sum, column) => sum + minimumColumnWidth(column), 0);
+  const optional = columns.filter(column => typeof column.priority === 'number')
+    .reverse().sort((a, b) => Number(a.priority) - Number(b.priority));
+  const hidden = new Set<DataTableColumn<T>>();
+  for (const column of optional) {
+    if (total <= available || hidden.size === columns.length - 1) break;
+    hidden.add(column);
+    total -= minimumColumnWidth(column);
+  }
+  return columns.filter(column => !hidden.has(column));
+}
+
 function columnGroup<T>(columns: DataTableColumn<T>[]) {
   return JSON.stringify(columns.map(column => column.id));
 }
 
-function gridTemplate<T extends object>(table: Table<T>, columns: DataTableColumn<T>[], selection: boolean, tools: boolean, baseline?: Widths) {
+function gridTemplate<T extends object>(table: Table<T>, columns: DataTableColumn<T>[], selection: boolean, tools: boolean, baseline?: Widths, priority = false) {
   const resizing = table.options.enableColumnResizing;
   const tracks = columns.map((column, index) => {
-    const minWidth = column.minWidth != null || resizing ? minimumColumnWidth(column) : 0;
+    const minWidth = priority || column.minWidth != null || resizing ? minimumColumnWidth(column) : 0;
     const minimumWidth = `${minWidth}px`;
     if (resizing && index === columns.length - 1) return `minmax(${minimumWidth}, ${Math.max(1, column.flex ?? 1)}fr)`;
     const sized = table.getState().columnSizing[column.id] != null || column.width != null;
     const preferredWidth = sized ? table.getColumn(column.id)!.getSize() : baseline?.[column.id];
     if (preferredWidth != null) {
+      if (priority) return `minmax(${minimumWidth}, ${Math.max(minWidth, preferredWidth)}px)`;
       return resizing ? `minmax(${Math.min(minWidth, preferredWidth)}px, ${preferredWidth}px)` : `${preferredWidth}px`;
     }
     if (column.maxWidth && !column.flex) return `minmax(${minimumWidth}, ${column.maxWidth}px)`;
@@ -183,8 +197,35 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
       }
       return next;
     })} aria-label={pageSelectionLabel} />;
-  const sized = Boolean(features?.columnResizing || visible.some(column => column.width != null || column.minWidth != null || table.getState().columnSizing[column.id] != null));
-  const gridColumns = columnsAt(visible, activeTier);
+  const priority = props.responsiveMode === 'priority';
+  const [budget, setBudget] = useState(Infinity);
+  useLayoutEffect(() => {
+    const viewport = content.current;
+    const tracks = viewport?.firstElementChild;
+    if (!priority || !viewport || !tracks) return;
+    // The subgrid shares its technical tracks across rows. Cell padding and
+    // dividers are inside the column box, so only subtract the outer tracks. The subgrid uses zero column gap.
+    const measure = () => {
+      const css = getComputedStyle(tracks);
+      const widths = css.gridTemplateColumns.split(' ').map(value => parseFloat(value));
+      const start = 1 + Number(withSelection);
+      const end = widths.length - 1 - Number(withEndColumn);
+      const chrome = [...widths.slice(0, start), ...widths.slice(end)].reduce((sum, px) => sum + px, 0);
+      if (Number.isFinite(chrome)) setBudget(viewport.clientWidth - chrome);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(viewport);
+    // Observe one cell per shared track, including changes to custom row actions.
+    for (const selector of ['.rds-table__check', '.rds-table__row-actions']) {
+      const cell = tracks.querySelector(selector);
+      if (cell) observer.observe(cell);
+    }
+    return () => observer.disconnect();
+  }, [priority, withSelection, withEndColumn, variant, showHeader, rows.length]);
+  const sized = priority || Boolean(features?.columnResizing || visible.some(column => column.width != null || column.minWidth != null || table.getState().columnSizing[column.id] != null));
+  const gridColumns = priority ? fitColumns(visible, budget) : columnsAt(visible, activeTier);
+  const rendered = priority ? gridColumns : visible;
   const unavailableColumns = visible.filter(column => !gridColumns.includes(column));
   const canReorder = editingColumns && features?.columnReordering && gridColumns.length > 1;
   const hiddenColumns = editingColumns && features?.columnVisibility
@@ -237,9 +278,9 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
     && Object.entries(columnSizing).every(([id, width]) => resizeBaseline.sizing[id] === width)
     ? resizeBaseline : undefined;
   const tracksAt = (tier: number) => {
-    const columns = columnsAt(visible, tier);
+    const columns = priority ? gridColumns : columnsAt(visible, tier);
     return gridTemplate(table, columns, withSelection, withEndColumn,
-      features?.columnResizing && baseline?.group === columnGroup(columns) ? baseline.widths : undefined);
+      features?.columnResizing && baseline?.group === columnGroup(columns) ? baseline.widths : undefined, priority);
   };
   const resizeColumn = (column: DataTableColumn<T>, width?: number) => {
     const next = { ...columnSizing };
@@ -278,7 +319,7 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
     '--rds-table-grid-xl': tracksAt(columnTier.xl),
   } as CSSProperties;
   const filled = height != null || /\bh-full\b/.test(className ?? '');
-  const activationColumn = visible.findIndex(column => !column.hideBelow || column.hideBelow === 'sm' || column.hideBelow === 'md');
+  const activationColumn = priority ? 0 : visible.findIndex(column => !column.hideBelow || column.hideBelow === 'sm' || column.hideBelow === 'md');
   const rowLabel = (row: T) => getRowLabel?.(row) ?? `باز کردن ${columns.map(column => column.accessor?.(row)).filter(value => value != null && value !== '').join('، ') || rowKey(row)}`;
   const toolbar = renderToolbar?.({ query, setQuery });
   const toolbarContent = toolbar && <div className="rds-table__custom-toolbar">{toolbar}</div>;
@@ -286,7 +327,7 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
     {hiddenColumns.map(model => {
       const column = columnsById.get(model.id)!;
       const label = columnLabel(column);
-      const fits = !column.hideBelow || columnTier[column.hideBelow] <= activeTier;
+      const fits = priority || !column.hideBelow || columnTier[column.hideBelow] <= activeTier;
       return <Pill key={model.id} id={pillId(model.id)} size="sm" selected={false}
         icon={Plus} iconPosition={dir === 'rtl' ? 'start' : 'end'}
         disabled={!model.getCanHide() || !fits} aria-label={`نمایش ستون ${label}`}
@@ -304,7 +345,7 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
   };
 
   return <div ref={frame} {...tooltips.handlers} className={clsx('rahino-table rds-table', className)} data-variant={variant} data-surface={surface} data-hover-tone={hoverTone}
-    data-filled={filled || undefined} data-sized={sized || undefined}
+    data-priority={priority || undefined} data-filled={filled || undefined} data-sized={sized || undefined}
     data-editing-columns={editingColumns || undefined} dir={dir} style={style}>
     <DataTableControls table={table} columnsById={columnsById} visibleColumns={visible} unavailableColumns={unavailableColumns}
       features={features} showColumnSettings={!showHeader} headingActions={headingActions} filters={filters} />
@@ -321,7 +362,7 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
       <div role="presentation" className="rds-table__tracks">
         {showHeader && <div role="rowgroup" className="rds-table__headgroup"><div ref={header} role="row" className="rds-table__header rds-table__grid" onKeyDown={exitEditing}>
           {withSelection && <div role="columnheader" className="rds-table__check" inert={editingColumns}>{pageSelection()}</div>}
-          {visible.map(column => {
+          {rendered.map(column => {
             const model = table.getColumn(column.id)!;
             const sorted = model.getIsSorted();
             const position = model.getSortIndex();
@@ -332,7 +373,7 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
             const Icon = sorted === 'asc' ? ArrowUp : sorted === 'desc' ? ArrowDown : ArrowUpDown;
             return <div key={column.id} role="columnheader" aria-sort={sortable && position <= 0
               ? sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : 'none' : undefined}
-              className={clsx('rds-table__cell', column.headerClassName)} data-column-id={column.id} data-hide-below={column.hideBelow}
+              className={clsx('rds-table__cell', column.headerClassName)} data-column-id={column.id} data-hide-below={priority ? undefined : column.hideBelow}
               data-sorted={sorted || undefined} data-drop={drop}
               onDragOver={canReorder ? event => {
                 if (!draggedColumn.current || draggedColumn.current === column.id) return;
@@ -430,10 +471,10 @@ export function DataTable<T extends object>(props: DataTableProps<T>) {
                   data-selected={selected || undefined} data-disabled={disabled || undefined} data-clickable={Boolean(activate || onSurfaceClick) || undefined} onClick={onSurfaceClick}>
                   {withSelection && <div role="cell" className="rds-table__check" inert={editingColumns}><Checkbox checked={checked} disabled={disabled}
                     onChange={value => row.toggleSelected(value)} aria-label={`انتخاب ${label.replace(/^باز کردن /, '')}`} /></div>}
-                  {visible.map((column, columnIndex) => {
+                  {rendered.map((column, columnIndex) => {
                     const raw = column.accessor?.(original);
                     return <div key={column.id} role="cell" className={clsx('rds-table__cell', column.className)}
-                      data-hide-below={column.hideBelow} data-latin={column.latin || undefined} data-divider={column.desktopDivider || undefined}
+                      data-hide-below={priority ? undefined : column.hideBelow} data-latin={column.latin || undefined} data-divider={column.desktopDivider || undefined}
                       data-table-tooltip={raw == null ? undefined : formatCellValue(raw, column.latin)} data-table-tooltip-overflow>
                       <div className="rds-table__cell-value" data-table-tooltip-text>
                         {column.cell?.({ row: original, index }) ?? formatCellValue(raw, column.latin)}

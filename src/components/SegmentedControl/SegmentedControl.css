@@ -176,6 +176,27 @@
 .rds-segmented__item:focus-visible, .rds-segmented__panel:focus-visible { outline: var(--rds-focus-outline); box-shadow: var(--rds-focus-shadow); outline-offset: 0; }
 .rds-segmented__item:disabled { color: var(--rds-color-ink-disabled); cursor: not-allowed; }
 .rds-segmented__plate[data-disabled='true'] { background: var(--rds-color-surface-subtle); color: var(--rds-color-ink-disabled); }
+.rds-segmented[data-vertical] > .rds-segmented__viewport { inline-size: 100%; }
+.rds-segmented[data-vertical] :is(.rds-segmented__track, .rds-segmented__inverse-content) {
+  grid-auto-flow: row;
+  grid-template-columns: minmax(0, 1fr);
+  inline-size: 100%;
+}
+.rds-segmented[data-vertical] .rds-segmented__item {
+  min-block-size: var(--rds-segmented-track-height);
+  justify-content: start;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.rds-segmented[data-vertical] .rds-segmented__content {
+  display: grid;
+  inline-size: 100%;
+  grid-template-columns: var(--rds-segmented-icon) minmax(0, 1fr) auto;
+}
+.rds-segmented[data-vertical] .rds-segmented__content > span:first-of-type { grid-column: 2; }
+.rds-segmented[data-vertical] .rds-segmented__plate { box-shadow: none; }
+
 @media (pointer: coarse) {
   .rds-segmented__item { min-block-size: var(--rds-size-touch-min); min-inline-size: max(var(--rds-segmented-min-inline-size), var(--rds-size-touch-min)); }
 }

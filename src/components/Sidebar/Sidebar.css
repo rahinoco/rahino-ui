@@ -77,6 +77,19 @@
   min-block-size: calc(var(--rds-sidebar-row-height) + 2 * var(--rds-sidebar-inset));
 }
 
+.rds-sidebar[data-surface='transparent'] { --rds-sidebar-surface: transparent; }
+.rds-sidebar .rds-sidebar__fixed {
+  flex: none;
+  grid-template-columns: minmax(0, 1fr);
+  padding-inline: var(--rds-sidebar-start-inset) var(--rds-sidebar-inset);
+}
+.rds-sidebar__fixed .rds-sidebar__row[data-selected] { color: var(--rds-sidebar-selected-ink); }
+.rds-sidebar__fixed .rds-sidebar__row[data-selected]::before {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
 .rds-sidebar__brand {
   max-inline-size: 100%;
   overflow: hidden;

@@ -1,4 +1,5 @@
 import { accordionMetadata } from '../components/Accordion/Accordion.meta';
+import { floatingPanelMetadata } from '../components/FloatingPanel/FloatingPanel.meta';
 import { actionMenuMetadata } from '../components/ActionMenu/ActionMenu.meta';
 import { animatedChevronMetadata } from '../components/AnimatedChevron/AnimatedChevron.meta';
 import { avatarGroupMetadata } from '../components/Avatar/Avatar.meta';
@@ -280,6 +281,7 @@ export const INVENTORY: InventoryItem[] = [
   },
   tooltipMetadata,
   actionMenuMetadata,
+  floatingPanelMetadata,
   {
     id: 'dropdown-menu',
     name: 'Dropdown Menu',

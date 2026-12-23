@@ -1,3 +1,4 @@
+import { toPersianDigits } from '../../foundations/format';
 import { formatJalali, toJalaliParts } from 'persian-date-kit';
 import { CalendarDays } from 'lucide-react';
 import { useState } from 'react';
@@ -23,6 +24,7 @@ export interface DatePickerProps {
   className?: string;
   minDate?: Date;
   maxDate?: Date;
+  textScript?: 'fa' | 'latin';
   withTime?: boolean;
 }
 
@@ -46,7 +48,7 @@ function parseDate(value: DatePickerProps['value']) {
 }
 
 export default function DatePicker({
-  value, onChange, placeholder = 'انتخاب تاریخ', minDate, maxDate, withTime = false, ...props
+  value, onChange, placeholder = 'انتخاب تاریخ', minDate, maxDate, withTime = false, textScript = 'fa', ...props
 }: DatePickerProps) {
   const [draft, setDraft] = useState<Date | null>(null);
   const current = value === undefined ? draft : parseDate(value);
@@ -57,7 +59,8 @@ export default function DatePicker({
     if (value === undefined) setDraft(date);
     onChange?.({ date, iso: date?.toISOString() ?? null, display: formatDisplay(date, withTime) });
   }
-  return <PickerField {...props} value={formatDisplay(current, withTime)} placeholder={placeholder}
+  const display = formatDisplay(current, withTime);
+  return <PickerField {...props} value={textScript === 'fa' ? toPersianDigits(display) : display} placeholder={placeholder}
     icon={<CalendarDays aria-hidden="true" />}>
     {close => <>
       <Calendar mode="single" calendar="jalali" selected={current ?? undefined}
