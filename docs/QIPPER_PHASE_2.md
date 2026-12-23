@@ -1,6 +1,6 @@
 # Qipper phase 2 · integration notes
 
-Baseline @rahinoco/ui 0.1.0, library ec306a5, showcase ea13cd6. All entries below are unreleased. The version in the development manifest is the baseline. Do not remove product adapters until a tested upgrade is pinned.
+Baseline @rahinoco/ui 0.1.0, library ec306a5, showcase ea13cd6. Target release 0.2.0. FilterCard also supports environments without FontFaceSet. The product test checks mount, cleanup and loadingdone remeasurement. Do not remove product adapters until a tested upgrade is pinned.
 
 Run npm run build followed by npm run test:product for the independent React 19 browser fixture. It reads dist/index.js and dist/styles.css. Use RAHINO_PLAYWRIGHT_PATH for an external Playwright installation. Review /components/sidebar and /components/floating-panel in the sibling site.
 
@@ -21,9 +21,9 @@ For inventory keep name and stock essential, then assign code 5, location 4, uni
 
 After prerelease validation, check Qipper's route permissions and mobile navigation, modal-focus.spec.ts, row actions, dashboard and open panels. Retire each workaround separately after its product checks pass. No changes to the product or its lockfile are part of this batch.
 
-## Review a63f166 v2 · unreleased
+## Review a63f166 v2 · 0.2.0
 
-The first ten items above still target npm 0.1.0. No new package version has been published. Run npm run build, npm run test:product and npm run test:fields from the library. Browser evidence below uses Chromium 151.0.7922.34 with React 19. The supplied field-probe was run against the saved pre-change build and the updated dist with only module paths adapted.
+The first ten items above were reported against npm 0.1.0. Run npm run build, npm run test:product and npm run test:fields from the library. Browser evidence below uses Chromium 151.0.7922.34 with React 19. The supplied field-probe was run against the saved pre-change build and the updated dist with only module paths adapted.
 
 ### 11. Numeric fields and human-readable time
 

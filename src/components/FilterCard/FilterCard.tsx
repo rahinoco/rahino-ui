@@ -65,10 +65,11 @@ export default function FilterCard({
     const observer = new ResizeObserver(measure);
     observer.observe(node);
     measure();
-    document.fonts.addEventListener('loadingdone', measure);
+    const fonts = document.fonts;
+    fonts?.addEventListener('loadingdone', measure);
     return () => {
       observer.disconnect();
-      document.fonts.removeEventListener('loadingdone', measure);
+      fonts?.removeEventListener('loadingdone', measure);
     };
   }, [label]);
   useLayoutEffect(() => {

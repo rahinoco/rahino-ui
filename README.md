@@ -10,10 +10,10 @@ The npm package name is `@rahinoco/ui`.
 
 Use React 19 and React DOM 19 with a bundler that supports ES modules and CSS imports. TypeScript declarations and compiled styles are included. No Tailwind plugin or RDS source alias is required.
 
-Pin the version approved for your product. Install version 0.1.0 with npm.
+Pin the version approved for your product. Install version 0.2.0 with npm.
 
 ```sh
-npm install --save-exact "@rahinoco/ui@0.1.0"
+npm install --save-exact "@rahinoco/ui@0.2.0"
 ```
 
 Commit both the package manifest and lockfile. Each product adopts updates independently.
@@ -76,6 +76,9 @@ npm run build
 npm run test:registry
 npm run test:api
 npm run test:package
+# With Playwright and Chromium available
+npm run test:product
+npm run test:fields
 ```
 
 The build checks token freshness, compiles JavaScript and CSS, and generates declarations. The package check creates a local archive and tests all public imports in a temporary Vite project using installed dependencies. It does not publish anything.

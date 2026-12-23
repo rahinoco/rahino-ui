@@ -11,6 +11,44 @@ const bundle = await build({ entryPoints:['scripts/product-fixture.tsx'], bundle
 const browser = await chromium.launch();
 try {
   console.log(browser.version());
+  for (const available of [false, true]) {
+    const page = await browser.newPage();
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.setContent('<!doctype html><body data-font-test><div id="root"></div></body>');
+    await page.addStyleTag({path:'dist/styles.css'});
+    await page.evaluate(enabled => {
+      Object.defineProperty(document, 'fonts', { configurable:true, value:enabled ? new EventTarget() : undefined });
+    }, available);
+    await page.addScriptTag({content:bundle.outputFiles[0].text});
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true)))));
+    assert.deepEqual(errors, []);
+    const title = page.locator('.rds-filter-card__heading bdi');
+    await title.waitFor({timeout:2000});
+    if (available) {
+      // Simulate new glyph widths without changing the element's observed box.
+      await title.hover();
+      assert.equal(await page.locator(':popover-open').count(),0);
+      await title.evaluate(node => {
+        window.measures = 0;
+        Object.defineProperty(node,'scrollWidth',{get(){ window.measures++; return node.clientWidth+1; }});
+        window.fontSet = document.fonts;
+        document.fonts.dispatchEvent(new Event('loadingdone'));
+      });
+      await page.locator(':popover-open').waitFor({timeout:2000});
+    }
+    await page.evaluate(() => {
+      delete document.fonts;
+      window.dispatchEvent(new Event('unmount-card'));
+      const before = window.measures;
+      window.fontSet?.dispatchEvent(new Event('loadingdone'));
+      if (before !== window.measures) throw Error('Leaked font listener');
+    });
+    assert.equal(await title.count(),0);
+    assert.deepEqual(errors,[]);
+    await page.close();
+    console.log('FilterCard font lifecycle',available);
+  }
   for (const theme of ['light','dark']) {
     const page = await browser.newPage({ hasTouch:true, reducedMotion:theme === 'dark' ? 'reduce' : 'no-preference' });
     page.setDefaultTimeout(3000);

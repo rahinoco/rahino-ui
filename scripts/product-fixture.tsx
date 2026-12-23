@@ -64,4 +64,10 @@ function Review() {
     <button>Outside</button>
   </>;
 }
-createRoot(document.getElementById('root')!).render(<Review />);
+const root = createRoot(document.getElementById('root')!);
+if (document.body.hasAttribute('data-font-test')) {
+  root.render(<div style={{width:192}}>
+    <FilterCard label="عنوان آزمایشی" metrics={[{icon:Bell,label:'a'},{icon:Bell,label:'b'}]} />
+  </div>);
+  window.addEventListener('unmount-card', () => root.unmount(), { once:true });
+} else root.render(<Review />);

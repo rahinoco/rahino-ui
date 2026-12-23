@@ -2,6 +2,18 @@
 
 Changes to `@rahinoco/ui` are grouped by package release. See the [versioning policy](https://github.com/rahinoco/rahino-ui/blob/main/VERSIONING.md) for release and migration rules.
 
+## 0.2.0
+
+- Add fixed Sidebar footer links and an optional transparent surface, FloatingPanel, vertical tabs with external panels, and priority-based DataTable layout.
+- Add NumeralsProvider, Input numericMode, NumberInput exact and useFocusedFieldVisibility. Modal keeps the focused field visible across viewport changes.
+- Fix Button accessible names, Modal return focus, and MetricCard clicks inside focusable ancestors. FilterCard reveals clipped labels and supports environments without document.fonts.
+
+### Migration from 0.1.0
+
+- Remove any MetricCard click replay in the same upgrade to avoid double activation. Review manual focus and accessible-name overrides.
+- DatePicker and TimePicker now display Persian digits by default. Use numerals="latn" for Latin display, including Latin OTP. Existing date and time callback formats are unchanged.
+- Opt into numericMode or exact and consume ASCII drafts through onValueChange. Native numeric fields retain browser behavior. See [integration notes](https://github.com/rahinoco/rahino-ui/blob/v0.2.0/docs/QIPPER_PHASE_2.md).
+
 ## 0.1.0
 
 First public npm package for Rahino products.
