@@ -102,7 +102,7 @@ export { default as ErrorBoundary, type ErrorBoundaryProps } from '@/components/
 
 export { Toast, type ToastCountdownTone, type ToastProps, type ToastVariant } from '@/components/Toast';
 export { ToastViewport, type ToastEntry, type ToastViewportProps } from '@/components/ToastViewport';
-export { default as Input, type InputProps } from '@/components/Input';
+export { NumeralsProvider, useNumerals, normalizeDecimal, default as Input, type InputProps } from '@/components/Input';
 export { default as NumberInput, type NumberInputProps } from '@/components/NumberInput';
 export { default as OtpInput, type OtpInputProps } from '@/components/OtpInput';
 export {
@@ -122,7 +122,7 @@ export {
 } from '@/components/MetricCard';
 export {
   default as Modal,
-  ModalFormCard,
+  ModalFormCard, useFocusedFieldVisibility, type FieldVisibilityOptions,
   type ModalFormCardProps,
   type ModalProps,
   type ModalSize,

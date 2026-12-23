@@ -1,3 +1,4 @@
+import { useNumerals } from '../Input/Numerals';
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { CalendarDays } from 'lucide-react';
 import { Calendar, type CalendarSystem } from '../Calendar';
@@ -18,13 +19,14 @@ export interface DateFieldProps extends SegmentedFieldProps {
 }
 
 export function DateField({ value, defaultValue, onChange, calendar = 'jalali', format = 'YYYY/MM/DD', minDate, maxDate, onValidationChange, ...props }: DateFieldProps) {
+  const numerals = useNumerals(props.numerals);
   const serialize = (date: Date | null): SegmentDraft => {
     if (!date || !Number.isFinite(date.getTime())) return {};
     const p = dateParts(date, calendar);
     return { year: String(p.year).padStart(4, '0'), month: String(p.month).padStart(2, '0'), day: String(p.day).padStart(2, '0') };
   };
   const [draft, setDraft, commit] = useSegmentDraft(value, defaultValue, serialize, calendar);
-  const fa = props.numerals !== 'latn';
+  const fa = numerals !== 'latn';
   const definitions: Record<string, SegmentSpec> = {
     YYYY: { key: 'year', label: fa ? 'سال' : 'Year', digits: 4, min: 1, max: 9999 },
     MM: { key: 'month', label: fa ? 'ماه' : 'Month', digits: 2, min: 1, max: 12 },
@@ -127,13 +129,13 @@ export function DateField({ value, defaultValue, onChange, calendar = 'jalali', 
     </span>
     {mounted && <div inert={!expanded} data-phase={phase} ref={panel} id={popupId} popover="manual" role="dialog" aria-label={title}
       className="rds-date-field__popup rds-scroll" data-scroll-size="sm" dir={calendar === 'jalali' ? 'rtl' : 'ltr'}>
-      <Calendar mode="single" required calendar={calendar} numerals={props.numerals} month={month}
+      <Calendar mode="single" required calendar={calendar} numerals={numerals} month={month}
         onMonthChange={setMonth} selected={selected} startMonth={minDate} endMonth={maxDate}
         disabled={day => !dateWithin(day, minDate, maxDate)}
         onSelect={day => { change(serialize(day)); close(true); }} />
     </div>}
   </>;
-  return <SegmentField {...props} picker={{ open, content }} onValidationChange={onValidationChange}
+  return <SegmentField {...props} numerals={numerals} picker={{ open, content }} onValidationChange={onValidationChange}
     specs={specs} separator={format.match(/[/.-]/)![0]} draft={draft} onDraft={change}
     validationError={!valid ? (fa ? 'تاریخ کامل و معتبر در بازه مجاز وارد کنید.' : 'Enter a complete, valid date within the allowed range.') : undefined} />;
 }

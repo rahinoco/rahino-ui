@@ -3,7 +3,8 @@ import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react'
 import Button from '../Button';
 import IconButton from '../IconButton';
 import { cn } from '../../lib/cn';
-import { toPersianDigits } from '../../utils/persianDigits';
+import { useNumerals } from '../Input/Numerals';
+import { displayDigits } from '../../utils/dateTime';
 import { GregorianDayPicker, PersianDayPicker, getDefaultClassNames, type Labels, type Matcher } from './engine';
 import { CalendarPickerPanel } from './CalendarPickerPanel';
 import { CalendarDayButton, CalendarDropdown } from './CalendarControls';
@@ -48,6 +49,8 @@ function Calendar({
   noonSafe,
   ...props
 }: CalendarProps) {
+  const preferred = useNumerals();
+  const digits = props.numerals ?? (calendar === 'jalali' ? preferred : 'latn');
   const defaultClassNames = getDefaultClassNames();
 
   const resolvedDir: 'rtl' | 'ltr' =
@@ -93,10 +96,10 @@ function Calendar({
   const yearLabel = React.useCallback(
     (date: Date) =>
       getDateTimeFormat(visibleLocale(calendar), {
-        year: 'numeric',
+        year: 'numeric', numberingSystem: digits,
         ...(timeZone ? { timeZone } : {}),
       }).format(safeDate(date)),
-    [calendar, timeZone],
+    [calendar, timeZone, digits],
   );
 
   const persianLabels: Partial<Labels> = React.useMemo(
@@ -117,10 +120,10 @@ function Calendar({
         }).format(safeDate(date)),
       labelMonthDropdown: () => 'ماه',
       labelYearDropdown: () => 'سال',
-      labelWeekNumber: (weekNumber) => `هفته ${toPersianDigits(weekNumber)}`,
+      labelWeekNumber: (weekNumber) => `هفته ${displayDigits(weekNumber, digits === 'latn' ? 'latn' : 'arabext')}`,
       labelWeekNumberHeader: () => 'شماره هفته',
     }),
-    [calendar, timeZone, monthName, yearLabel],
+    [calendar, timeZone, monthName, yearLabel, digits],
   );
 
   const anchorYear = calendarParts(month, calendar, timeZone).year;
@@ -447,6 +450,7 @@ function Calendar({
         {...shared}
         formatters={mergedFormatters}
         {...(props as React.ComponentProps<typeof PersianDayPicker>)}
+        numerals={digits}
       />
     );
   }

@@ -1,3 +1,4 @@
+import { useFocusedFieldVisibility } from './useFocusedFieldVisibility';
 import { AnimatePresence, usePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useEffect, useId, useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react';
@@ -62,6 +63,7 @@ function OpenModal({
 }: Omit<ModalProps, 'isOpen'>) {
   const [isPresent, safeToRemove] = usePresence();
   const dialogRef = useRef<HTMLDialogElement>(null);
+  useFocusedFieldVisibility(dialogRef, { enabled: isPresent });
   const titleRef = useRef<HTMLHeadingElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const pointerStartedOnBackdrop = useRef(false);

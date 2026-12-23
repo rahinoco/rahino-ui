@@ -2,6 +2,8 @@
  * Textarea — Category-aligned multiline control (matches Input tokens).
  */
 
+import { useNumerals } from '../Input/Numerals';
+import type { DateTimeNumerals } from '../../utils/dateTime';
 import { clsx } from 'clsx';
 import { forwardRef, type ReactNode, type TextareaHTMLAttributes, useId } from 'react';
 import { twMerge } from 'tailwind-merge';
@@ -10,6 +12,7 @@ import { InputFrame, inputDescription } from '../Input/InputFrame';
 import { hasInputText } from '../Input/InputText';
 
 export interface TextareaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'id'> {
+  numerals?: DateTimeNumerals;
   label?: ReactNode;
   error?: ReactNode;
   className?: string;
@@ -25,7 +28,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       label,
       error,
       className,
-      textareaClassName,
+      textareaClassName, numerals,
       required,
       dense = false,
       rows = 4,
@@ -34,6 +37,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     },
     ref
   ) => {
+    const system = useNumerals(numerals);
     const autoId = useId();
     const id = idProp || autoId;
 
@@ -45,7 +49,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           {...props}
           id={id}
           ref={ref}
-          rows={rows}
+          data-numerals={system} rows={rows}
           required={required}
           className={twMerge(clsx('rds-input__control resize-none rds-scroll rds-scroll-sm', textareaClassName))}
           aria-invalid={invalid || props['aria-invalid']}

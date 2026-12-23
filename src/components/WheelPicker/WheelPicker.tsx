@@ -1,3 +1,4 @@
+import { useNumerals } from '../Input/Numerals';
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { InputFrame, inputDescription } from '../Input/InputFrame';
 import type { SegmentedFieldProps } from '../DateField/SegmentField';
@@ -150,6 +151,7 @@ function options(numbers: number[], digits: number, numerals?: WheelPickerProps[
 }
 
 export function DateWheelPicker({ calendar = 'jalali', value, defaultValue, onChange, minDate, maxDate, ...props }: DateWheelPickerProps) {
+  const numerals = useNumerals(props.numerals);
   const [internal, setInternal] = useState(defaultValue ?? new Date());
   const anchor = useRef(value ?? defaultValue ?? new Date());
   let date = value ?? internal;
@@ -162,11 +164,11 @@ export function DateWheelPicker({ calendar = 'jalali', value, defaultValue, onCh
   const monthMax = (y: number) => y === max.year ? max.month : 12;
   const dayMin = (y: number, m: number) => y === min.year && m === min.month ? min.day : 1;
   const dayMax = (y: number, m: number) => Math.min(daysInMonth(y, m, calendar), y === max.year && m === max.month ? max.day : 31);
-  const fa = props.numerals !== 'latn';
+  const fa = numerals !== 'latn';
   const columns = [
-    { id: 'year', label: fa ? 'سال' : 'Year', options: options(range(min.year, max.year), 4, props.numerals), loop: false },
-    { id: 'month', label: fa ? 'ماه' : 'Month', options: options(range(monthMin(p.year), monthMax(p.year)), 2, props.numerals) },
-    { id: 'day', label: fa ? 'روز' : 'Day', options: options(range(dayMin(p.year, p.month), dayMax(p.year, p.month)), 2, props.numerals) },
+    { id: 'year', label: fa ? 'سال' : 'Year', options: options(range(min.year, max.year), 4, numerals), loop: false },
+    { id: 'month', label: fa ? 'ماه' : 'Month', options: options(range(monthMin(p.year), monthMax(p.year)), 2, numerals) },
+    { id: 'day', label: fa ? 'روز' : 'Day', options: options(range(dayMin(p.year, p.month), dayMax(p.year, p.month)), 2, numerals) },
   ];
   return <WheelPicker {...props} columns={columns} value={[String(p.year), String(p.month), String(p.day)]}
     onChange={next => {
@@ -188,16 +190,17 @@ export interface TimeWheelPickerProps extends SpecializedWheelProps {
   secondStep?: number;
 }
 export function TimeWheelPicker({ value, defaultValue, onChange, hourCycle = 24, showSeconds = false, minuteStep = 1, secondStep = 1, ...props }: TimeWheelPickerProps) {
+  const numerals = useNumerals(props.numerals);
   const [internal, setInternal] = useState(defaultValue ?? { hour: 0, minute: 0, second: 0 });
   const time = value ?? internal;
   const twelve = hourCycle === 12;
-  const fa = props.numerals !== 'latn';
+  const fa = numerals !== 'latn';
   const columns: WheelColumn[] = [
-    { id: 'hour', label: fa ? 'ساعت' : 'Hour', options: options(range(twelve ? 1 : 0, twelve ? 12 : 23), 2, props.numerals) },
-    { id: 'minute', label: fa ? 'دقیقه' : 'Minute', options: options(range(0, 59, granularity(minuteStep)), 2, props.numerals) },
+    { id: 'hour', label: fa ? 'ساعت' : 'Hour', options: options(range(twelve ? 1 : 0, twelve ? 12 : 23), 2, numerals) },
+    { id: 'minute', label: fa ? 'دقیقه' : 'Minute', options: options(range(0, 59, granularity(minuteStep)), 2, numerals) },
   ];
   const values = [String(twelve ? time.hour % 12 || 12 : time.hour), String(Math.floor(time.minute / granularity(minuteStep)) * granularity(minuteStep))];
-  if (showSeconds) { columns.push({ id: 'second', label: fa ? 'ثانیه' : 'Second', options: options(range(0, 59, granularity(secondStep)), 2, props.numerals) }); values.push(String(Math.floor(time.second / granularity(secondStep)) * granularity(secondStep))); }
+  if (showSeconds) { columns.push({ id: 'second', label: fa ? 'ثانیه' : 'Second', options: options(range(0, 59, granularity(secondStep)), 2, numerals) }); values.push(String(Math.floor(time.second / granularity(secondStep)) * granularity(secondStep))); }
   if (twelve) { columns.push({ id: 'period', label: fa ? 'نیم روز' : 'Period', options: [{ value: 'am', label: fa ? 'ق.ظ' : 'AM' }, { value: 'pm', label: fa ? 'ب.ظ' : 'PM' }] }); values.push(time.hour >= 12 ? 'pm' : 'am'); }
   return <WheelPicker {...props} columns={columns} value={values} onChange={next => {
     const result = { hour: twelve ? Number(next[0]) % 12 + (next.at(-1) === 'pm' ? 12 : 0) : Number(next[0]), minute: Number(next[1]), second: showSeconds ? Number(next[2]) : 0 };

@@ -1,3 +1,4 @@
+import { useNumerals } from '../Input/Numerals';
 import { SegmentField, useSegmentDraft, type SegmentedFieldProps, type SegmentDraft, type SegmentSpec } from '../DateField/SegmentField';
 import { granularity, validTime, type TimeValue } from '../../utils/dateTime';
 
@@ -12,8 +13,9 @@ export interface TimeFieldProps extends SegmentedFieldProps {
 }
 
 export function TimeField({ value, defaultValue, onChange, hourCycle = 24, showSeconds = false, minuteStep = 1, secondStep = 1, onValidationChange, ...props }: TimeFieldProps) {
+  const numerals = useNumerals(props.numerals);
   const twelve = hourCycle === 12;
-  const fa = props.numerals !== 'latn';
+  const fa = numerals !== 'latn';
   const serialize = (v: TimeValue | null): SegmentDraft => v ? {
     hour: String(twelve ? v.hour % 12 || 12 : v.hour).padStart(2, '0'),
     minute: String(v.minute).padStart(2, '0'),
@@ -34,7 +36,7 @@ export function TimeField({ value, defaultValue, onChange, hourCycle = 24, showS
   };
   const empty = (d: SegmentDraft) => specs.every(s => !d[s.key]);
   const valid = (d: SegmentDraft) => empty(d) ? !props.required : parse(d) !== null;
-  return <SegmentField {...props} onValidationChange={onValidationChange} specs={specs} separator=":" draft={draft}
+  return <SegmentField {...props} numerals={numerals} onValidationChange={onValidationChange} specs={specs} separator=":" draft={draft}
     validationError={!valid(draft) ? (fa ? 'زمان کامل و معتبر وارد کنید.' : 'Enter a complete, valid time.') : undefined}
     onDraft={next => {
       setDraft(next);

@@ -1,10 +1,12 @@
 import { clsx } from 'clsx';
 import { forwardRef, useId, useState, type InputHTMLAttributes, type ReactNode } from 'react';
-import { toPersianDigits } from '../../utils/persianDigits';
+import { displayDigits, normalizeDigits, type DateTimeNumerals } from '../../utils/dateTime';
+import { useNumerals } from '../Input/Numerals';
 import { hasInputText, InputLabel, InputSupportingText } from '../Input/InputText';
 
 export interface OtpInputProps extends Pick<InputHTMLAttributes<HTMLInputElement>,
   'id' | 'name' | 'form' | 'disabled' | 'required' | 'aria-describedby' | 'aria-invalid'> {
+  numerals?: DateTimeNumerals;
   label: ReactNode;
   helperText?: ReactNode;
   error?: ReactNode;
@@ -20,22 +22,20 @@ export interface OtpInputProps extends Pick<InputHTMLAttributes<HTMLInputElement
 }
 
 function codeDigits(text: string) {
-  return text
-    .replace(/[\u0660-\u0669]/g, digit => String(digit.charCodeAt(0) - 0x0660))
-    .replace(/[\u06f0-\u06f9]/g, digit => String(digit.charCodeAt(0) - 0x06f0))
-    .replace(/[^0-9]/g, '');
+  return normalizeDigits(text).replace(/[^0-9]/g, '');
 }
 
 /** One native input with decorative slots for the code. */
 const OtpInput = forwardRef<HTMLInputElement, OtpInputProps>(function OtpInput({
-  id: idProp, label, helperText, error, success, length = 6, value, onChange, onComplete, className,
+  numerals, id: idProp, label, helperText, error, success, length = 6, value, onChange, onComplete, className,
   disabled, required, 'aria-describedby': describedBy, 'aria-invalid': ariaInvalid, ...props
 }, ref) {
   const autoId = useId();
   const id = idProp ?? autoId;
   const size = Number.isSafeInteger(length) && length > 0 ? length : 6;
   const code = codeDigits(value).slice(0, size);
-  const persianCode = toPersianDigits(code);
+  const system = useNumerals(numerals);
+  const visibleCode = displayDigits(code, system);
   const [selection, setSelection] = useState({ start: 0, end: 0 });
   const hasError = hasInputText(error);
   const invalid = hasError || ariaInvalid === true || ariaInvalid === 'true';
@@ -65,8 +65,7 @@ const OtpInput = forwardRef<HTMLInputElement, OtpInputProps>(function OtpInput({
         {Array.from({ length: size }, (_, index) => <span className="rds-otp-input__slot" key={index}
           data-active={index === activeSlot || undefined}
           data-selected={(selection.end - selection.start > 1 && index < code.length && index >= selection.start && index < selection.end) || undefined}>
-          <span className="rds-otp-input__digit--latin">{code[index]}</span>
-          <span className="rds-otp-input__digit--persian">{persianCode[index]}</span>
+          <span data-numerals={system}>{visibleCode[index]}</span>
         </span>)}
       </div>
       <input {...props} className="rds-otp-input__control" id={id} ref={ref} type="text" value={code}

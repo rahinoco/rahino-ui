@@ -30,14 +30,8 @@
   }
 }
 
-.rds-otp-input__digit--persian {
-  display: none;
-  font-family: var(--rds-font-family-fa);
-}
-
-/* Use the outer direction because the code field always runs left to right. */
-.rds-otp-input:dir(rtl) .rds-otp-input__digit--latin { display: none; }
-.rds-otp-input:dir(rtl) .rds-otp-input__digit--persian { display: block; }
+.rds-otp-input [data-numerals='arabext'] { font-family: var(--rds-font-family-fa); }
+.rds-otp-input [data-numerals='latn'] { font-family: var(--rds-font-family-latin); }
 
 /* Keep the native textbox available for focus, paste and platform autofill. */
 .rds-otp-input__control {

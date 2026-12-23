@@ -1,3 +1,5 @@
+import { displayDigits, normalizeDigits, type DateTimeNumerals } from '../../utils/dateTime';
+import { useNumerals } from '../Input/Numerals';
 import { Clock } from 'lucide-react';
 import Button from '../Button';
 import { PickerField } from '../DateField/PickerField';
@@ -6,6 +8,8 @@ const HOURS = Array.from({ length: 24 }, (_, i) => i.toString().padStart(2, '0')
 const MINUTES = ['00', '15', '30', '45'];
 
 export interface TimePickerProps {
+  numerals?: DateTimeNumerals;
+  textScript?: 'fa' | 'latin';
   value?: string;
   onChange?: (value: string) => void;
   label?: string;
@@ -16,16 +20,17 @@ export interface TimePickerProps {
   className?: string;
 }
 
-export function TimeOptions({ value, onChange, close }: {
+export function TimeOptions({ value, onChange, close, numerals }: {
+  numerals: DateTimeNumerals;
   value: string;
   onChange: (value: string) => void;
   close: () => void;
 }) {
-  const [h, m] = value.split(':');
+  const [h, m] = normalizeDigits(value).split(':');
   const hour = HOURS.includes(h) ? h : '09';
   const minute = /^[0-5]\d$/.test(m) ? m : '00';
   return <div className="rds-time-options" dir="ltr">
-    <bdi>{hour}:{minute}</bdi>
+    <bdi dir="ltr">{displayDigits(hour + ':' + minute, numerals)}</bdi>
     {[HOURS, MINUTES].map((items, index) => {
       const title = index === 0 ? 'ساعت' : 'دقیقه';
       return <div key={title} role="group" aria-label={title}>
@@ -38,7 +43,7 @@ export function TimeOptions({ value, onChange, close }: {
               onClick={() => {
                 onChange(index === 0 ? item + ':' + minute : hour + ':' + item);
                 if (index === 1) close();
-              }}>{item}</Button>;
+              }}>{displayDigits(item, numerals)}</Button>;
           })}
         </div>
       </div>;
@@ -46,8 +51,9 @@ export function TimeOptions({ value, onChange, close }: {
   </div>;
 }
 
-export default function TimePicker({ value = '', onChange, placeholder = 'انتخاب ساعت', ...props }: TimePickerProps) {
-  return <PickerField {...props} value={value} placeholder={placeholder} icon={<Clock aria-hidden="true" />}>
-    {close => <TimeOptions value={value} onChange={next => onChange?.(next)} close={close} />}
+export default function TimePicker({ numerals: preference, textScript, value = '', onChange, placeholder = 'انتخاب ساعت', ...props }: TimePickerProps) {
+  const numerals = useNumerals(preference, textScript);
+  return <PickerField {...props} value={displayDigits(normalizeDigits(value), numerals)} placeholder={placeholder} icon={<Clock aria-hidden="true" />}>
+    {close => <TimeOptions numerals={numerals} value={value} onChange={next => onChange?.(next)} close={close} />}
   </PickerField>;
 }

@@ -284,6 +284,7 @@
     "test:registry": "node tests/registry.mjs",
     "test:api": "node scripts/audit/public-api.mjs",
     "test:package": "node scripts/check-package.mjs",
+    "test:fields": "node scripts/check-fields.mjs",
     "test:product": "node scripts/check-product.mjs",
     "test:button": "node scripts/check-button-browser.mjs",
     "test:controls": "node scripts/check-controls-browser.mjs",

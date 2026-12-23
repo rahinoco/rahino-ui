@@ -1,4 +1,5 @@
-import { toPersianDigits } from '../../foundations/format';
+import { useNumerals } from '../Input/Numerals';
+import { displayDigits, type DateTimeNumerals } from '../../utils/dateTime';
 import { formatJalali, toJalaliParts } from 'persian-date-kit';
 import { CalendarDays } from 'lucide-react';
 import { useState } from 'react';
@@ -24,6 +25,7 @@ export interface DatePickerProps {
   className?: string;
   minDate?: Date;
   maxDate?: Date;
+  numerals?: DateTimeNumerals;
   textScript?: 'fa' | 'latin';
   withTime?: boolean;
 }
@@ -48,8 +50,9 @@ function parseDate(value: DatePickerProps['value']) {
 }
 
 export default function DatePicker({
-  value, onChange, placeholder = 'انتخاب تاریخ', minDate, maxDate, withTime = false, textScript = 'fa', ...props
+  value, onChange, placeholder = 'انتخاب تاریخ', minDate, maxDate, withTime = false, textScript, numerals: preference, ...props
 }: DatePickerProps) {
+  const numerals = useNumerals(preference, textScript);
   const [draft, setDraft] = useState<Date | null>(null);
   const current = value === undefined ? draft : parseDate(value);
   const initial = current ?? new Date();
@@ -60,10 +63,10 @@ export default function DatePicker({
     onChange?.({ date, iso: date?.toISOString() ?? null, display: formatDisplay(date, withTime) });
   }
   const display = formatDisplay(current, withTime);
-  return <PickerField {...props} value={textScript === 'fa' ? toPersianDigits(display) : display} placeholder={placeholder}
+  return <PickerField {...props} value={displayDigits(display, numerals)} placeholder={placeholder}
     icon={<CalendarDays aria-hidden="true" />}>
     {close => <>
-      <Calendar mode="single" calendar="jalali" selected={current ?? undefined}
+      <Calendar numerals={numerals} mode="single" calendar="jalali" selected={current ?? undefined}
         defaultMonth={month} startMonth={minDate} endMonth={maxDate}
         disabled={day => !dateWithin(day, minDate, maxDate)}
         onSelect={day => {
@@ -72,7 +75,7 @@ export default function DatePicker({
           change(next);
           if (!withTime || !next) close();
         }} />
-      {withTime && current && <TimeOptions value={current.toTimeString().slice(0, 5)} close={close}
+      {withTime && current && <TimeOptions numerals={numerals} value={current.toTimeString().slice(0, 5)} close={close}
         onChange={time => {
           const next = new Date(current);
           const [hour, minute] = time.split(':').map(Number);

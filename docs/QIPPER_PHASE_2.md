@@ -20,3 +20,39 @@ Run npm run build followed by npm run test:product for the independent React 19 
 For inventory keep name and stock essential, then assign code 5, location 4, unit 3, threshold 2 and part 1. In location mode make location essential too. Include all optional fields in renderExpandedRow. Width changes do not update the persisted layout.
 
 After prerelease validation, check Qipper's route permissions and mobile navigation, modal-focus.spec.ts, row actions, dashboard and open panels. Retire each workaround separately after its product checks pass. No changes to the product or its lockfile are part of this batch.
+
+## Review a63f166 v2 · unreleased
+
+The first ten items above still target npm 0.1.0. No new package version has been published. Run npm run build, npm run test:product and npm run test:fields from the library. Browser evidence below uses Chromium 151.0.7922.34 with React 19. The supplied field-probe was run against the saved pre-change build and the updated dist with only module paths adapted.
+
+### 11. Numeric fields and human-readable time
+
+| Case | 0.1.0 | Working build |
+| --- | --- | --- |
+| Date and time in the provided probe | 1405/10/02 12:30 and 12:30 | ۱۴۰۵/۱۰/۰۲ ۱۲:۳۰ and ۱۲:۳۰ |
+| Ordinary Input with textScript only | Native text | Same native text. Opt into numericMode to use the new contract |
+| Native NumberInput and Persian digits | Browser rejects them | Native mode unchanged. Use exact for localized decimal drafts |
+| OTP, segmented dates and times | Local display | Preserved. Explicit numerals override inherited digits |
+| Editing 23 in the middle | No shared localized editor | Insert 1 then 2 to get ۲۱۲۳, ASCII 2123, caret 3 |
+
+```tsx
+<NumeralsProvider numerals="arabext">
+  <Input numericMode="decimal" name="amount" value={amount} onValueChange={setAmount} />
+  <Input type="tel" numericMode="digits" name="mobile" defaultValue="0912" />
+  <NumberInput exact value={stock} onValueChange={setStock} onStep={stepStock} />
+  <TimePicker value={time} onChange={setTime} />
+  <DatePicker value={day} numerals="latn" />
+</NumeralsProvider>
+```
+
+The provider controls numeric editors, picker displays, OTP, segmented fields, date/time wheels and Jalali calendar digits. arabext is the default. Explicit numerals wins over textScript and inherited preferences. The provider does not change application language, arbitrary labels, business data or global DOM. Pass numerals="latn" for Latin OTP in an English view. Use ordinary text for identifiers and international phone formats with spaces. Textarea preserves original code points and uses the font's ss01 feature where available.
+
+Use string values and onValueChange for numeric drafts. Native onChange still receives the actual editor event and may see uncommitted text. Never submit that event as a normalized quantity. Mixed Persian, Arabic and ASCII digits, minus and decimal signs normalize without floating point conversion. Group separators reject the edit. Empty strings, signs, trailing decimal points and zeros are drafts, not proof of business validity. Validate initial values and completed quantities in the product. A single hidden successful control provides the ASCII value under name. Disabled inputs are excluded. Uncontrolled reset restores defaultValue, controlled reset belongs to the form owner. Test form serialization before retiring ReceiptLineCard and finance adapters.
+
+### 12. Active field visibility
+
+The dialog listens once on its root. The active scrollport is selected from the focused field's ancestors. At short heights the whole dialog content scrolls. Its existing safe-area padding stays in effect. For ordinary pages attach useFocusedFieldVisibility(scrollRootRef, { top: stickyHeaderRef, bottom: actionBarRef }) to the actual scroll container. Reserve enough trailing scroll space in the page for covered fields.
+
+With the supplied 390 × 844 to 390 × 440 probe, the active input previously stayed at y=587–627 outside the body (88–372) until typing. It now sits at y=306–346 before typing and stays there after input. The separate visual-only test overrides visualViewport.height and dispatches resize with the layout unchanged. The tests also exercise Tab, multiline caret visibility and a search field with an error. Neither simulation opens a physical keyboard.
+
+Pending device validation: iOS Safari and Android Chrome, Persian and Latin keyboards, regular and modal forms, keyboard Next/Previous, zoom, autofill, actual IME, and screen reader feedback. Product integration and lockfile changes follow prerelease testing.

@@ -123,6 +123,8 @@
     -webkit-text-fill-color: var(--rds-color-ink-primary);
   }
 }
+/* Free text keeps the original codepoints for editing, submission and copying. */
+.rds-input textarea[data-numerals='arabext'] { font-feature-settings: 'ss01'; }
 .rds-input .rds-input__control[data-text-script='fa'] { font-family: var(--rds-font-family-fa); }
 .rds-input .rds-input__control[data-text-script='latin'] { font-family: var(--rds-font-family-latin); }
 .rds-input .rds-input__control[data-mono] { font-family: var(--rds-font-family-mono); }

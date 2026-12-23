@@ -1,6 +1,7 @@
 import { clsx } from 'clsx';
 import { LoaderCircle, X } from 'lucide-react';
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useNumerals } from '../Input/Numerals';
 import { toPersianDigits } from '../../utils/persianDigits';
 import { VerticalAnimatedChevron } from '../AnimatedChevron';
 import IconButton from '../IconButton';
@@ -158,9 +159,10 @@ export default function Select(props: SelectProps) {
   });
   const selected = options.filter(option => values.has(option.value));
   const latin = textScript === 'latin';
+  const numerals = useNumerals(undefined, textScript);
   const separator = filter && latin ? ', ' : '، ';
   const summary = selected.map(option => option.label).join(separator);
-  const formatExtra = (count: number) => count > 0 ? `+${latin ? count : toPersianDigits(count)}` : '';
+  const formatExtra = (count: number) => count > 0 ? `+${numerals === 'latn' ? count : toPersianDigits(count)}` : '';
   const extra = filter ? formatExtra(selected.length - 1) : '';
   const firstLabel = selected[0]?.label;
   // Keep the outgoing text in the same grid cell while the default label fades in.
